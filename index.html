@@ -1648,46 +1648,86 @@ const perfScore = Number.isFinite(perfScoreByPosition)
 
   
   const bySleeper = new Map();
-  const byPfr = new Map();
-  const ambiguousSleeper = new Set();
-  const ambiguousPfr = new Set();
+  
+  const idFields = [
+    "sleeper_id",
+    "espn_id",
+    "yahoo_id",
+    "sportradar_id",
+    "fantasypros_id",
+    "mfl_id",
+    "fleaflicker_id",
+    "cbs_id",
+    "rotowire_id",
+    "rotoworld_id",
+    "ktc_id",
+    "stats_id",
+    "stats_global_id",
+    "fantasy_data_id",
+    "swish_id"
+  ];
+
+  const byExternalId = new Map();
+  const ambiguousIds = new Set();
 
   rows.forEach(row => {
-    const sleeperId = String(row.sleeper_id || "").trim();
-    const gsisId = String(row.gsis_id || "").trim();
     const pfrId = String(row.pfr_id || "").trim();
+    const gsisId = String(row.gsis_id || "").trim();
 
-    if (!gsisId) return;
+    if (!pfrId || !gsisId || pfrId === "NA" || gsisId === "NA") return;
 
-    if (sleeperId) {
-      const existing = bySleeper.get(sleeperId);
-      if (existing && existing !== gsisId) {
-        ambiguousSleeper.add(sleeperId);
+    idFields.forEach(field => {
+      const value = String(row[field] || "").trim();
+
+      if (!value || value === "NA") return;
+
+      const key = `${field}:${value}`;
+      const existing = byExternalId.get(key);
+
+      if (
+        existing &&
+        (existing.pfrId !== pfrId || existing.gsisId !== gsisId)
+      ) {
+        ambiguousIds.add(key);
       } else {
-        bySleeper.set(sleeperId, gsisId);
+        byExternalId.set(key, { pfrId, gsisId });
       }
-    }
-
-    if (pfrId) {
-      const existing = byPfr.get(pfrId);
-      if (existing && existing !== gsisId) {
-        ambiguousPfr.add(pfrId);
-      } else {
-        byPfr.set(pfrId, gsisId);
-      }
-    }
+    });
   });
 
-  ambiguousSleeper.forEach(id => bySleeper.delete(id));
-  ambiguousPfr.forEach(id => byPfr.delete(id));
+  ambiguousIds.forEach(key => byExternalId.delete(key));
+
+  function resolve(p, sleeperId) {
+    const matches = [];
+
+    idFields.forEach(field => {
+      const value = field === "sleeper_id"
+        ? String(sleeperId || "").trim()
+        : String(p[field] || "").trim();
+
+      if (!value || value === "NA") return;
+
+      const match = byExternalId.get(`${field}:${value}`);
+      if (match) matches.push(match);
+    });
+
+    const unique = new Map(
+      matches.map(match => [
+        `${match.pfrId}:${match.gsisId}`,
+        match
+      ])
+    );
+
+    return unique.size === 1
+      ? [...unique.values()][0]
+      : null;
+  }
 
   return {
-    bySleeper,
-    byPfr,
-    ambiguousCount: ambiguousSleeper.size + ambiguousPfr.size
+    resolve,
+    ambiguousCount: ambiguousIds.size
   };
 
-}
    
     async function refreshPlayerDatabase() {
       const statusEl = document.getElementById("sync-status-text");
