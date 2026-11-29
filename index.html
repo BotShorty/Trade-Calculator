@@ -1646,29 +1646,47 @@ const perfScore = Number.isFinite(perfScoreByPosition)
     throw new Error("Crosswalk-CSV hat ein ungültiges Format.");
   }
 
+  
   const bySleeper = new Map();
-  const ambiguous = new Set();
+  const byPfr = new Map();
+  const ambiguousSleeper = new Set();
+  const ambiguousPfr = new Set();
 
   rows.forEach(row => {
     const sleeperId = String(row.sleeper_id || "").trim();
     const gsisId = String(row.gsis_id || "").trim();
     const pfrId = String(row.pfr_id || "").trim();
 
-    if (!sleeperId || !gsisId) return;
+    if (!gsisId) return;
 
-    const existing = bySleeper.get(sleeperId);
-
-    if (existing && existing.gsisId !== gsisId) {
-      ambiguous.add(sleeperId);
-      return;
+    if (sleeperId) {
+      const existing = bySleeper.get(sleeperId);
+      if (existing && existing !== gsisId) {
+        ambiguousSleeper.add(sleeperId);
+      } else {
+        bySleeper.set(sleeperId, gsisId);
+      }
     }
 
-    bySleeper.set(sleeperId, { gsisId, pfrId });
+    if (pfrId) {
+      const existing = byPfr.get(pfrId);
+      if (existing && existing !== gsisId) {
+        ambiguousPfr.add(pfrId);
+      } else {
+        byPfr.set(pfrId, gsisId);
+      }
+    }
   });
 
-  ambiguous.forEach(id => bySleeper.delete(id));
+  ambiguousSleeper.forEach(id => bySleeper.delete(id));
+  ambiguousPfr.forEach(id => byPfr.delete(id));
 
-  return { bySleeper, ambiguousCount: ambiguous.size };
+  return {
+    bySleeper,
+    byPfr,
+    ambiguousCount: ambiguousSleeper.size + ambiguousPfr.size
+  };
+
 }
    
     async function refreshPlayerDatabase() {
