@@ -109,6 +109,26 @@
     .badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .badge.info { background: var(--primary-light); color: var(--primary); border-color: #bfdbfe; }
     .pos-tag { font-weight: 700; font-size: 12px; padding: 3px 7px; border-radius: 6px; background: #e5e7eb; min-width: 36px; text-align: center; display: inline-block; }
+    .perf-led {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 5px;
+  vertical-align: middle;
+  background: #d1d5db;
+  border: 1px solid #9ca3af;
+}
+
+.perf-led.green {
+  background: #22c55e;
+  border-color: #16a34a;
+}
+
+.perf-led.red {
+  background: #ef4444;
+  border-color: #dc2626;
+}
 
     .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .trade-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -1693,6 +1713,19 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         }
       }
     }
+   function renderPerformanceLed(player) {
+  const status = player.perfStatus;
+
+  if (status !== "green" && status !== "red") return "";
+
+  const reason = player.perfStatusReason || (
+    status === "green"
+      ? "Leistungsdaten gefunden und verwendet"
+      : "Fehlerhafte oder fehlende Zuordnung"
+  );
+
+  return `<span class="perf-led ${status}" title="${escapeHtml(reason)}" aria-label="${escapeHtml(reason)}"></span>`;
+} 
 
     // --- DASHBOARD & SPIELERSUCHE ---
     function escapeHtml(value) {
