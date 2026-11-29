@@ -1778,7 +1778,7 @@ const hasRecentRosterHistory =
   recentRosterSleeperIds.has(String(id)) ||
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
-if (!hasNflTeam && !hasRecentRosterHistory) {
+if (!hasRecentRosterHistory) {
   return;
 }
 
