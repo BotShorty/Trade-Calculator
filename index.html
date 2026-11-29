@@ -1766,6 +1766,12 @@ if (sleeperPositions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) {
   return;
 }
 
+  if (sleeperPositions.some(pos =>
+  ["DEF", "D/ST", "DST"].includes(pos)
+)) {
+  return;
+}
+
 const hasNflTeam = Boolean(String(p.team || "").trim());
 
 const hasRecentRosterHistory =
