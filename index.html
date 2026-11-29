@@ -1669,6 +1669,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
   loadNflRosterEligibility()
 ]);
         const snapSourceComplete =
+  snapResult.totalSeasons > 0 &&    
   snapResult.loadedSeasons === snapResult.totalSeasons &&
   snapResult.errors.length === 0;
 
