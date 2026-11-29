@@ -449,6 +449,7 @@
       const seasonRows = [];
       const errors = [];
       let invalidRows = 0;
+      const nflStatsByGsis = new Map();
       const downloads = await Promise.all(years.map(async year => {
         try {
           const response = await fetch(NFLVERSE_STATS_URL(year), { cache: "no-cache" });
@@ -474,6 +475,11 @@
           const points = scoreNflSeason(row, posGroup);
           const games = statNum(row, "games");
           if (points == null || !Number.isFinite(points) || games <= 0 || games > 18) { invalidRows++; return; }
+
+if (!nflStatsByGsis.has(gsisId)) nflStatsByGsis.set(gsisId, new Set());
+nflStatsByGsis.get(gsisId).add(posGroup);
+
+const key = `${gsisId}|${posGroup}`;
           const key = `${gsisId}|${posGroup}`;
           const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
           prior.points += points;
@@ -531,9 +537,26 @@
       ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
       let matched = 0;
       Object.values(appState.players).forEach(player => {
-        const gsisId = String(player.gsis_id || "").trim();
-        const posGroup = nflPositionGroup(player.pos);
-        if (!gsisId || !posGroup || ambiguousGsis.has(gsisId)) return;
+  const gsisId = String(player.gsis_id || "").trim();
+  const posGroup = nflPositionGroup(player.pos);
+
+  if (!gsisId) return;
+
+  if (ambiguousGsis.has(gsisId)) {
+    player.perfStatus = "red";
+    player.perfStatusReason = "GSIS-ID mehrfach vergeben";
+    return;
+  }
+
+  if (!posGroup) return;
+
+  const nflPositions = nflStatsByGsis.get(gsisId);
+
+  if (nflPositions && !nflPositions.has(posGroup)) {
+    player.perfStatus = "red";
+    player.perfStatusReason = "NFL-Positionsgruppe stimmt nicht überein";
+    return;
+  }
         const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
         if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
         player.perfScore = score;
