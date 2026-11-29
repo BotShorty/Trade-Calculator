@@ -537,6 +537,7 @@
         const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
         if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
         player.perfScore = score;
+        player.perfStatus = "green";
         player.perfDataSeasons = histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
         player.perfUpdatedAt = Date.now();
         matched++;
