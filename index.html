@@ -587,10 +587,10 @@ positions.forEach(posGroup => {
       ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
       let matched = 0;
       Object.values(appState.players).forEach(player => {
-  const gsisId = String(player.gsis_id || "").trim();
-  const posGroup = nflPositionGroup(player.pos);
+  
+const gsisId = String(player.gsis_id || "").trim();
 
-  if (!gsisId) {
+if (!gsisId) {
   player.perfStatus = "red";
   player.perfStatusReason = "GSIS-ID fehlt";
   return;
@@ -598,16 +598,30 @@ positions.forEach(posGroup => {
 
 if (ambiguousGsis.has(gsisId)) return;
 
-if (!posGroup) return;
+const positions = sleeperPositionsByGsis.get(gsisId) || [];
+player.perfScoresByPosition = {};
+player.perfDataSeasonsByPosition = {};
 
-        const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
-        if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
-        player.perfScore = score;
-        player.perfStatus = "green";
-        player.perfDataSeasons = histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
-        player.perfUpdatedAt = Date.now();
-        matched++;
-      });
+positions.forEach(posGroup => {
+  const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
+
+  if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
+
+  player.perfScoresByPosition[posGroup] = score;
+  player.perfDataSeasonsByPosition[posGroup] =
+    histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
+});
+
+const availableScores = Object.values(player.perfScoresByPosition);
+
+if (!availableScores.length) return;
+
+player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
+  ?? availableScores[0];
+player.perfDataSeasons = Math.max(...Object.values(player.perfDataSeasonsByPosition));
+player.perfStatus = "green";
+player.perfUpdatedAt = Date.now();
+matched++;      });
       return { matched, loadedSeasons: downloads.filter(Boolean).length, totalSeasons: years.length, ambiguousGsis: ambiguousGsis.size, invalidRows, errors };
     }
 
