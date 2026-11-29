@@ -1780,6 +1780,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
             internal_id: internalId,
             gsis_id: p.gsis_id || recentRosterGsisBySleeper.get(String(id)) || null,
             team: p.team || null,
+            nflRosterStatus: recentRosterStatusBySleeper.get(String(id)) || null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
             lastName: p.last_name || "",
             pos: p.position,
