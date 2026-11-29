@@ -1305,8 +1305,7 @@ function buildDataQualityReport(perf, snaps, contracts) {
             `).join("")}
           </div>
         ` : ""}
-        <p class="muted">Abdeckung für NFL-Spieler mit mindestens einem passenden Kaderstatus im rollierenden Drei-Jahres-Zeitraum ab ${report.rosterCutoff?.date || "dem Stichtag"}: ${report.rosterPlayers} eindeutige Spieler. Sleeper-Spielerdatenbank: ${report.players} Spieler. Fehlend: Leistung ${report.missing.perf}, Snaps ${report.missing.snaps}, Vertrag ${report.missing.contracts}.</p>
-        <p class="muted">Kaderhistorie: ${report.sources?.rosters?.loaded || 0}/${report.sources?.rosters?.total || 0} Saisons geladen. Die Quelle ist wochenbasiert; der Stichtag wird auf die NFL-Woche gelegt, die das Datum einschließt.</p>
+        
         ${report.contractSource?.unsupportedPositionRows ? `<p class="muted">${report.contractSource.unsupportedPositionRows} aktive Vertragszeilen für nicht unterstützte Positionen (z. B. Offensive Line) wurden übersprungen und nicht als Fehler gezählt.</p>` : ''}
         ${report.issues.length ? `<ul class="quality-issues">${report.issues.map(i => `<li><strong>${i.severity === "bad" ? "Fehler" : "Hinweis"}:</strong> ${escapeHtml(i.message)}</li>`).join("")}</ul>` : '<p class="muted" style="margin-top:8px;">Alle eingebauten Plausibilitäts- und Zuordnungsprüfungen bestanden. Das bestätigt die Datenstruktur, nicht die absolute Richtigkeit der externen Quelle.</p>'}
       `;
