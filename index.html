@@ -1101,6 +1101,8 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
     let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
+      lastPlayerDatabaseRefresh: null,
+      players: {},
       players: {},
       rosters: [],
       users: {},
