@@ -1577,6 +1577,29 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
         }
 
         const rawPlayers = await allPlayersRes.json();
+        const rosterResult = await loadNflRosterEligibility(2);
+
+if (
+  rosterResult.loadedSeasons !== rosterResult.totalSeasons ||
+  rosterResult.errors.length > 0
+) {
+  throw new Error(
+    "NFL-Kaderhistorie konnte nicht vollständig geladen werden: " +
+    rosterResult.errors.join("; ")
+  );
+}
+
+const recentRosterSleeperIds = new Set(
+  rosterResult.players
+    .map(player => String(player.sleeperId || ""))
+    .filter(Boolean)
+);
+
+const recentRosterGsisIds = new Set(
+  rosterResult.players
+    .map(player => String(player.gsisId || ""))
+    .filter(Boolean)
+);
         const refreshedPlayers = {};
 
         Object.entries(rawPlayers).forEach(([id, p]) => {
