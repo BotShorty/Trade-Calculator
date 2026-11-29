@@ -824,10 +824,13 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         const key = gsisId || (sleeperId ? `sleeper:${sleeperId}` : "");
         if (!key) { ignoredRows++; return; }
         const entry = {
-          key, gsisId, sleeperId,
-          position: String(row.position || "").trim().toUpperCase(),
-          team: String(row.team || "").trim(), season, week
-        };
+        key, gsisId, sleeperId,
+        position: String(row.position || "").trim().toUpperCase(),
+        team: String(row.team || "").trim(),
+        statusCode: code,
+        statusText: status,
+        season, week
+};
         const prior = byGsis.get(key);
         if (!prior || season > prior.season || (season === prior.season && week >= prior.week)) byGsis.set(key,entry);
         if (sleeperId) bySleeper.set(sleeperId,entry);
