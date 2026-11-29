@@ -468,6 +468,7 @@
           if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
           const gsisId = String(row.player_id || row.gsis_id || "").trim();
           if (!gsisId) return;
+          if (EXCLUDED_GSIS_IDS.has(gsisId)) return;
           const posGroup = nflPositionGroup(row.position);
           if (!posGroup) return;
           const points = scoreNflSeason(row, posGroup);
@@ -810,10 +811,10 @@
 
         rows.forEach(r => {
           if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
-          activeContractRows++;
-
           const otc = String(r.otc_id || "").trim();
           const gsisId = otcToGsis.get(otc);
+          if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
+          activeContractRows++;
           const position = contractPositionGroup(r.position);
 
           if (!position) {
@@ -937,7 +938,6 @@ const rosterPlayers = allRosterPlayers.filter(r => r.player);
 const rosterMissing = 0;
       const gsisOwners = new Map();
       players.forEach(p => {
-                if (["2110", "6618"].includes(String(p.id))) return;
         const id = String(p.gsis_id || "").trim();
         if (!id) return;
         if (!gsisOwners.has(id)) gsisOwners.set(id, []);
