@@ -1795,6 +1795,7 @@ rosterResult.players.forEach(player => {
 
   recentRosterGsisBySleeper.set(sleeperId, gsisId);
 });
+        const playerIdCrosswalk = await loadPlayerIdCrosswalk();
         const refreshedPlayers = {};
 
         Object.entries(rawPlayers).forEach(([id, p]) => {
@@ -1842,8 +1843,6 @@ if (!hasRecentRosterHistory && !isRookieWithTeam) {
   return;
 }
 
-
-          const playerIdCrosswalk = await loadPlayerIdCrosswalk();
           const internalId = idBySleeper.get(String(id));
 
           if (!internalId) {
