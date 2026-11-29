@@ -1866,6 +1866,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         }
         appState.settings = { ...appState.settings, ...parsed.settings };
         appState.players = parsed.players;
+        filterExcludedPlayersFromState();
         appState.pickMarket = parsed.pickMarket || {};
         appState.dataQuality = parsed.dataQuality || null;
         appState.lastSyncTimestamp = parsed.lastSyncTimestamp || null;
