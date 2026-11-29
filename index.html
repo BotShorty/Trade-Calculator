@@ -731,11 +731,11 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
     // R02 (Retired) und R06 (Left Squad) sind ausdrücklich keine Teamzugehörigkeit.
-    async function loadNflRosterEligibility() {
+    async function loadNflRosterEligibility(yearsBack = 3) {
       const errors = [];
       const now = new Date();
       const cutoff = new Date(now);
-      cutoff.setFullYear(cutoff.getFullYear() - 3);
+      cutoff.setFullYear(cutoff.getFullYear() - yearsBack);
       const cutoffIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth()+1).padStart(2,"0")}-${String(cutoff.getDate()).padStart(2,"0")}`;
       const currentYear = now.getFullYear();
       const firstYear = cutoff.getFullYear();
