@@ -1014,59 +1014,6 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
 
     // Automatische Datenqualitätskontrolle. Fehlerhafte/mehrdeutige Zuordnungen
     // werden nicht bewertet; fehlende Daten bleiben sichtbar statt als Null zu gelten.
-    function buildDataQualityReport(perf, snaps, contracts, roster) {
-      const players = Object.values(appState.players || {});
-      // Für die Datenqualitätsprüfung ausschließlich Spieler berücksichtigen,
-// die eindeutig einem Sleeper-Spieler zugeordnet sind.
-const allRosterPlayers = roster?.players || [];
-const rosterPlayers = allRosterPlayers.filter(r => r.player);
-const rosterMissing = 0;
-      const missingGsisPlayers = players
-  .filter(p => !String(p.gsis_id || "").trim())
-  .map(p => ({
-    name: p.name || "Unbekannter Spieler",
-    sleeperId: String(p.id || ""),
-    position: p.pos || "Unbekannt",
-    team: p.team || "Unbekannt"
-  }));
-      const positionConflictPlayers = players
-        .filter(p => p.perfPositionConflict)
-        .map(p => ({
-          name: p.name || "Unbekannter Spieler",
-          sleeperId: String(p.id || ""),
-          position: p.pos || "Unbekannt",
-          team: p.team || "Unbekannt",
-          reason: p.perfPositionConflictReason || "Positionskonflikt"
-        }));
-      const gsisOwners = new Map();
-      players.forEach(p => {
-        const id = String(p.gsis_id || "").trim();
-        if (!id) return;
-        if (!gsisOwners.has(id)) gsisOwners.set(id, []);
-        gsisOwners.get(id).push(p);
-      });
-      const duplicateGsis = [...gsisOwners.values()].filter(group => group.length > 1);
-
-const duplicateGsisDetails = duplicateGsis.map(group => ({
-  gsisId: String(group[0].gsis_id || "").trim(),
-  players: group.map(p => ({
-    name: p.name || "Unbekannter Spieler",
-    sleeperId: String(p.id || ""),
-    internalId: p.internal_id || "Keine interne ID",
-    position: p.pos || "Unbekannt",
-    team: p.team || "Unbekannt"
-  }))
-}));
-      const missingGsisRoster = rosterPlayers.filter(r => !r.gsisId).length;
-      const eligible = {
-        perf:rosterPlayers.filter(r=>nflPositionGroup(r.position)),
-        snaps:rosterPlayers.filter(r=>snapPositionGroup(r.position)),
-        contracts:rosterPlayers.filter(r=>contractPositionGroup(r.position))
-      };
-      const hasPerf = r => !!r.player && Number.isFinite(r.player.perfScore);
-      const hasSnap = r => !!r.player && Number.isFinite(r.player.snapPctByGroup?.[snapPositionGroup(r.position)] ?? r.player.snapPct);
-      const hasContract = r => !!r.player && Number.isFinite(r.player.contractYearsRemaining);
-      const missing = {
 function buildDataQualityReport(perf, snaps, contracts) {
   const players = Object.values(appState.players || {});
 
