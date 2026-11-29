@@ -1893,6 +1893,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         filterExcludedPlayersFromState();
         appState.pickMarket = parsed.pickMarket || {};
         appState.dataQuality = parsed.dataQuality || null;
+        filterExcludedPlayersFromState();
         appState.lastSyncTimestamp = parsed.lastSyncTimestamp || null;
         buildLeaguePicksFromStandings();
         persistLocalState();
