@@ -1790,13 +1790,10 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
 
-
-
-        const [nflPerfResult, snapResult, contractResult, rosterResult] = await Promise.all([
+        const [nflPerfResult, snapResult, contractResult] = await Promise.all([
   loadNflPerformanceData(),
   loadNflSnapData(),
-  loadNflContractData(),
-  loadNflRosterEligibility()
+  loadNflContractData()
 ]);
         const snapSourceComplete =
   snapResult.totalSeasons > 0 &&    
