@@ -1471,7 +1471,10 @@ function buildDataQualityReport(perf, snaps, contracts) {
       const normalizedPos = normalizePosition(pos);
       const baseWeights = PLAYER_WEIGHTS;
 
-      const perfScore = Number.isFinite(player.perfScore) ? player.perfScore : null;
+      const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
+const perfScore = Number.isFinite(perfScoreByPosition)
+  ? perfScoreByPosition
+  : (Number.isFinite(player.perfScore) ? player.perfScore : null);
 
       const horizon = STRATEGY_HORIZONS[strategyKey] || STRATEGY_HORIZONS.balanced;
       let projectedAgePot = null;
