@@ -118,21 +118,54 @@ def download(url, target, optional=False):
             print(f"Optional file not available: {target.name}")
             return
         raise
-
-
 def download_contracts():
-    url = f"{BASE}/contracts/historical_contracts.csv.gz"
+    url = f"{BASE}/contracts/historical_contracts.parquet"
+    parquet_file = DATA / "historical_contracts.parquet"
     target = DATA / "historical_contracts.csv"
 
     try:
-        compressed = request_bytes(url)
-        target.write_bytes(gzip.decompress(compressed))
+        import pyarrow.parquet as pq
+
+        parquet_file.write_bytes(request_bytes(url))
+
+        table = pq.read_table(parquet_file)
+
+        required = [
+            "player",
+            "position",
+            "is_active",
+            "year_signed",
+            "years",
+            "otc_id"
+        ]
+
+        missing = [col for col in required if col not in table.column_names]
+
+        if missing:
+            raise RuntimeError(
+                f"Contract Parquet missing columns: {missing}"
+            )
+
+        table = table.select(required)
+
+        with target.open("w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=required)
+            writer.writeheader()
+            writer.writerows(table.to_pylist())
+
         if target.stat().st_size == 0:
-            raise RuntimeError("Contract file is empty")
+            raise RuntimeError("Contract CSV is empty")
+
         print(f"OK: {target.name}")
+
     except Exception:
         target.unlink(missing_ok=True)
         raise
+
+    finally:
+        parquet_file.unlink(missing_ok=True)
+
+
 
 
 def clean(value):
