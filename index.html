@@ -609,7 +609,12 @@ if (nflPositions && !nflPositions.has(posGroup)) {
 
     async function loadNflSnapData() {
       // Alte Snapwerte bei jedem Sync entfernen, auch wenn die Quelle nicht erreichbar ist.
-      Object.values(appState.players).forEach(pl => { pl.snapPct = null; pl.snapPctByGroup = null; pl.snapDataSeasons = 0; });
+      Object.values(appState.players).forEach(pl => {
+  pl.snapPct = null;
+  pl.snapPctByGroup = null;
+  pl.snapDataSeasons = 0;
+  pl.perfHasNflAppearance = false;
+});
       const currentSeason = Number(appState.settings.currentSeason) || new Date().getFullYear();
       const years = Array.from({length: NFL_PERFORMANCE_YEARS + 1}, (_, i) => currentSeason - i)
         .filter(year => getSeasonWeight(year, currentSeason) > 0);
@@ -653,6 +658,15 @@ if (nflPositions && !nflPositions.has(posGroup)) {
           const gsis = pfrToGsis.get(String(r.pfr_player_id || "").trim());
           if (!gsis || !sleeperByGsis.has(gsis)) return;
           const pl = appState.players[sleeperByGsis.get(gsis)];
+          const appearanceSnaps = [
+  Number(r.offense_snaps) || 0,
+  Number(r.defense_snaps) || 0,
+  Number(r.st_snaps) || 0
+];
+
+if (appearanceSnaps.some(snaps => snaps > 0)) {
+  pl.perfHasNflAppearance = true;
+}
           const eligible = [pl.pos, ...(pl.positions || [])].some(pos => snapPositionGroup(pos) !== null);
           if (!eligible) return;
           const prev = perPlayer.get(gsis) || {OFF:{sum:0,count:0},DEF:{sum:0,count:0}};
