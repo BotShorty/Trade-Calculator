@@ -1838,17 +1838,15 @@ const currentYear = new Date().getFullYear();
 const isCurrentRookie =
   registryData?.rookieSeason === currentYear;
 
-const isUndraftedRookie =
-  isCurrentRookie && registryData.draftYear == null;
+const isRookieWithTeam =
+  hasNflTeam && isCurrentRookie;
 
-if (isUndraftedRookie) return;
+const isRookieWithoutTeam =
+  !hasNflTeam && isCurrentRookie;
 
-const isDraftedRookieWithTeam =
-  hasNflTeam &&
-  isCurrentRookie &&
-  registryData.draftYear === currentYear;
+if (isRookieWithoutTeam) return;
 
-if (!hasRecentRosterHistory && !isDraftedRookieWithTeam) {
+if (!hasRecentRosterHistory && !isRookieWithTeam) {
   return;
 }
 
