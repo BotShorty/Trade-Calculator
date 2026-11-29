@@ -1885,6 +1885,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         try {
           const parsed = JSON.parse(saved);
           appState = { ...appState, ...parsed };
+          filterExcludedPlayersFromState();
           document.getElementById("setting-username").value = appState.settings.username || "";
           document.getElementById("setting-league-id").value = appState.settings.leagueId || "";
         } catch {}
