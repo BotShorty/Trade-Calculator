@@ -269,7 +269,21 @@
         <label class="muted">Liga-ID (12 Teams)</label>
         <input type="text" id="setting-league-id" placeholder="Sleeper Liga-ID" style="margin:6px 0 10px;" />
         <button class="btn" onclick="saveSleeperSettings()">Speichern &amp; Synchronisieren</button>
-        <button class="btn" onclick="refreshPlayerDatabase()">Spielerdatenbank aktualisieren</button>
+        <div style="margin-top:10px;">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button class="btn" onclick="refreshPlayerDatabase()" style="flex:1;">
+      Spielerdatenbank aktualisieren
+    </button>
+    <span
+      id="player-db-status-light"
+      title="Noch kein Abruf"
+      style="width:13px; height:13px; border-radius:50%; background:#9ca3af; display:inline-block; flex:0 0 13px;"
+    ></span>
+  </div>
+  <p id="player-db-last-refresh" class="muted" style="margin-top:6px;">
+    Letzte erfolgreiche Aktualisierung: noch nie
+  </p>
+</div>
       </div>
 
       <div class="card">
