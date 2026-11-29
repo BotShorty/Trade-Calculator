@@ -479,7 +479,24 @@
       const seasonRows = [];
       const errors = [];
       let invalidRows = 0;
-      const nflStatsByGsis = new Map();
+      const sleeperPositionsByGsis = new Map();
+
+Object.values(appState.players).forEach(player => {
+  const gsisId = String(player.gsis_id || "").trim();
+  if (!gsisId) return;
+
+  const rawPositions = Array.isArray(player.positions) && player.positions.length
+    ? player.positions
+    : [player.pos];
+
+  const positions = [...new Set(
+    rawPositions.map(nflPositionGroup).filter(Boolean)
+  )];
+
+  if (positions.length) {
+    sleeperPositionsByGsis.set(gsisId, positions);
+  }
+});
       const downloads = await Promise.all(years.map(async year => {
         try {
           const response = await fetch(NFLVERSE_STATS_URL(year), { cache: "no-cache" });
