@@ -1976,17 +1976,29 @@ if (snapSourceComplete) {
 }
    function renderPerformanceLed(player) {
   const status = player.perfStatus;
+  const rosterLabel = getNflRosterStatusLabel(player.nflRosterStatus);
 
- if (status !== "green" && status !== "yellow" && status !== "red") return "";
+  if (
+    status !== "green" &&
+    status !== "yellow" &&
+    status !== "red" &&
+    !rosterLabel
+  ) return "";
 
   const reason = player.perfStatusReason || (
     status === "green"
       ? "Leistungsdaten gefunden und verwendet"
-      : "Fehlerhafte oder fehlende Zuordnung"
+      : status === "yellow"
+        ? "Leistungsdaten teilweise vorhanden"
+        : "Fehlerhafte oder fehlende Zuordnung"
   );
 
-  return `<span class="perf-led ${status}" title="${escapeHtml(reason)}" aria-label="${escapeHtml(reason)}"></span>`;
-} 
+  const title = rosterLabel
+    ? `${reason} · NFL-Kaderstatus: ${rosterLabel}`
+    : reason;
+
+  return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${rosterLabel}</span>`;
+}
 
     // --- DASHBOARD & SPIELERSUCHE ---
     function escapeHtml(value) {
