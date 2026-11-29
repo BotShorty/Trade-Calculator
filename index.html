@@ -1055,15 +1055,6 @@ function buildDataQualityReport(perf, snaps, contracts) {
       team: p.team || "Unbekannt"
     }));
 
-  const positionConflictPlayers = players
-    .filter(p => p.perfPositionConflict)
-    .map(p => ({
-      name: p.name || "Unbekannter Spieler",
-      sleeperId: String(p.id || ""),
-      position: p.pos || "Unbekannt",
-      team: p.team || "Unbekannt",
-      reason: p.perfPositionConflictReason || "Positionskonflikt"
-    }));
 
   const gsisOwners = new Map();
 
@@ -1212,7 +1203,6 @@ function buildDataQualityReport(perf, snaps, contracts) {
     players: players.length,
     excludedPlayers: [...excludedPlayerRecords.values()],
     missingGsisPlayers,
-    positionConflictPlayers,
     matched,
     missing,
     eligible: {
@@ -1317,24 +1307,6 @@ function buildDataQualityReport(perf, snaps, contracts) {
     </div>
   `).join("") : '<p class="muted">Keine Spieler ohne GSIS-ID gefunden.</p>'}
 </div>
-        ${report.positionConflictPlayers?.length ? `
-          <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
-            <strong style="color:#9a3412;">
-              Positionskonflikte (${report.positionConflictPlayers.length})
-            </strong>
-            ${report.positionConflictPlayers.map(player => `
-              <div style="margin-top:8px;font-size:12px;">
-                <strong>${escapeHtml(player.name)}</strong>
-                <div class="muted">
-                  ${escapeHtml(player.position)} · ${escapeHtml(player.team)}
-                  · Sleeper-ID: ${escapeHtml(player.sleeperId)}
-                </div>
-                <div>${escapeHtml(player.reason)}</div>
-              </div>
-            `).join("")}
-          </div>
-        ` : ""}
-        
         ${report.contractSource?.unsupportedPositionRows ? `<p class="muted">${report.contractSource.unsupportedPositionRows} aktive Vertragszeilen für nicht unterstützte Positionen (z. B. Offensive Line) wurden übersprungen und nicht als Fehler gezählt.</p>` : ''}
         ${report.issues.length ? `<ul class="quality-issues">${report.issues.map(i => `<li><strong>${i.severity === "bad" ? "Fehler" : "Hinweis"}:</strong> ${escapeHtml(i.message)}</li>`).join("")}</ul>` : '<p class="muted" style="margin-top:8px;">Alle eingebauten Plausibilitäts- und Zuordnungsprüfungen bestanden. Das bestätigt die Datenstruktur, nicht die absolute Richtigkeit der externen Quelle.</p>'}
       `;
@@ -1849,7 +1821,6 @@ if (snapSourceComplete) {
       gsisCounts.get(id) === 1 &&
       mappedGsis.has(id) &&
       !player.perfHasNflAppearance &&
-      !player.perfPositionConflict &&
       player.perfStatus !== "green" &&
       player.perfStatus !== "red"
     ) {
