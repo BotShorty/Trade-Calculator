@@ -705,6 +705,7 @@
         if (!rostered) { ignoredRows++; return; }
         const gsisId = String(row.gsis_id || "").trim();
         const sleeperId = String(row.sleeper_id || "").trim();
+        if (EXCLUDED_SLEEPER_IDS.has(sleeperId) || EXCLUDED_GSIS_IDS.has(gsisId)) return;
         const key = gsisId || (sleeperId ? `sleeper:${sleeperId}` : "");
         if (!key) { ignoredRows++; return; }
         const entry = {
