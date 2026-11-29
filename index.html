@@ -1407,6 +1407,8 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
         });
 
         appState.players = refreshedPlayers;
+appState.lastPlayerDatabaseRefresh = new Date().toISOString();
+persistLocalState();
         persistLocalState();
         renderDashboard();
 lightEl.style.background = "#22c55e";
