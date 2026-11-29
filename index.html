@@ -1316,6 +1316,9 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
    
     async function refreshPlayerDatabase() {
       const statusEl = document.getElementById("sync-status-text");
+      const lightEl = document.getElementById("player-db-status-light");
+lightEl.style.background = "#eab308";
+lightEl.title = "Spielerdatenbank wird abgerufen";
       statusEl.textContent = "Spielerdatenbank wird aktualisiert...";
 
       try {
