@@ -1004,6 +1004,7 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
       const severity = issues.some(x=>x.severity==="bad") ? "bad" : issues.length ? "warn" : "ok";
       return {
         checkedAt:Date.now(),severity,players:players.length,rosterPlayers:rosterPlayers.length,
+excludedPlayers:[...excludedPlayerRecords.values()],
         rosterCutoff:{date:roster?.cutoffDate||null,season:roster?.cutoffSeason||null,week:roster?.cutoffWeek||null},
         matched,missing,eligible:{perf:eligible.perf.length,snaps:eligible.snaps.length,contracts:eligible.contracts.length},
         coverage:{
