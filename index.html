@@ -1417,6 +1417,8 @@ lightEl.title = "Spielerdatenbank erfolgreich abgerufen";
 
       } catch (error) {
         console.error("Fehler bei der Spielerdatenbank-Aktualisierung:", error);
+        lightEl.style.background = "#ef4444";
+lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         statusEl.textContent = "Fehler: " + error.message;
       }
     }
