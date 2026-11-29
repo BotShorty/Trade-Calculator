@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-11-27T17:40:36.529929+00:00",
+  "generated_at": "2026-11-29T13:08:45.896145+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS0001-BSFFFF",
   "player_count": 12229,
@@ -53433,7 +53433,7 @@
       "pfr_id": null,
       "name": "Cameron Ross",
       "position": "WR",
-      "team": null,
+      "team": "KC",
       "active": true,
       "in_sleeper": true
     },
@@ -53577,7 +53577,7 @@
       "pfr_id": null,
       "name": "Dan Jackson",
       "position": "DB",
-      "team": null,
+      "team": "CAR",
       "active": true,
       "in_sleeper": true
     },
@@ -74817,7 +74817,7 @@
       "pfr_id": null,
       "name": "Jack Stoll",
       "position": "TE",
-      "team": "SF",
+      "team": "LAR",
       "active": true,
       "in_sleeper": true
     },
@@ -89901,7 +89901,7 @@
       "pfr_id": "WrigMa00",
       "name": "Matthew Wright",
       "position": "K",
-      "team": null,
+      "team": "TEN",
       "active": true,
       "in_sleeper": true
     },
@@ -98241,7 +98241,7 @@
       "pfr_id": null,
       "name": "Wyatt Bowles",
       "position": "OL",
-      "team": null,
+      "team": "LAR",
       "active": true,
       "in_sleeper": true
     },
@@ -114837,7 +114837,7 @@
       "pfr_id": null,
       "name": "Malik Heath",
       "position": "WR",
-      "team": "WAS",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -123333,7 +123333,7 @@
       "pfr_id": null,
       "name": "Kenneth Harris",
       "position": "CB",
-      "team": "IND",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
