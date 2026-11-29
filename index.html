@@ -1780,7 +1780,7 @@ if (snapSourceComplete) {
    function renderPerformanceLed(player) {
   const status = player.perfStatus;
 
-  if (status !== "green" && status !== "red") return "";
+ if (status !== "green" && status !== "yellow" && status !== "red") return "";
 
   const reason = player.perfStatusReason || (
     status === "green"
