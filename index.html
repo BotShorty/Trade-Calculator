@@ -1112,6 +1112,50 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
       dataQuality: null
     };
 
+        // Zentrale Ausschlussliste
+    const EXCLUDED_SLEEPER_IDS = new Set(["2110", "6618"]);
+    const EXCLUDED_GSIS_IDS = new Set();
+    const excludedPlayerRecords = new Map();
+
+    function rememberExcludedPlayer(id, player = {}) {
+      const sleeperId = String(id || player.id || "");
+      if (!EXCLUDED_SLEEPER_IDS.has(sleeperId)) return false;
+
+      const previous = excludedPlayerRecords.get(sleeperId) || {};
+      const name = player.name || player.full_name ||
+        [player.first_name, player.last_name].filter(Boolean).join(" ") ||
+        previous.name || `Sleeper-Spieler ${sleeperId}`;
+
+      const gsisId = String(player.gsis_id || previous.gsisId || "").trim();
+      if (gsisId) EXCLUDED_GSIS_IDS.add(gsisId);
+
+      excludedPlayerRecords.set(sleeperId, {
+        sleeperId,
+        name,
+        position: player.pos || player.position || previous.position || "Unbekannt",
+        team: player.team || previous.team || "Unbekannt",
+        gsisId
+      });
+
+      return true;
+    }
+
+    function filterExcludedPlayersFromState() {
+      Object.entries(appState.players || {}).forEach(([id, player]) => {
+        if (rememberExcludedPlayer(id, player)) {
+          delete appState.players[id];
+        }
+      });
+
+      appState.tradeLeft = (appState.tradeLeft || []).filter(item =>
+        !(item?.type === "player" && EXCLUDED_SLEEPER_IDS.has(String(item.id)))
+      );
+
+      appState.tradeRight = (appState.tradeRight || []).filter(item =>
+        !(item?.type === "player" && EXCLUDED_SLEEPER_IDS.has(String(item.id)))
+      );
+    }
+
     // Einheitliche IDP-Positionsgruppen: alle DL-Varianten werden DL,
     // CB/FS/SS sowie Safety-Varianten werden DB. Keine Positionswarnungen.
     function normalizePosition(pos) {
