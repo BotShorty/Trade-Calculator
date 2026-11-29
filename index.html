@@ -1625,8 +1625,8 @@ const perfScore = Number.isFinite(perfScoreByPosition)
     }
 
     async function loadPlayerIdCrosswalk() {
-  const response = await fetch("./db_playerids.csv", {
-    cache: "no-cache"
+  const response = await fetch("./data/db_playerids.csv", {
+  cache  : "no-cache"
   });
 
   if (!response.ok) {
