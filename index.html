@@ -815,7 +815,7 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         const code = String(row.status_description_abbr || "").trim().toUpperCase();
         const status = String(row.status || "").trim().toLowerCase();
         let rostered = false;
-        if (code) rostered = /^[APR]/.test(code) && !["R02","R06"].includes(code);
+        if (code) rostered = /^[APRS]/.test(code) && !["R02","R06"].includes(code);
         else rostered = /^(active|practice squad|prac sq|r\/|reserve\/|injured reserve|pup|nfi|non-football)/i.test(status);
         if (!rostered) { ignoredRows++; return; }
         const gsisId = String(row.gsis_id || "").trim();
