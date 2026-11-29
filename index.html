@@ -556,7 +556,12 @@ if (!posGroup) return;
 
 const nflPositions = nflStatsByGsis.get(gsisId);
 
-if (nflPositions && !nflPositions.has(posGroup)) return;
+if (nflPositions && !nflPositions.has(posGroup)) {
+  player.perfPositionConflict = true;
+  player.perfPositionConflictReason =
+    `Sleeper-Position: ${posGroup}; NFL-Position: ${[...nflPositions].join(", ")}`;
+  return;
+}
         const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
         if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
         player.perfScore = score;
