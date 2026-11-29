@@ -647,7 +647,14 @@ if (nflPositions && !nflPositions.has(posGroup)) {
           const res = await fetch(NFLVERSE_SNAP_URL(year), {cache:"no-cache"});
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const csv = await res.text();
-          if (!csv.includes("pfr_player_id") || !csv.includes("offense_pct") || !csv.includes("defense_pct")) throw new Error("Snap-CSV-Format unerwartet");
+          if (
+  !csv.includes("pfr_player_id") ||
+  !csv.includes("offense_pct") ||
+  !csv.includes("defense_pct") ||
+  !csv.includes("offense_snaps") ||
+  !csv.includes("defense_snaps") ||
+  !csv.includes("st_snaps")
+) throw new Error("Snap-CSV-Format unerwartet");
           return {year, rows:parseCsv(csv)};
         } catch(e) { errors.push(`${year}: ${e.message}`); return null; }
       }));
