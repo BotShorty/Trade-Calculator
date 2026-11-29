@@ -44,6 +44,8 @@ jobs:
 
       - name: Download NFLverse datasets
         run: python scripts/download_nflverse.py
+              - name: Include player ID crosswalk
+        run: cp data/db_playerids.csv _site/data/db_playerids.csv
 
       - name: Save updated player ID map
         run: |
