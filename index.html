@@ -1700,6 +1700,16 @@ const recentRosterGsisIds = new Set(
         Object.entries(rawPlayers).forEach(([id, p]) => {
           if (!p || typeof p !== "object") return;
           if (String(p.full_name || "").trim() === "Duplicate Player") return;
+          const sleeperPositions = [
+  p.position,
+  ...(Array.isArray(p.fantasy_positions) ? p.fantasy_positions : [])
+]
+  .map(pos => String(pos || "").trim().toUpperCase())
+  .filter(Boolean);
+
+if (sleeperPositions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) {
+  return;
+}
           
   if (EXCLUDED_SLEEPER_IDS.has(String(id))) {
   rememberExcludedPlayer(id, p);
