@@ -109,15 +109,22 @@
     .badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .badge.info { background: var(--primary-light); color: var(--primary); border-color: #bfdbfe; }
     .pos-tag { font-weight: 700; font-size: 12px; padding: 3px 7px; border-radius: 6px; background: #e5e7eb; min-width: 36px; text-align: center; display: inline-block; }
-    .perf-led {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+ .perf-led {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 9px;
   margin: 0 5px;
   vertical-align: middle;
   background: #d1d5db;
   border: 1px solid #9ca3af;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .perf-led.green {
