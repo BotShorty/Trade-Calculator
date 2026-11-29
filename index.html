@@ -1415,6 +1415,9 @@ lightEl.style.background = "#22c55e";
 lightEl.title = "Spielerdatenbank erfolgreich abgerufen";
         statusEl.textContent =
           `Spielerdatenbank erfolgreich aktualisiert: ${Object.keys(refreshedPlayers).length} Spieler.`;
+        const timestampEl = document.getElementById("player-db-last-refresh");
+timestampEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
+  new Date(appState.lastPlayerDatabaseRefresh).toLocaleString("de-DE");
 
       } catch (error) {
         console.error("Fehler bei der Spielerdatenbank-Aktualisierung:", error);
