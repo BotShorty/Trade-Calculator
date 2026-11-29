@@ -1651,6 +1651,38 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
   loadNflContractData(),
   loadNflRosterEligibility()
 ]);
+        const snapSourceComplete =
+  snapResult.loadedSeasons === snapResult.totalSeasons &&
+  snapResult.errors.length === 0;
+
+if (snapSourceComplete) {
+  const gsisCounts = new Map();
+
+  Object.values(appState.players).forEach(player => {
+    const id = String(player.gsis_id || "").trim();
+    if (id) gsisCounts.set(id, (gsisCounts.get(id) || 0) + 1);
+  });
+
+  const mappedGsis = new Set(snapResult.mappedGsisIds || []);
+
+  Object.values(appState.players).forEach(player => {
+    const id = String(player.gsis_id || "").trim();
+
+    if (
+      id &&
+      gsisCounts.get(id) === 1 &&
+      mappedGsis.has(id) &&
+      !player.perfHasNflAppearance &&
+      !player.perfPositionConflict &&
+      player.perfStatus !== "green" &&
+      player.perfStatus !== "red"
+    ) {
+      player.perfStatus = "yellow";
+      player.perfStatusReason =
+        "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum";
+    }
+  });
+}
         appState.dataQuality = buildDataQualityReport(nflPerfResult, snapResult, contractResult, rosterResult);
         renderDataQualityReport(appState.dataQuality);
 
