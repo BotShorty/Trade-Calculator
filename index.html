@@ -1732,9 +1732,10 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
     // --- LOKALE SPEICHERUNG & AES-GCM BACKUP ---
     function persistLocalState() {
       const safeCopy = {
-       settings: { username: appState.settings.username, leagueId: appState.settings.leagueId, userId: appState.settings.userId, currentWeek: appState.settings.currentWeek, currentSeason: appState.settings.currentSeason },
-        lastSyncTimestamp: appState.lastSyncTimestamp,
-        players: appState.players,
+  settings: { username: appState.settings.username, leagueId: appState.settings.leagueId, userId: appState.settings.userId, currentWeek: appState.settings.currentWeek, currentSeason: appState.settings.currentSeason },
+  lastSyncTimestamp: appState.lastSyncTimestamp,
+  lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
+  players: appState.players,
         rosters: appState.rosters,
         users: appState.users,
         pickMarket: appState.pickMarket,
