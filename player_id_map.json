@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-11-29T22:55:36.427155+00:00",
+  "generated_at": "2026-11-29T23:04:48.604090+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS0001-BSFFFF",
   "player_count": 12229,
@@ -25929,7 +25929,7 @@
       "pfr_id": null,
       "name": "Jaleel McLaughlin",
       "position": "RB",
-      "team": "CLE",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -34953,7 +34953,7 @@
       "pfr_id": null,
       "name": "Jason Brownlee",
       "position": "WR",
-      "team": "TEN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -41205,7 +41205,7 @@
       "pfr_id": null,
       "name": "Tua Tagovailoa",
       "position": "QB",
-      "team": "ATL",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -67029,7 +67029,7 @@
       "pfr_id": null,
       "name": "Cody Schrader",
       "position": "RB",
-      "team": "DEN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -94713,7 +94713,7 @@
       "pfr_id": null,
       "name": "Cody White",
       "position": "WR",
-      "team": "LV",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -133281,7 +133281,7 @@
       "pfr_id": null,
       "name": "Russ Yeast",
       "position": "DB",
-      "team": "CIN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -150885,7 +150885,7 @@
       "pfr_id": null,
       "name": "Tatum Bethune",
       "position": "LB",
-      "team": "SF",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -156609,7 +156609,7 @@
       "pfr_id": "ValdMa00",
       "name": "Marquez Valdes-Scantling",
       "position": "WR",
-      "team": "PIT",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
