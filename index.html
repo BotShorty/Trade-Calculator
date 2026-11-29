@@ -1624,6 +1624,52 @@ const perfScore = Number.isFinite(perfScoreByPosition)
       await manualSync();
     }
 
+    async function loadPlayerIdCrosswalk() {
+  const response = await fetch("./db_playerids.csv", {
+    cache: "no-cache"
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Spieler-ID-Crosswalk nicht abrufbar (HTTP ${response.status}).`
+    );
+  }
+
+  const rows = parseCsv(await response.text());
+
+  if (
+    !rows.length ||
+    !["sleeper_id", "gsis_id", "pfr_id"].every(
+      key => key in rows[0]
+    )
+  ) {
+    throw new Error("Crosswalk-CSV hat ein ungültiges Format.");
+  }
+
+  const bySleeper = new Map();
+  const ambiguous = new Set();
+
+  rows.forEach(row => {
+    const sleeperId = String(row.sleeper_id || "").trim();
+    const gsisId = String(row.gsis_id || "").trim();
+    const pfrId = String(row.pfr_id || "").trim();
+
+    if (!sleeperId || !gsisId) return;
+
+    const existing = bySleeper.get(sleeperId);
+
+    if (existing && existing.gsisId !== gsisId) {
+      ambiguous.add(sleeperId);
+      return;
+    }
+
+    bySleeper.set(sleeperId, { gsisId, pfrId });
+  });
+
+  ambiguous.forEach(id => bySleeper.delete(id));
+
+  return { bySleeper, ambiguousCount: ambiguous.size };
+}
    
     async function refreshPlayerDatabase() {
       const statusEl = document.getElementById("sync-status-text");
