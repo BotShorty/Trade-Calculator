@@ -1715,6 +1715,7 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
         }
 
         const rawPlayers = await allPlayersRes.json();
+        const draftYears = await loadNflDraftYears();
         const rosterResult = await loadNflRosterEligibility(2);
 
 if (
