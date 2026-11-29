@@ -1975,7 +1975,7 @@ if (snapSourceComplete) {
 
   if (/suspend/.test(status) || /^S/.test(code)) return "S";
   if (/practice squad|prac sq/.test(status) || /^P/.test(code)) return "P";
-  if (/injured reserve|reserve\/injured|pup|physically unable|non-football|nfi/.test(status)) return "IR";
+  if (/injured reserve|reserve\/injured|pup|reserve\/pup|physically unable|non-football|reserve\/nfi|nfi/.test(status)) return "IR";
   if (/^active$/.test(status) || /^A/.test(code)) return "A";
   if (/reserve|^R/.test(status) || /^R/.test(code)) return "R";
 
