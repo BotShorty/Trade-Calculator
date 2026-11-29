@@ -428,7 +428,11 @@
       .replace(/\s+/g, " ");
 
     if (gsisId) byGsis.set(gsisId, year);
-    if (name) byName.set(name, year);
+        if (name) {
+      const existingYear = byName.get(name);
+      if (existingYear === undefined) byName.set(name, year);
+      else if (existingYear !== year) byName.set(name, null);
+    }
   });
 
   return { byGsis, byName };
