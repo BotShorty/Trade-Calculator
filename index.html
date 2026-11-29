@@ -1577,7 +1577,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
       const side2Picks = trade.draft_picks.filter(p => p.owner_id === r2);
 
       if (side1Picks.length === 0 && side2Picks.length > 0) {
-        const addsSide2 = Object.keys(trade.adds || {}).filter(pid => trade.adds[pid] === r2);
+        const addsSide2 = Object.keys(trade.adds || {}).filter(pid => trade.adds[pid] === r2 && !EXCLUDED_SLEEPER_IDS.has(String(pid)));
         const playerSum = addsSide2.reduce((sum, pid) => sum + (appState.players[pid] ? getBestPlayerEvaluation(appState.players[pid], "balanced").value : 1500), 0);
         const totalBase = side2Picks.reduce((s, p) => s + (PICK_BASE_VALUES[p.round]?.[5] || 100), 0);
         side2Picks.forEach(p => {
@@ -1586,7 +1586,7 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
           applyTradeToPickMarket(p.round, 6, shareVal);
         });
       } else if (side2Picks.length === 0 && side1Picks.length > 0) {
-        const addsSide1 = Object.keys(trade.adds || {}).filter(pid => trade.adds[pid] === r1);
+        const addsSide1 = Object.keys(trade.adds || {}).filter(pid => trade.adds[pid] === r1 && !EXCLUDED_SLEEPER_IDS.has(String(pid)));
         const playerSum = addsSide1.reduce((sum, pid) => sum + (appState.players[pid] ? getBestPlayerEvaluation(appState.players[pid], "balanced").value : 1500), 0);
         const totalBase = side1Picks.reduce((s, p) => s + (PICK_BASE_VALUES[p.round]?.[5] || 100), 0);
         side1Picks.forEach(p => {
