@@ -1828,19 +1828,30 @@ const playerName = String(
   .trim()
   .toLowerCase()
   .replace(/\s+/g, " ");
-
-const draftYear =
-  (gsisId ? draftYears.byGsis.get(gsisId) : null) ??
-  draftYears.byName.get(playerName) ??
+const registryData =
+  (gsisId ? nflPlayerRegistry.byGsis.get(gsisId) : null) ??
+  nflPlayerRegistry.byName.get(playerName) ??
   null;
 
-const isDraftedRookieWithTeam =
-  hasNflTeam && draftYear === new Date().getFullYear();
+const currentYear = new Date().getFullYear();
+
+const isCurrentRookie =
+  registryData?.rookieSeason === currentYear;
 
 const isUndraftedRookie =
-  Number(p.years_exp) === 0 && draftYear !== new Date().getFullYear();
+  isCurrentRookie && registryData.draftYear == null;
 
 if (isUndraftedRookie) return;
+
+const isDraftedRookieWithTeam =
+  hasNflTeam &&
+  isCurrentRookie &&
+  registryData.draftYear === currentYear;
+
+if (!hasRecentRosterHistory && !isDraftedRookieWithTeam) {
+  return;
+}
+
 
 if (!hasRecentRosterHistory && !isDraftedRookieWithTeam) {
   return;
