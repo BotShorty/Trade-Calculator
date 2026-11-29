@@ -405,33 +405,42 @@
       return rows.filter(r => r.length === headers.length).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
     }
 
-    async function loadNflDraftYears() {
-  const url = "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv";
+    async function loadNflPlayerRegistry() {
+  const url = "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv";
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("NFL-Draftdaten konnten nicht geladen werden.");
+    throw new Error("NFL-Spielerstamm konnte nicht geladen werden.");
   }
 
   const rows = parseCsv(await response.text());
   const byGsis = new Map();
   const byName = new Map();
 
-  rows.forEach(row => {
-    const year = Number(row.season);
-    if (!Number.isInteger(year)) return;
+  const readYear = value => {
+    const year = Number(value);
+    return String(value || "").trim() && Number.isInteger(year)
+      ? year
+      : null;
+  };
 
+  rows.forEach(row => {
     const gsisId = String(row.gsis_id || "").trim();
-    const name = String(row.pfr_player_name || "")
+    const name = String(row.display_name || "")
       .trim()
       .toLowerCase()
       .replace(/\s+/g, " ");
 
-    if (gsisId) byGsis.set(gsisId, year);
-        if (name) {
-      const existingYear = byName.get(name);
-      if (existingYear === undefined) byName.set(name, year);
-      else if (existingYear !== year) byName.set(name, null);
+    const playerData = {
+      rookieSeason: readYear(row.rookie_season),
+      draftYear: readYear(row.draft_year)
+    };
+
+    if (gsisId) byGsis.set(gsisId, playerData);
+
+    if (name) {
+      if (byName.has(name)) byName.set(name, null);
+      else byName.set(name, playerData);
     }
   });
 
