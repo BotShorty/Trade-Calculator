@@ -517,15 +517,24 @@ Object.values(appState.players).forEach(player => {
           const gsisId = String(row.player_id || row.gsis_id || "").trim();
           if (!gsisId) return;
           if (EXCLUDED_GSIS_IDS.has(gsisId)) return;
-          const posGroup = nflPositionGroup(row.position);
-          if (!posGroup) return;
-          const points = scoreNflSeason(row, posGroup);
-          const games = statNum(row, "games");
-          if (points == null || !Number.isFinite(points) || games <= 0 || games > 18) { invalidRows++; return; }
+          const positions = sleeperPositionsByGsis.get(gsisId);
+if (!positions?.length) return;
 
-          if (!nflStatsByGsis.has(gsisId)) nflStatsByGsis.set(gsisId, new Set());
-          nflStatsByGsis.get(gsisId).add(posGroup);
-          
+const games = statNum(row, "games");
+
+positions.forEach(posGroup => {
+  const points = scoreNflSeason(row, posGroup);
+  if (points == null || !Number.isFinite(points) || games <= 0 || games > 18) {
+    invalidRows++;
+    return;
+  }
+
+  const key = `${gsisId}|${posGroup}`;
+  const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
+  prior.points += points;
+  prior.games += games;
+  grouped.set(key, prior);
+});
           const key = `${gsisId}|${posGroup}`;
           const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
           prior.points += points;
