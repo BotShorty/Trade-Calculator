@@ -1836,8 +1836,7 @@ const registryData =
 
 const currentYear = new Date().getFullYear();
 
-const isCurrentRookie =
-  registryData?.rookieSeason === currentYear;
+const isCurrentRookie = Number(p.years_exp) === 0;
 
 const isRookieWithTeam =
   hasNflTeam && isCurrentRookie;
