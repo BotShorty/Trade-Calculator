@@ -544,23 +544,19 @@
   const gsisId = String(player.gsis_id || "").trim();
   const posGroup = nflPositionGroup(player.pos);
 
-  if (!gsisId) return;
+  if (!gsisId) {
+  player.perfStatus = "red";
+  player.perfStatusReason = "GSIS-ID fehlt";
+  return;
+}
 
-  if (ambiguousGsis.has(gsisId)) {
-    player.perfStatus = "red";
-    player.perfStatusReason = "GSIS-ID mehrfach vergeben";
-    return;
-  }
+if (ambiguousGsis.has(gsisId)) return;
 
-  if (!posGroup) return;
+if (!posGroup) return;
 
-  const nflPositions = nflStatsByGsis.get(gsisId);
+const nflPositions = nflStatsByGsis.get(gsisId);
 
-  if (nflPositions && !nflPositions.has(posGroup)) {
-    player.perfStatus = "red";
-    player.perfStatusReason = "NFL-Positionsgruppe stimmt nicht überein";
-    return;
-  }
+if (nflPositions && !nflPositions.has(posGroup)) return;
         const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
         if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
         player.perfScore = score;
