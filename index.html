@@ -1789,7 +1789,11 @@ ${renderPerformanceLed(p)}
         return `
           <div class="player-row">
             <div class="player-meta">
-              <div><span class="pos-tag">${evalRes.pos}</span> <span class="player-name">${p.name}</span></div>
+              <div>
+  <span class="pos-tag">${evalRes.pos}</span>
+  ${renderPerformanceLed(p)}
+  <span class="player-name">${escapeHtml(p.name)}</span>
+</div>
               <div>
                 ${p.injuryOver50LastSeason ? '<span class="badge warn">&gt;50% verletzt</span>' : ""}
               </div>
