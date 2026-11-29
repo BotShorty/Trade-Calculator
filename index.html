@@ -1972,7 +1972,7 @@ if (snapSourceComplete) {
 
   const code = String(rosterStatus.statusCode || "").toUpperCase();
   const status = String(rosterStatus.statusText || "").toLowerCase();
-
+  if (/^R(01|04|05|27|48)$/.test(code)) return "IR";
   if (/suspend/.test(status) || /^S/.test(code)) return "S";
   if (/practice squad|prac sq/.test(status) || /^P/.test(code)) return "P";
   if (/injured reserve|reserve\/injured|pup|reserve\/pup|physically unable|non-football|reserve\/nfi|nfi/.test(status)) return "IR";
