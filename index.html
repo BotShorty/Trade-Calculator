@@ -1906,15 +1906,20 @@ if (!hasRecentRosterHistory && !isRookieWithTeam) {
             throw new Error(`Keine eindeutige BS-ID für Sleeper-Spieler ${id} gefunden.`);
           }
 
+          
+          const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
+
           refreshedPlayers[id] = {
             id,
-            internal_id: internalId, 
-            pfr_id: String(p.pfr_id || "").trim() || null,
+            internal_id: internalId,
+            pfr_id: String(p.pfr_id || "").trim() ||
+              crosswalkMatch?.pfrId ||
+              null,
             gsis_id: String(p.gsis_id || "").trim() ||
               recentRosterGsisBySleeper.get(String(id)) ||
-              playerIdCrosswalk.bySleeper.get(String(id)) ||
-              playerIdCrosswalk.byPfr.get(String(p.pfr_id || "").trim()) ||
+              crosswalkMatch?.gsisId ||
               null,
+
 
             team: p.team || null,
             nflRosterStatus: recentRosterStatusBySleeper.get(String(id)) || null,
