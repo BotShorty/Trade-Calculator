@@ -1812,11 +1812,30 @@ const hasRecentRosterHistory =
   recentRosterSleeperIds.has(String(id)) ||
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
-const isRookieWithTeam =
-  hasNflTeam && Number(p.years_exp) === 0;
+const gsisId = String(p.gsis_id || "").trim();
+const playerName = String(
+  p.full_name || `${p.first_name || ""} ${p.last_name || ""}`
+)
+  .trim()
+  .toLowerCase()
+  .replace(/\s+/g, " ");
 
-if (!hasRecentRosterHistory && !isRookieWithTeam) {
+const draftYear =
+  (gsisId ? draftYears.byGsis.get(gsisId) : null) ??
+  draftYears.byName.get(playerName) ??
+  null;
+
+const isDraftedRookieWithTeam =
+  hasNflTeam && draftYear === new Date().getFullYear();
+
+const isUndraftedRookie =
+  Number(p.years_exp) === 0 && draftYear !== new Date().getFullYear();
+
+if (isUndraftedRookie) return;
+
+if (!hasRecentRosterHistory && !isDraftedRookieWithTeam) {
   return;
+}
 }
 
           const internalId = idBySleeper.get(String(id));
