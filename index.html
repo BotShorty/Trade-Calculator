@@ -703,7 +703,17 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         pl.snapDataSeasons = v.seasons;
         pl.snapUpdatedAt = Date.now(); matched++;
       });
-      return {matched, loadedSeasons:results.filter(Boolean).length, totalSeasons:years.length, ambiguousPfrIds:ambiguous.size, ambiguousGsis:ambiguousGsis.size, invalidPercentages, mappedPfrIds:pfrToGsis.size, errors};
+      return {
+  matched,
+  loadedSeasons: results.filter(Boolean).length,
+  totalSeasons: years.length,
+  ambiguousPfrIds: ambiguous.size,
+  ambiguousGsis: ambiguousGsis.size,
+  invalidPercentages,
+  mappedPfrIds: pfrToGsis.size,
+  mappedGsisIds: [...new Set(pfrToGsis.values())],
+  errors
+};
     }
 
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
