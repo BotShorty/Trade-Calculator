@@ -1164,6 +1164,12 @@ excludedPlayers:[...excludedPlayerRecords.values()],
           delete appState.players[id];
         }
       });
+            (appState.dataQuality?.excludedPlayers || []).forEach(player => {
+        const id = String(player.sleeperId || "");
+        if (!EXCLUDED_SLEEPER_IDS.has(id)) return;
+        excludedPlayerRecords.set(id, player);
+        if (player.gsisId) EXCLUDED_GSIS_IDS.add(String(player.gsisId));
+      });
 
       appState.tradeLeft = (appState.tradeLeft || []).filter(item =>
         !(item?.type === "player" && EXCLUDED_SLEEPER_IDS.has(String(item.id)))
