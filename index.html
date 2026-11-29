@@ -1696,7 +1696,6 @@ const recentRosterGsisIds = new Set(
           if (!p || typeof p !== "object") return;
           if (String(p.full_name || "").trim() === "Duplicate Player") return;
           
-  }
   if (EXCLUDED_SLEEPER_IDS.has(String(id))) {
   rememberExcludedPlayer(id, p);
   return;
