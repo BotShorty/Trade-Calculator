@@ -535,12 +535,7 @@ positions.forEach(posGroup => {
   prior.games += games;
   grouped.set(key, prior);
 });
-          const key = `${gsisId}|${posGroup}`;
-          const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
-          prior.points += points;
-          prior.games += games;
-          grouped.set(key, prior);
-        });
+          
         grouped.forEach(item => {
           const weight = getSeasonWeight(year, currentSeason);
           if (!item.history) item.history = [];
