@@ -1869,11 +1869,14 @@ if (!hasRecentRosterHistory && !isRookieWithTeam) {
 
           refreshedPlayers[id] = {
             id,
-            internal_id: internalId,
+            internal_id: internalId, 
+            pfr_id: String(p.pfr_id || "").trim() || null,
             gsis_id: String(p.gsis_id || "").trim() ||
-  recentRosterGsisBySleeper.get(String(id)) ||
-  playerIdCrosswalk.bySleeper.get(String(id))?.gsisId ||
-  null,
+              recentRosterGsisBySleeper.get(String(id)) ||
+              playerIdCrosswalk.bySleeper.get(String(id)) ||
+              playerIdCrosswalk.byPfr.get(String(p.pfr_id || "").trim()) ||
+              null,
+
             team: p.team || null,
             nflRosterStatus: recentRosterStatusBySleeper.get(String(id)) || null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
