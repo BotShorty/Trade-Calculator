@@ -1695,6 +1695,25 @@ const recentRosterGsisIds = new Set(
     .map(player => String(player.gsisId || ""))
     .filter(Boolean)
 );
+        const recentRosterGsisBySleeper = new Map();
+const ambiguousSleeperIds = new Set();
+
+rosterResult.players.forEach(player => {
+  const sleeperId = String(player.sleeperId || "").trim();
+  const gsisId = String(player.gsisId || "").trim();
+
+  if (!sleeperId || !gsisId || ambiguousSleeperIds.has(sleeperId)) return;
+
+  const existing = recentRosterGsisBySleeper.get(sleeperId);
+
+  if (existing && existing !== gsisId) {
+    recentRosterGsisBySleeper.delete(sleeperId);
+    ambiguousSleeperIds.add(sleeperId);
+    return;
+  }
+
+  recentRosterGsisBySleeper.set(sleeperId, gsisId);
+});
         const refreshedPlayers = {};
 
         Object.entries(rawPlayers).forEach(([id, p]) => {
