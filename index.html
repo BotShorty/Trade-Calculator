@@ -1062,6 +1062,22 @@ excludedPlayers:[...excludedPlayerRecords.values()],
             `).join("")}
           </div>
         ` : ""}
+
+               ${report.excludedPlayers?.length ? `
+          <div style="margin-top:12px;padding:10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;">
+            <strong>Bewusst ausgeschlossene Spieler (${report.excludedPlayers.length})</strong>
+            ${report.excludedPlayers.map(player => `
+              <div style="margin-top:8px;font-size:12px;">
+                <strong>${escapeHtml(player.name)}</strong>
+                <div class="muted">
+                  Sleeper-ID: ${escapeHtml(player.sleeperId)}
+                  · ${escapeHtml(player.position)}
+                  · ${escapeHtml(player.team)}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""} 
         <p class="muted">Abdeckung für NFL-Spieler mit mindestens einem passenden Kaderstatus im rollierenden Drei-Jahres-Zeitraum ab ${report.rosterCutoff?.date || "dem Stichtag"}: ${report.rosterPlayers} eindeutige Spieler. Sleeper-Spielerdatenbank: ${report.players} Spieler. Fehlend: Leistung ${report.missing.perf}, Snaps ${report.missing.snaps}, Vertrag ${report.missing.contracts}.</p>
         <p class="muted">Kaderhistorie: ${report.sources?.rosters?.loaded || 0}/${report.sources?.rosters?.total || 0} Saisons geladen. Die Quelle ist wochenbasiert; der Stichtag wird auf die NFL-Woche gelegt, die das Datum einschließt.</p>
         ${report.contractSource?.unsupportedPositionRows ? `<p class="muted">${report.contractSource.unsupportedPositionRows} aktive Vertragszeilen für nicht unterstützte Positionen (z. B. Offensive Line) wurden übersprungen und nicht als Fehler gezählt.</p>` : ''}
