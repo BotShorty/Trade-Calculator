@@ -1754,7 +1754,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           refreshedPlayers[id] = {
             id,
             internal_id: internalId,
-            gsis_id: p.gsis_id || null,
+            gsis_id: p.gsis_id || recentRosterGsisBySleeper.get(String(id)) || null,
             team: p.team || null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
             lastName: p.last_name || "",
