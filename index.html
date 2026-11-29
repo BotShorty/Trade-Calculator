@@ -973,6 +973,15 @@ const rosterMissing = 0;
     position: p.pos || "Unbekannt",
     team: p.team || "Unbekannt"
   }));
+      const positionConflictPlayers = players
+        .filter(p => p.perfPositionConflict)
+        .map(p => ({
+          name: p.name || "Unbekannter Spieler",
+          sleeperId: String(p.id || ""),
+          position: p.pos || "Unbekannt",
+          team: p.team || "Unbekannt",
+          reason: p.perfPositionConflictReason || "Positionskonflikt"
+        }));
       const gsisOwners = new Map();
       players.forEach(p => {
         const id = String(p.gsis_id || "").trim();
@@ -1045,6 +1054,7 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
         excludedPlayers:[...excludedPlayerRecords.values()],
         missingGsisPlayers,
         rosterCutoff:{date:roster?.cutoffDate||null,season:roster?.cutoffSeason||null,week:roster?.cutoffWeek||null},
+        positionConflictPlayers,
         matched,missing,eligible:{perf:eligible.perf.length,snaps:eligible.snaps.length,contracts:eligible.contracts.length},
         coverage:{
           perf:eligible.perf.length?Math.round(matched.perf/eligible.perf.length*100):0,
