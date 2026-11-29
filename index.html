@@ -1896,6 +1896,8 @@ timestampEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
         lightEl.style.background = "#ef4444";
 lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
         statusEl.textContent = "Fehler: " + error.message;
+document.getElementById("player-db-status-message").textContent =
+  "Fehler: " + error.message;
       }
     }
  
