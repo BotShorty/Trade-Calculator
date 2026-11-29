@@ -1960,6 +1960,20 @@ if (snapSourceComplete) {
         }
       }
     }
+    function getNflRosterStatusLabel(rosterStatus) {
+  if (!rosterStatus) return "";
+
+  const code = String(rosterStatus.statusCode || "").toUpperCase();
+  const status = String(rosterStatus.statusText || "").toLowerCase();
+
+  if (/suspend/.test(status) || /^S/.test(code)) return "S";
+  if (/practice squad|prac sq/.test(status) || /^P/.test(code)) return "P";
+  if (/injured reserve|reserve\/injured|pup|physically unable|non-football|nfi/.test(status)) return "IR";
+  if (/^active$/.test(status) || /^A/.test(code)) return "A";
+  if (/reserve|^R/.test(status) || /^R/.test(code)) return "R";
+
+  return "";
+}
    function renderPerformanceLed(player) {
   const status = player.perfStatus;
 
