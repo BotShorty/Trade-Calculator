@@ -1067,61 +1067,205 @@ const duplicateGsisDetails = duplicateGsis.map(group => ({
       const hasSnap = r => !!r.player && Number.isFinite(r.player.snapPctByGroup?.[snapPositionGroup(r.position)] ?? r.player.snapPct);
       const hasContract = r => !!r.player && Number.isFinite(r.player.contractYearsRemaining);
       const missing = {
-        perf:eligible.perf.filter(r=>!hasPerf(r)).length,
-        snaps:eligible.snaps.filter(r=>!hasSnap(r)).length,
-        contracts:eligible.contracts.filter(r=>!hasContract(r)).length
-      };
-      const matched = {
-        perf:eligible.perf.length-missing.perf,
-        snaps:eligible.snaps.length-missing.snaps,
-        contracts:eligible.contracts.length-missing.contracts
-      };
-      const invalidPerfScores = players.filter(p => p.perfScore != null && (!Number.isFinite(p.perfScore) || p.perfScore < 0 || p.perfScore > 100)).length;
-      const invalidSnapScores = players.filter(p => Object.values(p.snapPctByGroup || {}).some(v => !Number.isFinite(v) || v < 0 || v > 100)).length;
-      const invalidContracts = players.filter(p => p.contractYearsRemaining != null && (!Number.isFinite(p.contractYearsRemaining) || p.contractYearsRemaining < 0)).length;
-      const issues = [];
-      const add = (severity,message) => issues.push({severity,message});
-      if (roster?.errors?.length) add("bad",`NFL-Kaderhistorie: ${roster.errors.join("; ")}`);
-      if (!roster?.loadedSeasons) add("bad","NFL-Kaderhistorie konnte nicht geladen werden; Abdeckungswerte sind nicht belastbar.");
-      if (rosterMissing) add("warn",`${rosterMissing} Spieler aus der NFL-Kaderhistorie fehlen in den geladenen Sleeper-Spielermetadaten und zählen als fehlende Zuordnungen.`);
-      if (duplicateGsis.length) add("bad",`${duplicateGsis.length} GSIS-IDs sind mehreren Sleeper-Spielern zugeordnet; diese IDs dürfen keine Leistungs-/Snapwerte erhalten.`);
-      if (perf.ambiguousGsis) add("bad",`${perf.ambiguousGsis} mehrdeutige GSIS-Zuordnungen bei NFL-Leistungsdaten wurden gesperrt.`);
-      if (snaps.ambiguousPfrIds || snaps.ambiguousGsis) add("bad",`${(snaps.ambiguousPfrIds||0)+(snaps.ambiguousGsis||0)} mehrdeutige Snap-ID-Zuordnungen wurden gesperrt.`);
-      if (contracts.ambiguous) add("warn",`${contracts.ambiguous} Vertragszuordnungen sind mehrdeutig und wurden nicht übernommen.`);
-      if (contracts.missingGsisRows) add("warn",`${contracts.missingGsisRows} aktive Vertragszeilen hatten keine GSIS-ID und wurden nicht zugeordnet.`);
-      if (perf.invalidRows) add("warn",`${perf.invalidRows} NFL-Leistungszeilen hatten unplausible Spiel-/Punktwerte und wurden ignoriert.`);
-      if (snaps.invalidPercentages) add("warn",`${snaps.invalidPercentages} Snap-Prozentwerte lagen außerhalb 0–100 oder waren ungültig.`);
-      if (contracts.invalidContractRows) add("warn",`${contracts.invalidContractRows} aktive Vertragszeilen für unterstützte Positionen enthielten unplausible Vertragsdaten und wurden ignoriert.`);
-      [["NFL-Leistung",perf],["Snaps",snaps],["Verträge",contracts]].forEach(([name,result])=>{
-        if (result.errors?.length) add("bad",`${name}: ${result.errors.join("; ")}`);
-        if (!result.loadedSeasons && name !== "Verträge") add("bad",`${name}: Keine Saison-Datei erfolgreich geladen.`);
-      });
-      if (perf.loadedSeasons < perf.totalSeasons) add("warn",`NFL-Leistung: Nur ${perf.loadedSeasons}/${perf.totalSeasons} Saison-Dateien geladen.`);
-      if (snaps.loadedSeasons < snaps.totalSeasons) add("warn",`Snaps: Nur ${snaps.loadedSeasons}/${snaps.totalSeasons} Saison-Dateien geladen.`);
-      if (roster && roster.loadedSeasons < roster.totalSeasons) add("warn",`NFL-Kaderhistorie: Nur ${roster.loadedSeasons}/${roster.totalSeasons} Saison-Dateien geladen.`);
-      if (invalidPerfScores || invalidSnapScores || invalidContracts) add("bad",`Unzulässige zugewiesene Werte: Leistung ${invalidPerfScores}, Snaps ${invalidSnapScores}, Verträge ${invalidContracts}.`);
-      if (missingGsisRoster) add("warn",`${missingGsisRoster} NFL-Kaderdatensätze hatten keine GSIS-ID; die Zuordnung kann dadurch eingeschränkt sein.`);
-      [["NFL-Leistung",missing.perf,eligible.perf.length],["Snaps",missing.snaps,eligible.snaps.length],["Verträge",missing.contracts,eligible.contracts.length]].forEach(([name,miss,total])=>{
-        if (total>0 && miss/total>0.25) add("warn",`${name}: Bei ${Math.round(miss/total*100)} % der NFL-Spieler im Drei-Jahres-Zeitraum fehlen Daten. Bitte Zuordnung/Quellabdeckung prüfen.`);
-      });
-      const severity = issues.some(x=>x.severity==="bad") ? "bad" : issues.length ? "warn" : "ok";
-      return {
-        checkedAt:Date.now(),severity,players:players.length,rosterPlayers:rosterPlayers.length,
-        excludedPlayers:[...excludedPlayerRecords.values()],
-        missingGsisPlayers,
-        rosterCutoff:{date:roster?.cutoffDate||null,season:roster?.cutoffSeason||null,week:roster?.cutoffWeek||null},
-        positionConflictPlayers,
-        matched,missing,eligible:{perf:eligible.perf.length,snaps:eligible.snaps.length,contracts:eligible.contracts.length},
-        coverage:{
-          perf:eligible.perf.length?Math.round(matched.perf/eligible.perf.length*100):0,
-          snaps:eligible.snaps.length?Math.round(matched.snaps/eligible.snaps.length*100):0,
-          contracts:eligible.contracts.length?Math.round(matched.contracts/eligible.contracts.length*100):0
-        },
-          duplicateGsis:duplicateGsis.length, duplicateGsisDetails, rosterMissing,issues,
-        sources:{perf:{loaded:perf.loadedSeasons,total:perf.totalSeasons},snaps:{loaded:snaps.loadedSeasons,total:snaps.totalSeasons},rosters:{loaded:roster?.loadedSeasons||0,total:roster?.totalSeasons||0}},
-        contractSource:{activeRows:contracts.activeContractRows||0,invalidRows:contracts.invalidContractRows||0,unsupportedPositionRows:contracts.unsupportedPositionRows||0}
-      };
+function buildDataQualityReport(perf, snaps, contracts) {
+  const players = Object.values(appState.players || {});
+
+  const missingGsisPlayers = players
+    .filter(p => !String(p.gsis_id || "").trim())
+    .map(p => ({
+      name: p.name || "Unbekannter Spieler",
+      sleeperId: String(p.id || ""),
+      position: p.pos || "Unbekannt",
+      team: p.team || "Unbekannt"
+    }));
+
+  const positionConflictPlayers = players
+    .filter(p => p.perfPositionConflict)
+    .map(p => ({
+      name: p.name || "Unbekannter Spieler",
+      sleeperId: String(p.id || ""),
+      position: p.pos || "Unbekannt",
+      team: p.team || "Unbekannt",
+      reason: p.perfPositionConflictReason || "Positionskonflikt"
+    }));
+
+  const gsisOwners = new Map();
+
+  players.forEach(p => {
+    const id = String(p.gsis_id || "").trim();
+    if (!id) return;
+    if (!gsisOwners.has(id)) gsisOwners.set(id, []);
+    gsisOwners.get(id).push(p);
+  });
+
+  const duplicateGsis = [...gsisOwners.values()]
+    .filter(group => group.length > 1);
+
+  const duplicateGsisDetails = duplicateGsis.map(group => ({
+    gsisId: String(group[0].gsis_id || "").trim(),
+    players: group.map(p => ({
+      name: p.name || "Unbekannter Spieler",
+      sleeperId: String(p.id || ""),
+      internalId: p.internal_id || "Keine interne ID",
+      position: p.pos || "Unbekannt",
+      team: p.team || "Unbekannt"
+    }))
+  }));
+
+  const eligible = {
+    perf: players.filter(p =>
+      p.perfHasNflAppearance && nflPositionGroup(p.pos)
+    ),
+    snaps: players.filter(p =>
+      p.perfHasNflAppearance && snapPositionGroup(p.pos)
+    ),
+    contracts: players.filter(p =>
+      Boolean(String(p.team || "").trim()) && contractPositionGroup(p.pos)
+    )
+  };
+
+  const hasPerf = p => Number.isFinite(p.perfScore);
+  const hasSnap = p =>
+    Number.isFinite(
+      p.snapPctByGroup?.[snapPositionGroup(p.pos)] ?? p.snapPct
+    );
+  const hasContract = p =>
+    Number.isFinite(p.contractYearsRemaining);
+
+  const missing = {
+    perf: eligible.perf.filter(p => !hasPerf(p)).length,
+    snaps: eligible.snaps.filter(p => !hasSnap(p)).length,
+    contracts: eligible.contracts.filter(p => !hasContract(p)).length
+  };
+
+  const matched = {
+    perf: eligible.perf.length - missing.perf,
+    snaps: eligible.snaps.length - missing.snaps,
+    contracts: eligible.contracts.length - missing.contracts
+  };
+
+  const invalidPerfScores = players.filter(p =>
+    p.perfScore != null &&
+    (!Number.isFinite(p.perfScore) || p.perfScore < 0 || p.perfScore > 100)
+  ).length;
+
+  const invalidSnapScores = players.filter(p =>
+    Object.values(p.snapPctByGroup || {}).some(v =>
+      !Number.isFinite(v) || v < 0 || v > 100
+    )
+  ).length;
+
+  const invalidContracts = players.filter(p =>
+    p.contractYearsRemaining != null &&
+    (!Number.isFinite(p.contractYearsRemaining) || p.contractYearsRemaining < 0)
+  ).length;
+
+  const issues = [];
+  const add = (severity, message) => issues.push({severity, message});
+
+  if (duplicateGsis.length) {
+    add("bad", `${duplicateGsis.length} GSIS-IDs sind mehreren Sleeper-Spielern zugeordnet; diese IDs dürfen keine Leistungs-/Snapwerte erhalten.`);
+  }
+
+  if (perf.ambiguousGsis) {
+    add("bad", `${perf.ambiguousGsis} mehrdeutige GSIS-Zuordnungen bei NFL-Leistungsdaten wurden gesperrt.`);
+  }
+
+  if (snaps.ambiguousPfrIds || snaps.ambiguousGsis) {
+    add("bad", `${(snaps.ambiguousPfrIds || 0) + (snaps.ambiguousGsis || 0)} mehrdeutige Snap-ID-Zuordnungen wurden gesperrt.`);
+  }
+
+  if (contracts.ambiguous) {
+    add("warn", `${contracts.ambiguous} Vertragszuordnungen sind mehrdeutig und wurden nicht übernommen.`);
+  }
+
+  if (contracts.missingGsisRows) {
+    add("warn", `${contracts.missingGsisRows} aktive Vertragszeilen hatten keine GSIS-ID und wurden nicht zugeordnet.`);
+  }
+
+  if (perf.invalidRows) {
+    add("warn", `${perf.invalidRows} NFL-Leistungszeilen hatten unplausible Spiel-/Punktwerte und wurden ignoriert.`);
+  }
+
+  if (snaps.invalidPercentages) {
+    add("warn", `${snaps.invalidPercentages} Snap-Prozentwerte lagen außerhalb 0–100 oder waren ungültig.`);
+  }
+
+  if (contracts.invalidContractRows) {
+    add("warn", `${contracts.invalidContractRows} aktive Vertragszeilen für unterstützte Positionen enthielten unplausible Vertragsdaten und wurden ignoriert.`);
+  }
+
+  [["NFL-Leistung", perf], ["Snaps", snaps], ["Verträge", contracts]]
+    .forEach(([name, result]) => {
+      if (result.errors?.length) {
+        add("bad", `${name}: ${result.errors.join("; ")}`);
+      }
+      if (!result.loadedSeasons && name !== "Verträge") {
+        add("bad", `${name}: Keine Saison-Datei erfolgreich geladen.`);
+      }
+    });
+
+  if (perf.loadedSeasons < perf.totalSeasons) {
+    add("warn", `NFL-Leistung: Nur ${perf.loadedSeasons}/${perf.totalSeasons} Saison-Dateien geladen.`);
+  }
+
+  if (snaps.loadedSeasons < snaps.totalSeasons) {
+    add("warn", `Snaps: Nur ${snaps.loadedSeasons}/${snaps.totalSeasons} Saison-Dateien geladen.`);
+  }
+
+  if (invalidPerfScores || invalidSnapScores || invalidContracts) {
+    add("bad", `Unzulässige zugewiesene Werte: Leistung ${invalidPerfScores}, Snaps ${invalidSnapScores}, Verträge ${invalidContracts}.`);
+  }
+
+  [["NFL-Leistung", missing.perf, eligible.perf.length],
+   ["Snaps", missing.snaps, eligible.snaps.length],
+   ["Verträge", missing.contracts, eligible.contracts.length]]
+    .forEach(([name, miss, total]) => {
+      if (total > 0 && miss / total > 0.25) {
+        add("warn", `${name}: Bei ${Math.round(miss / total * 100)} % der geprüften Spieler fehlen Daten. Bitte Zuordnung/Quellabdeckung prüfen.`);
+      }
+    });
+
+  const severity = issues.some(x => x.severity === "bad")
+    ? "bad"
+    : issues.length ? "warn" : "ok";
+
+  return {
+    checkedAt: Date.now(),
+    severity,
+    players: players.length,
+    excludedPlayers: [...excludedPlayerRecords.values()],
+    missingGsisPlayers,
+    positionConflictPlayers,
+    matched,
+    missing,
+    eligible: {
+      perf: eligible.perf.length,
+      snaps: eligible.snaps.length,
+      contracts: eligible.contracts.length
+    },
+    coverage: {
+      perf: eligible.perf.length
+        ? Math.round(matched.perf / eligible.perf.length * 100) : 0,
+      snaps: eligible.snaps.length
+        ? Math.round(matched.snaps / eligible.snaps.length * 100) : 0,
+      contracts: eligible.contracts.length
+        ? Math.round(matched.contracts / eligible.contracts.length * 100) : 0
+    },
+    duplicateGsis: duplicateGsis.length,
+    duplicateGsisDetails,
+    issues,
+    sources: {
+      perf: {loaded: perf.loadedSeasons, total: perf.totalSeasons},
+      snaps: {loaded: snaps.loadedSeasons, total: snaps.totalSeasons}
+    },
+    contractSource: {
+      activeRows: contracts.activeContractRows || 0,
+      invalidRows: contracts.invalidContractRows || 0,
+      unsupportedPositionRows: contracts.unsupportedPositionRows || 0
     }
+  };
+}
 
     function renderDataQualityReport(report) {
       const content = document.getElementById("data-quality-content");
