@@ -1370,7 +1370,10 @@ function buildDataQualityReport(perf, snaps, contracts) {
         // Zentrale Ausschlussliste
     const EXCLUDED_SLEEPER_IDS = new Set(["2110", "6618"]);
     const EXCLUDED_GSIS_IDS = new Set();
-    const EXCLUDED_OFFENSIVE_LINE_POSITIONS = new Set(["OL", "C", "G", "T", "OT", "OG"]);
+    const EXCLUDED_OFFENSIVE_LINE_POSITIONS = new Set([
+  "OL", "C", "G", "T", "OT", "OG",
+  "LS", "P"
+]);
     const excludedPlayerRecords = new Map();
 
     function rememberExcludedPlayer(id, player = {}) {
