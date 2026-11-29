@@ -476,10 +476,9 @@
           const games = statNum(row, "games");
           if (points == null || !Number.isFinite(points) || games <= 0 || games > 18) { invalidRows++; return; }
 
-if (!nflStatsByGsis.has(gsisId)) nflStatsByGsis.set(gsisId, new Set());
-nflStatsByGsis.get(gsisId).add(posGroup);
-
-const key = `${gsisId}|${posGroup}`;
+          if (!nflStatsByGsis.has(gsisId)) nflStatsByGsis.set(gsisId, new Set());
+          nflStatsByGsis.get(gsisId).add(posGroup);
+          
           const key = `${gsisId}|${posGroup}`;
           const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
           prior.points += points;
