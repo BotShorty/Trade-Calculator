@@ -1755,7 +1755,8 @@ lightEl.title = "Spielerdatenbankabruf fehlgeschlagen";
             <div class="player-meta">
               <div>
                 <span class="pos-tag">${evalRes.pos}</span>
-                <span class="player-name">${p.name}</span>
+${renderPerformanceLed(p)}
+<span class="player-name">${escapeHtml(p.name)}</span>
               </div>
               <div>
                 ${isTaxi ? '<span class="badge info">Taxi</span>' : ""}
