@@ -405,6 +405,35 @@
       return rows.filter(r => r.length === headers.length).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
     }
 
+    async function loadNflDraftYears() {
+  const url = "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv";
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("NFL-Draftdaten konnten nicht geladen werden.");
+  }
+
+  const rows = parseCsv(await response.text());
+  const byGsis = new Map();
+  const byName = new Map();
+
+  rows.forEach(row => {
+    const year = Number(row.season);
+    if (!Number.isInteger(year)) return;
+
+    const gsisId = String(row.gsis_id || "").trim();
+    const name = String(row.pfr_player_name || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+
+    if (gsisId) byGsis.set(gsisId, year);
+    if (name) byName.set(name, year);
+  });
+
+  return { byGsis, byName };
+}
+
     function statNum(row, ...keys) {
       for (const key of keys) {
         const value = Number(row[key]);
