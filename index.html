@@ -2452,6 +2452,18 @@ ${renderPerformanceLed(p)}
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
+                    if (
+            !parsed ||
+            typeof parsed !== "object" ||
+            Array.isArray(parsed) ||
+            !parsed.settings ||
+            typeof parsed.settings !== "object" ||
+            !parsed.players ||
+            typeof parsed.players !== "object" ||
+            Array.isArray(parsed.players)
+          ) {
+            throw new Error("Gespeicherter Zustand ist unvollständig oder ungültig.");
+          }
           appState = { ...appState, ...parsed };
           filterExcludedPlayersFromState();
           document.getElementById("setting-username").value = appState.settings.username || "";
