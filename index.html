@@ -2245,6 +2245,7 @@ if (!hasRecentRosterHistory && !isRookieWithTeam) {
             team: p.team || null,
             nflRosterStatus: recentRosterStatusByPlayer.get(String(id)) || null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
+            searchFullName: p.search_full_name || "",
             lastName: p.last_name || "",
             pos: p.position,
             positions: p.fantasy_positions || [p.position],
