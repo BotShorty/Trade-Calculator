@@ -985,15 +985,24 @@ if (code) {
         const activeContractGsisIds = new Set();
         const ambiguousContractGsisIds = new Set();
 
-        rows.forEach(r => {
-          if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
+        
+rows.forEach(r => {
+  if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
 
-          const otc = String(r.otc_id || "").trim();
-          const gsisId = otcToGsis.get(otc);
+  const otcPosition = String(r.position || "").trim().toUpperCase();
 
-          if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
+  if (["OL", "OT", "OG", "C", "G", "T", "P", "LS", "FB"].includes(otcPosition)) {
+    unsupportedPositionRows++;
+    return;
+  }
 
-          activeContractRows++;
+  const otc = String(r.otc_id || "").trim();
+  const gsisId = otcToGsis.get(otc);
+
+  if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
+
+  activeContractRows++;
+
 
           if (gsisId) {
             activeContractGsisIds.add(gsisId);
