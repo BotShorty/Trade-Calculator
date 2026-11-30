@@ -2264,9 +2264,9 @@ ${renderPerformanceLed(p)}
       container.innerHTML = sorted.map(p => {
         const evalRes = getBestPlayerEvaluation(p, strat);
         return `
-          <div class="player-row">
+            <div class="player-row${!String(p.gsis_id || "").trim() ? " missing-gsis" : ""}">
             <div class="player-meta">
-              <div>
+            <div>
   <span class="pos-tag">${evalRes.pos}</span>
   ${renderPerformanceLed(p)}
   <span class="player-name">${escapeHtml(p.name)}</span>
