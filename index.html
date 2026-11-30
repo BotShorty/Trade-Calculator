@@ -2238,7 +2238,6 @@ rosterResult.players.forEach(player => {
   recentRosterGsisBySleeper.set(sleeperId, gsisId);
 });
         const playerIdCrosswalk = await loadPlayerIdCrosswalk();
-        const refreshedPlayers = {};
         const contractLookupPlayers = {};
 
         Object.entries(rawPlayers).forEach(([id, p]) => {
