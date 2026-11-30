@@ -2272,7 +2272,17 @@ const hasRecentRosterHistory =
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
 if (!hasNflTeam && !hasRecentRosterHistory) {
+  contractLookupPlayers[id] = {
+    id,
+    name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
+    searchFullName: p.search_full_name || "",
+    pos: p.position,
+    positions: p.fantasy_positions || [p.position],
+    gsis_id: p.gsis_id || null,
+    team: p.team || null
+  };
   return;
+}
 }
 
 
