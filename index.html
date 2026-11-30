@@ -1177,6 +1177,45 @@ function buildDataQualityReport(perf, snaps, contracts) {
       team: p.team || "Unbekannt"
     }));
 
+    const normalizeMatchName = name =>
+    String(name || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+
+  const missingGsisDiagnosis = {
+    green: [],
+    yellow: [],
+    red: []
+  };
+
+  (contracts.missingGsisDetails || []).forEach(contract => {
+    const name = normalizeMatchName(contract.player);
+    const matches = players.filter(player =>
+      normalizeMatchName(player.name) === name
+    );
+
+    const entry = {
+      ...contract,
+      sleeperMatches: matches.map(player => ({
+        name: player.name,
+        sleeperId: String(player.id || ""),
+        position: player.pos || "Unbekannt",
+        team: player.team || "Unbekannt",
+        gsisId: player.gsis_id || null
+      }))
+    };
+
+    if (matches.length === 1 && matches[0].gsis_id) {
+      missingGsisDiagnosis.green.push(entry);
+    } else if (matches.length === 1) {
+      missingGsisDiagnosis.yellow.push(entry);
+    } else {
+      missingGsisDiagnosis.red.push(entry);
+    }
+  });
+
 
   const gsisOwners = new Map();
 
