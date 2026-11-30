@@ -1014,6 +1014,13 @@ if (code) {
             return;
           } else {
             missingGsisRows++;
+            missingGsisDetails.push({
+            player: String(r.player || "").trim(),
+            position: String(r.position || "").trim(),
+            yearSigned: String(r.year_signed || "").trim(),
+            years: String(r.years || "").trim(),
+            otcId: otc
+});
             return;
           }
 
