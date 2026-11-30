@@ -1030,9 +1030,29 @@ rows.forEach(r => {
   let gsisId = otcToGsis.get(otc);
   let sleeperPlayer = null;
 
+  
   if (!gsisId && !ambiguousOtc.has(otc)) {
     const playerName = normalizeContractName(r.player);
     const nameMatches = sleeperPlayersByName.get(playerName) || [];
+
+    if (nameMatches.length === 1) {
+      sleeperPlayer = nameMatches[0];
+    } else if (nameMatches.length > 1) {
+      const otcGroup = contractPositionGroup(r.position);
+      const positionMatches = nameMatches.filter(
+        player => contractPositionGroup(player.pos) === otcGroup
+      );
+
+      if (positionMatches.length === 1) {
+        sleeperPlayer = positionMatches[0];
+      }
+    }
+
+    if (sleeperPlayer) {
+      gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
+    }
+  }
+
 
     if (nameMatches.length === 1) {
       sleeperPlayer = nameMatches[0];
