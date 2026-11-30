@@ -1047,8 +1047,19 @@ if (code) {
             return;
           }
 
-          if (players.length !== 1) {
+                    if (players.length !== 1) {
             ambiguous++;
+            contractAmbiguityDetails.push({
+              type: "GSIS-ID mehreren Spielern zugeordnet",
+              gsisId,
+              players: players.map(p => ({
+                name: p.name || "",
+                sleeperId: String(p.id || ""),
+                position: p.pos || "",
+                team: p.team || ""
+              })),
+              contracts: all
+            });
             return;
           }
 
