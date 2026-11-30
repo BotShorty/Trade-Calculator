@@ -1081,31 +1081,43 @@ rows.forEach(r => {
 
   
   if (!gsisId && !ambiguousOtc.has(otc)) {
-    const playerName = normalizeContractName(r.player);
-    const nameMatches = sleeperPlayersByName.get(playerName) || [];
+    
+const playerName = normalizeContractName(r.player);
+const otcGroup = contractPositionGroup(r.position);
 
-    if (nameMatches.length === 1) {
-      sleeperPlayer = nameMatches[0];
-    } else if (nameMatches.length > 1) {
-      const otcGroup = contractPositionGroup(r.position);
-      const positionMatches = nameMatches.filter(
-        player => contractPositionGroup(player.pos) === otcGroup
-      );
+const resolveNameCandidates = matches => {
+  if (matches.length === 1) return matches[0];
 
-      if (positionMatches.length === 1) {
-        sleeperPlayer = positionMatches[0];
-      }
-    }
+  if (matches.length > 1) {
+    const positionMatches = matches.filter(
+      player => contractPositionGroup(player.pos) === otcGroup
+    );
 
-    if (sleeperPlayer) {
-      gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
-    }
+    if (positionMatches.length === 1) return positionMatches[0];
   }
 
+  return null;
+};
 
- 
-  if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
+// 1. Bisherige Namenssuche
+const nameMatches = sleeperPlayersByName.get(playerName) || [];
+sleeperPlayer = resolveNameCandidates(nameMatches);
 
+// 2. Fallback: Punkte im Namen ignorieren
+if (!sleeperPlayer) {
+  const fallbackName = normalizeContractName(
+    String(r.player || "").replace(/\./g, "")
+  );
+
+  const fallbackMatches =
+    sleeperPlayersByNameIgnoringPeriods.get(fallbackName) || [];
+
+  sleeperPlayer = resolveNameCandidates(fallbackMatches);
+}
+
+if (sleeperPlayer) {
+  gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
+}
   activeContractRows++;
 
 
