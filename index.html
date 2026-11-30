@@ -905,9 +905,10 @@ if (code) {
     
     async function loadNflContractData() {
       const errors = [];
-      Object.values(appState.players).forEach(pl => {
+        Object.values(appState.players).forEach(pl => {
         pl.contractScore = null;
         pl.contractYearsRemaining = null;
+        pl.contractStatus = "unknown";
       });
 
       try {
