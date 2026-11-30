@@ -920,18 +920,33 @@ if (code) {
           throw new Error("Spieler-ID-CSV enthält nicht otc_id und gsis_id");
         }
 
-        const otcToGsis = new Map();
-        const ambiguousOtc = new Set();
+                const otcToGsis = new Map();
+        const otcGsisCandidates = new Map();
 
         playerRows.forEach(r => {
           const otc = String(r.otc_id || "").trim();
           const gsis = String(r.gsis_id || "").trim();
           if (!otc || !gsis) return;
 
-          if (otcToGsis.has(otc) && otcToGsis.get(otc) !== gsis) {
-            ambiguousOtc.add(otc);
+          if (!otcGsisCandidates.has(otc)) {
+            otcGsisCandidates.set(otc, new Set());
+          }
+
+          otcGsisCandidates.get(otc).add(gsis);
+        });
+
+        const ambiguousOtc = new Set();
+        const ambiguousOtcDetails = [];
+
+        otcGsisCandidates.forEach((gsisIds, otc) => {
+          if (gsisIds.size === 1) {
+            otcToGsis.set(otc, [...gsisIds][0]);
           } else {
-            otcToGsis.set(otc, gsis);
+            ambiguousOtc.add(otc);
+            ambiguousOtcDetails.push({
+              otcId: otc,
+              gsisIds: [...gsisIds]
+            });
           }
         });
 
