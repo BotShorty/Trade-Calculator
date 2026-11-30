@@ -953,6 +953,33 @@ if (code) {
 
         ambiguousOtc.forEach(id => otcToGsis.delete(id));
 
+                const normalizeContractName = name =>
+          String(name || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]/g, "");
+
+        const sleeperGsisByName = new Map();
+        const ambiguousSleeperNames = new Set();
+
+        Object.values(appState.players || {}).forEach(player => {
+          const name = normalizeContractName(player.name);
+          const gsis = String(player.gsis_id || "").trim();
+          if (!name || !gsis) return;
+
+          if (sleeperGsisByName.has(name) &&
+              sleeperGsisByName.get(name) !== gsis) {
+            ambiguousSleeperNames.add(name);
+          } else {
+            sleeperGsisByName.set(name, gsis);
+          }
+        });
+
+        ambiguousSleeperNames.forEach(name =>
+          sleeperGsisByName.delete(name)
+        );
+
         // 2. Vertragsdaten laden.
         const res = await fetch(NFLVERSE_CONTRACTS_URL, {cache:"no-cache"});
         if (!res.ok) throw new Error(`Vertrags-CSV HTTP ${res.status}`);
