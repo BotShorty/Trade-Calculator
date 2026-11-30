@@ -995,7 +995,19 @@ if (code) {
           const yearSigned = Number(r.year_signed);
           const years = Number(r.years);
 
-          if (!gsisId) {
+                    if (!gsisId) {
+            if (ambiguousOtc.has(otc)) {
+              const detail = contractAmbiguityDetails.find(item => item.otcId === otc);
+              if (detail) {
+                detail.contracts.push({
+                  player: String(r.player || "").trim(),
+                  position: String(r.position || "").trim(),
+                  yearSigned: String(r.year_signed || "").trim(),
+                  years: String(r.years || "").trim()
+                });
+              }
+            }
+
             missingGsisRows++;
             return;
           }
