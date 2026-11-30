@@ -1067,8 +1067,19 @@ if (code) {
           const newest = all.filter(c => c.yearSigned === newestYear);
           const signatures = new Set(newest.map(c => `${c.years}|${c.position}`));
 
-          if (signatures.size !== 1) {
+                    if (signatures.size !== 1) {
             ambiguous++;
+            contractAmbiguityDetails.push({
+              type: "Widersprüchliche Vertragsdaten",
+              gsisId,
+              players: players.map(p => ({
+                name: p.name || "",
+                sleeperId: String(p.id || ""),
+                position: p.pos || "",
+                team: p.team || ""
+              })),
+              contracts: newest
+            });
             return;
           }
 
