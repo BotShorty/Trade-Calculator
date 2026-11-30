@@ -991,7 +991,7 @@ rows.forEach(r => {
 
   const otcPosition = String(r.position || "").trim().toUpperCase();
 
-  if (["OL", "OT", "OG", "C", "G", "T", "P", "LS", "FB"].includes(otcPosition)) {
+  if (["OL", "OT", "OG", "C", "G", "T", "LT", "LG", "RG", "RT", "P", "LS", "FB"].includes(otcPosition)) {
     unsupportedPositionRows++;
     return;
   }
