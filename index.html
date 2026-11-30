@@ -2163,6 +2163,16 @@ if (snapSourceComplete) {
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     }
+    function formatPlayerName(player) {
+  const fullName = String(player?.name || player?.full_name || "").trim();
+  const lastName = String(player?.lastName || player?.last_name || "").trim();
+
+  if (!fullName) return "Unbekannt";
+  if (!lastName || !fullName.endsWith(lastName)) return fullName;
+
+  const firstName = fullName.slice(0, -lastName.length).trim();
+  return firstName ? `${lastName}, ${firstName}` : fullName;
+}
 function renderMissingGsisPlayers() {
   const players = Object.entries(appState.players || {})
     .map(([id, p]) => ({ ...p, id: p.id || id }))
