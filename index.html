@@ -2216,13 +2216,6 @@ const hasRecentRosterHistory =
   recentRosterSleeperIds.has(String(id)) ||
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
-
-const hasNflTeam = Boolean(String(p.team || "").trim());
-
-const hasRecentRosterHistory =
-  recentRosterSleeperIds.has(String(id)) ||
-  recentRosterGsisIds.has(String(p.gsis_id || ""));
-
 if (!hasNflTeam && !hasRecentRosterHistory) {
   return;
 }
