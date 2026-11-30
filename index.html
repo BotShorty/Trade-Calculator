@@ -1451,24 +1451,38 @@ function buildDataQualityReport(perf, snaps, contracts) {
             `).join("")}
           </div>
         ` : ""}
-            ${report.missingGsisDetails?.length ? `
-          <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
-            <strong style="font-size:13px;color:#9a3412;">
-              Aktive Vertragszeilen ohne GSIS-ID (${report.missingGsisDetails.length})
-            </strong>
-
-            ${report.missingGsisDetails.map(contract => `
-              <div style="margin-top:8px;padding-top:6px;border-top:1px solid #fed7aa;font-size:12px;">
-                <strong>${escapeHtml(contract.player || "Unbekannt")}</strong>
-                <div class="muted">
-                  ${contract.position ? `Position: ${escapeHtml(contract.position)}` : ""}
-                  ${contract.yearSigned ? ` · Abschlussjahr: ${escapeHtml(contract.yearSigned)}` : ""}
-                  ${contract.years ? ` · Laufzeit: ${escapeHtml(contract.years)} Jahre` : ""}
-                  · OTC-ID: ${escapeHtml(contract.otcId || "Keine")}
-                </div>
+                    ${report.missingGsisDiagnosis ? `
+          ${[
+            {key:"green", label:"Grün – Sleeper-Treffer mit GSIS-ID", color:"#166534", bg:"#f0fdf4", border:"#bbf7d0"},
+            {key:"yellow", label:"Gelb – Sleeper-Treffer ohne GSIS-ID", color:"#92400e", bg:"#fffbeb", border:"#fde68a"},
+            {key:"red", label:"Rot – kein eindeutiger Sleeper-Treffer", color:"#991b1b", bg:"#fef2f2", border:"#fecaca"}
+          ].map(group => {
+            const entries = report.missingGsisDiagnosis[group.key] || [];
+            return entries.length ? `
+              <div style="margin-top:12px;padding:10px;background:${group.bg};border:1px solid ${group.border};border-radius:10px;">
+                <strong style="font-size:13px;color:${group.color};">
+                  ${group.label} (${entries.length})
+                </strong>
+                ${entries.map(contract => `
+                  <div style="margin-top:8px;padding-top:6px;border-top:1px solid ${group.border};font-size:12px;">
+                    <strong>${escapeHtml(contract.player || "Unbekannt")}</strong>
+                    <div class="muted">
+                      ${contract.position ? `OTC-Position: ${escapeHtml(contract.position)}` : ""}
+                      · OTC-ID: ${escapeHtml(contract.otcId || "Keine")}
+                    </div>
+                    ${(contract.sleeperMatches || []).map(player => `
+                      <div style="margin-top:4px;">
+                        Sleeper: ${escapeHtml(player.name)}
+                        · ID: ${escapeHtml(player.sleeperId)}
+                        · ${escapeHtml(player.position)}
+                        · GSIS: ${escapeHtml(player.gsisId || "Keine")}
+                      </div>
+                    `).join("")}
+                  </div>
+                `).join("")}
               </div>
-            `).join("")}
-          </div>
+            ` : "";
+          }).join("")}
         ` : ""}
                 ${report.duplicateGsisDetails?.length ? `
           <div style="margin-top:12px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
