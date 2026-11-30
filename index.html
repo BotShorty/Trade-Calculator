@@ -1613,6 +1613,7 @@ const perfScore = Number.isFinite(perfScoreByPosition)
       if (viewName === "dashboard") renderDashboard();
       if (viewName === "search") renderSearchResults();
       if (viewName === "trade") recalculateTrade();
+      if (viewName === "missing-gsis") renderMissingGsisPlayers();
     }
 
     function handleGlobalSearch(query) {
