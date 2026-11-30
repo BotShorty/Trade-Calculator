@@ -1402,6 +1402,25 @@ function buildDataQualityReport(perf, snaps, contracts) {
             `).join("")}
           </div>
         ` : ""}
+            ${report.missingGsisDetails?.length ? `
+          <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
+            <strong style="font-size:13px;color:#9a3412;">
+              Aktive Vertragszeilen ohne GSIS-ID (${report.missingGsisDetails.length})
+            </strong>
+
+            ${report.missingGsisDetails.map(contract => `
+              <div style="margin-top:8px;padding-top:6px;border-top:1px solid #fed7aa;font-size:12px;">
+                <strong>${escapeHtml(contract.player || "Unbekannt")}</strong>
+                <div class="muted">
+                  ${contract.position ? `Position: ${escapeHtml(contract.position)}` : ""}
+                  ${contract.yearSigned ? ` · Abschlussjahr: ${escapeHtml(contract.yearSigned)}` : ""}
+                  ${contract.years ? ` · Laufzeit: ${escapeHtml(contract.years)} Jahre` : ""}
+                  · OTC-ID: ${escapeHtml(contract.otcId || "Keine")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
                 ${report.duplicateGsisDetails?.length ? `
           <div style="margin-top:12px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
             <strong style="font-size:13px;color:#991b1b;">
