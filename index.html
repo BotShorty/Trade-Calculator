@@ -1014,9 +1014,6 @@ addPlayersToNameMap(sleeperPlayersByNameIgnoringPeriods, regularPlayers, true);
 
 addPlayersToNameMap(lookupPlayersByName, lookupPlayers);
 addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
-          const gsis = String(matches[0].gsis_id || "").trim();
-          if (gsis) sleeperGsisByName.set(name, gsis);
-        });
 
         // 2. Vertragsdaten laden.
         const res = await fetch(NFLVERSE_CONTRACTS_URL, {cache:"no-cache"});
