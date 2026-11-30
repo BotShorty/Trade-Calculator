@@ -2242,9 +2242,10 @@ if (snapSourceComplete) {
 
   return "";
 }
-   function renderPerformanceLed(player) {
+       function renderPerformanceLed(player) {
   const status = player.perfStatus;
-  const rosterLabel = getNflRosterStatusLabel(player.nflRosterStatus);
+  const isFa = player.contractStatus === "FA";
+  const rosterLabel = isFa ? "FA" : getNflRosterStatusLabel(player.nflRosterStatus);
 
   if (
     status !== "green" &&
@@ -2261,9 +2262,11 @@ if (snapSourceComplete) {
         : "Fehlerhafte oder fehlende Zuordnung"
   );
 
-  const title = rosterLabel
-    ? `${reason} · NFL-Kaderstatus: ${rosterLabel}`
-    : reason;
+  const title = isFa
+    ? "Kein aktiver OTC-Vertrag hinterlegt"
+    : rosterLabel
+      ? `${reason} · NFL-Kaderstatus: ${rosterLabel}`
+      : reason;
 
   return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${rosterLabel}</span>`;
 }
