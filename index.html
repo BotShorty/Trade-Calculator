@@ -839,11 +839,15 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
       downloads.filter(Boolean).forEach(({season,rows}) => rows.forEach(row => {
         const week = Number(row.week);
         if (season === firstYear && week < cutoffWeek) return;
-        const code = String(row.status_description_abbr || "").trim().toUpperCase();
-        const status = String(row.status || "").trim().toLowerCase();
-        let rostered = false;
-        if (code) rostered = /^[APRS]/.test(code) && !["R02","R06"].includes(code);
-        else rostered = /^(active|practice squad|prac sq|r\/|reserve\/|injured reserve|pup|nfi|non-football)/i.test(status);
+        const statusRaw = String(row.status || "").trim();
+const code = String(row.status_description_abbr || statusRaw).trim().toUpperCase();
+const status = statusRaw.toLowerCase();
+let rostered = false;
+if (code) {
+  rostered = /^(A|P|R|S)/.test(code) && !["R02","R06"].includes(code);
+} else {
+  rostered = /^(active|act|practice squad|prac sq|r\/|reserve\/|injured reserve|pup|nfi|non-football)/i.test(status);
+}
         if (!rostered) { ignoredRows++; return; }
         const gsisId = String(row.gsis_id || "").trim();
         const sleeperId = String(row.sleeper_id || "").trim();
