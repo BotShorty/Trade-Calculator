@@ -1083,11 +1083,18 @@ rows.forEach(r => {
             return;
           }
 
-          const contract = {gsisId, otcId: otc, yearSigned, years};
+                    const contract = {gsisId, otcId: otc, yearSigned, years};
 
-          if (!contractsByGsis.has(gsisId)) contractsByGsis.set(gsisId, []);
-          contractsByGsis.get(gsisId).push(contract);
-        });
+          if (gsisId) {
+            if (!contractsByGsis.has(gsisId)) contractsByGsis.set(gsisId, []);
+            contractsByGsis.get(gsisId).push(contract);
+          } else if (sleeperPlayer) {
+            const sleeperId = String(sleeperPlayer.id);
+            if (!contractsBySleeperId.has(sleeperId)) {
+              contractsBySleeperId.set(sleeperId, []);
+            }
+            contractsBySleeperId.get(sleeperId).push(contract);
+          }
 
 
        
