@@ -1054,11 +1054,7 @@ rows.forEach(r => {
   }
 
 
-    if (nameMatches.length === 1) {
-      sleeperPlayer = nameMatches[0];
-      gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
-    }
-  }
+ 
   if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
 
   activeContractRows++;
