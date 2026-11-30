@@ -1086,20 +1086,32 @@ const resolveNameCandidates = matches => {
   return null;
 };
 
-// 1. Bisherige Namenssuche
+// 1. Reguläre Spieler zuerst prüfen
+const fallbackName = normalizeContractName(
+  String(r.player || "").replace(/\./g, "")
+);
+
 const nameMatches = sleeperPlayersByName.get(playerName) || [];
+const fallbackMatches =
+  sleeperPlayersByNameIgnoringPeriods.get(fallbackName) || [];
+
 sleeperPlayer = resolveNameCandidates(nameMatches);
 
-// 2. Fallback: Punkte im Namen ignorieren
-if (!sleeperPlayer) {
-  const fallbackName = normalizeContractName(
-    String(r.player || "").replace(/\./g, "")
-  );
-
-  const fallbackMatches =
-    sleeperPlayersByNameIgnoringPeriods.get(fallbackName) || [];
-
+if (!sleeperPlayer && fallbackMatches.length) {
   sleeperPlayer = resolveNameCandidates(fallbackMatches);
+}
+
+// 2. Zusatzpool nur verwenden, wenn regulär kein Name gefunden wurde
+if (!sleeperPlayer && !nameMatches.length && !fallbackMatches.length) {
+  const lookupMatches = lookupPlayersByName.get(playerName) || [];
+  sleeperPlayer = resolveNameCandidates(lookupMatches);
+
+  if (!sleeperPlayer) {
+    const lookupFallbackMatches =
+      lookupPlayersByNameIgnoringPeriods.get(fallbackName) || [];
+
+    sleeperPlayer = resolveNameCandidates(lookupFallbackMatches);
+  }
 }
 
 if (sleeperPlayer) {
