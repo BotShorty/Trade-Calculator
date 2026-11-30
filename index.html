@@ -960,25 +960,27 @@ if (code) {
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/[^a-z0-9]/g, "");
 
-        const sleeperGsisByName = new Map();
-        const ambiguousSleeperNames = new Set();
+                const sleeperPlayersByName = new Map();
 
         Object.values(appState.players || {}).forEach(player => {
           const name = normalizeContractName(player.name);
-          const gsis = String(player.gsis_id || "").trim();
-          if (!name || !gsis) return;
+          if (!name) return;
 
-          if (sleeperGsisByName.has(name) &&
-              sleeperGsisByName.get(name) !== gsis) {
-            ambiguousSleeperNames.add(name);
-          } else {
-            sleeperGsisByName.set(name, gsis);
+          if (!sleeperPlayersByName.has(name)) {
+            sleeperPlayersByName.set(name, []);
           }
+
+          sleeperPlayersByName.get(name).push(player);
         });
 
-        ambiguousSleeperNames.forEach(name =>
-          sleeperGsisByName.delete(name)
-        );
+        const sleeperGsisByName = new Map();
+
+        sleeperPlayersByName.forEach((matches, name) => {
+          if (matches.length !== 1) return;
+
+          const gsis = String(matches[0].gsis_id || "").trim();
+          if (gsis) sleeperGsisByName.set(name, gsis);
+        });
 
         // 2. Vertragsdaten laden.
         const res = await fetch(NFLVERSE_CONTRACTS_URL, {cache:"no-cache"});
