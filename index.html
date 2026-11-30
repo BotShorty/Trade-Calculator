@@ -1024,7 +1024,12 @@ rows.forEach(r => {
   }
 
   const otc = String(r.otc_id || "").trim();
-  const gsisId = otcToGsis.get(otc);
+  let gsisId = otcToGsis.get(otc);
+
+if (!gsisId && !ambiguousOtc.has(otc)) {
+  const playerName = normalizeContractName(r.player);
+  gsisId = sleeperGsisByName.get(playerName) || null;
+}
 
   if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
 
