@@ -299,39 +299,13 @@
       </div>
     </section>
         <!-- 4. SPIELER OHNE GSIS-ID -->
+        <!-- 4. SPIELER OHNE GSIS-ID -->
     <section id="view-missing-gsis" class="view">
       <div class="card">
         <h2>Spieler ohne GSIS-ID</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Diese Spieler bleiben in deiner Datenbank erhalten, werden aber aus der normalen Spielersuche und den Bewertungen ausgeblendet.
+          Übersicht aller Spieler, denen noch keine GSIS-ID zugeordnet wurde.
         </p>
-
-        <input
-          type="text"
-          id="missing-gsis-search"
-          placeholder="Spielername oder Sleeper-ID suchen..."
-          oninput="renderMissingGsisPlayers()"
-          style="margin-bottom:10px;"
-        />
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <select id="missing-gsis-position" onchange="renderMissingGsisPlayers()" style="flex:1;">
-            <option value="">Alle Positionen</option>
-          </select>
-
-          <select id="missing-gsis-team" onchange="renderMissingGsisPlayers()" style="flex:1;">
-            <option value="">Alle Teams</option>
-          </select>
-        </div>
-
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
-          <label for="missing-gsis-sort" class="muted">Sortieren:</label>
-          <select id="missing-gsis-sort" onchange="renderMissingGsisPlayers()" style="flex:1;">
-            <option value="name">Name</option>
-            <option value="position">Position</option>
-          </select>
-        </div>
-
         <div id="missing-gsis-count" class="muted" style="margin-bottom:8px;"></div>
         <div id="missing-gsis-results"></div>
       </div>
