@@ -2230,7 +2230,7 @@ function renderMissingGsisPlayers() {
               <div>
                 <span class="pos-tag">${evalRes.pos}</span>
 ${renderPerformanceLed(p)}
-<span class="player-name">${escapeHtml(p.name)}</span>
+<span class="player-name">${escapeHtml(formatPlayerName(p))}</span>
               </div>
               <div>
                 ${isTaxi ? '<span class="badge info">Taxi</span>' : ""}
@@ -2266,7 +2266,7 @@ ${renderPerformanceLed(p)}
             <div>
   <span class="pos-tag">${evalRes.pos}</span>
   ${renderPerformanceLed(p)}
-  <span class="player-name">${escapeHtml(p.name)}</span>
+  <span class="player-name">${escapeHtml(formatPlayerName(p))}</span>
 </div>
               <div>
                 ${p.injuryOver50LastSeason ? '<span class="badge warn">&gt;50% verletzt</span>' : ""}
@@ -2320,7 +2320,7 @@ ${renderPerformanceLed(p)}
         </div>`).join("");
       const playerHtml = players.map(pl => `
         <div class="player-row" style="cursor:pointer;" onclick="addAssetToTrade('${side}', 'player', '${pl.id}')">
-          <span><span class="pos-tag">${pl.pos}</span> ${pl.name}</span>
+          <span><span class="pos-tag">${pl.pos}</span> ${formatPlayerName(pl)}</span>
           <span class="player-val">${getBestPlayerEvaluation(pl, "balanced").value.toLocaleString("de-DE")}</span>
         </div>`).join("");
       return pickHtml + playerHtml;
@@ -2368,7 +2368,7 @@ ${renderPerformanceLed(p)}
           let label = "", val = 0;
           if (item.type === "player" && appState.players[item.id]) {
             const p = appState.players[item.id];
-            label = `${p.pos} ${p.name}`;
+            label = `${p.pos} ${formatPlayerName(p)}`;
             val = getBestPlayerEvaluation(p, strat).value;
           } else if (item.type === "pick") {
             const pk = appState.leaguePicks.find(x => x.id === item.id);
