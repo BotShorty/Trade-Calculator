@@ -1324,6 +1324,7 @@ function buildDataQualityReport(perf, snaps, contracts) {
     duplicateGsis: duplicateGsis.length,
     duplicateGsisDetails,
     issues,
+    contractAmbiguityDetails: contracts.contractAmbiguityDetails || [],
     sources: {
       perf: {loaded: perf.loadedSeasons, total: perf.totalSeasons},
       snaps: {loaded: snaps.loadedSeasons, total: snaps.totalSeasons}
