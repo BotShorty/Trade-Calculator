@@ -2474,6 +2474,16 @@ ${renderPerformanceLed(p)}
   return;
 }
       }
+
+            const playerDbLight = document.getElementById("player-db-status-light");
+      const playerDbCount = Object.keys(appState.players || {}).length;
+
+      if (playerDbCount > 0) {
+        playerDbLight.style.background = "#22c55e";
+        playerDbLight.title = "Gespeicherte Spielerdatenbank vorhanden";
+        document.getElementById("player-db-status-message").textContent =
+          `Gespeicherte Spielerdatenbank vorhanden: ${playerDbCount} Spieler.`;
+      }
       if (!appState.leaguePicks.length) buildLeaguePicksFromStandings();
       renderDashboard();
       renderDataQualityReport(appState.dataQuality || null);
