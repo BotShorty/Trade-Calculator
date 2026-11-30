@@ -979,7 +979,11 @@ if (code) {
 };        
                 const sleeperPlayersByName = new Map();
 
-        Object.values(appState.players || {}).forEach(player => {
+     const contractPlayers = [
+  ...Object.values(appState.players || {}),
+  ...Object.values(appState.contractLookupPlayers || {})
+];
+  contractPlayers.forEach(player => {
   const names = new Set(
     [player.name, player.searchFullName]
       .map(normalizeContractName)
@@ -1002,7 +1006,7 @@ if (code) {
 // Fallback: Spielernamen zusätzlich ohne Punkte vergleichen
 const sleeperPlayersByNameIgnoringPeriods = new Map();
 
-Object.values(appState.players || {}).forEach(player => {
+  contractPlayers.forEach(player => {
   const names = new Set(
     [player.name, player.searchFullName]
       .map(name => normalizeContractName(String(name || "").replace(/\./g, "")))
