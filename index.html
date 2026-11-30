@@ -1830,27 +1830,27 @@ const recentRosterGsisIds = new Set(
     .filter(Boolean)
 );
         const recentRosterGsisBySleeper = new Map();
-        const recentRosterStatusBySleeper = new Map();
+                const recentRosterStatusByPlayer = new Map();
 
         rosterResult.players.forEach(player => {
-        const sleeperId = String(player.sleeperId || "").trim();
-        if (!sleeperId) return;
+          const playerId = String(player.playerId || "").trim();
+          if (!playerId) return;
 
-  const existing = recentRosterStatusBySleeper.get(sleeperId);
+          const existing = recentRosterStatusByPlayer.get(playerId);
 
-  if (
-    !existing ||
-    player.season > existing.season ||
-    (player.season === existing.season && player.week >= existing.week)
-  ) {
-    recentRosterStatusBySleeper.set(sleeperId, {
-      statusCode: player.statusCode,
-      statusText: player.statusText,
-      season: player.season,
-      week: player.week
-    });
-  }
-});
+          if (
+            !existing ||
+            player.season > existing.season ||
+            (player.season === existing.season && player.week >= existing.week)
+          ) {
+            recentRosterStatusByPlayer.set(playerId, {
+              statusCode: player.statusCode,
+              statusText: player.statusText,
+              season: player.season,
+              week: player.week
+            });
+          }
+        });
 const ambiguousSleeperIds = new Set();
 
 rosterResult.players.forEach(player => {
