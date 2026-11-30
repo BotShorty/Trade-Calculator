@@ -1026,14 +1026,19 @@ rows.forEach(r => {
     return;
   }
 
-  const otc = String(r.otc_id || "").trim();
+    const otc = String(r.otc_id || "").trim();
   let gsisId = otcToGsis.get(otc);
+  let sleeperPlayer = null;
 
-if (!gsisId && !ambiguousOtc.has(otc)) {
-  const playerName = normalizeContractName(r.player);
-  gsisId = sleeperGsisByName.get(playerName) || null;
-}
+  if (!gsisId && !ambiguousOtc.has(otc)) {
+    const playerName = normalizeContractName(r.player);
+    const nameMatches = sleeperPlayersByName.get(playerName) || [];
 
+    if (nameMatches.length === 1) {
+      sleeperPlayer = nameMatches[0];
+      gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
+    }
+  }
   if (gsisId && EXCLUDED_GSIS_IDS.has(gsisId)) return;
 
   activeContractRows++;
