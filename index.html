@@ -1086,16 +1086,17 @@ if (code) {
           const c = newest[0];
           const player = players[0];
 
-          if (contractPositionGroup(player.pos) &&
-              contractPositionGroup(player.pos) !== c.position) {
-          ambiguous++;
+                    const c = newest[0];
+          const player = players[0];
+
+          // Vertragsende = Abschlussjahr + Laufzeit.
+          const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
+
           player.contractYearsRemaining = remaining;
           player.contractScore = clampScore((remaining / 5) * 100);
           player.contractUpdatedAt = Date.now();
 
           matched++;
-        });
-
         return {
           matched,
           totalContracts: matched,
