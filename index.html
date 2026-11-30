@@ -982,6 +982,7 @@ if (code) {
         let unsupportedPositionRows = 0;
         let missingGsisRows = 0;
         const activeContractGsisIds = new Set();
+        const ambiguousContractGsisIds = new Set();
 
         rows.forEach(r => {
           if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
@@ -1006,7 +1007,7 @@ if (code) {
                 years: String(r.years || "").trim()
               });
 
-              (detail.gsisIds || []).forEach(id => activeContractGsisIds.add(id));
+               (detail.gsisIds || []).forEach(id => ambiguousContractGsisIds.add(id));
             }
 
             return;
