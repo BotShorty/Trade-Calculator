@@ -1018,7 +1018,7 @@ if (code) {
             return;
           }
 
-          const contract = {gsisId, position, yearSigned, years};
+                    const contract = {gsisId, otcId: otc, position, yearSigned, years};
 
           if (!contractsByGsis.has(gsisId)) contractsByGsis.set(gsisId, []);
           contractsByGsis.get(gsisId).push(contract);
