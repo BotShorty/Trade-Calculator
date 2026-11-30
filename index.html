@@ -2485,11 +2485,22 @@ ${renderPerformanceLed(p)}
         timestampEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
           new Date(lastRefresh).toLocaleString("de-DE");
       }
-      if (playerDbCount > 0) {
-        playerDbLight.style.background = "#22c55e";
-        playerDbLight.title = "Gespeicherte Spielerdatenbank vorhanden";
-        document.getElementById("player-db-status-message").textContent =
-          `Gespeicherte Spielerdatenbank vorhanden: ${playerDbCount} Spieler.`;
+            if (playerDbCount > 0) {
+        const refreshAge = lastRefresh
+          ? Date.now() - new Date(lastRefresh).getTime()
+          : Infinity;
+
+        if (refreshAge >= 7 * 24 * 60 * 60 * 1000) {
+          playerDbLight.style.background = "#f97316";
+          playerDbLight.title = "Spielerdatenbank aktualisieren";
+          document.getElementById("player-db-status-message").textContent =
+            "Spielerdatenbank aktualisieren – letzte Aktualisierung liegt mindestens 7 Tage zurück.";
+        } else {
+          playerDbLight.style.background = "#22c55e";
+          playerDbLight.title = "Spielerdatenbank vorhanden und aktuell";
+          document.getElementById("player-db-status-message").textContent =
+            `Gespeicherte Spielerdatenbank vorhanden: ${playerDbCount} Spieler.`;
+        }
       }
       if (!appState.leaguePicks.length) buildLeaguePicksFromStandings();
       renderDashboard();
