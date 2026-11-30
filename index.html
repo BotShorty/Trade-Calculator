@@ -1180,6 +1180,45 @@ rows.forEach(r => {
           matched++;
         });
 
+
+          contractsBySleeperId.forEach((all, sleeperId) => {
+          const player = appState.players[sleeperId];
+
+          if (!player) {
+            unmatchedEligible++;
+            return;
+          }
+
+          const newestYear = Math.max(...all.map(c => c.yearSigned));
+          const newest = all.filter(c => c.yearSigned === newestYear);
+          const signatures = new Set(newest.map(c => String(c.years)));
+
+          if (signatures.size !== 1) {
+            ambiguous++;
+            player.contractStatus = "ambiguous";
+            contractAmbiguityDetails.push({
+              type: "Widersprüchliche Vertragsdaten",
+              players: [{
+                name: player.name || "",
+                sleeperId,
+                position: player.pos || "",
+                team: player.team || ""
+              }],
+              contracts: newest
+            });
+            return;
+          }
+
+          const c = newest[0];
+          const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
+
+          player.contractYearsRemaining = remaining;
+          player.contractScore = clampScore((remaining / 5) * 100);
+          player.contractUpdatedAt = Date.now();
+          player.contractStatus = "active";
+
+          matched++;
+        });
         return {
           matched,
           totalContracts: matched,
