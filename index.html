@@ -1939,7 +1939,7 @@ if (!hasRecentRosterHistory && !isRookieWithTeam) {
 
 
             team: p.team || null,
-            nflRosterStatus: recentRosterStatusBySleeper.get(String(id)) || null,
+            nflRosterStatus: recentRosterStatusByPlayer.get(String(id)) || null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
             lastName: p.last_name || "",
             pos: p.position,
