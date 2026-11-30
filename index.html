@@ -1088,24 +1088,7 @@ if (code) {
 
           if (contractPositionGroup(player.pos) &&
               contractPositionGroup(player.pos) !== c.position) {
-            ambiguous++;
-            contractAmbiguityDetails.push({
-              type: "Positionskonflikt",
-              gsisId,
-              players: [{
-                name: player.name || "",
-                sleeperId: String(player.id || ""),
-                position: player.pos || "",
-                team: player.team || ""
-              }],
-              contracts: [c]
-            });
-            return;
-          }
-
-          // Vertragsende = Abschlussjahr + Laufzeit.
-          const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
-
+          ambiguous++;
           player.contractYearsRemaining = remaining;
           player.contractScore = clampScore((remaining / 5) * 100);
           player.contractUpdatedAt = Date.now();
