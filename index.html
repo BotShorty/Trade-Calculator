@@ -2478,6 +2478,13 @@ ${renderPerformanceLed(p)}
             const playerDbLight = document.getElementById("player-db-status-light");
       const playerDbCount = Object.keys(appState.players || {}).length;
 
+              const lastRefresh = appState.lastPlayerDatabaseRefresh;
+      const timestampEl = document.getElementById("player-db-last-refresh");
+
+      if (lastRefresh) {
+        timestampEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
+          new Date(lastRefresh).toLocaleString("de-DE");
+      }
       if (playerDbCount > 0) {
         playerDbLight.style.background = "#22c55e";
         playerDbLight.title = "Gespeicherte Spielerdatenbank vorhanden";
