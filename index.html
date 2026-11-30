@@ -1353,6 +1353,44 @@ function buildDataQualityReport(perf, snaps, contracts) {
           <div class="quality-stat"><span class="muted">Verträge</span><strong>${report.coverage.contracts} %</strong><span class="muted">${report.matched.contracts}/${report.eligible.contracts} zugeordnet</span></div>
           <div class="quality-stat"><span class="muted">Doppelte GSIS-IDs</span><strong>${report.duplicateGsis}</strong><span class="muted">mehrdeutige IDs</span></div>
         </div>
+                ${report.contractAmbiguityDetails?.length ? `
+          <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
+            <strong style="font-size:13px;color:#9a3412;">
+              Vertragsdiagnose (${report.contractAmbiguityDetails.length} Fälle)
+            </strong>
+
+            ${report.contractAmbiguityDetails.map(detail => `
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid #fed7aa;font-size:12px;">
+                <strong>${escapeHtml(detail.type || "Mehrdeutige Zuordnung")}</strong>
+
+                ${detail.otcId ? `<div class="muted">OTC-ID: ${escapeHtml(detail.otcId)}</div>` : ""}
+                ${detail.gsisId ? `<div class="muted">GSIS-ID: ${escapeHtml(detail.gsisId)}</div>` : ""}
+                ${detail.gsisIds?.length ? `<div class="muted">Konkurrierende GSIS-IDs: ${detail.gsisIds.map(id => escapeHtml(id)).join(", ")}</div>` : ""}
+
+                ${detail.players?.map(player => `
+                  <div style="margin-top:5px;">
+                    <strong>${escapeHtml(player.name || "Unbekannter Spieler")}</strong>
+                    <div class="muted">
+                      Sleeper-ID: ${escapeHtml(player.sleeperId || "Unbekannt")}
+                      · ${escapeHtml(player.position || "Unbekannt")}
+                      · ${escapeHtml(player.team || "Unbekannt")}
+                    </div>
+                  </div>
+                `).join("") || ""}
+
+                ${detail.contracts?.map(contract => `
+                  <div class="muted" style="margin-top:4px;">
+                    Vertrag: ${escapeHtml(contract.player || "")}
+                    ${contract.position ? `· Position ${escapeHtml(contract.position)}` : ""}
+                    ${contract.yearSigned ? `· Abschlussjahr ${escapeHtml(contract.yearSigned)}` : ""}
+                    ${contract.years != null ? `· Laufzeit ${escapeHtml(contract.years)} Jahre` : ""}
+                    ${contract.otcId ? `· OTC-ID ${escapeHtml(contract.otcId)}` : ""}
+                  </div>
+                `).join("") || ""}
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
                 ${report.duplicateGsisDetails?.length ? `
           <div style="margin-top:12px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
             <strong style="font-size:13px;color:#991b1b;">
