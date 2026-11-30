@@ -1044,8 +1044,11 @@ if (code) {
             return;
           }
 
-          player.contractStatus = activeContractGsisIds.has(id) ? "active" : "FA";
-
+            player.contractStatus = ambiguousContractGsisIds.has(id)
+            ? "ambiguous"
+            : activeContractGsisIds.has(id)
+              ? "active"
+              : "FA";
           if (!playersByGsis.has(id)) playersByGsis.set(id, []);
           playersByGsis.get(id).push(player);
         });
