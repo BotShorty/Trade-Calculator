@@ -977,60 +977,43 @@ if (code) {
 
   return parts.join("");
 };        
-                const sleeperPlayersByName = new Map();
-
-     const contractPlayers = [
-  ...Object.values(appState.players || {}),
-  ...Object.values(appState.contractLookupPlayers || {})
-];
-  contractPlayers.forEach(player => {
-  const names = new Set(
-    [player.name, player.searchFullName]
-      .map(normalizeContractName)
-      .filter(Boolean)
-  );
-
-  names.forEach(name => {
-    if (!sleeperPlayersByName.has(name)) {
-      sleeperPlayersByName.set(name, []);
-    }
-
-    const matches = sleeperPlayersByName.get(name);
-
-    if (!matches.some(match => String(match.id) === String(player.id))) {
-      matches.push(player);
-    }
-  });
-});
-
-// Fallback: Spielernamen zusätzlich ohne Punkte vergleichen
+          const sleeperPlayersByName = new Map();
 const sleeperPlayersByNameIgnoringPeriods = new Map();
+const lookupPlayersByName = new Map();
+const lookupPlayersByNameIgnoringPeriods = new Map();
 
-  contractPlayers.forEach(player => {
-  const names = new Set(
-    [player.name, player.searchFullName]
-      .map(name => normalizeContractName(String(name || "").replace(/\./g, "")))
-      .filter(Boolean)
-  );
+const addPlayersToNameMap = (map, players, ignorePeriods = false) => {
+  players.forEach(player => {
+    const names = new Set(
+      [player.name, player.searchFullName]
+        .map(name => {
+          const value = String(name || "");
+          return normalizeContractName(
+            ignorePeriods ? value.replace(/\./g, "") : value
+          );
+        })
+        .filter(Boolean)
+    );
 
-  names.forEach(name => {
-    if (!sleeperPlayersByNameIgnoringPeriods.has(name)) {
-      sleeperPlayersByNameIgnoringPeriods.set(name, []);
-    }
+    names.forEach(name => {
+      if (!map.has(name)) map.set(name, []);
+      const matches = map.get(name);
 
-    const matches = sleeperPlayersByNameIgnoringPeriods.get(name);
-
-    if (!matches.some(match => String(match.id) === String(player.id))) {
-      matches.push(player);
-    }
+      if (!matches.some(match => String(match.id) === String(player.id))) {
+        matches.push(player);
+      }
+    });
   });
-});
-        
-        const sleeperGsisByName = new Map();
+};
 
-        sleeperPlayersByName.forEach((matches, name) => {
-          if (matches.length !== 1) return;
+const regularPlayers = Object.values(appState.players || {});
+const lookupPlayers = Object.values(appState.contractLookupPlayers || {});
 
+addPlayersToNameMap(sleeperPlayersByName, regularPlayers);
+addPlayersToNameMap(sleeperPlayersByNameIgnoringPeriods, regularPlayers, true);
+
+addPlayersToNameMap(lookupPlayersByName, lookupPlayers);
+addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
           const gsis = String(matches[0].gsis_id || "").trim();
           if (gsis) sleeperGsisByName.set(name, gsis);
         });
