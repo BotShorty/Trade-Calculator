@@ -1634,7 +1634,7 @@ const perfScore = Number.isFinite(perfScoreByPosition)
           if (idx === 0) missingFields.push("NFL-Leistung");
           if (idx === 1) missingFields.push("Alter/Projektion");
           if (idx === 2 && snapGroup) missingFields.push("Snaps");
-          if (idx === 3) missingFields.push("Vertrag");
+          if (idx === 3 && player.contractStatus !== "FA") missingFields.push("Vertrag");
         }
       });
 
