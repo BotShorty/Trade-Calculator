@@ -964,14 +964,21 @@ if (code) {
           throw new Error("Vertrags-CSV-Format unerwartet (erwartet player/position/is_active/year_signed/years/otc_id)");
         }
 
+        
         const currentYear = new Date().getFullYear();
         const contractsByGsis = new Map();
+
+        const contractAmbiguityDetails = ambiguousOtcDetails.map(item => ({
+          type: "Mehrdeutige OTC-ID",
+          otcId: item.otcId,
+          gsisIds: item.gsisIds,
+          contracts: []
+        }));
 
         let activeContractRows = 0;
         let invalidContractRows = 0;
         let unsupportedPositionRows = 0;
         let missingGsisRows = 0;
-
         rows.forEach(r => {
           if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
           const otc = String(r.otc_id || "").trim();
