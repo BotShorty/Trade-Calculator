@@ -1087,8 +1087,7 @@ if (code) {
           const player = players[0];
 
                     const c = newest[0];
-          const player = players[0];
-          const c = newest[0];
+                    const c = newest[0];
           const player = players[0];
 
           // Vertragsende = Abschlussjahr + Laufzeit.
@@ -1100,11 +1099,11 @@ if (code) {
 
           matched++;
         });
-          activeContractRows,
-          invalidContractRows,
-          unsupportedPositionRows,
-          missingGsisRows,
-          unmatchedEligible,
+
+        return {
+          matched,
+          totalContracts: matched,
+          ambiguous: ambiguous + ambiguousOtc.size,
           contractAmbiguityDetails,
           errors
         };
