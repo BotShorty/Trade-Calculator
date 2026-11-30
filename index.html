@@ -999,6 +999,29 @@ if (code) {
   });
 });
 
+// Fallback: Spielernamen zusätzlich ohne Punkte vergleichen
+const sleeperPlayersByNameIgnoringPeriods = new Map();
+
+Object.values(appState.players || {}).forEach(player => {
+  const names = new Set(
+    [player.name, player.searchFullName]
+      .map(name => normalizeContractName(String(name || "").replace(/\./g, "")))
+      .filter(Boolean)
+  );
+
+  names.forEach(name => {
+    if (!sleeperPlayersByNameIgnoringPeriods.has(name)) {
+      sleeperPlayersByNameIgnoringPeriods.set(name, []);
+    }
+
+    const matches = sleeperPlayersByNameIgnoringPeriods.get(name);
+
+    if (!matches.some(match => String(match.id) === String(player.id))) {
+      matches.push(player);
+    }
+  });
+});
+        
         const sleeperGsisByName = new Map();
 
         sleeperPlayersByName.forEach((matches, name) => {
