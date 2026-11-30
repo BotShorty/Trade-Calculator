@@ -963,15 +963,24 @@ if (code) {
                 const sleeperPlayersByName = new Map();
 
         Object.values(appState.players || {}).forEach(player => {
-          const name = normalizeContractName(player.name);
-          if (!name) return;
+  const names = new Set(
+    [player.name, player.searchFullName]
+      .map(normalizeContractName)
+      .filter(Boolean)
+  );
 
-          if (!sleeperPlayersByName.has(name)) {
-            sleeperPlayersByName.set(name, []);
-          }
+  names.forEach(name => {
+    if (!sleeperPlayersByName.has(name)) {
+      sleeperPlayersByName.set(name, []);
+    }
 
-          sleeperPlayersByName.get(name).push(player);
-        });
+    const matches = sleeperPlayersByName.get(name);
+
+    if (!matches.some(match => String(match.id) === String(player.id))) {
+      matches.push(player);
+    }
+  });
+});
 
         const sleeperGsisByName = new Map();
 
