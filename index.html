@@ -1186,8 +1186,8 @@ function buildDataQualityReport(perf, snaps, contracts) {
     snaps: players.filter(p =>
       p.perfHasNflAppearance && snapPositionGroup(p.pos)
     ),
-    contracts: players.filter(p =>
-      Boolean(String(p.team || "").trim()) && contractPositionGroup(p.pos)
+        contracts: players.filter(p =>
+      p.contractStatus === "active" && contractPositionGroup(p.pos)
     )
   };
 
