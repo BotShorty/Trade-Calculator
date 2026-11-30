@@ -1086,22 +1086,11 @@ if (code) {
           const c = newest[0];
           const player = players[0];
 
-                         if (contractPositionGroup(player.pos) &&
+          if (contractPositionGroup(player.pos) &&
               contractPositionGroup(player.pos) !== c.position) {
             ambiguous++;
             contractAmbiguityDetails.push({
               type: "Positionskonflikt",
-              gsisId,
-              players: [{
-                name: player.name || "",
-                sleeperId: String(player.id || ""),
-                position: player.pos || "",
-                team: player.team || ""
-              }],
-              contracts: [c]
-            });
-            return;
-          }
               gsisId,
               players: [{
                 name: player.name || "",
