@@ -1323,20 +1323,7 @@ function buildDataQualityReport(perf, snaps, contracts) {
             `).join("")}
           </div>
         ` : ""}
-        <div style="margin-top:12px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">
-  <strong style="color:#991b1b;">
-    Spieler ohne GSIS-ID (${report.missingGsisPlayers?.length || 0})
-  </strong>
-  ${report.missingGsisPlayers?.length ? report.missingGsisPlayers.map(player => `
-    <div style="margin-top:8px;font-size:12px;">
-      <strong>${escapeHtml(player.name)}</strong>
-      <div class="muted">
-        ${escapeHtml(player.position)} · ${escapeHtml(player.team)}
-        · Sleeper-ID: ${escapeHtml(player.sleeperId)}
-      </div>
-    </div>
-  `).join("") : '<p class="muted">Keine Spieler ohne GSIS-ID gefunden.</p>'}
-</div>
+        
         ${report.contractSource?.unsupportedPositionRows ? `<p class="muted">${report.contractSource.unsupportedPositionRows} aktive Vertragszeilen für nicht unterstützte Positionen (z. B. Offensive Line) wurden übersprungen und nicht als Fehler gezählt.</p>` : ''}
         ${report.issues.length ? `<ul class="quality-issues">${report.issues.map(i => `<li><strong>${i.severity === "bad" ? "Fehler" : "Hinweis"}:</strong> ${escapeHtml(i.message)}</li>`).join("")}</ul>` : '<p class="muted" style="margin-top:8px;">Alle eingebauten Plausibilitäts- und Zuordnungsprüfungen bestanden. Das bestätigt die Datenstruktur, nicht die absolute Richtigkeit der externen Quelle.</p>'}
       `;
