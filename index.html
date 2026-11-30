@@ -997,6 +997,7 @@ if (code) {
         
         const currentYear = new Date().getFullYear();
         const contractsByGsis = new Map();
+        const contractsBySleeperId = new Map();
 
         const contractAmbiguityDetails = ambiguousOtcDetails.map(item => ({
           type: "Mehrdeutige OTC-ID",
