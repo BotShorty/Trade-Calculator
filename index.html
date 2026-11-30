@@ -1065,9 +1065,9 @@ if (code) {
 
           const newestYear = Math.max(...all.map(c => c.yearSigned));
           const newest = all.filter(c => c.yearSigned === newestYear);
-          const signatures = new Set(newest.map(c => `${c.years}|${c.position}`));
+          const signatures = new Set(newest.map(c => String(c.years)));
 
-                    if (signatures.size !== 1) {
+          if (signatures.size !== 1) {
             ambiguous++;
             contractAmbiguityDetails.push({
               type: "Widersprüchliche Vertragsdaten",
@@ -1086,10 +1086,6 @@ if (code) {
           const c = newest[0];
           const player = players[0];
 
-                    const c = newest[0];
-                    const c = newest[0];
-          const player = players[0];
-
           // Vertragsende = Abschlussjahr + Laufzeit.
           const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
 
@@ -1104,10 +1100,14 @@ if (code) {
           matched,
           totalContracts: matched,
           ambiguous: ambiguous + ambiguousOtc.size,
+          activeContractRows,
+          invalidContractRows,
+          unsupportedPositionRows,
+          missingGsisRows,
+          unmatchedEligible,
           contractAmbiguityDetails,
           errors
         };
-
       } catch(e) {
         errors.push(e.message);
         return {
