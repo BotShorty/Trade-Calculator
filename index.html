@@ -2242,6 +2242,8 @@ rosterResult.players.forEach(player => {
   recentRosterGsisBySleeper.set(sleeperId, gsisId);
 });
         const playerIdCrosswalk = await loadPlayerIdCrosswalk();
+        const refreshedPlayers = {};
+        appState.contractLookupPlayers = {};
         Object.entries(rawPlayers).forEach(([id, p]) => {
           if (!p || typeof p !== "object") return;
           if (String(p.full_name || "").trim() === "Duplicate Player") return;
