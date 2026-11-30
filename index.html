@@ -1030,16 +1030,24 @@ if (code) {
         });
 
 
-        // 3. Sleeper-Spieler über GSIS-ID zuordnen.
+       
+        // 3. Sleeper-Spieler über GSIS-ID zuordnen und Vertragsstatus setzen.
         const playersByGsis = new Map();
 
         Object.values(appState.players).forEach(player => {
           const id = String(player.gsis_id || "").trim();
-          if (!id) return;
+
+          if (!id || EXCLUDED_GSIS_IDS.has(id)) {
+            player.contractStatus = "unknown";
+            return;
+          }
+
+          player.contractStatus = activeContractGsisIds.has(id) ? "active" : "FA";
 
           if (!playersByGsis.has(id)) playersByGsis.set(id, []);
           playersByGsis.get(id).push(player);
         });
+
 
         let matched = 0;
         let ambiguous = 0;
