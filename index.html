@@ -2180,7 +2180,7 @@ function renderMissingGsisPlayers() {
   const players = Object.entries(appState.players || {})
     .map(([id, p]) => ({ ...p, id: p.id || id }))
     .filter(p => !String(p.gsis_id || "").trim())
-    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
+    .sort((a, b) => String(a.lastName || "").localeCompare(String(b.lastName || ""), "de"));
 
   document.getElementById("missing-gsis-count").textContent =
     `${players.length} Spieler ohne GSIS-ID`;
