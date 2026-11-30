@@ -2179,61 +2179,23 @@ if (snapSourceComplete) {
 function renderMissingGsisPlayers() {
   const players = Object.entries(appState.players || {})
     .map(([id, p]) => ({ ...p, id: p.id || id }))
-    .filter(p => !String(p.gsis_id || "").trim());
-
-  const search = document.getElementById("missing-gsis-search").value.trim().toLowerCase();
-  const positionSelect = document.getElementById("missing-gsis-position");
-  const teamSelect = document.getElementById("missing-gsis-team");
-  const sort = document.getElementById("missing-gsis-sort").value;
-
-  const positions = [...new Set(players.map(p => String(p.pos || "Unbekannt")))].sort();
-  const teams = [...new Set(players.map(p => String(p.team || "Unbekannt")))].sort();
-
-  const oldPosition = positionSelect.value;
-  const oldTeam = teamSelect.value;
-
-  positionSelect.innerHTML = '<option value="">Alle Positionen</option>' +
-    positions.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
-
-  teamSelect.innerHTML = '<option value="">Alle Teams</option>' +
-    teams.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
-
-  positionSelect.value = positions.includes(oldPosition) ? oldPosition : "";
-  teamSelect.value = teams.includes(oldTeam) ? oldTeam : "";
-
-  const filtered = players.filter(p => {
-    const name = String(p.name || "").toLowerCase();
-    const id = String(p.id || "").toLowerCase();
-    const pos = String(p.pos || "Unbekannt");
-    const team = String(p.team || "Unbekannt");
-
-    return (!search || name.includes(search) || id.includes(search)) &&
-      (!positionSelect.value || pos === positionSelect.value) &&
-      (!teamSelect.value || team === teamSelect.value);
-  });
-
-  filtered.sort((a, b) => {
-    if (sort === "position") {
-      return String(a.pos || "").localeCompare(String(b.pos || "")) ||
-        String(a.name || "").localeCompare(String(b.name || ""));
-    }
-    return String(a.name || "").localeCompare(String(b.name || ""));
-  });
+    .filter(p => !String(p.gsis_id || "").trim())
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
 
   document.getElementById("missing-gsis-count").textContent =
-    `${filtered.length} von ${players.length} Spielern`;
+    `${players.length} Spieler ohne GSIS-ID`;
 
   const container = document.getElementById("missing-gsis-results");
 
-  if (!filtered.length) {
-    container.innerHTML = '<p class="muted">Keine passenden Spieler gefunden.</p>';
+  if (!players.length) {
+    container.innerHTML = '<p class="muted">Alle Spieler haben eine GSIS-ID.</p>';
     return;
   }
 
-  container.innerHTML = filtered.map(p => {
+  container.innerHTML = players.map(p => {
     const status = getNflRosterStatusLabel(p.nflRosterStatus);
     return `
-      <div class="player-row">
+      <div class="player-row missing-gsis">
         <div>
           <strong>${escapeHtml(p.name || "Unbekannt")}</strong>
           <div class="muted">
