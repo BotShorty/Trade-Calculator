@@ -953,13 +953,30 @@ if (code) {
 
         ambiguousOtc.forEach(id => otcToGsis.delete(id));
 
-                const normalizeContractName = name =>
-  String(name || "")
+  const normalizeContractName = name => {
+  const suffixes = new Set([
+    "junior", "senior", "jr", "sr", "iii", "ii", "iv", "vi", "v", "2nd", "3rd"
+  ]);
+
+  const parts = String(name || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\s,.-]+(junior|senior|jr|sr|iii|ii|iv|vi|v|2nd|3rd)\.?$/, "")
-    .replace(/[^a-z0-9]/g, "");
+    .replace(/[^a-z0-9 ]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  while (parts.length > 2 && suffixes.has(parts[parts.length - 1])) {
+    parts.pop();
+  }
+
+  if (parts.length >= 3) {
+    return parts[0] + parts[parts.length - 1];
+  }
+
+  return parts.join("");
+};        
                 const sleeperPlayersByName = new Map();
 
         Object.values(appState.players || {}).forEach(player => {
