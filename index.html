@@ -2238,8 +2238,6 @@ rosterResult.players.forEach(player => {
   recentRosterGsisBySleeper.set(sleeperId, gsisId);
 });
         const playerIdCrosswalk = await loadPlayerIdCrosswalk();
-        const contractLookupPlayers = {};
-
         Object.entries(rawPlayers).forEach(([id, p]) => {
           if (!p || typeof p !== "object") return;
           if (String(p.full_name || "").trim() === "Duplicate Player") return;
@@ -2272,7 +2270,7 @@ const hasRecentRosterHistory =
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
 if (!hasNflTeam && !hasRecentRosterHistory) {
-  contractLookupPlayers[id] = {
+    appState.contractLookupPlayers[id] = {
     id,
     name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
     searchFullName: p.search_full_name || "",
