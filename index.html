@@ -894,7 +894,7 @@ if (code) {
     function contractPositionGroup(position) {
       const p = String(position || "").toUpperCase();
       if (["QB","RB","WR","TE","K"].includes(p)) return p;
-      if (["DL","DE","DT","NT","EDGE"].includes(p)) return "DL";
+      if (["DL","DE","DT","NT","EDGE","ED"].includes(p)) return "DL";
       if (["LB","ILB","OLB","MLB","WLB","SLB"].includes(p)) return "LB";
       if (["DB","CB","S","FS","SS","SAF"].includes(p)) return "DB";
       return null;
