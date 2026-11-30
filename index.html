@@ -958,8 +958,8 @@ if (code) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]/g, "")
-    .replace(/(junior|senior|jr|sr|iii|ii|iv|vi|v|2nd|3rd)$/, "");
+    .replace(/[\s,.-]+(junior|senior|jr|sr|iii|ii|iv|vi|v|2nd|3rd)\.?$/, "")
+    .replace(/[^a-z0-9]/g, "");
                 const sleeperPlayersByName = new Map();
 
         Object.values(appState.players || {}).forEach(player => {
