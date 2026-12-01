@@ -3465,6 +3465,7 @@ function selectTradeManager(userId) {
   rosters: appState.rosters,
   users: appState.users,
   pickMarket: appState.pickMarket,
+  inactivePlayers: appState.inactivePlayers || {},    
   leaguePicks: appState.leaguePicks,
   draftSlotByRosterId: appState.draftSlotByRosterId,
   pickOwnerByKey: appState.pickOwnerByKey,
@@ -3537,6 +3538,7 @@ function selectTradeManager(userId) {
         }
         appState.settings = { ...appState.settings, ...parsed.settings };
         appState.players = parsed.players;
+        appState.inactivePlayers = parsed.inactivePlayers || {};
         filterExcludedPlayersFromState();
         appState.pickMarket = parsed.pickMarket || {};
         appState.draftSlotByRosterId = parsed.draftSlotByRosterId || {};
