@@ -1864,10 +1864,14 @@ const matches = diagnosisPlayers.filter(player =>
 
     function filterExcludedPlayersFromState() {
       Object.entries(appState.players || {}).forEach(([id, player]) => {
-        if (rememberExcludedPlayer(id, player)) {
-          delete appState.players[id];
-        }
-      });
+      const excludedByKey = EXCLUDED_SLEEPER_IDS.has(String(id));
+      const excludedByPlayerId = EXCLUDED_SLEEPER_IDS.has(String(player?.id || ""));
+
+  if (excludedByKey || excludedByPlayerId) {
+    rememberExcludedPlayer(excludedByKey ? id : player.id, player);
+    delete appState.players[id];
+  }
+});
             (appState.dataQuality?.excludedPlayers || []).forEach(player => {
         const id = String(player.sleeperId || "");
         if (!EXCLUDED_SLEEPER_IDS.has(id)) return;
