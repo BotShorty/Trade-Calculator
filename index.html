@@ -2779,7 +2779,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           const previousPlayer =
           appState.players[id] || appState.inactivePlayers?.[id] || {};
           refreshedPlayers[id] = {
-          ...(appState.players[id] || {}),
+          ...previousPlayer,
           id,
           internal_id: internalId,
             pfr_id: String(p.pfr_id || "").trim() ||
