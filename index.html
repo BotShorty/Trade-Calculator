@@ -1695,9 +1695,8 @@ if (sleeperPlayer) {
         });
 
 
-          contractsBySleeperId.forEach((all, sleeperId) => {
-          const player = appState.players[sleeperId];
-
+          contractsBySleeperId.forEach((all, sleeperId) => {         
+          const player = stagedPlayers[sleeperId];
           if (!player) {
             unmatchedEligible++;
             return;
