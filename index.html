@@ -949,11 +949,8 @@ positions.forEach(posGroup => {
     histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
 });
 
-
-  if (lastTwoScore != null) {
-    player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
-  }
-
+const availableScores = Object.values(player.perfScoresByPosition);
+        
 if (!availableScores.length) {
   const hasHistory = positions.some(posGroup =>
     histories.has(`${gsisId}|${posGroup}`)
