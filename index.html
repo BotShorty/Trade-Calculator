@@ -246,12 +246,11 @@
           <h2>Trade Calculator</h2>
           <button class="btn danger" onclick="confirmTradeReset()">Reset</button>
         </div>
-        <label class="muted">Tradepartner (Sleeper Username)</label>
-        <div style="display:flex; gap:8px; margin-top:4px;">
-          <input type="text" id="partner-username" placeholder="Sleeper Username eingeben..." />
-          <button class="btn secondary" onclick="loadTradePartner()">Laden</button>
+                <label class="muted">Trade-Teilnehmer auswählen</label>
+        <div id="trade-manager-buttons" class="btn-row" style="margin-top:8px;">
+          <p class="muted">Bitte zuerst die Sleeper-Daten synchronisieren.</p>
         </div>
-        <p class="muted" id="partner-status" style="margin-top:6px;">Kein Partner gewählt (freie Auswahl aktiv)</p>
+        <p class="muted" id="partner-status" style="margin-top:6px;">Noch keine Teams ausgewählt</p>
       </div>
 
       <div id="fairness-box" class="fairness-banner">0 % Unterschied – Grün – Fair</div>
