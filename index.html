@@ -2538,6 +2538,17 @@ document.getElementById("player-db-status-message").textContent =
         const nflState = nflStateRes.ok ? await nflStateRes.json() : { week: 1, season: 2026 };
         const draftsData = draftsRes.ok ? await draftsRes.json() : [];
         const tradedPicksData = tradedPicksRes.ok ? await tradedPicksRes.json() : [];
+        const latestCompletedDraft = (draftsData || []).find(
+              draft => draft.status === "complete"
+);
+
+const latestDraftDetailsRes = latestCompletedDraft?.draft_id
+  ? await fetch(`https://api.sleeper.app/v1/draft/${encodeURIComponent(latestCompletedDraft.draft_id)}`)
+  : null;
+
+const latestDraftDetails = latestDraftDetailsRes?.ok
+  ? await latestDraftDetailsRes.json()
+  : null;
 
         appState.settings.userId = userData.user_id;
         appState.settings.currentWeek = nflState.week || 1;
