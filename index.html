@@ -3043,7 +3043,12 @@ function selectTradeManager(userId) {
       .filter(p => p && POS_SORT_ORDER[getPositionGroup(p.pos)] && p.name.toLowerCase().includes(term))
   ).slice(0, 40);
 
-  const picks = appState.leaguePicks.filter(pk => pk.label.toLowerCase().includes(term)).slice(0, 25);
+  const picks = roster
+  ? appState.leaguePicks.filter(pk =>
+      pk.ownerRosterId === roster.roster_id &&
+      pk.label.toLowerCase().includes(term)
+    ).slice(0, 25)
+  : [];
 
   document.getElementById("modal-asset-list").innerHTML = renderModalItems(players, picks, side);
 }
