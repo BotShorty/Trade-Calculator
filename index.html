@@ -2719,6 +2719,7 @@ rosterResult.players.forEach(player => {
 });
         const playerIdCrosswalk = await loadPlayerIdCrosswalk();
         const refreshedPlayers = {};
+        const inactiveCandidates = {};
         appState.contractLookupPlayers = {};
         Object.entries(rawPlayers).forEach(([id, p]) => {
           if (!p || typeof p !== "object") return;
