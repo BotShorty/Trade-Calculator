@@ -2779,43 +2779,42 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
           const previousPlayer =
           appState.players[id] || appState.inactivePlayers?.[id] || {};
+          
           refreshedPlayers[id] = {
-          ...previousPlayer,
-          id,
-         internal_id: previousPlayer.internal_id || internalId, 
-            
+            ...previousPlayer,
+            id,
+            internal_id: previousPlayer.internal_id || internalId,
+
+            pfr_id: String(p.pfr_id || "").trim() ||
+              crosswalkMatch?.pfrId ||
+              previousPlayer.pfr_id ||
+              null,
+
+            gsis_id: String(p.gsis_id || "").trim() ||
+              recentRosterGsisBySleeper.get(String(id)) ||
+              crosswalkMatch?.gsisId ||
+              previousPlayer.gsis_id ||
+              null,
+
+            team: p.team || null,
+
+            nflRosterStatus:
+              recentRosterStatusByPlayer.get(String(id)) ||
+              previousPlayer.nflRosterStatus ||
+              null,
+
+            name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
+            searchFullName: p.search_full_name || "",
+            lastName: p.last_name || "",
+            pos: p.position,
+            positions: p.fantasy_positions || [p.position],
+            age: Number.isFinite(Number(p.age)) && p.age !== null ? Number(p.age) : null,
+            yearsExp: p.years_exp ?? 1,
+            draftRound: p.draft_round || null,
+            draftPick: p.draft_pick || null,
+            injuryOver50LastSeason: previousPlayer.injuryOver50LastSeason ?? false,
           };
         });
-
-        pfr_id: String(p.pfr_id || "").trim() ||
-  crosswalkMatch?.pfrId ||
-  previousPlayer.pfr_id ||
-  null,
-
-gsis_id: String(p.gsis_id || "").trim() ||
-  recentRosterGsisBySleeper.get(String(id)) ||
-  crosswalkMatch?.gsisId ||
-  previousPlayer.gsis_id ||
-  null,
-
-team: p.team || null,
-
-nflRosterStatus:
-  recentRosterStatusByPlayer.get(String(id)) ||
-  previousPlayer.nflRosterStatus ||
-  null,
-
-name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
-searchFullName: p.search_full_name || "",
-lastName: p.last_name || "",
-pos: p.position,
-positions: p.fantasy_positions || [p.position],
-age: Number.isFinite(Number(p.age)) && p.age !== null ? Number(p.age) : null,
-yearsExp: p.years_exp ?? 1,
-draftRound: p.draft_round || null,
-draftPick: p.draft_pick || null,
-injuryOver50LastSeason: previousPlayer.injuryOver50LastSeason ?? false,
-
         const mergedInactivePlayers = {
   ...(appState.inactivePlayers || {})
 };
