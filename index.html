@@ -643,6 +643,51 @@ Object.values(appState.players).forEach(player => {
           return null;
         }
       }));
+
+            const weeklyConsistencyByIdAndPosition = new Map();
+            weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
+            const grouped = new Map();
+
+        rows.forEach(row => {
+          if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
+
+          const gsisId = String(row.player_id || "").trim();
+          if (!gsisId || EXCLUDED_GSIS_IDS.has(gsisId)) return;
+
+          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+          const week = statNum(row, "week");
+          if (week <= 0) return;
+
+          positions.forEach(posGroup => {
+            const points = scoreNflSeason(row, posGroup);
+            if (points == null || !Number.isFinite(points)) return;
+
+            const key = `${gsisId}|${posGroup}`;
+            if (!grouped.has(key)) grouped.set(key, []);
+            grouped.get(key).push(points);
+          });
+        });
+
+        grouped.forEach((scores, key) => {
+          if (scores.length < 2) return;
+
+          const mean = scores.reduce((sum, value) => sum + value, 0) / scores.length;
+          const variance = scores.reduce(
+            (sum, value) => sum + Math.pow(value - mean, 2), 0
+          ) / scores.length;
+
+          if (!weeklyConsistencyByIdAndPosition.has(key)) {
+            weeklyConsistencyByIdAndPosition.set(key, []);
+          }
+
+          weeklyConsistencyByIdAndPosition.get(key).push({
+            season: year,
+            standardDeviation: Math.sqrt(variance),
+            games: scores.length,
+            weight: getSeasonWeight(year, currentSeason)
+          });
+        });
+      });
       downloads.filter(Boolean).forEach(({ year, rows }) => {
         const grouped = new Map();
         rows.forEach(row => {
