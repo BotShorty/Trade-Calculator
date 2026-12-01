@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-11-30T15:27:37.267816+00:00",
+  "generated_at": "2026-12-01T06:40:46.219961+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS0001-BSFFFF",
   "player_count": 12229,
@@ -25929,7 +25929,7 @@
       "pfr_id": null,
       "name": "Jaleel McLaughlin",
       "position": "RB",
-      "team": null,
+      "team": "LAC",
       "active": true,
       "in_sleeper": true
     },
@@ -38997,7 +38997,7 @@
       "pfr_id": "JoneDa05",
       "name": "Daniel Jones",
       "position": "QB",
-      "team": null,
+      "team": "ATL",
       "active": true,
       "in_sleeper": true
     },
@@ -79065,7 +79065,7 @@
       "pfr_id": null,
       "name": "Clayton Tune",
       "position": "QB",
-      "team": null,
+      "team": "BUF",
       "active": true,
       "in_sleeper": true
     },
@@ -84897,7 +84897,7 @@
       "pfr_id": null,
       "name": "Isaiah Hodgins",
       "position": "WR",
-      "team": null,
+      "team": "PIT",
       "active": true,
       "in_sleeper": true
     },
@@ -90429,7 +90429,7 @@
       "pfr_id": null,
       "name": "Jesse Luketa",
       "position": "LB",
-      "team": null,
+      "team": "HOU",
       "active": true,
       "in_sleeper": true
     },
@@ -94713,7 +94713,7 @@
       "pfr_id": null,
       "name": "Cody White",
       "position": "WR",
-      "team": null,
+      "team": "MIN",
       "active": true,
       "in_sleeper": true
     },
@@ -111429,7 +111429,7 @@
       "pfr_id": null,
       "name": "Dameon Pierce",
       "position": "RB",
-      "team": null,
+      "team": "CHI",
       "active": true,
       "in_sleeper": true
     },
@@ -114741,7 +114741,7 @@
       "pfr_id": null,
       "name": "Jake Majors",
       "position": "OL",
-      "team": null,
+      "team": "PHI",
       "active": true,
       "in_sleeper": true
     },
@@ -123333,7 +123333,7 @@
       "pfr_id": null,
       "name": "Kenneth Harris",
       "position": "CB",
-      "team": null,
+      "team": "IND",
       "active": true,
       "in_sleeper": true
     },
@@ -129165,7 +129165,7 @@
       "pfr_id": null,
       "name": "Shaka Heyward",
       "position": "LB",
-      "team": null,
+      "team": "NE",
       "active": true,
       "in_sleeper": true
     },
@@ -139605,7 +139605,7 @@
       "pfr_id": null,
       "name": "Josiah Deguara",
       "position": "TE",
-      "team": null,
+      "team": "SF",
       "active": true,
       "in_sleeper": true
     },
@@ -150885,7 +150885,7 @@
       "pfr_id": null,
       "name": "Tatum Bethune",
       "position": "LB",
-      "team": null,
+      "team": "TEN",
       "active": true,
       "in_sleeper": true
     },
@@ -156201,7 +156201,7 @@
       "pfr_id": null,
       "name": "Nazeeh Johnson",
       "position": "DB",
-      "team": null,
+      "team": "TEN",
       "active": true,
       "in_sleeper": true
     },
@@ -169473,7 +169473,7 @@
       "pfr_id": null,
       "name": "Amari Kight",
       "position": "OT",
-      "team": null,
+      "team": "LV",
       "active": true,
       "in_sleeper": true
     },
