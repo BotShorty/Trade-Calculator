@@ -1118,29 +1118,46 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
 
           perPlayer.set(sleeperId, prev);
         });
-        perPlayer.forEach((v, gsis) => {
-          const prior = accum.get(gsis) || {OFF:{weighted:0,weight:0},DEF:{weighted:0,weight:0},seasons:0};
+                perPlayer.forEach((v, sleeperId) => {
+          const prior = accum.get(sleeperId) || {
+            OFF:{weighted:0,weight:0},
+            DEF:{weighted:0,weight:0},
+            seasons:0
+          };
+
           const recency = getSeasonWeight(year, currentSeason);
+
           ["OFF","DEF"].forEach(group => {
-            // Jede tatsächlich erfasste Partie zählt; jüngere Saisons erhalten zusätzlich den Saisonfaktor.
             prior[group].weighted += v[group].sum * recency;
             prior[group].weight += v[group].count * recency;
           });
-          prior.seasons++; accum.set(gsis, prior);
+
+          prior.seasons++;
+          accum.set(sleeperId, prior);
         });
       });
+
       let matched = 0;
-      accum.forEach((v, gsis) => {
-        const sleeperId = sleeperByGsis.get(gsis), pl = sleeperId && appState.players[sleeperId];
+
+      accum.forEach((v, sleeperId) => {
+        const pl = appState.players[sleeperId];
         if (!pl) return;
+
         const byGroup = {};
-        ["OFF","DEF"].forEach(group => { if (v[group].weight > 0) byGroup[group] = v[group].weighted / v[group].weight; });
+        ["OFF","DEF"].forEach(group => {
+          if (v[group].weight > 0) {
+            byGroup[group] = v[group].weighted / v[group].weight;
+          }
+        });
+
         if (!Object.keys(byGroup).length) return;
+
         pl.snapPctByGroup = byGroup;
         const primaryGroup = snapPositionGroup(pl.pos);
         pl.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
         pl.snapDataSeasons = v.seasons;
-        pl.snapUpdatedAt = Date.now(); matched++;
+        pl.snapUpdatedAt = Date.now();
+        matched++;
       });
       return {
   matched,
