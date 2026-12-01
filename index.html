@@ -493,6 +493,32 @@
       return rows.filter(r => r.length === headers.length).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
     }
 
+    
+    async function loadNflverseWeeklyCsv(year) {
+      const response = await fetch(NFLVERSE_WEEKLY_STATS_URL(year), {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error(`Weekly-Daten ${year}: HTTP ${response.status}`);
+      }
+
+      if (typeof DecompressionStream !== "function") {
+        throw new Error("GZIP-Entpacken wird vom Browser nicht unterstützt");
+      }
+
+      const decompressed = response.body.pipeThrough(
+        new DecompressionStream("gzip")
+      );
+
+      const csv = await new Response(decompressed).text();
+
+      if (!csv || !csv.includes("player_id") || !csv.includes("week")) {
+        throw new Error(`Weekly-CSV ${year}: Format unerwartet`);
+      }
+
+      return parseCsv(csv);
+    }
     function statNum(row, ...keys) {
       for (const key of keys) {
         const value = Number(row[key]);
