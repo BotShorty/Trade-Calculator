@@ -1732,6 +1732,11 @@ if (sleeperPlayer) {
 
           matched++;
         });
+
+        // Vertragsdaten erst nach erfolgreicher Verarbeitung übernehmen.
+Object.entries(stagedPlayers).forEach(([id, staged]) => {
+  Object.assign(appState.players[id], staged);
+});
         return {
           matched,
           totalContracts: matched,
