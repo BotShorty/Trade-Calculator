@@ -688,6 +688,50 @@ Object.values(appState.players).forEach(player => {
           });
         });
       });
+
+            const consistencyByPosition = new Map();
+
+      weeklyConsistencyByIdAndPosition.forEach((seasons, key) => {
+        let weightedDeviation = 0;
+        let totalWeight = 0;
+
+        seasons.forEach(season => {
+          weightedDeviation += season.standardDeviation * season.weight;
+          totalWeight += season.weight;
+        });
+
+        if (totalWeight <= 0) return;
+
+        const [gsisId, posGroup] = key.split("|");
+
+        if (!consistencyByPosition.has(posGroup)) {
+          consistencyByPosition.set(posGroup, []);
+        }
+
+        consistencyByPosition.get(posGroup).push({
+          gsisId,
+          posGroup,
+          weightedDeviation: weightedDeviation / totalWeight
+        });
+      });
+
+      const consistencyScoreByIdAndPosition = new Map();
+
+      consistencyByPosition.forEach((items, posGroup) => {
+        items.sort((a, b) => b.weightedDeviation - a.weightedDeviation);
+
+        const n = items.length;
+        if (n < 2) return;
+
+        items.forEach((item, index) => {
+          const score = (index / (n - 1)) * 100;
+          consistencyScoreByIdAndPosition.set(
+            `${item.gsisId}|${posGroup}`,
+            Math.round(score * 10) / 10
+          );
+        });
+      });
+      
       downloads.filter(Boolean).forEach(({ year, rows }) => {
         const grouped = new Map();
         rows.forEach(row => {
