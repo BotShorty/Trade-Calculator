@@ -2968,10 +2968,20 @@ function selectTradeManager(userId) {
     }
 
     function filterModalAssets(q, side) {
-      const term = q.trim().toLowerCase();
-      const players = sortPlayersStrict(Object.values(appState.players).filter(p => POS_SORT_ORDER[getPositionGroup(p.pos)] && p.name.toLowerCase().includes(term))).slice(0, 40);
-      const picks = appState.leaguePicks.filter(pk => pk.label.toLowerCase().includes(term)).slice(0, 25);
-      document.getElementById("modal-asset-list").innerHTML = renderModalItems(players, picks, side);
+      const roster = getTradeSideRoster(side);
+const rosterPlayerIds = roster
+  ? [...new Set([
+      ...(roster.players || []),
+      ...(roster.taxi || []),
+      ...(roster.reserve || [])
+    ])]
+  : [];
+
+const players = sortPlayersStrict(
+  rosterPlayerIds
+    .map(id => appState.players[id])
+    .filter(p => p && POS_SORT_ORDER[getPositionGroup(p.pos)] && p.name.toLowerCase().includes(term))
+).slice(0, 40);
     }
 
     function closeModal(e) {
