@@ -1615,7 +1615,7 @@ if (sleeperPlayer) {
         // 3. Sleeper-Spieler über GSIS-ID zuordnen und Vertragsstatus setzen.
         const playersByGsis = new Map();
 
-        Object.values(appState.players).forEach(player => {
+        Object.values(stagedPlayers).forEach(player => {
           const id = String(player.gsis_id || "").trim();
 
           if (!id || EXCLUDED_GSIS_IDS.has(id)) {
