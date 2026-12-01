@@ -1490,8 +1490,7 @@ addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
 
         
 rows.forEach(r => {
-  if (!["true","1"].includes(String(r.is_active).trim().toLowerCase())) return;
-
+  const isActive = ["true","1"].includes(String(r.is_active).trim().toLowerCase());
   const otcPosition = String(r.position || "").trim().toUpperCase();
 
   if (["OL", "OT", "OG", "C", "G", "T", "LT", "LG", "RG", "RT", "P", "LS", "FB"].includes(otcPosition)) {
