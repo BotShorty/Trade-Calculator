@@ -2995,7 +2995,9 @@ function selectTradeManager(userId) {
   ).slice(0, 50);
 
   const sheet = document.getElementById("modal-sheet");
-  const pickList = (appState.leaguePicks.length ? appState.leaguePicks : []).slice(0, 28);
+  const pickList = roster
+  ? appState.leaguePicks.filter(pk => pk.ownerRosterId === roster.roster_id)
+  : [];
 
       sheet.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
