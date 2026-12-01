@@ -1724,6 +1724,9 @@ player.contractStatus = c.isActive ? "active" :
           }
 
           const c = newest[0];
+            const contractEndYear = c.yearSigned + c.years;
+player.contractStatus = c.isActive ? "active" :
+  (currentYear - contractEndYear < 2 ? "inactive" : "reserve");
           const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
 
           player.contractYearsRemaining = remaining;
