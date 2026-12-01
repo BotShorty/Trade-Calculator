@@ -2692,6 +2692,7 @@ const recentRosterGsisIds = new Set(
             (player.season === existing.season && player.week >= existing.week)
           ) {
             recentRosterStatusByPlayer.set(playerId, {
+              inactiveCandidates[id] = p;
               statusCode: player.statusCode,
               statusText: player.statusText,
               season: player.season,
