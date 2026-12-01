@@ -1638,6 +1638,35 @@ const matches = diagnosisPlayers.filter(player =>
           <div class="quality-stat"><span class="muted">Verträge</span><strong>${report.coverage.contracts} %</strong><span class="muted">${report.matched.contracts}/${report.eligible.contracts} zugeordnet</span></div>
           <div class="quality-stat"><span class="muted">Doppelte GSIS-IDs</span><strong>${report.duplicateGsis}</strong><span class="muted">mehrdeutige IDs</span></div>
         </div>
+        
+        ${report.perfMissingGroups?.length ? `
+          <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
+            <strong style="font-size:13px;color:#9a3412;">
+              Fehlende NFL-Leistungszuordnungen (${report.missing.perf} Spieler)
+            </strong>
+            <div class="muted" style="font-size:11px;margin-top:3px;">
+              Nach Ursache gruppiert · ${report.perfMissingGroups.length} unterschiedliche Gründe
+            </div>
+
+            ${report.perfMissingGroups.map(group => `
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid #fed7aa;font-size:12px;">
+                <strong>${escapeHtml(group.reason)} (${group.count})</strong>
+
+                ${group.players.map(player => `
+                  <div style="margin-top:5px;">
+                    <strong>${escapeHtml(player.name)}</strong>
+                    <div class="muted">
+                      Sleeper-ID: ${escapeHtml(player.sleeperId)}
+                      · ${escapeHtml(player.position)}
+                      · ${escapeHtml(player.team)}
+                      · GSIS: ${escapeHtml(player.gsisId)}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
                 ${report.contractAmbiguityDetails?.length ? `
           <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
             <strong style="font-size:13px;color:#9a3412;">
