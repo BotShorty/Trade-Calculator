@@ -732,40 +732,65 @@ Object.values(appState.players).forEach(player => {
         });
       });
       
-      downloads.filter(Boolean).forEach(({ year, rows }) => {
-        const grouped = new Map();
-        rows.forEach(row => {
-          if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
-          const gsisId = String(row.player_id || row.gsis_id || "").trim();
-          if (!gsisId) return;
-          if (EXCLUDED_GSIS_IDS.has(gsisId)) return;
-          const positions = sleeperPositionsByGsis.get(gsisId);
-if (!positions?.length) return;
+      const seasonGroups = new Map();
 
-const games = statNum(row, "games");
+weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
+  rows.forEach(row => {
+    if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
 
-positions.forEach(posGroup => {
-  const points = scoreNflSeason(row, posGroup);
-  if (points == null || !Number.isFinite(points) || games <= 0 || games > 18) {
-    invalidRows++;
-    return;
-  }
+    const gsisId = String(row.player_id || "").trim();
+    if (!gsisId || EXCLUDED_GSIS_IDS.has(gsisId)) return;
 
-  const key = `${gsisId}|${posGroup}`;
-  const prior = grouped.get(key) || { gsisId, posGroup, points: 0, games: 0 };
-  prior.points += points;
-  prior.games += games;
-  grouped.set(key, prior);
-});
-          });
-        grouped.forEach(item => {
-          const weight = getSeasonWeight(year, currentSeason);
-          if (!item.history) item.history = [];
-          item.history.push({ season: year, pointsPerGame: item.points / item.games, games: item.games, weight });
-          seasonRows.push(item);
+    const positions = sleeperPositionsByGsis.get(gsisId);
+    if (!positions?.length) return;
+
+    const week = statNum(row, "week");
+    if (week <= 0) return;
+
+    const gameId = String(
+      row.game_id || `${year}|${week}|${row.team || ""}`
+    );
+
+    positions.forEach(posGroup => {
+      const points = scoreNflSeason(row, posGroup);
+      if (points == null || !Number.isFinite(points)) return;
+
+      const key = `${year}|${gsisId}|${posGroup}`;
+
+      if (!seasonGroups.has(key)) {
+        seasonGroups.set(key, {
+          year,
+          gsisId,
+          posGroup,
+          gamePoints: new Map()
         });
-      });
+      }
 
+      seasonGroups.get(key).gamePoints.set(gameId, points);
+    });
+  });
+});
+
+seasonGroups.forEach(item => {
+  const games = item.gamePoints.size;
+  if (games <= 0) return;
+
+  const points = [...item.gamePoints.values()]
+    .reduce((sum, value) => sum + value, 0);
+
+  seasonRows.push({
+    gsisId: item.gsisId,
+    posGroup: item.posGroup,
+    points,
+    games,
+    history: [{
+      season: item.year,
+      pointsPerGame: points / games,
+      games,
+      weight: getSeasonWeight(item.year, currentSeason)
+    }]
+  });
+});
     
       // PPG der letzten zwei Spielzeiten:
       // 17 Spiele der letzten abgeschlossenen Saison
