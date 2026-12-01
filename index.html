@@ -766,6 +766,89 @@ positions.forEach(posGroup => {
         });
       });
 
+    
+      // PPG der letzten zwei Spielzeiten:
+      // 17 Spiele der letzten abgeschlossenen Saison
+      // plus alle bis dato absolvierten Wochen der aktuellen Saison.
+      const lastTwoSeasonPpgByPosition = new Map();
+      const lastTwoSeasonPpgScoresByPosition = new Map();
+
+      const previousSeason = currentSeason - 1;
+      const currentWeeklyData = weeklyDownloads.find(
+        item => item?.year === currentSeason
+      );
+
+      const currentSeasonWeeksPlayed = currentWeeklyData
+        ? Math.max(
+            0,
+            ...currentWeeklyData.rows
+              .filter(row =>
+                String(row.season_type || "REG").toUpperCase() === "REG"
+              )
+              .map(row => statNum(row, "week"))
+          )
+        : 0;
+
+      const requiredSeasonsAvailable = [currentSeason, previousSeason]
+        .every(year => downloads.some(item => item?.year === year));
+
+      if (requiredSeasonsAvailable) {
+        const pointsByPlayerSeason = new Map();
+
+        seasonRows.forEach(item => {
+          const season = item.history?.[0]?.season;
+          if (season !== currentSeason && season !== previousSeason) return;
+
+          const key = `${item.gsisId}|${item.posGroup}`;
+          if (!pointsByPlayerSeason.has(key)) {
+            pointsByPlayerSeason.set(key, {});
+          }
+
+          pointsByPlayerSeason.get(key)[season] = item.points;
+        });
+
+        const valuesByPosition = new Map();
+
+        pointsByPlayerSeason.forEach((seasonPoints, key) => {
+          const [gsisId, posGroup] = key.split("|");
+
+          const previousPoints = seasonPoints[previousSeason] || 0;
+          const currentPoints = seasonPoints[currentSeason] || 0;
+
+          const ppg =
+            (previousPoints + currentPoints) /
+            (17 + currentSeasonWeeksPlayed);
+
+          lastTwoSeasonPpgByPosition.set(key, ppg);
+
+          if (!valuesByPosition.has(posGroup)) {
+            valuesByPosition.set(posGroup, []);
+          }
+
+          valuesByPosition.get(posGroup).push({
+            gsisId,
+            posGroup,
+            ppg
+          });
+        });
+
+        valuesByPosition.forEach((items, posGroup) => {
+          items.sort((a, b) => a.ppg - b.ppg);
+
+          if (items.length < 2) return;
+
+          items.forEach((item, index) => {
+            const score = (index / (items.length - 1)) * 100;
+
+            lastTwoSeasonPpgScoresByPosition.set(
+              `${item.gsisId}|${posGroup}`,
+              Math.round(score * 10) / 10
+            );
+          });
+        });
+      }
+
+    
       // Zusammenführen der Saisons pro eindeutiger GSIS-ID und Positionsgruppe.
       const histories = new Map();
       seasonRows.forEach(item => {
@@ -828,7 +911,29 @@ const positions = sleeperPositionsByGsis.get(gsisId) || [];
 player.perfScoresByPosition = {};
 player.perfDataSeasonsByPosition = {};
 player.consistencyScoresByPosition = {};
+player.lastTwoSeasonPpgByPosition = {};
+player.lastTwoSeasonPpgScoresByPosition = {};
 
+positions.forEach(posGroup => {
+  const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
+    `${gsisId}|${posGroup}`
+  );
+
+  const lastTwoScore = lastTwoSeasonPpgScoresByPosition.get(
+    `${gsisId}|${posGroup}`
+  );
+
+  if (lastTwoPpg != null) {
+    player.lastTwoSeasonPpgByPosition[posGroup] = lastTwoPpg;
+  }
+
+  if (lastTwoScore != null) {
+    player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
+  }
+
+  const consistencyScore = consistencyScoreByIdAndPosition.get(
+    `${gsisId}|${posGroup}`
+  );      
 positions.forEach(posGroup => {
     const consistencyScore = consistencyScoreByIdAndPosition.get(
     `${gsisId}|${posGroup}`
