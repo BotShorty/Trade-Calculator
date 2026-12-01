@@ -2712,22 +2712,38 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
     }
 
     function buildLeaguePicksFromStandings() {
-      const season = appState.settings.currentSeason;
-      appState.leaguePicks = [];
-      for (let yrOffset = 0; yrOffset <= 3; yrOffset++) {
-        for (let r = 1; r <= 7; r++) {
-          for (let s = 1; s <= 12; s++) {
-            appState.leaguePicks.push({
-              id: `PICK_${season + yrOffset}_R${r}_S${s}`,
-              label: `${season + yrOffset} ${r}.${String(s).padStart(2, "0")}`,
-              season: season + yrOffset,
-              round: r,
-              slot: s
-            });
-          }
-        }
+    function buildLeaguePicksFromStandings() {
+  const season = appState.settings.currentSeason;
+  const draftSlots = appState.draftSlotByRosterId || {};
+  const ownerMap = appState.pickOwnerByKey || {};
+
+  appState.leaguePicks = [];
+
+  for (let yrOffset = 0; yrOffset <= 3; yrOffset++) {
+    for (let r = 1; r <= 7; r++) {
+      for (let s = 1; s <= 12; s++) {
+        const originalRosterId = Object.keys(draftSlots).find(
+          rosterId => Number(draftSlots[rosterId]) === s
+        ) || null;
+
+        const ownerKey = `${season + yrOffset}_R${r}_O${originalRosterId}`;
+        const ownerRosterId = originalRosterId
+          ? (ownerMap[ownerKey] ?? Number(originalRosterId))
+          : null;
+
+        appState.leaguePicks.push({
+          id: `PICK_${season + yrOffset}_R${r}_S${s}`,
+          label: `${season + yrOffset} ${r}.${String(s).padStart(2, "0")}`,
+          season: season + yrOffset,
+          round: r,
+          slot: s,
+          originalRosterId,
+          ownerRosterId
+        });
       }
     }
+  }
+}
 
     function getTradeSideRoster(side) {
     const managerId = side === "left"
