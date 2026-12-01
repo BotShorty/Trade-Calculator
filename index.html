@@ -3071,7 +3071,9 @@ function selectTradeManager(userId) {
   users: appState.users,
   pickMarket: appState.pickMarket,
   leaguePicks: appState.leaguePicks,
-        dataQuality: appState.dataQuality
+  draftSlotByRosterId: appState.draftSlotByRosterId,
+  pickOwnerByKey: appState.pickOwnerByKey,
+  dataQuality: appState.dataQuality
       };
       localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
     }
