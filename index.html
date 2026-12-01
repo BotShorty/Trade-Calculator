@@ -2718,7 +2718,7 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
 
   appState.leaguePicks = [];
 
-  for (let yrOffset = 0; yrOffset <= 3; yrOffset++) {
+  for (let yrOffset = 1; yrOffset <= 3; yrOffset++) {
     for (let r = 1; r <= 7; r++) {
       for (let s = 1; s <= 12; s++) {
         const originalRosterId = Object.keys(draftSlots).find(
