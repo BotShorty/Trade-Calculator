@@ -2536,6 +2536,8 @@ document.getElementById("player-db-status-message").textContent =
         const rostersData = await rostersRes.json();
         const usersData = await usersRes.json();
         const nflState = nflStateRes.ok ? await nflStateRes.json() : { week: 1, season: 2026 };
+        const draftsData = draftsRes.ok ? await draftsRes.json() : [];
+        const tradedPicksData = tradedPicksRes.ok ? await tradedPicksRes.json() : [];
 
         appState.settings.userId = userData.user_id;
         appState.settings.currentWeek = nflState.week || 1;
