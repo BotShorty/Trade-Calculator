@@ -1160,8 +1160,7 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         matched++;
       });
       
-    }     
-    return {
+          return {
         matched,
         loadedSeasons: results.filter(Boolean).length,
         totalSeasons: years.length,
@@ -1170,7 +1169,7 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         mappedPfrIds: pfrToSleeper.size,
         errors
       };
-
+    }
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
     // R02 (Retired) und R06 (Left Squad) sind ausdrücklich keine Teamzugehörigkeit.
