@@ -2549,6 +2549,13 @@ const latestDraftDetailsRes = latestCompletedDraft?.draft_id
 const latestDraftDetails = latestDraftDetailsRes?.ok
   ? await latestDraftDetailsRes.json()
   : null;
+if (latestDraftDetails?.slot_to_roster_id) {
+  appState.draftSlotByRosterId = {};
+
+  Object.entries(latestDraftDetails.slot_to_roster_id).forEach(([slot, rosterId]) => {
+    appState.draftSlotByRosterId[String(rosterId)] = Number(slot);
+  });
+}
 
         appState.settings.userId = userData.user_id;
         appState.settings.currentWeek = nflState.week || 1;
