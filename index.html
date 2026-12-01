@@ -923,8 +923,14 @@ seasonGroups.forEach(item => {
         else sleeperByGsis.set(id, player.id);
       });
       ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
-      let matched = 0;
-      Object.values(appState.players).forEach(player => {
+      player.perfUpdatedAt = Date.now();
+      matched++;
+      });
+
+      // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
+      stagedPlayers.forEach(({ id, data }) => {
+        Object.assign(appState.players[id], data);
+      });
   
 const gsisId = String(player.gsis_id || "").trim();
 
