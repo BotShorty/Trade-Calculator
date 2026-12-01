@@ -1172,26 +1172,44 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
 
       let matched = 0;
 
-      accum.forEach((v, sleeperId) => {
-        const pl = appState.players[sleeperId];
-        if (!pl) return;
+const stagedPlayers = new Map(
+  Object.entries(appState.players).map(([id, pl]) => [
+    id,
+    {
+      snapPct: null,
+      snapPctByGroup: null,
+      snapDataSeasons: 0,
+      snapUpdatedAt: null,
+      perfHasNflAppearance: appearanceSleeperIds.has(id)
+    }
+  ])
+);
 
-        const byGroup = {};
-        ["OFF","DEF"].forEach(group => {
-          if (v[group].weight > 0) {
-            byGroup[group] = v[group].weighted / v[group].weight;
-          }
-        });
+accum.forEach((v, sleeperId) => {
+  const pl = appState.players[sleeperId];
+  const staged = stagedPlayers.get(sleeperId);
+  if (!pl || !staged) return;
 
-        if (!Object.keys(byGroup).length) return;
+  const byGroup = {};
+  ["OFF","DEF"].forEach(group => {
+    if (v[group].weight > 0) {
+      byGroup[group] = v[group].weighted / v[group].weight;
+    }
+  });
 
-        pl.snapPctByGroup = byGroup;
-        const primaryGroup = snapPositionGroup(pl.pos);
-        pl.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
-        pl.snapDataSeasons = v.seasons;
-        pl.snapUpdatedAt = Date.now();
-        matched++;
-      });
+  if (!Object.keys(byGroup).length) return;
+
+  staged.snapPctByGroup = byGroup;
+  const primaryGroup = snapPositionGroup(pl.pos);
+  staged.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
+  staged.snapDataSeasons = v.seasons;
+  staged.snapUpdatedAt = Date.now();
+  matched++;
+});
+
+stagedPlayers.forEach((staged, id) => {
+  Object.assign(appState.players[id], staged);
+});
       
         return {
   matched,
