@@ -636,6 +636,22 @@ Object.values(appState.players).forEach(player => {
         }
       }));
 
+      // Sicherheitsprüfung: Bei unvollständigen Downloads
+      // bleiben sämtliche bisherigen Leistungsdaten unverändert.
+      if (
+        downloads.some(item => !item) ||
+        weeklyDownloads.some(item => !item)
+      ) {
+        return {
+          matched: 0,
+          loadedSeasons: downloads.filter(Boolean).length,
+          totalSeasons: years.length,
+          ambiguousGsis: 0,
+          invalidRows,
+          errors: [...errors, "Abbruch: Nicht alle Leistungsdateien konnten geladen werden. Bestehende Daten wurden beibehalten."]
+        };
+      }
+
             const weeklyConsistencyByIdAndPosition = new Map();
             weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
             const grouped = new Map();
