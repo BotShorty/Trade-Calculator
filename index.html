@@ -2894,12 +2894,13 @@ ${renderPerformanceLed(p)}
 }
 
 function selectTradeManager(userId) {
-  if (userId === appState.tradeManagerLeft ||
-      userId === appState.tradeManagerRight) return;
-
-  if (!appState.tradeManagerLeft) {
+  if (userId === appState.tradeManagerLeft) {
+    appState.tradeManagerLeft = null;
+  } else if (userId === appState.tradeManagerRight) {
+    appState.tradeManagerRight = null;
+  } else if (!appState.tradeManagerLeft) {
     appState.tradeManagerLeft = userId;
-  } else {
+  } else if (!appState.tradeManagerRight) {
     appState.tradeManagerRight = userId;
   }
 
