@@ -1732,7 +1732,6 @@ player.contractStatus = c.isActive ? "active" :
           player.contractYearsRemaining = remaining;
           player.contractScore = clampScore((remaining / 5) * 100);
           player.contractUpdatedAt = Date.now();
-          player.contractStatus = "active";
 
           matched++;
         });
