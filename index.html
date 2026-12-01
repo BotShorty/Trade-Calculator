@@ -2783,35 +2783,38 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           ...previousPlayer,
           id,
          internal_id: previousPlayer.internal_id || internalId, 
-            pfr_id: String(p.pfr_id || "").trim() ||
+            
+          };
+        });
+
+        pfr_id: String(p.pfr_id || "").trim() ||
   crosswalkMatch?.pfrId ||
-  appState.players[id]?.pfr_id ||
+  previousPlayer.pfr_id ||
   null,
 
 gsis_id: String(p.gsis_id || "").trim() ||
   recentRosterGsisBySleeper.get(String(id)) ||
   crosswalkMatch?.gsisId ||
-  appState.players[id]?.gsis_id ||
+  previousPlayer.gsis_id ||
   null,
 
+team: p.team || null,
 
-            team: p.team || null,
-            nflRosterStatus:
-            recentRosterStatusByPlayer.get(String(id)) ||
-            appState.players[id]?.nflRosterStatus ||
-            null,
-            name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
-            searchFullName: p.search_full_name || "",
-            lastName: p.last_name || "",
-            pos: p.position,
-            positions: p.fantasy_positions || [p.position],
-            age: Number.isFinite(Number(p.age)) && p.age !== null ? Number(p.age) : null,
-            yearsExp: p.years_exp ?? 1,
-            draftRound: p.draft_round || null,
-            draftPick: p.draft_pick || null,
-            injuryOver50LastSeason: false,
-          };
-        });
+nflRosterStatus:
+  recentRosterStatusByPlayer.get(String(id)) ||
+  previousPlayer.nflRosterStatus ||
+  null,
+
+name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
+searchFullName: p.search_full_name || "",
+lastName: p.last_name || "",
+pos: p.position,
+positions: p.fantasy_positions || [p.position],
+age: Number.isFinite(Number(p.age)) && p.age !== null ? Number(p.age) : null,
+yearsExp: p.years_exp ?? 1,
+draftRound: p.draft_round || null,
+draftPick: p.draft_pick || null,
+injuryOver50LastSeason: previousPlayer.injuryOver50LastSeason ?? false,
 
         const mergedInactivePlayers = {
   ...(appState.inactivePlayers || {})
