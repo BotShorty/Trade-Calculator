@@ -1038,27 +1038,27 @@ matched++;      });
         .filter(year => getSeasonWeight(year, currentSeason) > 0);
       const errors = [];
       let invalidPercentages = 0;
-      let idRows;
-      try {
-        const res = await fetch(NFLVERSE_PLAYERS_URL, {cache:"no-cache"});
-        if (!res.ok) throw new Error(`Spieler-ID-Datei HTTP ${res.status}`);
-        idRows = parseCsv(await res.text());
-      } catch (e) { return {matched:0, loadedSeasons:0, totalSeasons:years.length, ambiguousPfrIds:0, errors:[e.message]}; }
-      const pfrToGsis = new Map(), ambiguous = new Set();
-      idRows.forEach(r => {
-        const pfr = String(r.pfr_id || "").trim(), gsis = String(r.gsis_id || "").trim();
-        if (!pfr || !gsis) return;
-        if (pfrToGsis.has(pfr) && pfrToGsis.get(pfr) !== gsis) ambiguous.add(pfr);
-        else pfrToGsis.set(pfr, gsis);
-      });
-      ambiguous.forEach(id => pfrToGsis.delete(id));
-      const sleeperByGsis = new Map(), ambiguousGsis = new Set();
+      const pfrToSleeper = new Map();
+      const ambiguousPfr = new Set();
+
       Object.values(appState.players).forEach(pl => {
-        const id = String(pl.gsis_id || "").trim(); if (!id) return;
-        if (sleeperByGsis.has(id) && sleeperByGsis.get(id) !== pl.id) ambiguousGsis.add(id);
-        else sleeperByGsis.set(id, pl.id);
+        const pfr = String(pl.pfr_id || "").trim();
+        if (!pfr) return;
+
+        if (
+          pfrToSleeper.has(pfr) &&
+          pfrToSleeper.get(pfr) !== pl.id
+        ) {
+          ambiguousPfr.add(pfr);
+        } else {
+          pfrToSleeper.set(pfr, pl.id);
+        }
       });
-      ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
+
+      ambiguousPfr.forEach(pfr => pfrToSleeper.delete(pfr));
+
+      const accum = new Map();
+
       const accum = new Map();
       const results = await Promise.all(years.map(async year => {
         try {
