@@ -2873,12 +2873,14 @@ ${renderPerformanceLed(p)}
     return;
   }
 
-  container.innerHTML = managers.map(manager => {
-    const selected = manager.id === appState.tradeManagerLeft ||
-                     manager.id === appState.tradeManagerRight;
+    container.innerHTML = managers.map(manager => {
+    const isLeft = manager.id === appState.tradeManagerLeft;
+    const isRight = manager.id === appState.tradeManagerRight;
+    const selected = isLeft || isRight;
+    const roleClass = isLeft ? " is-left" : isRight ? " is-right" : "";
 
     return `
-      <button class="btn secondary trade-manager-btn${selected ? " selected" : ""}"
+      <button class="btn secondary trade-manager-btn${selected ? " selected" : ""}${roleClass}"
               onclick="selectTradeManager('${manager.id}')">
         <span>${escapeHtml(manager.username)}</span>
         <span class="muted">${escapeHtml(manager.team)}</span>
