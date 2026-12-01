@@ -914,6 +914,7 @@ player.consistencyScoresByPosition = {};
 player.lastTwoSeasonPpgByPosition = {};
 player.lastTwoSeasonPpgScoresByPosition = {};
 
+
 positions.forEach(posGroup => {
   const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
     `${gsisId}|${posGroup}`
@@ -926,6 +927,28 @@ positions.forEach(posGroup => {
   if (lastTwoPpg != null) {
     player.lastTwoSeasonPpgByPosition[posGroup] = lastTwoPpg;
   }
+
+  if (lastTwoScore != null) {
+    player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
+  }
+
+  const consistencyScore = consistencyScoreByIdAndPosition.get(
+    `${gsisId}|${posGroup}`
+  );
+
+  if (consistencyScore != null) {
+    player.consistencyScoresByPosition[posGroup] = consistencyScore;
+  }
+
+  const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
+
+  if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
+
+  player.perfScoresByPosition[posGroup] = score;
+  player.perfDataSeasonsByPosition[posGroup] =
+    histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
+});
+
 
   if (lastTwoScore != null) {
     player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
