@@ -2645,6 +2645,27 @@ try {
     totalSeasons: 0
   };
 }
+
+  if (
+  !rawPlayers ||
+  typeof rawPlayers !== "object" ||
+  Array.isArray(rawPlayers) ||
+  Object.keys(rawPlayers).length === 0
+) {
+  throw new Error("Sleeper-Spielerdaten sind leer oder ungültig.");
+}
+
+if (
+  !rosterResult ||
+  !Array.isArray(rosterResult.errors) ||
+  rosterResult.errors.length > 0 ||
+  !rosterResult.totalSeasons ||
+  rosterResult.loadedSeasons !== rosterResult.totalSeasons
+) {
+  throw new Error(
+    "Kaderhistorie unvollständig. Spielerdatenbank wurde nicht verändert."
+  );
+}
 const recentRosterSleeperIds = new Set(
   rosterResult.players
     .map(player => String(player.sleeperId || ""))
