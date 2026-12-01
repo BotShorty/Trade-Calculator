@@ -1092,15 +1092,31 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
 }
           const eligible = [pl.pos, ...(pl.positions || [])].some(pos => snapPositionGroup(pos) !== null);
           if (!eligible) return;
-          const prev = perPlayer.get(gsis) || {OFF:{sum:0,count:0},DEF:{sum:0,count:0}};
+          const prev = perPlayer.get(sleeperId) || {
+            OFF:{sum:0,count:0},
+            DEF:{sum:0,count:0}
+          };
+
           ["OFF","DEF"].forEach(group => {
             const rawPct = r[group === "OFF" ? "offense_pct" : "defense_pct"];
             const pct = Number(rawPct);
-            // nflverse liefert Snap-Anteile bereits als Prozentwerte von 0 bis 100.
-            if (rawPct == null || rawPct === "" || !Number.isFinite(pct) || pct < 0 || pct > 100) { if (rawPct != null && rawPct !== "") invalidPercentages++; return; }
-            prev[group].sum += pct; prev[group].count++;
+
+            if (
+              rawPct == null ||
+              rawPct === "" ||
+              !Number.isFinite(pct) ||
+              pct < 0 ||
+              pct > 100
+            ) {
+              if (rawPct != null && rawPct !== "") invalidPercentages++;
+              return;
+            }
+
+            prev[group].sum += pct;
+            prev[group].count++;
           });
-          perPlayer.set(gsis, prev);
+
+          perPlayer.set(sleeperId, prev);
         });
         perPlayer.forEach((v, gsis) => {
           const prior = accum.get(gsis) || {OFF:{weighted:0,weight:0},DEF:{weighted:0,weight:0},seasons:0};
