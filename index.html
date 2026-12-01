@@ -1092,6 +1092,20 @@ seasonGroups.forEach(item => {
           return {year, rows:parseCsv(csv)};
         } catch(e) { errors.push(`${year}: ${e.message}`); return null; }
       }));
+
+            // Sicherheitsprüfung: Ohne vollständige Snap-Dateien keine Aktualisierung.
+      if (results.some(item => !item)) {
+        return {
+          matched: 0,
+          loadedSeasons: results.filter(Boolean).length,
+          totalSeasons: years.length,
+          ambiguousPfrIds: 0,
+          invalidPercentages,
+          mappedPfrIds: 0,
+          mappedGsisIds: [],
+          errors: [...errors, "Abbruch: Nicht alle Snap-Dateien konnten geladen werden. Bestehende Snapdaten wurden beibehalten."]
+        };
+      }
       results.filter(Boolean).forEach(({year, rows}) => {
         const perPlayer = new Map();
         rows.forEach(r => {
