@@ -2766,7 +2766,10 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
 
 
             team: p.team || null,
-            nflRosterStatus: recentRosterStatusByPlayer.get(String(id)) || null,
+            nflRosterStatus:
+            recentRosterStatusByPlayer.get(String(id)) ||
+            appState.players[id]?.nflRosterStatus ||
+            null,
             name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
             searchFullName: p.search_full_name || "",
             lastName: p.last_name || "",
