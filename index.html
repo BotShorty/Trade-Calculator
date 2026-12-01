@@ -1596,7 +1596,7 @@ if (sleeperPlayer) {
             return;
           }
 
-                    const contract = {gsisId, otcId: otc, yearSigned, years};
+                 const contract = {gsisId, otcId: otc, yearSigned, years, isActive};   
 
           if (gsisId) {
             if (!contractsByGsis.has(gsisId)) contractsByGsis.set(gsisId, []);
