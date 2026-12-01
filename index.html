@@ -1456,6 +1456,32 @@ function buildDataQualityReport(perf, snaps, contracts) {
     contracts: eligible.contracts.filter(p => !hasContract(p)).length
   };
 
+  const perfMissingGroupsMap = new Map();
+
+  eligible.perf.filter(p => !hasPerf(p)).forEach(p => {
+    const reason = p.perfStatusReason || "Ursache nicht genauer bestimmt";
+
+    if (!perfMissingGroupsMap.has(reason)) {
+      perfMissingGroupsMap.set(reason, []);
+    }
+
+    perfMissingGroupsMap.get(reason).push({
+      name: p.name || "Unbekannter Spieler",
+      sleeperId: String(p.id || ""),
+      position: p.pos || "Unbekannt",
+      team: p.team || "Unbekannt",
+      gsisId: String(p.gsis_id || "") || "Keine"
+    });
+  });
+
+  const perfMissingGroups = [...perfMissingGroupsMap.entries()]
+    .map(([reason, missingPlayers]) => ({
+      reason,
+      count: missingPlayers.length,
+      players: missingPlayers
+    }))
+    .sort((a, b) => b.count - a.count);
+  
   const matched = {
     perf: eligible.perf.length - missing.perf,
     snaps: eligible.snaps.length - missing.snaps,
