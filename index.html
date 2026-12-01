@@ -3144,6 +3144,8 @@ function selectTradeManager(userId) {
         appState.players = parsed.players;
         filterExcludedPlayersFromState();
         appState.pickMarket = parsed.pickMarket || {};
+        appState.draftSlotByRosterId = parsed.draftSlotByRosterId || {};
+        appState.pickOwnerByKey = parsed.pickOwnerByKey || {};
         appState.dataQuality = parsed.dataQuality || null;
         filterExcludedPlayersFromState();
         appState.lastSyncTimestamp = parsed.lastSyncTimestamp || null;
