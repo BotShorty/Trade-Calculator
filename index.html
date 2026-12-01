@@ -633,6 +633,16 @@ Object.values(appState.players).forEach(player => {
         }
       }));
 
+      
+      const weeklyDownloads = await Promise.all(years.map(async year => {
+        try {
+          const rows = await loadNflverseWeeklyCsv(year);
+          return { year, rows };
+        } catch (error) {
+          errors.push(`Weekly ${year}: ${error.message}`);
+          return null;
+        }
+      }));
       downloads.filter(Boolean).forEach(({ year, rows }) => {
         const grouped = new Map();
         rows.forEach(row => {
