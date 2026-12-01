@@ -2757,12 +2757,15 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           id,
           internal_id: internalId,
             pfr_id: String(p.pfr_id || "").trim() ||
-              crosswalkMatch?.pfrId ||
-              null,
-            gsis_id: String(p.gsis_id || "").trim() ||
-              recentRosterGsisBySleeper.get(String(id)) ||
-              crosswalkMatch?.gsisId ||
-              null,
+  crosswalkMatch?.pfrId ||
+  appState.players[id]?.pfr_id ||
+  null,
+
+gsis_id: String(p.gsis_id || "").trim() ||
+  recentRosterGsisBySleeper.get(String(id)) ||
+  crosswalkMatch?.gsisId ||
+  appState.players[id]?.gsis_id ||
+  null,
 
 
             team: p.team || null,
