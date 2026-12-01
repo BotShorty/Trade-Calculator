@@ -2508,14 +2508,12 @@ if (snapSourceComplete) {
       id &&
       gsisCounts.get(id) === 1 &&
       mappedGsis.has(id) &&
-      !player.perfHasNflAppearance &&
-      player.perfStatus !== "green" &&
-      player.perfStatus !== "red"
-    ) {
-      player.perfStatus = "yellow";
+            player.perfScore = 0;
+      player.perfDataSeasons = 0;
+      player.perfStatus = "green";
       player.perfStatusReason =
-        "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum";
-    }
+        "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
+  }
   });
 }
         appState.dataQuality = buildDataQualityReport(nflPerfResult, snapResult, contractResult);
