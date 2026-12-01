@@ -2549,12 +2549,23 @@ const latestDraftDetailsRes = latestCompletedDraft?.draft_id
 const latestDraftDetails = latestDraftDetailsRes?.ok
   ? await latestDraftDetailsRes.json()
   : null;
-if (latestDraftDetails?.slot_to_roster_id) {
-  appState.draftSlotByRosterId = {};
+const draftSlotMapping = latestDraftDetails?.slot_to_roster_id || {};
+const draftSlotEntries = Object.entries(draftSlotMapping);
 
-  Object.entries(latestDraftDetails.slot_to_roster_id).forEach(([slot, rosterId]) => {
-    appState.draftSlotByRosterId[String(rosterId)] = Number(slot);
-  });
+appState.draftSlotByRosterId = {};
+
+draftSlotEntries.forEach(([slot, rosterId]) => {
+  appState.draftSlotByRosterId[String(rosterId)] = Number(slot);
+});
+
+if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
+  console.warn(
+    "Draft-Reihenfolge unvollständig:",
+    Object.keys(appState.draftSlotByRosterId).length,
+    "von",
+    rostersData.length,
+    "Teams zugeordnet."
+  );
 }
 
         appState.settings.userId = userData.user_id;
