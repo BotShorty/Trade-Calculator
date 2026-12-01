@@ -2543,6 +2543,8 @@ if (snapSourceComplete) {
         const dataErrors = [...nflPerfResult.errors, ...snapResult.errors, ...contractResult.errors];
         const qualityLabel = appState.dataQuality.severity === "bad" ? "Datenqualität: Fehler gefunden" : appState.dataQuality.severity === "warn" ? "Datenqualität: Hinweise" : "Datenqualität: unauffällig";
         statusEl.textContent = `Stand: ${new Date(appState.lastSyncTimestamp).toLocaleString("de-DE")} (Woche ${appState.settings.currentWeek}) · ${perfStatus} · ${snapStatus} · ${contractStatus} · ${qualityLabel}${dataErrors.length ? ` · Datenhinweise: ${dataErrors.join("; ")}` : ""}`;
+        lightEl.style.background = "#22c55e";
+        lightEl.title = "Letzte Synchronisierung erfolgreich";
       } catch (err) {
         console.error("Synchronisierung fehlgeschlagen:", err);
         lightEl.style.background = "#ef4444";
