@@ -2705,7 +2705,9 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
 
         appState.settings.userId = userData.user_id;
         appState.settings.currentWeek = nflState.week || 1;
-        appState.settings.currentSeason = parseInt(leagueData.season || nflState.season || 2026, 10);
+        const today = new Date();
+        appState.settings.currentSeason =
+        today.getMonth() >= 2 ? today.getFullYear() : today.getFullYear() - 1;
         appState.rosters = rostersData;
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
