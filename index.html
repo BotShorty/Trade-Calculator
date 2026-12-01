@@ -2686,6 +2686,19 @@ document.getElementById("player-db-status-message").textContent =
         }
       }
     }
+
+    function getTradeSideRoster(side) {
+    const managerId = side === "left"
+    ? appState.tradeManagerLeft
+    : appState.tradeManagerRight;
+
+  if (!managerId) return null;
+
+  return (appState.rosters || []).find(roster =>
+    appState.users?.[roster.owner_id]?.user_id === managerId
+  ) || null;
+}
+    
     function getNflRosterStatusLabel(rosterStatus) {
   if (!rosterStatus) return "";
 
