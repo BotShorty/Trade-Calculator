@@ -2813,6 +2813,30 @@ gsis_id: String(p.gsis_id || "").trim() ||
           };
         });
 
+        const mergedInactivePlayers = {
+  ...(appState.inactivePlayers || {})
+};
+
+Object.entries(inactiveCandidates).forEach(([id, p]) => {
+  const existingPlayer = appState.players?.[id];
+
+  if (existingPlayer) {
+    mergedInactivePlayers[id] = {
+      ...existingPlayer,
+      team: p.team || null
+    };
+  }
+});
+
+Object.keys(refreshedPlayers).forEach(id => {
+  delete mergedInactivePlayers[id];
+});
+
+appState.inactivePlayers = mergedInactivePlayers;
+
+Object.keys(inactiveCandidates).forEach(id => {
+  delete appState.players[id];
+});
         const mergedPlayers = {};
 
 Object.entries(appState.players || {}).forEach(([id, player]) => {
