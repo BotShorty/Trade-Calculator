@@ -1160,14 +1160,20 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         matched++;
       });
       
-          return {
+        return {
         matched,
         loadedSeasons: results.filter(Boolean).length,
         totalSeasons: years.length,
         ambiguousPfrIds: ambiguousPfr.size,
         invalidPercentages,
         mappedPfrIds: pfrToSleeper.size,
+        mappedGsisIds: [...new Set(
+        [...pfrToSleeper.values()]
+        .map(id => String(appState.players[id]?.gsis_id || "").trim())
+        .filter(Boolean)
         errors
+)],  
+        
       };
     }
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
