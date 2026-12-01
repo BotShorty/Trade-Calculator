@@ -2578,6 +2578,7 @@ document.getElementById("player-db-status-message").textContent =
         appState.lastSyncTimestamp = Date.now();
         persistLocalState();
         renderDashboard();
+        renderTradeManagerButtons();
         const perfStatus = nflPerfResult.loadedSeasons > 0
           ? `NFL-Leistung: ${nflPerfResult.matched} Spieler zugeordnet (${nflPerfResult.loadedSeasons}/${nflPerfResult.totalSeasons} Saisons)${nflPerfResult.errors.length ? ` · fehlgeschlagen: ${nflPerfResult.errors.join("; ")}` : ""}`
           : `NFL-Leistungsdaten derzeit nicht erreichbar${nflPerfResult.errors.length ? ` (${nflPerfResult.errors.join("; ")})` : ""}; vorhandene Werte bleiben erhalten.`;
@@ -3133,6 +3134,7 @@ if (appState.lastSyncTimestamp) {
       }
       if (!appState.leaguePicks.length) buildLeaguePicksFromStandings();
       renderDashboard();
+      renderTradeManagerButtons();
       renderDataQualityReport(appState.dataQuality || null);
       if (shouldAutoSync()) await manualSync();
     });
