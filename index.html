@@ -647,8 +647,32 @@ positions.forEach(posGroup => {
 
 const availableScores = Object.values(player.perfScoresByPosition);
 
-if (!availableScores.length) return;
+if (!availableScores.length) {
+  const hasHistory = positions.some(posGroup =>
+    histories.has(`${gsisId}|${posGroup}`)
+  );
+  const hasExcludedId = EXCLUDED_GSIS_IDS.has(gsisId);
+  const hasComparableGroup = positions.some(posGroup =>
+    (byPosition.get(posGroup) || []).length >= 2
+  );
 
+  player.perfStatus = "yellow";
+
+  if (hasExcludedId) {
+    player.perfStatusReason = "GSIS-ID steht auf der Ausschlussliste";
+  } else if (!positions.length) {
+    player.perfStatusReason = "Keine unterstützte NFL-Positionsgruppe vorhanden";
+  } else if (!hasHistory) {
+    player.perfStatusReason = "Keine verwertbaren NFL-Leistungsdaten mit dieser GSIS-ID im betrachteten Zeitraum";
+  } else if (!hasComparableGroup) {
+    player.perfStatusReason = "Zu kleine Vergleichsgruppe für ein belastbares Perzentil (weniger als 2 Spieler)";
+  } else {
+    player.perfStatusReason = "Leistungsdaten vorhanden, aber keine gültige Positionszuordnung für den Score";
+  }
+
+  return;
+}
+        
 player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
   ?? availableScores[0];
 player.perfDataSeasons = Math.max(...Object.values(player.perfDataSeasonsByPosition));
