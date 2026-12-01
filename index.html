@@ -1381,7 +1381,15 @@ function buildDataQualityReport(perf, snaps, contracts) {
 
   (contracts.missingGsisDetails || []).forEach(contract => {
     const name = normalizeMatchName(contract.player);
-    const matches = players.filter(player =>
+    const diagnosisPlayers = [
+  ...players,
+  ...Object.values(appState.contractLookupPlayers || {})
+];
+
+const matches = diagnosisPlayers.filter(player =>
+  normalizeMatchName(player.name) === name ||
+  normalizeMatchName(player.searchFullName) === name
+);
   normalizeMatchName(player.name) === name ||
   normalizeMatchName(player.searchFullName) === name
 );
