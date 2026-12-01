@@ -1558,7 +1558,7 @@ if (sleeperPlayer) {
 
 
   if (gsisId) {
-            activeContractGsisIds.add(gsisId);
+            if (isActive) activeContractGsisIds.add(gsisId);
           } else if (sleeperPlayer) {
             // Eindeutige Sleeper-Zuordnung auch ohne GSIS-ID.
           } else if (ambiguousOtc.has(otc)) {
