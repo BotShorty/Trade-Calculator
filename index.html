@@ -1049,7 +1049,7 @@ seasonGroups.forEach(item => {
       if (["DL", "DE", "DT", "NT", "EDGE", "LB", "DB", "CB", "S", "FS", "SS"].includes(p)) return "DEF";
       return null; // Kicker und unbekannte Positionen erhalten keine Snap-Bewertung.
     }
-
+    async function loadNflSnapData() {
     
       const currentSeason = Number(appState.settings.currentSeason) || new Date().getFullYear();
       const years = Array.from({length: NFL_PERFORMANCE_YEARS + 1}, (_, i) => currentSeason - i)
