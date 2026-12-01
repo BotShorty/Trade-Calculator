@@ -3003,8 +3003,17 @@ ${renderPerformanceLed(p)}
   return;
 }
       }
+      
+     const syncLight = document.getElementById("sync-status-light");
 
-            const playerDbLight = document.getElementById("player-db-status-light");
+if (appState.lastSyncTimestamp) {
+  syncLight.style.background = "#22c55e";
+  syncLight.title = "Letzte Synchronisierung erfolgreich";
+} else {
+  syncLight.style.background = "#9ca3af";
+  syncLight.title = "Noch nie synchronisiert";
+}
+      const playerDbLight = document.getElementById("player-db-status-light");
       const playerDbCount = Object.keys(appState.players || {}).length;
 
               const lastRefresh = appState.lastPlayerDatabaseRefresh;
