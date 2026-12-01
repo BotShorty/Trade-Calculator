@@ -2631,18 +2631,19 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
         }
 
         const rawPlayers = await allPlayersRes.json();
-        const rosterResult = await loadNflRosterEligibility(2);
+        let rosterResult;
 
-if (
-  rosterResult.loadedSeasons !== rosterResult.totalSeasons ||
-  rosterResult.errors.length > 0
-) {
-  throw new Error(
-    "NFL-Kaderhistorie konnte nicht vollständig geladen werden: " +
-    rosterResult.errors.join("; ")
-  );
+try {
+  rosterResult = await loadNflRosterEligibility(2);
+} catch (error) {
+  console.error("NFL-Kaderhistorie fehlgeschlagen:", error);
+  rosterResult = {
+    players: [],
+    errors: [error.message],
+    loadedSeasons: 0,
+    totalSeasons: 0
+  };
 }
-
 const recentRosterSleeperIds = new Set(
   rosterResult.players
     .map(player => String(player.sleeperId || ""))
