@@ -470,6 +470,12 @@ for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
         DATA / f"snap_counts_{year}.csv",
         optional=True
     )
+        
+    download(
+        f"{BASE}/stats_player/stats_player_week_{year}.csv.gz",
+        DATA / f"stats_player_week_{year}.csv.gz",
+        optional=True
+    )
 
 # Build the central player database after players.csv is available.
 build_player_id_map()
