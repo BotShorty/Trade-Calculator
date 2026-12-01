@@ -1076,6 +1076,7 @@ seasonGroups.forEach(item => {
       ambiguousPfr.forEach(pfr => pfrToSleeper.delete(pfr));
 
       const accum = new Map();
+      const appearanceSleeperIds = new Set();
       const results = await Promise.all(years.map(async year => {
         try {
           const res = await fetch(NFLVERSE_SNAP_URL(year), {cache:"no-cache"});
