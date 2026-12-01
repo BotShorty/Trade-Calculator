@@ -2510,7 +2510,8 @@ document.getElementById("player-db-status-message").textContent =
               id &&
               gsisCounts.get(id) === 1 &&
               mappedGsis.has(id) &&
-              !player.perfHasNflAppearance &&
+              player.perfHasNflAppearance &&
+              player.perfStatusReason === "Keine verwertbaren NFL-Leistungsdaten mit dieser GSIS-ID im betrachteten Zeitraum" &&
               player.perfStatus !== "green" &&
               player.perfStatus !== "red"
             ) {
