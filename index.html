@@ -1121,7 +1121,7 @@ seasonGroups.forEach(item => {
           ];
 
 if (appearanceSnaps.some(snaps => snaps > 0)) {
-  pl.perfHasNflAppearance = true;
+  appearanceSleeperIds.add(sleeperId);
 }
           const eligible = [pl.pos, ...(pl.positions || [])].some(pos => snapPositionGroup(pos) !== null);
           if (!eligible) return;
