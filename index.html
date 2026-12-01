@@ -3464,8 +3464,7 @@ function selectTradeManager(userId) {
   contractLookupPlayers: appState.contractLookupPlayers,
   rosters: appState.rosters,
   users: appState.users,
-  pickMarket: appState.pickMarket,
-  inactivePlayers: appState.inactivePlayers || {},    
+  pickMarket: appState.pickMarket,   
   leaguePicks: appState.leaguePicks,
   draftSlotByRosterId: appState.draftSlotByRosterId,
   pickOwnerByKey: appState.pickOwnerByKey,
@@ -3495,6 +3494,7 @@ function selectTradeManager(userId) {
         exportedAt: new Date().toISOString(),
         settings: { username: appState.settings.username, leagueId: appState.settings.leagueId, currentWeek: appState.settings.currentWeek, currentSeason: appState.settings.currentSeason },
         players: appState.players,
+        inactivePlayers: appState.inactivePlayers || {},
         pickMarket: appState.pickMarket,
         dataQuality: appState.dataQuality,
         lastSyncTimestamp: appState.lastSyncTimestamp
