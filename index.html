@@ -3081,6 +3081,10 @@ function selectTradeManager(userId) {
             throw new Error("Gespeicherter Zustand ist unvollständig oder ungültig.");
           }
           appState = { ...appState, ...parsed };
+          appState.tradeLeft = [];
+          appState.tradeRight = [];
+          appState.tradeManagerLeft = null;
+          appState.tradeManagerRight = null;
           filterExcludedPlayersFromState();
           document.getElementById("setting-username").value = appState.settings.username || "";
           document.getElementById("setting-league-id").value = appState.settings.leagueId || "";
