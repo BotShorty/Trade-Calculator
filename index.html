@@ -2780,10 +2780,11 @@ ${renderPerformanceLed(p)}
   lastSyncTimestamp: appState.lastSyncTimestamp,
   lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
   players: appState.players,
-        rosters: appState.rosters,
-        users: appState.users,
-        pickMarket: appState.pickMarket,
-        leaguePicks: appState.leaguePicks,
+  contractLookupPlayers: appState.contractLookupPlayers,
+  rosters: appState.rosters,
+  users: appState.users,
+  pickMarket: appState.pickMarket,
+  leaguePicks: appState.leaguePicks,
         dataQuality: appState.dataQuality
       };
       localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
