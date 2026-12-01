@@ -2776,7 +2776,8 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
 
           
           const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
-
+          const previousPlayer =
+          appState.players[id] || appState.inactivePlayers?.[id] || {};
           refreshedPlayers[id] = {
           ...(appState.players[id] || {}),
           id,
