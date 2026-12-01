@@ -2491,7 +2491,7 @@ document.getElementById("player-db-status-message").textContent =
   snapResult.loadedSeasons === snapResult.totalSeasons &&
   snapResult.errors.length === 0;
      
-        if (snapSourceComplete) {
+        if (snapSourceComplete && nflPerfResult.totalSeasons > 0 && nflPerfResult.loadedSeasons === nflPerfResult.totalSeasons && nflPerfResult.errors.length === 0) {
           const gsisCounts = new Map();
 
           Object.values(appState.players).forEach(player => {
