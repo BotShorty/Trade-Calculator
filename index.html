@@ -3289,7 +3289,8 @@ if (appState.lastSyncTimestamp) {
             `Gespeicherte Spielerdatenbank vorhanden: ${playerDbCount} Spieler.`;
         }
       }
-      if (!appState.leaguePicks.length) buildLeaguePicksFromStandings();
+      buildLeaguePicksFromStandings();
+      persistLocalState();
       renderDashboard();
       renderTradeManagerButtons();
       renderDataQualityReport(appState.dataQuality || null);
