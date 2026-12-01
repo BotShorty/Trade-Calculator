@@ -2531,6 +2531,7 @@ document.getElementById("player-db-status-message").textContent =
               gsisCounts.get(id) === 1 &&
               mappedGsis.has(id) &&
               !player.perfHasNflAppearance &&
+              player.perfStatus !== "green" &&
               player.perfStatus !== "red"
             ) {
               player.perfScore = 0;
