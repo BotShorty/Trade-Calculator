@@ -1849,7 +1849,7 @@ const matches = diagnosisPlayers.filter(player =>
         previous.name || `Sleeper-Spieler ${sleeperId}`;
 
       const gsisId = String(player.gsis_id || previous.gsisId || "").trim();
-      if (gsisId) EXCLUDED_GSIS_IDS.add(gsisId);
+      
 
       excludedPlayerRecords.set(sleeperId, {
         sleeperId,
@@ -1872,7 +1872,7 @@ const matches = diagnosisPlayers.filter(player =>
         const id = String(player.sleeperId || "");
         if (!EXCLUDED_SLEEPER_IDS.has(id)) return;
         excludedPlayerRecords.set(id, player);
-        if (player.gsisId) EXCLUDED_GSIS_IDS.add(String(player.gsisId));
+        
       });
 
       appState.tradeLeft = (appState.tradeLeft || []).filter(item =>
