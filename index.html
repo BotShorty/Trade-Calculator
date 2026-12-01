@@ -1032,62 +1032,8 @@ seasonGroups.forEach(item => {
         Object.assign(appState.players[id], data);
       });
 
+            return { matched, loadedSeasons: downloads.filter(Boolean).length, totalSeasons: years.length, ambiguousGsis: ambiguousGsis.size, invalidRows, errors };
       
-      const sleeperByGsis = new Map(), ambiguousGsis = new Set();
-      Object.values(appState.players).forEach(player => {
-        const id = String(player.gsis_id || "").trim();
-        if (!id) return;
-        if (sleeperByGsis.has(id) && sleeperByGsis.get(id) !== player.id) ambiguousGsis.add(id);
-        else sleeperByGsis.set(id, player.id);
-      });
-      ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
-      player.perfUpdatedAt = Date.now();
-      matched++;
-      });
-
-      // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
-      stagedPlayers.forEach(({ id, data }) => {
-        Object.assign(appState.players[id], data);
-      });
-  
-const gsisId = String(player.gsis_id || "").trim();
-
-if (!gsisId) {
-  player.perfStatus = "red";
-  player.perfStatusReason = "GSIS-ID fehlt";
-  return;
-}
-
-if (ambiguousGsis.has(gsisId)) {
-  player.perfStatus = "red";
-  player.perfStatusReason = "GSIS-ID ist mehreren Sleeper-Spielern zugeordnet";
-  return;
-}
-
-const positions = sleeperPositionsByGsis.get(gsisId) || [];
-player.perfScoresByPosition = {};
-player.perfDataSeasonsByPosition = {};
-player.consistencyScoresByPosition = {};
-player.lastTwoSeasonPpgByPosition = {};
-player.lastTwoSeasonPpgScoresByPosition = {};
-
-
-positions.forEach(posGroup => {
-  const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
-    `${gsisId}|${posGroup}`
-  );
-
-  const lastTwoScore = lastTwoSeasonPpgScoresByPosition.get(
-    `${gsisId}|${posGroup}`
-  );
-
-  if (lastTwoPpg != null) {
-    player.lastTwoSeasonPpgByPosition[posGroup] = lastTwoPpg;
-  }
-
-  if (lastTwoScore != null) {
-    player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
-  }
 
       return { matched, loadedSeasons: downloads.filter(Boolean).length, totalSeasons: years.length, ambiguousGsis: ambiguousGsis.size, invalidRows, errors };
     }
