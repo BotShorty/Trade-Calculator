@@ -915,6 +915,124 @@ seasonGroups.forEach(item => {
         });
       });
 
+
+      const sleeperByGsis = new Map(), ambiguousGsis = new Set();
+
+      Object.values(appState.players).forEach(player => {
+        const id = String(player.gsis_id || "").trim();
+        if (!id) return;
+        if (sleeperByGsis.has(id) && sleeperByGsis.get(id) !== player.id) ambiguousGsis.add(id);
+        else sleeperByGsis.set(id, player.id);
+      });
+
+      ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
+
+      // Spieler zunächst nur in Arbeitskopien bearbeiten.
+      const stagedPlayers = Object.entries(appState.players).map(([id, player]) => ({
+        id,
+        data: { ...player }
+      }));
+
+      let matched = 0;
+
+      stagedPlayers.forEach(({ data: player }) => {
+        const gsisId = String(player.gsis_id || "").trim();
+
+        if (!gsisId) {
+          player.perfStatus = "red";
+          player.perfStatusReason = "GSIS-ID fehlt";
+          return;
+        }
+
+        if (ambiguousGsis.has(gsisId)) {
+          player.perfStatus = "red";
+          player.perfStatusReason = "GSIS-ID ist mehreren Sleeper-Spielern zugeordnet";
+          return;
+        }
+
+        const positions = sleeperPositionsByGsis.get(gsisId) || [];
+        player.perfScoresByPosition = {};
+        player.perfDataSeasonsByPosition = {};
+        player.consistencyScoresByPosition = {};
+        player.lastTwoSeasonPpgByPosition = {};
+        player.lastTwoSeasonPpgScoresByPosition = {};
+
+        positions.forEach(posGroup => {
+          const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
+            `${gsisId}|${posGroup}`
+          );
+
+          const lastTwoScore = lastTwoSeasonPpgScoresByPosition.get(
+            `${gsisId}|${posGroup}`
+          );
+
+          if (lastTwoPpg != null) {
+            player.lastTwoSeasonPpgByPosition[posGroup] = lastTwoPpg;
+          }
+
+          if (lastTwoScore != null) {
+            player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
+          }
+
+          const consistencyScore = consistencyScoreByIdAndPosition.get(
+            `${gsisId}|${posGroup}`
+          );
+
+          if (consistencyScore != null) {
+            player.consistencyScoresByPosition[posGroup] = consistencyScore;
+          }
+
+          const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
+
+          if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
+
+          player.perfScoresByPosition[posGroup] = score;
+          player.perfDataSeasonsByPosition[posGroup] =
+            histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
+        });
+
+        const availableScores = Object.values(player.perfScoresByPosition);
+
+        if (!availableScores.length) {
+          const hasHistory = positions.some(posGroup =>
+            histories.has(`${gsisId}|${posGroup}`)
+          );
+          const hasExcludedId = EXCLUDED_GSIS_IDS.has(gsisId);
+          const hasComparableGroup = positions.some(posGroup =>
+            (byPosition.get(posGroup) || []).length >= 2
+          );
+
+          player.perfStatus = "yellow";
+
+          if (hasExcludedId) {
+            player.perfStatusReason = "GSIS-ID steht auf der Ausschlussliste";
+          } else if (!positions.length) {
+            player.perfStatusReason = "Keine unterstützte NFL-Positionsgruppe vorhanden";
+          } else if (!hasHistory) {
+            player.perfStatusReason = "Keine verwertbaren NFL-Leistungsdaten mit dieser GSIS-ID im betrachteten Zeitraum";
+          } else if (!hasComparableGroup) {
+            player.perfStatusReason = "Zu kleine Vergleichsgruppe für ein belastbares Perzentil (weniger als 2 Spieler)";
+          } else {
+            player.perfStatusReason = "Leistungsdaten vorhanden, aber keine gültige Positionszuordnung für den Score";
+          }
+
+          return;
+        }
+
+        player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
+          ?? availableScores[0];
+        player.perfDataSeasons = Math.max(...Object.values(player.perfDataSeasonsByPosition));
+        player.perfStatus = "green";
+        player.perfUpdatedAt = Date.now();
+        matched++;
+      });
+
+      // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
+      stagedPlayers.forEach(({ id, data }) => {
+        Object.assign(appState.players[id], data);
+      });
+
+      
       const sleeperByGsis = new Map(), ambiguousGsis = new Set();
       Object.values(appState.players).forEach(player => {
         const id = String(player.gsis_id || "").trim();
@@ -971,57 +1089,6 @@ positions.forEach(posGroup => {
     player.lastTwoSeasonPpgScoresByPosition[posGroup] = lastTwoScore;
   }
 
-  const consistencyScore = consistencyScoreByIdAndPosition.get(
-    `${gsisId}|${posGroup}`
-  );
-
-  if (consistencyScore != null) {
-    player.consistencyScoresByPosition[posGroup] = consistencyScore;
-  }
-
-  const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
-
-  if (score == null || !Number.isFinite(score) || score < 0 || score > 100) return;
-
-  player.perfScoresByPosition[posGroup] = score;
-  player.perfDataSeasonsByPosition[posGroup] =
-    histories.get(`${gsisId}|${posGroup}`)?.seasons || 0;
-});
-
-const availableScores = Object.values(player.perfScoresByPosition);
-        
-if (!availableScores.length) {
-  const hasHistory = positions.some(posGroup =>
-    histories.has(`${gsisId}|${posGroup}`)
-  );
-  const hasExcludedId = EXCLUDED_GSIS_IDS.has(gsisId);
-  const hasComparableGroup = positions.some(posGroup =>
-    (byPosition.get(posGroup) || []).length >= 2
-  );
-
-  player.perfStatus = "yellow";
-
-  if (hasExcludedId) {
-    player.perfStatusReason = "GSIS-ID steht auf der Ausschlussliste";
-  } else if (!positions.length) {
-    player.perfStatusReason = "Keine unterstützte NFL-Positionsgruppe vorhanden";
-  } else if (!hasHistory) {
-    player.perfStatusReason = "Keine verwertbaren NFL-Leistungsdaten mit dieser GSIS-ID im betrachteten Zeitraum";
-  } else if (!hasComparableGroup) {
-    player.perfStatusReason = "Zu kleine Vergleichsgruppe für ein belastbares Perzentil (weniger als 2 Spieler)";
-  } else {
-    player.perfStatusReason = "Leistungsdaten vorhanden, aber keine gültige Positionszuordnung für den Score";
-  }
-
-  return;
-}
-        
-player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
-  ?? availableScores[0];
-player.perfDataSeasons = Math.max(...Object.values(player.perfDataSeasonsByPosition));
-player.perfStatus = "green";
-player.perfUpdatedAt = Date.now();
-matched++;      });
       return { matched, loadedSeasons: downloads.filter(Boolean).length, totalSeasons: years.length, ambiguousGsis: ambiguousGsis.size, invalidRows, errors };
     }
 
