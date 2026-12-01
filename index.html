@@ -764,10 +764,9 @@ matched++;      });
           if (!gsis || !sleeperByGsis.has(gsis)) return;
           const pl = appState.players[sleeperByGsis.get(gsis)];
           const appearanceSnaps = [
-  Number(r.offense_snaps) || 0,
-  Number(r.defense_snaps) || 0,
-  Number(r.st_snaps) || 0
-];
+          Number(r.offense_snaps) || 0,
+          Number(r.defense_snaps) || 0
+          ];
 
 if (appearanceSnaps.some(snaps => snaps > 0)) {
   pl.perfHasNflAppearance = true;
