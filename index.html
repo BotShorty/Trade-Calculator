@@ -2692,7 +2692,6 @@ const recentRosterGsisIds = new Set(
             (player.season === existing.season && player.week >= existing.week)
           ) {
             recentRosterStatusByPlayer.set(playerId, {
-              inactiveCandidates[id] = p;
               statusCode: player.statusCode,
               statusText: player.statusText,
               season: player.season,
@@ -2723,8 +2722,6 @@ rosterResult.players.forEach(player => {
         const inactiveCandidates = {};
         appState.contractLookupPlayers = {};
         const inactiveCandidates = {};
-        appState.contractLookupPlayers = {};
-        Object.entries(rawPlayers).forEach(([id, p]) => {
           if (!p || typeof p !== "object") return;
           if (String(p.full_name || "").trim() === "Duplicate Player") return;
           const sleeperPositions = [
@@ -2755,9 +2752,12 @@ const hasRecentRosterHistory =
   recentRosterSleeperIds.has(String(id)) ||
   recentRosterGsisIds.has(String(p.gsis_id || ""));
 
+
 if (!hasNflTeam && !hasRecentRosterHistory) {
-    appState.contractLookupPlayers[id] = {
-    id,
+    inactiveCandidates[id] = p;
+
+    appState.contractLookupPlayers[id] = {   
+      id,
     name: p.full_name || `${p.first_name || ""} ${p.last_name || ""}`.trim(),
     searchFullName: p.search_full_name || "",
     pos: p.position,
