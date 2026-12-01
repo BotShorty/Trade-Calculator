@@ -827,6 +827,7 @@ if (ambiguousGsis.has(gsisId)) {
 const positions = sleeperPositionsByGsis.get(gsisId) || [];
 player.perfScoresByPosition = {};
 player.perfDataSeasonsByPosition = {};
+player.consistencyScoresByPosition = {};
 
 positions.forEach(posGroup => {
   const score = scoreByIdAndPosition.get(`${gsisId}|${posGroup}`);
