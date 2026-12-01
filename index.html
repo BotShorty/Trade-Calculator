@@ -1050,14 +1050,7 @@ seasonGroups.forEach(item => {
       return null; // Kicker und unbekannte Positionen erhalten keine Snap-Bewertung.
     }
 
-    async function loadNflSnapData() {
-      // Alte Snapwerte bei jedem Sync entfernen, auch wenn die Quelle nicht erreichbar ist.
-      Object.values(appState.players).forEach(pl => {
-  pl.snapPct = null;
-  pl.snapPctByGroup = null;
-  pl.snapDataSeasons = 0;
-  pl.perfHasNflAppearance = false;
-});
+    
       const currentSeason = Number(appState.settings.currentSeason) || new Date().getFullYear();
       const years = Array.from({length: NFL_PERFORMANCE_YEARS + 1}, (_, i) => currentSeason - i)
         .filter(year => getSeasonWeight(year, currentSeason) > 0);
