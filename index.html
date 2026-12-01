@@ -2545,6 +2545,8 @@ if (snapSourceComplete) {
         statusEl.textContent = `Stand: ${new Date(appState.lastSyncTimestamp).toLocaleString("de-DE")} (Woche ${appState.settings.currentWeek}) · ${perfStatus} · ${snapStatus} · ${contractStatus} · ${qualityLabel}${dataErrors.length ? ` · Datenhinweise: ${dataErrors.join("; ")}` : ""}`;
       } catch (err) {
         console.error("Synchronisierung fehlgeschlagen:", err);
+        lightEl.style.background = "#ef4444";
+        lightEl.title = "Synchronisierung fehlgeschlagen";
         statusEl.textContent = `Sync-Fehler: ${err.message || "Unbekannter Fehler"} – zuletzt gespeicherte lokale Daten aktiv.`;
       }
     }
