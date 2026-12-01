@@ -2653,6 +2653,13 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
              .forEach(trade => processCompletedPickTrade(trade));
         }
 
+        appState.pickOwnerByKey = {};
+
+(tradedPicksData || []).forEach(pick => {
+  const key = `${pick.season}_R${pick.round}_O${pick.roster_id}`;
+  appState.pickOwnerByKey[key] = Number(pick.owner_id);
+});
+        
         buildLeaguePicksFromStandings();
         appState.lastSyncTimestamp = Date.now();
         persistLocalState();
