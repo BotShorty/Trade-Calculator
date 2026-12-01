@@ -625,7 +625,11 @@ if (!gsisId) {
   return;
 }
 
-if (ambiguousGsis.has(gsisId)) return;
+if (ambiguousGsis.has(gsisId)) {
+  player.perfStatus = "red";
+  player.perfStatusReason = "GSIS-ID ist mehreren Sleeper-Spielern zugeordnet";
+  return;
+}
 
 const positions = sleeperPositionsByGsis.get(gsisId) || [];
 player.perfScoresByPosition = {};
