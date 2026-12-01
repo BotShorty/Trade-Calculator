@@ -3460,6 +3460,7 @@ function selectTradeManager(userId) {
   lastSyncTimestamp: appState.lastSyncTimestamp,
   lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
   players: appState.players,
+  inactivePlayers: appState.inactivePlayers || {}, 
   contractLookupPlayers: appState.contractLookupPlayers,
   rosters: appState.rosters,
   users: appState.users,
