@@ -1682,7 +1682,9 @@ if (sleeperPlayer) {
 
           const c = newest[0];
           const player = players[0];
-
+const contractEndYear = c.yearSigned + c.years;
+player.contractStatus = c.isActive ? "active" :
+  (currentYear - contractEndYear < 2 ? "inactive" : "reserve");
           // Vertragsende = Abschlussjahr + Laufzeit.
           const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
 
