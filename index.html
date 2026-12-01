@@ -2921,10 +2921,24 @@ function selectTradeManager(userId) {
   renderTradeManagerButtons();
 }
 
-      const playerList = sortPlayersStrict(Object.values(appState.players).filter(p => POS_SORT_ORDER[getPositionGroup(p.pos)])).slice(0, 50);
-      const sheet = document.getElementById("modal-sheet");
-      const playerList = sortPlayersStrict(Object.values(appState.players).filter(p => POS_SORT_ORDER[getPositionGroup(p.pos)])).slice(0, 50);
-      const pickList = (appState.leaguePicks.length ? appState.leaguePicks : []).slice(0, 28);
+      function openAssetPicker(side) {
+  const roster = getTradeSideRoster(side);
+  const rosterPlayerIds = roster
+    ? [...new Set([
+        ...(roster.players || []),
+        ...(roster.taxi || []),
+        ...(roster.reserve || [])
+      ])]
+    : [];
+
+  const playerList = sortPlayersStrict(
+    rosterPlayerIds
+      .map(id => appState.players[id])
+      .filter(p => p && POS_SORT_ORDER[getPositionGroup(p.pos)])
+  ).slice(0, 50);
+
+  const sheet = document.getElementById("modal-sheet");
+  const pickList = (appState.leaguePicks.length ? appState.leaguePicks : []).slice(0, 28);
 
       sheet.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
