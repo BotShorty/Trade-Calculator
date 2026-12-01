@@ -2802,20 +2802,61 @@ ${renderPerformanceLed(p)}
     }
 
     // --- TRADE CALCULATOR & FAIRNESS-SKALA ---
-    async function loadTradePartner() {
-      const partnerName = document.getElementById("partner-username").value.trim();
-      const statusEl = document.getElementById("partner-status");
-      if (!partnerName) return;
-      try {
-        const res = await fetch(`https://api.sleeper.app/v1/user/${encodeURIComponent(partnerName)}`);
-        if (!res.ok) throw new Error();
-        const u = await res.json();
-        appState.settings.partnerUserId = u.user_id;
-        statusEl.textContent = `Tradepartner aktiv: ${u.display_name || partnerName}`;
-      } catch {
-        statusEl.textContent = "Sleeper Username nicht gefunden.";
-      }
-    }
+    function renderTradeManagerButtons() {
+  const container = document.getElementById("trade-manager-buttons");
+  if (!container) return;
+
+  const managers = (appState.rosters || [])
+    .map(roster => {
+      const user = appState.users?.[roster.owner_id];
+      if (!user) return null;
+
+      return {
+        id: user.user_id,
+        username: user.username || user.display_name || "Unbekannt",
+        team: user.metadata?.team_name || roster.metadata?.team_name || "Team"
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.username.localeCompare(b.username));
+
+  if (!managers.length) {
+    container.innerHTML = '<p class="muted">Bitte zuerst die Sleeper-Daten synchronisieren.</p>';
+    return;
+  }
+
+  container.innerHTML = managers.map(manager => {
+    const selected = manager.id === appState.tradeManagerLeft ||
+                     manager.id === appState.tradeManagerRight;
+
+    return `
+      <button class="btn secondary trade-manager-btn${selected ? " selected" : ""}"
+              onclick="selectTradeManager('${manager.id}')">
+        <span>${escapeHtml(manager.username)}</span>
+        <span class="muted">${escapeHtml(manager.team)}</span>
+      </button>
+    `;
+  }).join("");
+
+  const left = managers.find(m => m.id === appState.tradeManagerLeft);
+  const right = managers.find(m => m.id === appState.tradeManagerRight);
+  document.getElementById("partner-status").textContent =
+    `Links: ${left?.username || "offen"} · Rechts: ${right?.username || "offen"}`;
+}
+
+function selectTradeManager(userId) {
+  if (userId === appState.tradeManagerLeft ||
+      userId === appState.tradeManagerRight) return;
+
+  if (!appState.tradeManagerLeft) {
+    appState.tradeManagerLeft = userId;
+  } else {
+    appState.tradeManagerRight = userId;
+  }
+
+  persistLocalState();
+  renderTradeManagerButtons();
+}
 
     function openAssetPicker(side) {
       const sheet = document.getElementById("modal-sheet");
