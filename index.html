@@ -2781,7 +2781,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           refreshedPlayers[id] = {
           ...previousPlayer,
           id,
-          internal_id: internalId,
+         internal_id: previousPlayer.internal_id || internalId, 
             pfr_id: String(p.pfr_id || "").trim() ||
   crosswalkMatch?.pfrId ||
   appState.players[id]?.pfr_id ||
