@@ -2490,28 +2490,39 @@ document.getElementById("player-db-status-message").textContent =
   snapResult.totalSeasons > 0 &&    
   snapResult.loadedSeasons === snapResult.totalSeasons &&
   snapResult.errors.length === 0;
+     
+        if (snapSourceComplete) {
+          const gsisCounts = new Map();
 
-if (snapSourceComplete) {
-  const gsisCounts = new Map();
+          Object.values(appState.players).forEach(player => {
+            const id = String(player.gsis_id || "").trim();
+            if (id) {
+              gsisCounts.set(id, (gsisCounts.get(id) || 0) + 1);
+            }
+          });
 
-    Object.values(appState.players).forEach(player => {
-    const id = String(player.gsis_id || "").trim();
+          const mappedGsis = new Set(snapResult.mappedGsisIds || []);
 
-    if (
-      id &&
-      gsisCounts.get(id) === 1 &&
-      mappedGsis.has(id) &&
-      !player.perfHasNflAppearance &&
-      player.perfStatus !== "green" &&
-      player.perfStatus !== "red"
-    ) {
-      player.perfScore = 0;
-      player.perfDataSeasons = 0;
-      player.perfStatus = "green";
-      player.perfStatusReason =
-        "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
-    }
-  });
+          Object.values(appState.players).forEach(player => {
+            const id = String(player.gsis_id || "").trim();
+
+            if (
+              id &&
+              gsisCounts.get(id) === 1 &&
+              mappedGsis.has(id) &&
+              !player.perfHasNflAppearance &&
+              player.perfStatus !== "green" &&
+              player.perfStatus !== "red"
+            ) {
+              player.perfScore = 0;
+              player.perfDataSeasons = 0;
+              player.perfStatus = "green";
+              player.perfStatusReason =
+                "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
+            }
+          });
+        }
+
         appState.dataQuality = buildDataQualityReport(nflPerfResult, snapResult, contractResult);
         renderDataQualityReport(appState.dataQuality);
 
