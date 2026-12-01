@@ -1159,18 +1159,17 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
         pl.snapUpdatedAt = Date.now();
         matched++;
       });
-      return {
-  matched,
-  loadedSeasons: results.filter(Boolean).length,
-  totalSeasons: years.length,
-  ambiguousPfrIds: ambiguous.size,
-  ambiguousGsis: ambiguousGsis.size,
-  invalidPercentages,
-  mappedPfrIds: pfrToGsis.size,
-  mappedGsisIds: [...new Set(pfrToGsis.values())],
-  errors
-};
-    }
+      
+    }     
+    return {
+        matched,
+        loadedSeasons: results.filter(Boolean).length,
+        totalSeasons: years.length,
+        ambiguousPfrIds: ambiguousPfr.size,
+        invalidPercentages,
+        mappedPfrIds: pfrToSleeper.size,
+        errors
+      };
 
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
