@@ -2779,7 +2779,32 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           };
         });
 
-        appState.players = refreshedPlayers;
+        const mergedPlayers = {};
+
+Object.entries(appState.players || {}).forEach(([id, player]) => {
+  if (!player || typeof player !== "object") return;
+
+  if (
+    EXCLUDED_SLEEPER_IDS.has(String(id)) ||
+    EXCLUDED_SLEEPER_IDS.has(String(player.id || "")) ||
+    String(player.name || "").trim() === "Duplicate Player"
+  ) return;
+
+  const positions = [
+    player.pos,
+    ...(Array.isArray(player.positions) ? player.positions : [])
+  ]
+    .map(pos => String(pos || "").trim().toUpperCase())
+    .filter(Boolean);
+
+  if (positions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) return;
+  if (positions.some(pos => ["DEF", "D/ST", "DST"].includes(pos))) return;
+
+  mergedPlayers[id] = player;
+});
+
+Object.assign(mergedPlayers, refreshedPlayers);
+appState.players = mergedPlayers;
 appState.lastPlayerDatabaseRefresh = new Date().toISOString();
         persistLocalState();
         renderDashboard();
