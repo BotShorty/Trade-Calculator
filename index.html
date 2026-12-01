@@ -2458,8 +2458,7 @@ document.getElementById("player-db-status-message").textContent =
       statusEl.textContent = "Synchronisiere Sleeper-Daten über HTTPS...";
       lightEl.style.background = "#eab308";
       lightEl.title = "Synchronisierung läuft";
-      lightEl.style.background = "#ef4444";
-lightEl.title = "Synchronisierung fehlgeschlagen";
+      
       try {
         const [userRes, leagueRes, rostersRes, usersRes, nflStateRes] = await Promise.all([
           fetch(`https://api.sleeper.app/v1/user/${encodeURIComponent(username)}`),
