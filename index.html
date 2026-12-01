@@ -2520,13 +2520,15 @@ document.getElementById("player-db-status-message").textContent =
       lightEl.title = "Synchronisierung läuft";
       
       try {
-        const [userRes, leagueRes, rostersRes, usersRes, nflStateRes] = await Promise.all([
-          fetch(`https://api.sleeper.app/v1/user/${encodeURIComponent(username)}`),
-          fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}`),
-          fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/rosters`),
-          fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/users`),
-          fetch(`https://api.sleeper.app/v1/state/nfl`)
-        ]);
+        const [userRes, leagueRes, rostersRes, usersRes, nflStateRes, draftsRes, tradedPicksRes] = await Promise.all([
+  fetch(`https://api.sleeper.app/v1/user/${encodeURIComponent(username)}`),
+  fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}`),
+  fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/rosters`),
+  fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/users`),
+  fetch(`https://api.sleeper.app/v1/state/nfl`),
+  fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/drafts`),
+  fetch(`https://api.sleeper.app/v1/league/${encodeURIComponent(leagueId)}/traded_picks`)
+]);
         if (!userRes.ok || !leagueRes.ok || !rostersRes.ok) throw new Error("Sleeper-Abfrage fehlgeschlagen.");
 
         const userData = await userRes.json();
