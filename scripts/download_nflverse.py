@@ -599,10 +599,6 @@ def build_player_id_map():
         player_database_output, encoding="utf-8"
     )
 
-    # Neue eigenständige Spielerdatenbank bereitstellen.
-    (ROOT / "_site" / "player_database.json").write_text(
-        output, encoding="utf-8"
-    )
     print(f"Player ID map created: {result['player_count']} Sleeper players")
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
