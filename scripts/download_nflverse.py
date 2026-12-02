@@ -569,7 +569,7 @@ def build_player_id_map():
         "unresolved": unresolved
     }
 
-        # Vollständige BS-ID-Registry speichern.
+    # Vollständige BS-ID-Registry speichern.
     output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
     map_path.write_text(output, encoding="utf-8")
