@@ -1660,8 +1660,27 @@ if (sleeperPlayer) {
             return;
           }
 
-          const newestYear = Math.max(...all.map(c => c.yearSigned));
-          const newest = all.filter(c => c.yearSigned === newestYear);
+          const activeContracts = all.filter(c => c.isActive);
+
+if (activeContracts.length > 1) {
+  ambiguous++;
+  contractAmbiguityDetails.push({
+    type: "Mehrere aktive Verträge",
+    gsisId,
+    players: players.map(p => ({
+      name: p.name || "",
+      sleeperId: String(p.id || ""),
+      position: p.pos || "",
+      team: p.team || ""
+    })),
+    contracts: activeContracts
+  });
+  return;
+}
+
+const c = activeContracts.length === 1
+  ? activeContracts[0]
+  : all.sort((a, b) => b.yearSigned - a.yearSigned)[0];
           const signatures = new Set(newest.map(c => String(c.years)));
 
           if (signatures.size !== 1) {
