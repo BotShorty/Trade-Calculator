@@ -671,8 +671,22 @@ def build_performance_database():
                 external_id = clean(row.get(id_field))
                 bs_id = id_index.get(external_id)
 
+                
                 if not bs_id:
+                    unmatched_records.append({
+                        "source": source_name,
+                        "season": str(year),
+                        "id_field": id_field,
+                        "external_id": external_id,
+                        "reason": (
+                            "Missing external ID"
+                            if not external_id
+                            else "No unique BS-ID mapping"
+                        ),
+                        "raw_record": dict(row)
+                    })
                     continue
+
 
                 player = performance_players.setdefault(
                     bs_id,
