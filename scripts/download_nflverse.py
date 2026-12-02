@@ -624,6 +624,131 @@ def build_player_id_map():
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
 
+
+def build_performance_database():
+    player_db_path = ROOT / "_site" / "player_database.json"
+    player_db = json.loads(player_db_path.read_text(encoding="utf-8"))
+
+    def build_unique_index(field):
+        candidates = defaultdict(set)
+
+        for bs_id, player in player_db["players"].items():
+            external_id = clean(player.get(field))
+            if external_id:
+                candidates[external_id].add(bs_id)
+
+        return {
+            external_id: next(iter(bs_ids))
+            for external_id, bs_ids in candidates.items()
+            if len(bs_ids) == 1
+        }
+
+    gsis_to_bs = build_unique_index("gsis_id")
+    pfr_to_bs = build_unique_index("pfr_id")
+
+    performance_players = {}
+
+    def add_rows(path, source_name, id_field, id_index, year):
+        if not path.exists():
+            print(f"Performance source missing: {path.name}")
+            return 0
+
+        count = 0
+
+        if path.suffix == ".gz":
+            source_file = gzip.open(
+                path, "rt", encoding="utf-8-sig", newline=""
+            )
+        else:
+            source_file = path.open(
+                "r", encoding="utf-8-sig", newline=""
+            )
+
+        with source_file as file:
+            for row in csv.DictReader(file):
+                external_id = clean(row.get(id_field))
+                bs_id = id_index.get(external_id)
+
+                if not bs_id:
+                    continue
+
+                player = performance_players.setdefault(
+                    bs_id,
+                    {
+                        "bs_id": bs_id,
+                        "gsis_id": player_db["players"][bs_id].get("gsis_id"),
+                        "pfr_id": player_db["players"][bs_id].get("pfr_id"),
+                        "seasons": {}
+                    }
+                )
+
+                season = str(year)
+                season_data = player["seasons"].setdefault(
+                    season,
+                    {
+                        "regular_season": [],
+                        "weekly": [],
+                        "snap_counts": []
+                    }
+                )
+
+                raw_record = dict(row)
+                raw_record["bs_id"] = bs_id
+                season_data[source_name].append(raw_record)
+                count += 1
+
+        return count
+
+    source_counts = defaultdict(int)
+
+    for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
+        source_counts["regular_season"] += add_rows(
+            DATA / f"stats_player_reg_{year}.csv",
+            "regular_season",
+            "player_id",
+            gsis_to_bs,
+            year
+        )
+
+        source_counts["weekly"] += add_rows(
+            DATA / f"stats_player_week_{year}.csv.gz",
+            "weekly",
+            "player_id",
+            gsis_to_bs,
+            year
+        )
+
+        source_counts["snap_counts"] += add_rows(
+            DATA / f"snap_counts_{year}.csv",
+            "snap_counts",
+            "pfr_player_id",
+            pfr_to_bs,
+            year
+        )
+
+    result = {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "nflverse",
+        "id_format": "BS_0001-BS_FFFF",
+        "player_count": len(performance_players),
+        "source_record_counts": dict(source_counts),
+        "players": performance_players
+    }
+
+    output_path = ROOT / "_site" / "performance_database.json"
+    output_path.write_text(
+        json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8"
+    )
+
+    print(
+        f"Performance database created: "
+        f"{len(performance_players)} players"
+    )
+    print(f"Performance source records: {dict(source_counts)}")
+
+
 # Download source data first.
 download(
     f"{BASE}/players/players.csv",
