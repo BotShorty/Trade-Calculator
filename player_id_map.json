@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-01T22:26:18.787062+00:00",
+  "generated_at": "2026-12-02T07:02:16.864496+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS0001-BSFFFF",
   "player_count": 12229,
@@ -26877,7 +26877,7 @@
       "pfr_id": null,
       "name": "LaJohntay Wester",
       "position": "WR",
-      "team": null,
+      "team": "NYG",
       "active": true,
       "in_sleeper": true
     },
@@ -29109,7 +29109,7 @@
       "pfr_id": null,
       "name": "Ke'Shawn Williams",
       "position": "WR",
-      "team": "CIN",
+      "team": "ARI",
       "active": true,
       "in_sleeper": true
     },
@@ -33621,7 +33621,7 @@
       "pfr_id": null,
       "name": "Jauan Jennings",
       "position": "WR",
-      "team": "MIN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -39681,7 +39681,7 @@
       "pfr_id": null,
       "name": "Jason Pinnock",
       "position": "CB",
-      "team": "NYG",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -44325,7 +44325,7 @@
       "pfr_id": null,
       "name": "Mykal Walker",
       "position": "LB",
-      "team": "NYJ",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -54717,7 +54717,7 @@
       "pfr_id": null,
       "name": "Keith Taylor",
       "position": "CB",
-      "team": null,
+      "team": "JAX",
       "active": true,
       "in_sleeper": true
     },
@@ -67029,7 +67029,7 @@
       "pfr_id": null,
       "name": "Cody Schrader",
       "position": "RB",
-      "team": null,
+      "team": "DEN",
       "active": true,
       "in_sleeper": true
     },
@@ -86661,7 +86661,7 @@
       "pfr_id": null,
       "name": "Kyonte Hamilton",
       "position": "DL",
-      "team": null,
+      "team": "PIT",
       "active": true,
       "in_sleeper": true
     },
@@ -86721,7 +86721,7 @@
       "pfr_id": null,
       "name": "Jimmy Morrissey",
       "position": "OL",
-      "team": "NYJ",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -89745,7 +89745,7 @@
       "pfr_id": null,
       "name": "James Proche II",
       "position": "WR",
-      "team": null,
+      "team": "TEN",
       "active": true,
       "in_sleeper": true
     },
@@ -89901,7 +89901,7 @@
       "pfr_id": "WrigMa00",
       "name": "Matthew Wright",
       "position": "K",
-      "team": "TEN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -99813,7 +99813,7 @@
       "pfr_id": null,
       "name": "Elliott Brown",
       "position": "LB",
-      "team": null,
+      "team": "ARI",
       "active": true,
       "in_sleeper": true
     },
@@ -103497,7 +103497,7 @@
       "pfr_id": "FordCo00",
       "name": "Cody Ford",
       "position": "OL",
-      "team": null,
+      "team": "JAX",
       "active": true,
       "in_sleeper": true
     },
@@ -119745,7 +119745,7 @@
       "pfr_id": null,
       "name": "Kobe King",
       "position": "LB",
-      "team": null,
+      "team": "ARI",
       "active": true,
       "in_sleeper": true
     },
@@ -122685,7 +122685,7 @@
       "pfr_id": null,
       "name": "Darren Hall",
       "position": "CB",
-      "team": "WAS",
+      "team": "ATL",
       "active": true,
       "in_sleeper": true
     },
@@ -133281,7 +133281,7 @@
       "pfr_id": null,
       "name": "Russ Yeast",
       "position": "DB",
-      "team": null,
+      "team": "CIN",
       "active": true,
       "in_sleeper": true
     },
@@ -139689,7 +139689,7 @@
       "pfr_id": null,
       "name": "Mohamoud Diabate",
       "position": "LB",
-      "team": "TEN",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -154053,7 +154053,7 @@
       "pfr_id": null,
       "name": "Natrone Brooks",
       "position": "CB",
-      "team": "IND",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -161001,7 +161001,7 @@
       "pfr_id": null,
       "name": "Vershon Lee",
       "position": "OL",
-      "team": null,
+      "team": "LV",
       "active": true,
       "in_sleeper": true
     },
@@ -162729,7 +162729,7 @@
       "pfr_id": null,
       "name": "Dillon Bell",
       "position": "WR",
-      "team": "MIN",
+      "team": "CLE",
       "active": true,
       "in_sleeper": true
     },
@@ -165525,7 +165525,7 @@
       "pfr_id": null,
       "name": "Elias Neal",
       "position": "LB",
-      "team": "NE",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -167697,7 +167697,7 @@
       "pfr_id": null,
       "name": "AJ Dillon",
       "position": "RB",
-      "team": "CAR",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
@@ -168705,7 +168705,7 @@
       "pfr_id": null,
       "name": "Keidron Smith",
       "position": "DB",
-      "team": "CHI",
+      "team": null,
       "active": true,
       "in_sleeper": true
     },
