@@ -808,7 +808,7 @@ def build_contract_database():
 
         gsis_id, pfr_id = next(iter(pairs))
 
-        existing_gsis =sleeper_id = clean_contract_id(player.get("gsis_id"))
+        existing_gsis = clean_contract_id(player.get("gsis_id"))
 
         # Bestehende GSIS-ID niemals überschreiben.
         if existing_gsis and existing_gsis != gsis_id:
@@ -879,7 +879,7 @@ def build_contract_database():
 
             for row_number, row in enumerate(reader, start=2):
                 raw_record = dict(row)
-                otc_id =sleeper_id = clean_contract_id(row.get("otc_id"))
+                otc_id = clean_contract_id(row.get("otc_id"))
 
                 bs_id = otc_to_bs.get(otc_id) if otc_id else None
 
