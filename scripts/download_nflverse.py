@@ -569,15 +569,34 @@ def build_player_id_map():
         "unresolved": unresolved
     }
 
+        # Vollständige BS-ID-Registry speichern.
     output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
-    
-    # Bestehende BS-ID-Registry beibehalten.
     map_path.write_text(output, encoding="utf-8")
 
-    # Bestehende App-Datei vorerst aus Kompatibilitätsgründen beibehalten.
     (ROOT / "_site" / "player_id_map.json").write_text(
         output, encoding="utf-8"
+    )
+
+    # Eigenständige Spielerdatenbank ohne ID-Reservierungsverwaltung.
+    player_database = {
+        "version": 1,
+        "generated_at": result["generated_at"],
+        "source": "Sleeper + NFLverse",
+        "id_format": "BS0001-BSFFFF",
+        "player_count": result["player_count"],
+        "registry_count": result["registry_count"],
+        "unresolved_count": result["unresolved_count"],
+        "players": players,
+        "unresolved": unresolved
+    }
+
+    player_database_output = json.dumps(
+        player_database, indent=2, ensure_ascii=False
+    ) + "\n"
+
+    (ROOT / "_site" / "player_database.json").write_text(
+        player_database_output, encoding="utf-8"
     )
 
     # Neue eigenständige Spielerdatenbank bereitstellen.
