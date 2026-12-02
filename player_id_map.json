@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T10:46:04.126972+00:00",
+  "generated_at": "2026-12-02T10:52:20.589729+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 10024,
@@ -24467,7 +24467,7 @@
     "BS_2FC4",
     "BS_2FC5"
   ],
-  "unresolved_count": 6906,
+  "unresolved_count": 6900,
   "players": {
     "BS_1A99": {
       "internal_id": "BS_1A99",
@@ -34223,8 +34223,8 @@
       "internal_id": "BS_0BA6",
       "sleeper_id": "1414",
       "gsis_id": "00-0030500",
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "2368",
+      "pfr_id": "WillNi01",
       "name": "Nick Williams",
       "position": "DE",
       "team": null,
@@ -37825,7 +37825,7 @@
       "sleeper_id": "6616",
       "gsis_id": "00-0035027",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "JegeIs00",
       "name": "Iseoluwapo Jegede",
       "position": "NT",
       "team": null,
@@ -62407,8 +62407,8 @@
       "internal_id": "BS_1890",
       "sleeper_id": "5815",
       "gsis_id": "00-0034641",
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "7428",
+      "pfr_id": "JoneCh06",
       "name": "Chris Jones",
       "position": "CB",
       "team": null,
@@ -113224,8 +113224,8 @@
       "internal_id": "BS_1250",
       "sleeper_id": "3621",
       "gsis_id": "00-0032876",
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "5110",
+      "pfr_id": "WillJo08",
       "name": "Jordan Williams-Lambert",
       "position": "WR",
       "team": null,
@@ -138795,8 +138795,8 @@
       "internal_id": "BS_0C65",
       "sleeper_id": "1652",
       "gsis_id": "00-0029981",
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "4696",
+      "pfr_id": "SinkTe00",
       "name": "Terrell Sinkfield",
       "position": "WR",
       "team": null,
@@ -147154,8 +147154,8 @@
       "internal_id": "BS_1981",
       "sleeper_id": "6118",
       "gsis_id": "00-0035718",
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "7794",
+      "pfr_id": "WillQu00",
       "name": "Quinnen Williams",
       "position": "DT",
       "team": "DAL",
@@ -157344,12 +157344,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0BA6",
-      "sleeper_id": "1414",
-      "gsis_id": "00-0030500",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
-    },
-    {
       "internal_id": "BS_2453",
       "sleeper_id": "1178",
       "reason": "Sleeper player has no GSIS ID"
@@ -158333,12 +158327,6 @@
       "internal_id": "BS_1FC0",
       "sleeper_id": "8044",
       "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_1AFE",
-      "sleeper_id": "6616",
-      "gsis_id": "00-0035027",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
     },
     {
       "internal_id": "BS_1C7B",
@@ -165089,12 +165077,6 @@
       "internal_id": "BS_1C7F",
       "sleeper_id": "7069",
       "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_1890",
-      "sleeper_id": "5815",
-      "gsis_id": "00-0034641",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
     },
     {
       "internal_id": "BS_0522",
@@ -178332,12 +178314,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_1250",
-      "sleeper_id": "3621",
-      "gsis_id": "00-0032876",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
-    },
-    {
       "internal_id": "BS_2BE7",
       "sleeper_id": "3113",
       "reason": "Sleeper player has no GSIS ID"
@@ -185103,12 +185079,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0C65",
-      "sleeper_id": "1652",
-      "gsis_id": "00-0029981",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
-    },
-    {
       "internal_id": "BS_1199",
       "sleeper_id": "3378",
       "reason": "Sleeper player has no GSIS ID"
@@ -187237,12 +187207,6 @@
       "internal_id": "BS_2225",
       "sleeper_id": "8726",
       "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_1981",
-      "sleeper_id": "6118",
-      "gsis_id": "00-0035718",
-      "reason": "GSIS ID is shared by multiple Sleeper players"
     },
     {
       "internal_id": "BS_170C",
