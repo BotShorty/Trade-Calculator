@@ -1230,35 +1230,7 @@ seasonGroups.forEach(item => {
 
     const stagedPlayers = new Map(
       Object.entries(appState.players).map(([id]) => [
-        id,
-        {
-          snapPct: null,
-          snapPctByGroup: null,
-          snapDataSeasons: 0,
-          snapUpdatedAt: null,
-          perfHasNflAppearance: appearanceSleeperIds.has(id)
-        }
-      ])
-    );
-
-    accum.forEach((value, sleeperId) => {
-      const player = appState.players[sleeperId];
-      const staged = stagedPlayers.get(sleeperId);
-      if (!player || !staged) return;
-
-      const byGroup = {};
-
-      ["OFF", "DEF"].forEach(group => {
-        if (value[group].weight > 0) {
-          byGroup[group] = value[group].weighted / value[group].weight;
-        }
-      });
-
-      if (!Object.keys(byGroup).length) return;
-
-      staged.snapPctByGroup = byGroup;
-
-      const primaryGroup = snapPositionGroup(player.pos);
+    
       
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
