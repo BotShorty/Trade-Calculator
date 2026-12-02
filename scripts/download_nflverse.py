@@ -577,7 +577,7 @@ def build_player_id_map():
         "version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Sleeper NFL player database",
-        "id_format": "BS0001-BSFFFF",
+        "id_format": "BS_0001-BS_FFFF",
         "player_count": sum(
             1 for p in players.values() if p.get("in_sleeper")
         ),
@@ -603,7 +603,7 @@ def build_player_id_map():
         "version": 1,
         "generated_at": result["generated_at"],
         "source": "Sleeper + NFLverse",
-        "id_format": "BS0001-BSFFFF",
+        "id_format": "BS_0001-BS_FFFF",
         "player_count": result["player_count"],
         "registry_count": result["registry_count"],
         "unresolved_count": result["unresolved_count"],
