@@ -1262,77 +1262,273 @@ if (appearanceSnaps.some(snaps => snaps > 0)) {
               rawPct === "" ||
               !Number.isFinite(pct) ||
               pct < 0 ||
-              pct > 100
-            ) {
-              if (rawPct != null && rawPct !== "") invalidPercentages++;
-              return;
+
+async function loadNflSnapData() {
+  const currentSeason = Number(appState.settings.currentSeason) || new Date().getFullYear();
+  const years = Array.from(
+    {length: NFL_PERFORMANCE_YEARS + 1},
+    (_, i) => currentSeason - i
+  ).filter(year => getSeasonWeight(year, currentSeason) > 0);
+
+  const errors = [];
+  let invalidPercentages = 0;
+
+  try {
+    const response = await fetch("./performance_database.json", {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error(`PerformanceDB HTTP ${response.status}`);
+    }
+
+    const performanceDatabase = await response.json();
+
+    if (
+      !performanceDatabase ||
+      performanceDatabase.version !== 1 ||
+      !performanceDatabase.players ||
+      typeof performanceDatabase.players !== "object" ||
+      Array.isArray(performanceDatabase.players)
+    ) {
+      throw new Error("PerformanceDB hat ein ungültiges Format.");
+    }
+
+    const appPlayersByBsId = new Map();
+
+    Object.values(appState.players).forEach(player => {
+      const bsId = String(player.internal_id || "").trim();
+      if (!bsId) return;
+
+      if (appPlayersByBsId.has(bsId)) {
+        throw new Error(`BS-ID mehrfach in der App vorhanden: ${bsId}`);
+      }
+
+      appPlayersByBsId.set(bsId, player);
+    });
+
+    const resultsByYear = new Map(
+      years.map(year => [year, []])
+    );
+    const availableYears = new Set();
+    const mappedPfrIds = new Set();
+    const appearanceSleeperIds = new Set();
+
+    Object.entries(performanceDatabase.players).forEach(
+      ([bsId, dbPlayer]) => {
+        if (
+          !dbPlayer ||
+          dbPlayer.bs_id !== bsId ||
+          !dbPlayer.seasons ||
+          typeof dbPlayer.seasons !== "object"
+        ) {
+          throw new Error(`Ungültiger PerformanceDB-Spieler: ${bsId}`);
+        }
+
+        const appPlayer = appPlayersByBsId.get(bsId);
+
+        // Rohdaten nicht zu App-Spielern gehörender Spieler bleiben erhalten.
+        if (!appPlayer) return;
+
+        const dbPfrId = String(dbPlayer.pfr_id || "").trim();
+        const appPfrId = String(appPlayer.pfr_id || "").trim();
+
+        if (dbPfrId && appPfrId && dbPfrId !== appPfrId) {
+          throw new Error(`BS-ID-/PFR-Zuordnung stimmt nicht überein: ${bsId}`);
+        }
+
+        if (dbPfrId) mappedPfrIds.add(dbPfrId);
+
+        Object.entries(dbPlayer.seasons).forEach(
+          ([season, seasonData]) => {
+            const year = Number(season);
+            if (!resultsByYear.has(year)) return;
+
+            if (!seasonData || typeof seasonData !== "object") {
+              throw new Error(`Ungültiger Saison-Datensatz: ${bsId}, ${season}`);
             }
 
-            prev[group].sum += pct;
-            prev[group].count++;
-          });
+            const rows = seasonData.snap_counts;
 
-          perPlayer.set(sleeperId, prev);
+            if (!Array.isArray(rows)) {
+              throw new Error(`Snap-Daten fehlen im Datensatz: ${bsId}, ${season}`);
+            }
+
+            availableYears.add(year);
+
+            rows.forEach(row => {
+              if (!row || typeof row !== "object") return;
+
+              resultsByYear.get(year).push({
+                ...row,
+                _sleeper_id: appPlayer.id
+              });
+            });
+          }
+        );
+      }
+    );
+
+    const missingYears = years.filter(year => !availableYears.has(year));
+
+    if (missingYears.length) {
+      throw new Error(
+        `Snap-Daten fehlen für Saison(en): ${missingYears.join(", ")}`
+      );
+    }
+
+    const accum = new Map();
+
+    years.forEach(year => {
+      const perPlayer = new Map();
+
+      resultsByYear.get(year).forEach(row => {
+        if (String(row.game_type || "REG").toUpperCase() !== "REG") return;
+
+        const sleeperId = String(row._sleeper_id || "").trim();
+        if (!sleeperId) return;
+
+        const appearanceSnaps = [
+          Number(row.offense_snaps) || 0,
+          Number(row.defense_snaps) || 0
+        ];
+
+        if (appearanceSnaps.some(snaps => snaps > 0)) {
+          appearanceSleeperIds.add(sleeperId);
+        }
+
+        const player = appState.players[sleeperId];
+        if (!player) return;
+
+        const eligible = [player.pos, ...(player.positions || [])]
+          .some(pos => snapPositionGroup(pos) !== null);
+
+        if (!eligible) return;
+
+        const prev = perPlayer.get(sleeperId) || {
+          OFF: {sum: 0, count: 0},
+          DEF: {sum: 0, count: 0}
+        };
+
+        ["OFF", "DEF"].forEach(group => {
+          const rawPct = row[group === "OFF" ? "offense_pct" : "defense_pct"];
+          const pct = Number(rawPct);
+
+          if (
+            rawPct == null ||
+            rawPct === "" ||
+            !Number.isFinite(pct) ||
+            pct < 0 ||
+            pct > 100
+          ) {
+            if (rawPct != null && rawPct !== "") invalidPercentages++;
+            return;
+          }
+
+          prev[group].sum += pct;
+          prev[group].count++;
         });
-                perPlayer.forEach((v, sleeperId) => {
-          const prior = accum.get(sleeperId) || {
-            OFF:{weighted:0,weight:0},
-            DEF:{weighted:0,weight:0},
-            seasons:0
-          };
 
-          const recency = getSeasonWeight(year, currentSeason);
-
-          ["OFF","DEF"].forEach(group => {
-            prior[group].weighted += v[group].sum * recency;
-            prior[group].weight += v[group].count * recency;
-          });
-
-          prior.seasons++;
-          accum.set(sleeperId, prior);
-        });
+        perPlayer.set(sleeperId, prev);
       });
 
-      let matched = 0;
+      perPlayer.forEach((value, sleeperId) => {
+        const prior = accum.get(sleeperId) || {
+          OFF: {weighted: 0, weight: 0},
+          DEF: {weighted: 0, weight: 0},
+          seasons: 0
+        };
 
-const stagedPlayers = new Map(
-  Object.entries(appState.players).map(([id, pl]) => [
-    id,
-    {
-      snapPct: null,
-      snapPctByGroup: null,
-      snapDataSeasons: 0,
-      snapUpdatedAt: null,
-      perfHasNflAppearance: appearanceSleeperIds.has(id)
-    }
-  ])
-);
+        const recency = getSeasonWeight(year, currentSeason);
 
-accum.forEach((v, sleeperId) => {
-  const pl = appState.players[sleeperId];
-  const staged = stagedPlayers.get(sleeperId);
-  if (!pl || !staged) return;
+        ["OFF", "DEF"].forEach(group => {
+          prior[group].weighted += value[group].sum * recency;
+          prior[group].weight += value[group].count * recency;
+        });
 
-  const byGroup = {};
-  ["OFF","DEF"].forEach(group => {
-    if (v[group].weight > 0) {
-      byGroup[group] = v[group].weighted / v[group].weight;
-    }
-  });
+        prior.seasons++;
+        accum.set(sleeperId, prior);
+      });
+    });
 
-  if (!Object.keys(byGroup).length) return;
+    let matched = 0;
 
-  staged.snapPctByGroup = byGroup;
-  const primaryGroup = snapPositionGroup(pl.pos);
-  staged.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
-  staged.snapDataSeasons = v.seasons;
-  staged.snapUpdatedAt = Date.now();
-  matched++;
-});
+    const stagedPlayers = new Map(
+      Object.entries(appState.players).map(([id]) => [
+        id,
+        {
+          snapPct: null,
+          snapPctByGroup: null,
+          snapDataSeasons: 0,
+          snapUpdatedAt: null,
+          perfHasNflAppearance: appearanceSleeperIds.has(id)
+        }
+      ])
+    );
 
-stagedPlayers.forEach((staged, id) => {
-  Object.assign(appState.players[id], staged);
-});
+    accum.forEach((value, sleeperId) => {
+      const player = appState.players[sleeperId];
+      const staged = stagedPlayers.get(sleeperId);
+      if (!player || !staged) return;
+
+      const byGroup = {};
+
+      ["OFF", "DEF"].forEach(group => {
+        if (value[group].weight > 0) {
+          byGroup[group] = value[group].weighted / value[group].weight;
+        }
+      });
+
+      if (!Object.keys(byGroup).length) return;
+
+      staged.snapPctByGroup = byGroup;
+
+      const primaryGroup = snapPositionGroup(player.pos);
+      staged.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
+      staged.snapDataSeasons = value.seasons;
+      staged.snapUpdatedAt = Date.now();
+
+      matched++;
+    });
+
+    stagedPlayers.forEach((staged, id) => {
+      Object.assign(appState.players[id], staged);
+    });
+
+    return {
+      matched,
+      loadedSeasons: availableYears.size,
+      totalSeasons: years.length,
+      ambiguousPfrIds: 0,
+      invalidPercentages,
+      mappedPfrIds: mappedPfrIds.size,
+      mappedGsisIds: [...new Set(
+        [...appPlayersByBsId.values()]
+          .map(player => String(player.gsis_id || "").trim())
+          .filter(Boolean)
+      )],
+      errors
+    };
+
+  } catch (e) {
+    errors.push(`PerformanceDB Snap-Daten: ${e.message}`);
+
+    return {
+      matched: 0,
+      loadedSeasons: 0,
+      totalSeasons: years.length,
+      ambiguousPfrIds: 0,
+      invalidPercentages,
+      mappedPfrIds: 0,
+      mappedGsisIds: [],
+      errors: [
+        ...errors,
+        "Abbruch: Bestehende Snapdaten wurden beibehalten."
+      ]
+    };
+  }
+}
+
       
         return {
   matched,
