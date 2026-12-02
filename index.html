@@ -1689,6 +1689,7 @@ if (sleeperPlayer) {
 
             if (signatures.size !== 1) {
               ambiguous++;
+              players.forEach(p => p.contractStatus = "ambiguous");
               contractAmbiguityDetails.push({
                 type: "Widersprüchliche Vertragsdaten",
                 gsisId,
