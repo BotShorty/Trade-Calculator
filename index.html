@@ -1176,57 +1176,7 @@ seasonGroups.forEach(item => {
 
       
       
-    
-
-      
-
-        const prev = perPlayer.get(sleeperId) || {
-          OFF: {sum: 0, count: 0},
-          DEF: {sum: 0, count: 0}
-        };
-
-        ["OFF", "DEF"].forEach(group => {
-          const rawPct = row[group === "OFF" ? "offense_pct" : "defense_pct"];
-          const pct = Number(rawPct);
-
-          if (
-            rawPct == null ||
-            rawPct === "" ||
-            !Number.isFinite(pct) ||
-            pct < 0 ||
-            pct > 100
-          ) {
-            if (rawPct != null && rawPct !== "") invalidPercentages++;
-            return;
-          }
-
-          prev[group].sum += pct;
-          prev[group].count++;
-        });
-
-        perPlayer.set(sleeperId, prev);
-      });
-
-      perPlayer.forEach((value, sleeperId) => {
-        const prior = accum.get(sleeperId) || {
-          OFF: {weighted: 0, weight: 0},
-          DEF: {weighted: 0, weight: 0},
-          seasons: 0
-        };
-
-        const recency = getSeasonWeight(year, currentSeason);
-
-        ["OFF", "DEF"].forEach(group => {
-          prior[group].weighted += value[group].sum * recency;
-          prior[group].weight += value[group].count * recency;
-        });
-
-        prior.seasons++;
-        accum.set(sleeperId, prior);
-      });
-    });
-
-    let matched = 0;
+  
 
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
