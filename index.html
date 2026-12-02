@@ -3181,7 +3181,7 @@ lightEl.title = "Spielerdatenbank erfolgreich abgerufen";
         statusEl.textContent =
   `Spielerdatenbank erfolgreich aktualisiert: ${Object.keys(refreshedPlayers).length} Spieler.`;
 document.getElementById("player-db-status-message").textContent =
-  "Spielerdatenbank erfolgreich aktualisiert.";
+  `Spielerdatenbank erfolgreich aktualisiert: ${Object.keys(refreshedPlayers).length} Spieler übernommen.`;
         const timestampEl = document.getElementById("player-db-last-refresh");
 timestampEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
   new Date(appState.lastPlayerDatabaseRefresh).toLocaleString("de-DE");
