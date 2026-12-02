@@ -624,6 +624,106 @@ def build_player_id_map():
                 })
 
         players[internal_id] = record
+        
+
+    # Alle verfügbaren externen IDs aus dem Crosswalk
+    # unabhängig von einer vorhandenen GSIS-ID übernehmen.
+    crosswalk_fields = [
+        "mfl_id", "sportradar_id", "fantasypros_id",
+        "gsis_id", "pff_id", "nfl_id", "espn_id",
+        "yahoo_id", "fleaflicker_id", "cbs_id",
+        "pfr_id", "cfbref_id", "rotowire_id",
+        "rotoworld_id", "ktc_id", "stats_id",
+        "stats_global_id", "fantasy_data_id", "swish_id"
+    ]
+
+    def clean_crosswalk_id(value):
+        value = clean(value)
+        if not value or value.lower() in {"na", "n/a", "0"}:
+            return None
+        return value
+
+    crosswalk_path = ROOT / "data" / "db_playerids.csv"
+    crosswalk_candidates = defaultdict(lambda: defaultdict(set))
+    crosswalk_names = defaultdict(set)
+
+    with crosswalk_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        for row in csv.DictReader(file):
+            sleeper_id = clean_crosswalk_id(row.get("sleeper_id"))
+            if not sleeper_id:
+                continue
+
+            name = clean(row.get("name"))
+            if name:
+                crosswalk_names[sleeper_id].add(
+                    " ".join(name.casefold().split())
+                )
+
+            for field in crosswalk_fields:
+                value = clean_crosswalk_id(row.get(field))
+                if value:
+                    crosswalk_candidates[sleeper_id][field].add(value)
+
+    external_ids_by_bs = {}
+
+    for bs_id, record in players.items():
+        sleeper_id = clean_crosswalk_id(record.get("sleeper_id"))
+        candidates = defaultdict(set)
+
+        # Crosswalk-Daten nur verwenden, wenn der Spielername
+        # innerhalb derselben Sleeper-ID nicht widersprüchlich ist.
+        if sleeper_id and len(crosswalk_names[sleeper_id]) <= 1:
+            for field, values in crosswalk_candidates[sleeper_id].items():
+                candidates[field].update(values)
+
+        # Bereits vorhandene IDs ebenfalls berücksichtigen.
+        for field in ("gsis_id", "pfr_id", "otc_id"):
+            value = clean_crosswalk_id(record.get(field))
+            if value:
+                candidates[field].add(value)
+
+        external_ids = {}
+
+        # Pro ID-Typ nur einen eindeutigen Wert übernehmen.
+        for field, values in candidates.items():
+            if len(values) == 1:
+                external_ids[field] = next(iter(values))
+
+        if sleeper_id:
+            external_ids["sleeper_id"] = sleeper_id
+
+        external_ids_by_bs[bs_id] = external_ids
+
+    # Dieselbe externe ID darf nicht mehreren BS-IDs gehören.
+    external_id_owners = defaultdict(set)
+
+    for bs_id, external_ids in external_ids_by_bs.items():
+        for field, value in external_ids.items():
+            external_id_owners[(field, value)].add(bs_id)
+
+    for bs_id, external_ids in external_ids_by_bs.items():
+        for field, value in list(external_ids.items()):
+            if len(external_id_owners[(field, value)]) != 1:
+                del external_ids[field]
+
+        record = players[bs_id]
+        record["external_ids"] = external_ids
+
+        # Bestehende Felder für die bisherige App kompatibel halten.
+        for field in ("gsis_id", "pfr_id", "otc_id"):
+            record[field] = external_ids.get(field)
+
+    # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
+    # nicht länger als ungelöst führen.
+    unresolved = [
+        item for item in unresolved
+        if not (
+            item.get("reason") == "Sleeper player has no GSIS ID"
+            and players.get(item.get("internal_id"), {}).get("gsis_id")
+        )
+    ]
 
     # Abschließende Eindeutigkeitsprüfung.
     all_ids = [record["internal_id"] for record in players.values()]
