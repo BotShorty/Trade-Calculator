@@ -1172,95 +1172,13 @@ seasonGroups.forEach(item => {
       if (["DL", "DE", "DT", "NT", "EDGE", "LB", "DB", "CB", "S", "FS", "SS"].includes(p)) return "DEF";
       return null; // Kicker und unbekannte Positionen erhalten keine Snap-Bewertung.
     }
-    async function loadNflSnapData() {
     
-      const currentSeason = Number(appState.settings.currentSeason) || new Date().getFullYear();
-      const years = Array.from({length: NFL_PERFORMANCE_YEARS + 1}, (_, i) => currentSeason - i)
-        .filter(year => getSeasonWeight(year, currentSeason) > 0);
-      const errors = [];
-      let invalidPercentages = 0;
-      const pfrToSleeper = new Map();
-      const ambiguousPfr = new Set();
 
-      Object.values(appState.players).forEach(pl => {
-        const pfr = String(pl.pfr_id || "").trim();
-        if (!pfr) return;
+      
+      
+    
 
-        if (
-          pfrToSleeper.has(pfr) &&
-          pfrToSleeper.get(pfr) !== pl.id
-        ) {
-          ambiguousPfr.add(pfr);
-        } else {
-          pfrToSleeper.set(pfr, pl.id);
-        }
-      });
-
-      ambiguousPfr.forEach(pfr => pfrToSleeper.delete(pfr));
-
-      const accum = new Map();
-      const appearanceSleeperIds = new Set();
-      const results = await Promise.all(years.map(async year => {
-        try {
-          const res = await fetch(NFLVERSE_SNAP_URL(year), {cache:"no-cache"});
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const csv = await res.text();
-          if (
-  !csv.includes("pfr_player_id") ||
-  !csv.includes("offense_pct") ||
-  !csv.includes("defense_pct") ||
-  !csv.includes("offense_snaps") ||
-  !csv.includes("defense_snaps") ||
-  !csv.includes("st_snaps")
-) throw new Error("Snap-CSV-Format unerwartet");
-          return {year, rows:parseCsv(csv)};
-        } catch(e) { errors.push(`${year}: ${e.message}`); return null; }
-      }));
-
-            // Sicherheitsprüfung: Ohne vollständige Snap-Dateien keine Aktualisierung.
-      if (results.some(item => !item)) {
-        return {
-          matched: 0,
-          loadedSeasons: results.filter(Boolean).length,
-          totalSeasons: years.length,
-          ambiguousPfrIds: 0,
-          invalidPercentages,
-
-    const missingYears = years.filter(year => !availableYears.has(year));
-
-    if (missingYears.length) {
-      throw new Error(
-        `Snap-Daten fehlen für Saison(en): ${missingYears.join(", ")}`
-      );
-    }
-
-    const accum = new Map();
-
-    years.forEach(year => {
-      const perPlayer = new Map();
-
-      resultsByYear.get(year).forEach(row => {
-        if (String(row.game_type || "REG").toUpperCase() !== "REG") return;
-
-        const sleeperId = String(row._sleeper_id || "").trim();
-        if (!sleeperId) return;
-
-        const appearanceSnaps = [
-          Number(row.offense_snaps) || 0,
-          Number(row.defense_snaps) || 0
-        ];
-
-        if (appearanceSnaps.some(snaps => snaps > 0)) {
-          appearanceSleeperIds.add(sleeperId);
-        }
-
-        const player = appState.players[sleeperId];
-        if (!player) return;
-
-        const eligible = [player.pos, ...(player.positions || [])]
-          .some(pos => snapPositionGroup(pos) !== null);
-
-        if (!eligible) return;
+      
 
         const prev = perPlayer.get(sleeperId) || {
           OFF: {sum: 0, count: 0},
