@@ -494,11 +494,41 @@ def build_player_id_map():
     # Alte Spieler-IDs bleiben lediglich reserviert.
     players = {}
     unresolved = []
-
-    # Alle Sleeper-Spieler berücksichtigen, nicht nur bestimmte Positionen.
+  
+    # Nur Spieler übernehmen, die auch in der App zugelassen sind.
     for sleeper_id, player in raw_players.items():
         sleeper_id = str(sleeper_id)
+
+        # Explizit ausgeschlossene Sleeper-Spieler ignorieren.
+        if sleeper_id in {"2110", "6618"}:
+            continue
+
+        # Fehlerhafte Duplikat-Datensätze ignorieren.
+        if clean(player.get("full_name")) == "Duplicate Player":
+            continue
+
+        # Sämtliche Sleeper-Positionsangaben prüfen.
+        fantasy_positions = player.get("fantasy_positions")
+        if not isinstance(fantasy_positions, list):
+            fantasy_positions = []
+
+        sleeper_positions = {
+            str(pos).strip().upper()
+            for pos in [player.get("position"), *fantasy_positions]
+            if pos
+        }
+
+        # Dieselben Positionsausschlüsse wie in der App.
+        excluded_positions = {
+            "OL", "C", "G", "T", "OT", "OG",
+            "LS", "P", "DEF", "D/ST", "DST"
+        }
+
+        if sleeper_positions.intersection(excluded_positions):
+            continue
+
         gsis = clean(player.get("gsis_id"))
+
 
         old_record = old_by_sleeper.get(sleeper_id)
 
