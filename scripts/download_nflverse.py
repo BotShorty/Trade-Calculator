@@ -681,7 +681,15 @@ def build_player_id_map():
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
 
-
+    def clean_contract_id(value):
+        value = str(value or "").strip()
+        return (
+            value
+            if value and value.lower() not in {
+                "na", "n/a", "nan", "none", "null"
+            }
+            else None
+        )
 
 def build_contract_database():
     player_db_path = ROOT / "_site" / "player_database.json"
