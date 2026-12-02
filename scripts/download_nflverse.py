@@ -695,7 +695,6 @@ def build_contract_database():
         )
 
     player_db_path = ROOT / "_site" / "player_database.json"
-    player_db_path = ROOT / "_site" / "player_database.json"
     crosswalk_path = ROOT / "data" / "db_playerids.csv"
 
     historical_path = DATA / "historical_contracts.csv"
