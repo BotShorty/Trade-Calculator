@@ -571,12 +571,19 @@ def build_player_id_map():
 
     output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
+    
+    # Bestehende BS-ID-Registry beibehalten.
     map_path.write_text(output, encoding="utf-8")
 
+    # Bestehende App-Datei vorerst aus Kompatibilitätsgründen beibehalten.
     (ROOT / "_site" / "player_id_map.json").write_text(
         output, encoding="utf-8"
     )
 
+    # Neue eigenständige Spielerdatenbank bereitstellen.
+    (ROOT / "_site" / "player_database.json").write_text(
+        output, encoding="utf-8"
+    )
     print(f"Player ID map created: {result['player_count']} Sleeper players")
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
