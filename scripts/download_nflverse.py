@@ -628,8 +628,6 @@ def build_player_id_map():
 def build_performance_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     player_db = json.loads(player_db_path.read_text(encoding="utf-8"))
-
-    def build_unique_index(field):
     
     def build_id_indexes(field):
         candidates = defaultdict(set)
