@@ -751,9 +751,9 @@ def build_contract_database():
     otc_to_gsis = defaultdict(set)
 
     for row in nflverse_rows:
-        gsis_id =sleeper_id = clean_contract_id(row.get("gsis_id"))
-        otc_id =sleeper_id =  clean_contract_id(row.get("otc_id"))
-        pfr_id =sleeper_id =  clean_contract_id(row.get("pfr_id"))
+        gsis_id = clean_contract_id(row.get("gsis_id"))
+        otc_id  =  clean_contract_id(row.get("otc_id"))
+        pfr_id  =  clean_contract_id(row.get("pfr_id"))
 
         if not gsis_id:
             continue
