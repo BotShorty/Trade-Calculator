@@ -515,6 +515,7 @@ def build_player_id_map():
         reserved_sleeper_ids[sleeper_id] = internal_id
 
         record.update({
+            "bs_id": internal_id,
             "internal_id": internal_id,
             "sleeper_id": sleeper_id,
             "gsis_id": gsis,
