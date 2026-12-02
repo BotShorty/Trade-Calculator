@@ -345,27 +345,51 @@ def build_player_id_map():
         record = dict(old_record)
         record["internal_id"] = record.get("internal_id") or old_key
         old_records.append(record)
+    
+    # BS-ID-Format auf BS_ + vierstellige Hex-ID umstellen.
+    new_id_format = "BS_0001-BS_FFFF"
+    old_id_format = previous.get("id_format")
 
-    # Einmalige Migration auf BS + vierstellige Hex-ID.
-    migrate_ids = previous.get("id_format") != "BS0001-BSFFFF"
-
-    if migrate_ids:
-        print("Migriere bestehende Spieler-IDs auf Hexadezimalformat...")
-
-        old_records.sort(
-            key=lambda r: str(r.get("sleeper_id") or "")
-        )
-
-        if len(old_records) > 65535:
-            raise RuntimeError("Mehr als 65.535 Spieler-IDs vorhanden.")
-
-        for number, record in enumerate(old_records, start=1):
-            record["internal_id"] = f"BS{number:04X}"
-
-    # Alle jemals vergebenen BS-IDs dauerhaft reservieren.
     reserved_sleeper_ids = dict(previous.get("reserved_sleeper_ids", {}))
     reserved_internal_ids = set(previous.get("reserved_internal_ids", []))
 
+    def convert_bs_id(value):
+        if not isinstance(value, str):
+            raise RuntimeError(f"Ungültige BS-ID: {value}")
+
+        if len(value) == 7 and value.startswith("BS_") and all(
+            c in "0123456789ABCDEF" for c in value[3:]
+        ):
+            return value
+
+        if len(value) == 6 and value.startswith("BS") and all(
+            c in "0123456789ABCDEF" for c in value[2:]
+        ):
+            return f"BS_{value[2:]}"
+
+        raise RuntimeError(f"Ungültige bisherige BS-ID: {value}")
+
+    # Bestehende IDs umformatieren, aber niemals neu vergeben.
+    if old_id_format == "BS0001-BSFFFF":
+        for record in old_records:
+            record["internal_id"] = convert_bs_id(record["internal_id"])
+
+        reserved_sleeper_ids = {
+            sleeper_id: convert_bs_id(internal_id)
+            for sleeper_id, internal_id in reserved_sleeper_ids.items()
+        }
+
+        reserved_internal_ids = {
+            convert_bs_id(internal_id)
+            for internal_id in reserved_internal_ids
+        }
+
+    elif old_id_format != new_id_format:
+        raise RuntimeError(
+            f"Unbekanntes BS-ID-Format in Registry: {old_id_format}"
+        )
+
+    # Alle jemals vergebenen BS-IDs dauerhaft reservieren.
     for record in old_records:
         sleeper_id = clean(record.get("sleeper_id"))
         internal_id = record.get("internal_id")
@@ -383,7 +407,7 @@ def build_player_id_map():
         if internal_id:
             reserved_internal_ids.add(internal_id)
 
-     # Doppelte BS-IDs in den bisherigen Spielerdatensätzen erkennen.
+    # Doppelte BS-IDs in den bisherigen Spielerdatensätzen erkennen.
     old_internal_ids = [
         record.get("internal_id")
         for record in old_records
@@ -398,12 +422,7 @@ def build_player_id_map():
     id_owners = {}
 
     for sleeper_id, internal_id in reserved_sleeper_ids.items():
-        if not isinstance(internal_id, str) or not (
-            len(internal_id) == 6
-            and internal_id.startswith("BS")
-            and all(c in "0123456789ABCDEF" for c in internal_id[2:])
-        ):
-            raise RuntimeError(f"Ungültige reservierte BS-ID: {internal_id}")
+        internal_id = convert_bs_id(internal_id)
 
         if internal_id in id_owners and id_owners[internal_id] != sleeper_id:
             raise RuntimeError(f"BS-ID mehrfach vergeben: {internal_id}")
@@ -411,7 +430,7 @@ def build_player_id_map():
         id_owners[internal_id] = sleeper_id
 
     used_numbers = {
-        int(internal_id[2:], 16)
+        int(internal_id[3:], 16)
         for internal_id in reserved_internal_ids
     }
 
@@ -423,10 +442,11 @@ def build_player_id_map():
         if next_number > 0xFFFF:
             raise RuntimeError("Alle verfügbaren BS-Hex-IDs sind vergeben.")
 
-        result = f"BS{next_number:04X}"
+        result = f"BS_{next_number:04X}"
         next_number += 1
         reserved_internal_ids.add(result)
         return result
+
 
     # Alte Datensätze anhand der Sleeper-ID wiederfinden.
     old_by_sleeper = {}
