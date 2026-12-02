@@ -682,6 +682,312 @@ def build_player_id_map():
     print(f"Unresolved ID links: {len(unresolved)}")
 
 
+
+def build_contract_database():
+    player_db_path = ROOT / "_site" / "player_database.json"
+    crosswalk_path = ROOT / "data" / "db_playerids.csv"
+
+    historical_path = DATA / "historical_contracts.csv"
+    history_path = DATA / "contract_history.csv"
+
+    output_path = ROOT / "_site" / "contract_database.json"
+    unmatched_path = ROOT / "_site" / "unmatched_contract_records.json"
+
+    # Alle benötigten Quelldateien müssen vorhanden sein.
+    required_files = [
+        player_db_path,
+        crosswalk_path,
+        historical_path,
+        history_path
+    ]
+
+    for path in required_files:
+        if not path.exists():
+            raise RuntimeError(
+                f"VertragsDB kann nicht erstellt werden. "
+                f"Quelldatei fehlt: {path}"
+            )
+
+    player_db = json.loads(
+        player_db_path.read_text(encoding="utf-8")
+    )
+
+    players = player_db.get("players", {})
+
+    if not players:
+        raise RuntimeError("SpielerDB enthält keine Spieler.")
+
+    # Spieler ausschließlich über ihre Sleeper-ID identifizieren.
+    players_by_sleeper = defaultdict(list)
+
+    for bs_id, player in players.items():
+        sleeper_id = clean(player.get("sleeper_id"))
+
+        if sleeper_id:
+            players_by_sleeper[sleeper_id].append(bs_id)
+
+    # OTC-Kandidaten sammeln.
+    otc_candidates = defaultdict(set)
+
+    # Bereits vorhandene, eindeutig gespeicherte OTC-IDs übernehmen.
+    for bs_id, player in players.items():
+        otc_id = clean(player.get("otc_id"))
+
+        if otc_id:
+            otc_candidates[otc_id].add(bs_id)
+
+    # NFLverse-ID-Verknüpfungen vorbereiten.
+    nflverse_rows = load_nflverse_players()
+
+    nflverse_by_gsis = defaultdict(set)
+    otc_to_gsis = defaultdict(set)
+
+    for row in nflverse_rows:
+        gsis_id = clean(row.get("gsis_id"))
+        otc_id = clean(row.get("otc_id"))
+        pfr_id = clean(row.get("pfr_id"))
+
+        if not gsis_id:
+            continue
+
+        nflverse_by_gsis[gsis_id].add((otc_id, pfr_id))
+
+        if otc_id:
+            otc_to_gsis[otc_id].add(gsis_id)
+
+    # Crosswalk ausschließlich über eindeutige Kombinationen
+    # aus Sleeper-ID, GSIS-ID und PFR-ID verwenden.
+    crosswalk_candidates = defaultdict(set)
+
+    with crosswalk_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        for row in csv.DictReader(file):
+            sleeper_id = clean(row.get("sleeper_id"))
+            gsis_id = clean(row.get("gsis_id"))
+            pfr_id = clean(row.get("pfr_id"))
+
+            if not all([sleeper_id, gsis_id, pfr_id]):
+                continue
+
+            crosswalk_candidates[sleeper_id].add(
+                (gsis_id, pfr_id)
+            )
+
+    crosswalk_conflicts = []
+    existing_gsis_conflicts = []
+
+    # Eindeutige Crosswalk-Zuordnungen prüfen.
+    for sleeper_id, pairs in crosswalk_candidates.items():
+
+        # Mehrere unterschiedliche GSIS/PFR-Paare:
+        # keine automatische Zuordnung.
+        if len(pairs) != 1:
+            crosswalk_conflicts.append({
+                "sleeper_id": sleeper_id,
+                "candidates": sorted(pairs)
+            })
+            continue
+
+        # Auch die Sleeper-ID muss genau einem Spieler gehören.
+        matching_bs_ids = players_by_sleeper.get(sleeper_id, [])
+
+        if len(matching_bs_ids) != 1:
+            continue
+
+        bs_id = matching_bs_ids[0]
+        player = players[bs_id]
+
+        gsis_id, pfr_id = next(iter(pairs))
+
+        existing_gsis = clean(player.get("gsis_id"))
+
+        # Bestehende GSIS-ID niemals überschreiben.
+        if existing_gsis and existing_gsis != gsis_id:
+            existing_gsis_conflicts.append({
+                "bs_id": bs_id,
+                "sleeper_id": sleeper_id,
+                "existing_gsis_id": existing_gsis,
+                "crosswalk_gsis_id": gsis_id
+            })
+            continue
+
+        # GSIS muss genau einem NFLverse-Datensatz entsprechen.
+        nflverse_matches = nflverse_by_gsis.get(gsis_id, set())
+
+        if len(nflverse_matches) != 1:
+            continue
+
+        otc_id, nflverse_pfr_id = next(iter(nflverse_matches))
+
+        # OTC- und PFR-Verknüpfung müssen eindeutig sein.
+        if not otc_id or not nflverse_pfr_id:
+            continue
+
+        if nflverse_pfr_id != pfr_id:
+            continue
+
+        if otc_to_gsis.get(otc_id) != {gsis_id}:
+            continue
+
+        otc_candidates[otc_id].add(bs_id)
+
+    # OTC-IDs nur übernehmen, wenn genau ein Spieler dazugehört.
+    otc_to_bs = {}
+    ambiguous_otc_ids = set()
+
+    for otc_id, bs_ids in otc_candidates.items():
+        if len(bs_ids) == 1:
+            otc_to_bs[otc_id] = next(iter(bs_ids))
+        else:
+            ambiguous_otc_ids.add(otc_id)
+
+    # Mehrdeutige IDs ausdrücklich aus dem Index entfernen.
+    for otc_id in ambiguous_otc_ids:
+        otc_to_bs.pop(otc_id, None)
+
+    sources = {}
+    unmatched_records = []
+
+    source_files = [
+        ("historical_contracts", historical_path),
+        ("contract_history", history_path)
+    ]
+
+    for source_name, source_path in source_files:
+
+        with source_path.open(
+            "r", encoding="utf-8-sig", newline=""
+        ) as file:
+            reader = csv.DictReader(file)
+
+            if not reader.fieldnames or "otc_id" not in reader.fieldnames:
+                raise RuntimeError(
+                    f"{source_path.name}: OTC-ID-Spalte fehlt."
+                )
+
+            records = []
+            matched_count = 0
+
+            for row_number, row in enumerate(reader, start=2):
+                raw_record = dict(row)
+                otc_id = clean(row.get("otc_id"))
+
+                bs_id = otc_to_bs.get(otc_id) if otc_id else None
+
+                # Originalfelder erhalten. BS_ID ist die einzige
+                # zusätzliche Zuordnungsspalte.
+                record = {
+                    **raw_record,
+                    "bs_id": bs_id
+                }
+
+                records.append(record)
+
+                if bs_id:
+                    matched_count += 1
+                else:
+                    if not otc_id:
+                        reason = "Missing OTC-ID"
+                    elif otc_id in ambiguous_otc_ids:
+                        reason = "OTC-ID assigned to multiple players"
+                    else:
+                        reason = "No unique BS-ID mapping"
+
+                    unmatched_records.append({
+                        "source": source_name,
+                        "source_row": row_number,
+                        "otc_id": otc_id,
+                        "reason": reason,
+                        "raw_record": raw_record
+                    })
+
+        sources[source_name] = {
+            "record_count": len(records),
+            "matched_count": matched_count,
+            "unmatched_count": len(records) - matched_count,
+            "records": records
+        }
+
+        # Sicherstellen, dass kein Rohdatensatz verloren ging.
+        if (
+            sources[source_name]["record_count"]
+            != sources[source_name]["matched_count"]
+            + sources[source_name]["unmatched_count"]
+        ):
+            raise RuntimeError(
+                f"Datensatzanzahl stimmt nicht: {source_name}"
+            )
+
+    result = {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "NFLverse + Sleeper player database + ID crosswalk",
+        "id_format": "BS_0001-BS_FFFF",
+        "player_count": len(players),
+        "unique_otc_mappings": len(otc_to_bs),
+        "ambiguous_otc_ids": sorted(ambiguous_otc_ids),
+        "crosswalk_conflicts": crosswalk_conflicts,
+        "existing_gsis_conflicts": existing_gsis_conflicts,
+        "sources": sources
+    }
+
+    unmatched_result = {
+        "version": 1,
+        "generated_at": result["generated_at"],
+        "record_count": len(unmatched_records),
+        "records": unmatched_records
+    }
+
+    # Erst vollständig erzeugen, dann Dateien ersetzen.
+    for path, data in [
+        (output_path, result),
+        (unmatched_path, unmatched_result)
+    ]:
+        temporary_path = path.with_suffix(".tmp")
+
+        temporary_path.write_text(
+            json.dumps(
+                data,
+                ensure_ascii=False,
+                separators=(",", ":")
+            ) + "\n",
+            encoding="utf-8"
+        )
+
+        temporary_path.replace(path)
+
+    print(
+        "Contract database created: "
+        f"{len(otc_to_bs)} unique OTC mappings"
+    )
+
+    for source_name, source_data in sources.items():
+        print(
+            f"{source_name}: "
+            f"{source_data['matched_count']}/"
+            f"{source_data['record_count']} matched"
+        )
+
+    print(
+        f"Ambiguous OTC IDs: {len(ambiguous_otc_ids)}"
+    )
+
+    print(
+        f"Crosswalk conflicts: {len(crosswalk_conflicts)}"
+    )
+
+    print(
+        f"Existing GSIS conflicts: "
+        f"{len(existing_gsis_conflicts)}"
+    )
+
+    print(
+        f"Unmatched contract records: "
+        f"{len(unmatched_records)}"
+    )
+
+
 def build_performance_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     player_db = json.loads(player_db_path.read_text(encoding="utf-8"))
