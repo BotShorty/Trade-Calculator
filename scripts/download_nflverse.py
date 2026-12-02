@@ -790,3 +790,6 @@ for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
 
 # Build the central player database after players.csv is available.
 build_player_id_map()
+
+# Build the raw NFL performance database using permanent BS-IDs.
+build_performance_database()
