@@ -481,12 +481,39 @@ def build_player_id_map():
             if pfr_id:
                 pfr_to_gsis[pfr_id].add(gsis)
 
-    # Doppelte GSIS-IDs in Sleeper erkennen.
+    
+    # Doppelte GSIS-IDs nur unter den tatsächlich zugelassenen
+    # Sleeper-Spielern erkennen.
     sleeper_gsis_counts = defaultdict(int)
 
-    for player in raw_players.values():
-        gsis = clean(player.get("gsis_id"))
+    for sleeper_id, player in raw_players.items():
+        sleeper_id = str(sleeper_id)
 
+        if sleeper_id in {"2110", "6618"}:
+            continue
+
+        if clean(player.get("full_name")) == "Duplicate Player":
+            continue
+
+        fantasy_positions = player.get("fantasy_positions")
+        if not isinstance(fantasy_positions, list):
+            fantasy_positions = []
+
+        sleeper_positions = {
+            str(pos).strip().upper()
+            for pos in [player.get("position"), *fantasy_positions]
+            if pos
+        }
+
+        excluded_positions = {
+            "OL", "C", "G", "T", "OT", "OG",
+            "LS", "P", "DEF", "D/ST", "DST"
+        }
+
+        if sleeper_positions.intersection(excluded_positions):
+            continue
+
+        gsis = clean(player.get("gsis_id"))
         if gsis:
             sleeper_gsis_counts[gsis] += 1
 
