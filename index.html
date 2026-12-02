@@ -1460,7 +1460,7 @@ addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
         if (!res.ok) throw new Error(`Vertrags-CSV HTTP ${res.status}`);
 
         const rows = parseCsv(await res.text());
-        const required = ["player","position","is_active","year_signed","years","otc_id"];
+        const required = ["player","position","team","is_active","year_signed","years","value","otc_id"];
         const headers = rows.length ? Object.keys(rows[0]) : [];
 
         if (!required.every(h => headers.includes(h))) {
