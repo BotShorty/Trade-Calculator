@@ -740,8 +740,7 @@ def build_contract_database():
 
     # Bereits vorhandene, eindeutig gespeicherte OTC-IDs übernehmen.
     for bs_id, player in players.items():
-        otc_id = sleeper_id = clean_contract_id(player.get("sleeper_id"))(player.get("otc_id"))
-
+        otc_id = clean_contract_id(player.get("otc_id"))
         if otc_id:
             otc_candidates[otc_id].add(bs_id)
 
