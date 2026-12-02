@@ -131,13 +131,15 @@ def download_contracts():
         table = pq.read_table(parquet_file)
 
         required = [
-            "player",
-            "position",
-            "is_active",
-            "year_signed",
-            "years",
-            "otc_id"
-        ]
+    "player",
+    "position",
+    "team",
+    "is_active",
+    "year_signed",
+    "years",
+    "value",
+    "otc_id"
+]
 
         missing = [col for col in required if col not in table.column_names]
 
