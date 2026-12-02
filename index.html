@@ -1259,36 +1259,7 @@ seasonGroups.forEach(item => {
       staged.snapPctByGroup = byGroup;
 
       const primaryGroup = snapPositionGroup(player.pos);
-      staged.snapPct = primaryGroup ? (byGroup[primaryGroup] ?? null) : null;
-      staged.snapDataSeasons = value.seasons;
-      staged.snapUpdatedAt = Date.now();
-
-      matched++;
-    });
-
-    stagedPlayers.forEach((staged, id) => {
-      Object.assign(appState.players[id], staged);
-    });
-
-    return {
-      matched,
-      loadedSeasons: availableYears.size,
-      totalSeasons: years.length,
-      ambiguousPfrIds: 0,
-      invalidPercentages,
-      mappedPfrIds: mappedPfrIds.size,
-      mappedGsisIds: [...new Set(
-        [...appPlayersByBsId.values()]
-          .map(player => String(player.gsis_id || "").trim())
-          .filter(Boolean)
-      )],
-      errors
-    };
-
-  } catch (e) {
-    errors.push(`PerformanceDB Snap-Daten: ${e.message}`);
-
-    }
+      
     // NFL-Kaderhistorie: wöchentliche nflverse-Rosters. Gezählt werden Active Roster,
     // Practice Squad und Reserve-Status einschließlich Verletzung, PUP und NFI.
     // R02 (Retired) und R06 (Left Squad) sind ausdrücklich keine Teamzugehörigkeit.
