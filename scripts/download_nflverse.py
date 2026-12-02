@@ -742,6 +742,39 @@ def build_performance_database():
             year
         )
 
+    unmatched_summary = defaultdict(int)
+
+    for record in unmatched_records:
+        key = f"{record['source']}:{record['reason']}"
+        unmatched_summary[key] += 1
+
+    unmatched_result = {
+        "version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "record_count": len(unmatched_records),
+        "summary": dict(unmatched_summary),
+        "records": unmatched_records
+    }
+
+    unmatched_path = ROOT / "_site" / "unmatched_performance_records.json"
+    unmatched_path.write_text(
+        json.dumps(
+            unmatched_result,
+            ensure_ascii=False,
+            separators=(",", ":")
+        ) + "\n",
+        encoding="utf-8"
+    )
+
+    print(
+        f"Unmatched performance records: "
+        f"{len(unmatched_records)}"
+    )
+    print(f"Unmatched summary: {dict(unmatched_summary)}")
+
+
+    
+
     result = {
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
