@@ -1225,59 +1225,6 @@ seasonGroups.forEach(item => {
           totalSeasons: years.length,
           ambiguousPfrIds: 0,
           invalidPercentages,
-          mappedPfrIds: 0,
-          mappedGsisIds: [],
-          errors: [...errors, "Abbruch: Nicht alle Snap-Dateien konnten geladen werden. Bestehende Snapdaten wurden beibehalten."]
-        };
-      }
-      results.filter(Boolean).forEach(({year, rows}) => {
-        const perPlayer = new Map();
-        rows.forEach(r => {
-          if (String(r.game_type || "REG").toUpperCase() !== "REG") return;
-          const pfr = String(r.pfr_player_id || "").trim();
-          const sleeperId = pfrToSleeper.get(pfr);
-          if (!sleeperId) return;
-          const pl = appState.players[sleeperId];
-          const appearanceSnaps = [
-          Number(r.offense_snaps) || 0,
-          Number(r.defense_snaps) || 0
-          ];
-
-        if (dbPfrId && appPfrId && dbPfrId !== appPfrId) {
-          throw new Error(`BS-ID-/PFR-Zuordnung stimmt nicht überein: ${bsId}`);
-        }
-
-        if (dbPfrId) mappedPfrIds.add(dbPfrId);
-
-        Object.entries(dbPlayer.seasons).forEach(
-          ([season, seasonData]) => {
-            const year = Number(season);
-            if (!resultsByYear.has(year)) return;
-
-            if (!seasonData || typeof seasonData !== "object") {
-              throw new Error(`Ungültiger Saison-Datensatz: ${bsId}, ${season}`);
-            }
-
-            const rows = seasonData.snap_counts;
-
-            if (!Array.isArray(rows)) {
-              throw new Error(`Snap-Daten fehlen im Datensatz: ${bsId}, ${season}`);
-            }
-
-            availableYears.add(year);
-
-            rows.forEach(row => {
-              if (!row || typeof row !== "object") return;
-
-              resultsByYear.get(year).push({
-                ...row,
-                _sleeper_id: appPlayer.id
-              });
-            });
-          }
-        );
-      }
-    );
 
     const missingYears = years.filter(year => !availableYears.has(year));
 
