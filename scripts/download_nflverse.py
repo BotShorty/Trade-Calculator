@@ -731,7 +731,7 @@ def build_contract_database():
     players_by_sleeper = defaultdict(list)
 
     for bs_id, player in players.items():
-        sleeper_id = sleeper_id = clean_contract_id(player.get("sleeper_id"))(player.get("sleeper_id"))
+        sleeper_id = clean_contract_id(player.get("sleeper_id"))(player.get("sleeper_id"))
 
         if sleeper_id:
             players_by_sleeper[sleeper_id].append(bs_id)
