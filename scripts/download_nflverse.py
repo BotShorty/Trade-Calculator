@@ -648,6 +648,8 @@ def build_performance_database():
 
     performance_players = {}
 
+    unmatched_records = []
+    
     def add_rows(path, source_name, id_field, id_index, year):
         if not path.exists():
             print(f"Performance source missing: {path.name}")
