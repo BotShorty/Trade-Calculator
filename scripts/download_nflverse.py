@@ -771,9 +771,9 @@ def build_contract_database():
         "r", encoding="utf-8-sig", newline=""
     ) as file:
         for row in csv.DictReader(file):
-            sleeper_id =sleeper_id = clean_contract_id(row.get("sleeper_id"))
-            gsis_id =sleeper_id =    clean_contract_id(row.get("gsis_id"))
-            pfr_id =sleeper_id =     clean_contract_id(row.get("pfr_id"))
+            sleeper_id = clean_contract_id(row.get("sleeper_id"))
+            gsis_id = clean_contract_id(row.get("gsis_id"))
+            pfr_id = clean_contract_id(row.get("pfr_id"))
 
             if not all([sleeper_id, gsis_id, pfr_id]):
                 continue
