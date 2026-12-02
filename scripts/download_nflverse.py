@@ -752,8 +752,8 @@ def build_contract_database():
 
     for row in nflverse_rows:
         gsis_id = clean_contract_id(row.get("gsis_id"))
-        otc_id  =  clean_contract_id(row.get("otc_id"))
-        pfr_id  =  clean_contract_id(row.get("pfr_id"))
+        otc_id =  clean_contract_id(row.get("otc_id"))
+        pfr_id =  clean_contract_id(row.get("pfr_id"))
 
         if not gsis_id:
             continue
