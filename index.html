@@ -1665,6 +1665,7 @@ if (sleeperPlayer) {
 
           if (activeContracts.length > 1) {
             ambiguous++;
+            players.forEach(p => p.contractStatus = "ambiguous");
             contractAmbiguityDetails.push({
               type: "Mehrere aktive Verträge",
               gsisId,
