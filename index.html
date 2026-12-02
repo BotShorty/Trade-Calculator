@@ -1170,9 +1170,253 @@ seasonGroups.forEach(item => {
       if (["DL", "DE", "DT", "NT", "EDGE", "LB", "DB", "CB", "S", "FS", "SS"].includes(p)) return "DEF";
       return null; // Kicker und unbekannte Positionen erhalten keine Snap-Bewertung.
     }
-    
-
       
+    async function loadNflSnapData() {
+      const currentSeason =
+        Number(appState.settings.currentSeason) || new Date().getFullYear();
+
+      const years = Array.from(
+        { length: NFL_PERFORMANCE_YEARS + 1 },
+        (_, i) => currentSeason - i
+      ).filter(year => getSeasonWeight(year, currentSeason) > 0);
+
+      const errors = [];
+      let invalidPercentages = 0;
+
+      try {
+        const response = await fetch("./performance_database.json", {
+          cache: "no-cache"
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const performanceDatabase = await response.json();
+
+        if (
+          !performanceDatabase ||
+          performanceDatabase.version !== 1 ||
+          !performanceDatabase.players ||
+          typeof performanceDatabase.players !== "object" ||
+          Array.isArray(performanceDatabase.players)
+        ) {
+          throw new Error("PerformanceDB hat ein ungültiges Format.");
+        }
+
+        // App-Spieler ausschließlich über ihre BS-ID zuordnen.
+        const appPlayersByBsId = new Map();
+
+        Object.entries(appState.players).forEach(([sleeperId, player]) => {
+          const bsId = String(player.internal_id || "").trim();
+          if (!bsId) return;
+
+          if (appPlayersByBsId.has(bsId)) {
+            throw new Error(`BS-ID mehrfach in der App vorhanden: ${bsId}`);
+          }
+
+          appPlayersByBsId.set(bsId, { sleeperId, player });
+        });
+
+        const availableYears = new Set();
+        const mappedGsisIds = new Set();
+        const mappedPfrIds = new Set();
+        const appearanceSleeperIds = new Set();
+        const accum = new Map();
+
+        Object.entries(performanceDatabase.players).forEach(
+          ([bsId, dbPlayer]) => {
+            if (
+              !dbPlayer ||
+              dbPlayer.bs_id !== bsId ||
+              !dbPlayer.seasons ||
+              typeof dbPlayer.seasons !== "object"
+            ) {
+              throw new Error(`Ungültiger PerformanceDB-Spieler: ${bsId}`);
+            }
+
+            const appEntry = appPlayersByBsId.get(bsId);
+
+            if (!appEntry) return;
+
+            const { sleeperId, player } = appEntry;
+            const dbGsisId = String(dbPlayer.gsis_id || "").trim();
+            const appGsisId = String(player.gsis_id || "").trim();
+
+            if (!dbGsisId || dbGsisId !== appGsisId) {
+              throw new Error(
+                `BS-ID-/GSIS-Zuordnung stimmt nicht überein: ${bsId}`
+              );
+            }
+
+            mappedGsisIds.add(dbGsisId);
+
+            const pfrId = String(dbPlayer.pfr_id || "").trim();
+            if (pfrId) mappedPfrIds.add(pfrId);
+
+            years.forEach(year => {
+              const seasonData = dbPlayer.seasons[String(year)];
+              if (!seasonData) return;
+
+              if (!Array.isArray(seasonData.snap_counts)) {
+                throw new Error(
+                  `Fehlende Snap-Rohdaten: ${bsId}, ${year}`
+                );
+              }
+
+              if (seasonData.snap_counts.length > 0) {
+                availableYears.add(year);
+              }
+
+              const group = snapPositionGroup(player.pos);
+              if (!group) return;
+
+              seasonData.snap_counts.forEach(row => {
+                if (!row || String(row.bs_id || "") !== bsId) {
+                  throw new Error(
+                    `Ungültiger Snap-Rohdatensatz: ${bsId}, ${year}`
+                  );
+                }
+
+                if (
+                  String(row.game_type || "REG").toUpperCase() !== "REG"
+                ) {
+                  return;
+                }
+
+                appearanceSleeperIds.add(sleeperId);
+
+                const fields = group === "OFF"
+                  ? ["offense_pct"]
+                  : ["defense_pct"];
+
+                const recency = getSeasonWeight(year, currentSeason);
+
+                fields.forEach(field => {
+                  const rawPct = row[field];
+
+                  if (rawPct == null || rawPct === "") return;
+
+                  let pct = Number(rawPct);
+
+                  // nflverse-Werte können als Anteil oder Prozent vorliegen.
+                  if (Number.isFinite(pct) && pct >= 0 && pct <= 1) {
+                    pct *= 100;
+                  }
+
+                  if (
+                    !Number.isFinite(pct) ||
+                    pct < 0 ||
+                    pct > 100
+                  ) {
+                    invalidPercentages++;
+                    return;
+                  }
+
+                  if (!accum.has(sleeperId)) {
+                    accum.set(sleeperId, {
+                      OFF: { weighted: 0, weight: 0 },
+                      DEF: { weighted: 0, weight: 0 },
+                      seasons: new Set()
+                    });
+                  }
+
+                  const value = accum.get(sleeperId);
+                  value[group].weighted += pct * recency;
+                  value[group].weight += recency;
+                  value.seasons.add(year);
+                });
+              });
+            });
+          }
+        );
+
+        const loadedSeasons = availableYears.size;
+
+        if (loadedSeasons !== years.length) {
+          throw new Error(
+            `Snap-Daten unvollständig: ${loadedSeasons}/${years.length} Saisons vorhanden.`
+          );
+        }
+
+        // Ergebnisse zunächst vollständig vorbereiten.
+        const stagedPlayers = new Map(
+          Object.entries(appState.players).map(([id]) => [
+            id,
+            {
+              snapPct: null,
+              snapPctByGroup: null,
+              snapDataSeasons: 0,
+              snapUpdatedAt: null,
+              perfHasNflAppearance: appearanceSleeperIds.has(id)
+            }
+          ])
+        );
+
+        let matched = 0;
+
+        accum.forEach((value, sleeperId) => {
+          const staged = stagedPlayers.get(sleeperId);
+          const player = appState.players[sleeperId];
+
+          if (!player || !staged) return;
+
+          const byGroup = {};
+
+          ["OFF", "DEF"].forEach(group => {
+            if (value[group].weight > 0) {
+              byGroup[group] =
+                value[group].weighted / value[group].weight;
+            }
+          });
+
+          if (!Object.keys(byGroup).length) return;
+
+          staged.snapPctByGroup = byGroup;
+
+          const primaryGroup = snapPositionGroup(player.pos);
+          staged.snapPct = primaryGroup
+            ? (byGroup[primaryGroup] ?? null)
+            : null;
+
+          staged.snapDataSeasons = value.seasons.size;
+          staged.snapUpdatedAt = Date.now();
+
+          matched++;
+        });
+
+        // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
+        stagedPlayers.forEach((staged, id) => {
+          Object.assign(appState.players[id], staged);
+        });
+
+        return {
+          matched,
+          loadedSeasons,
+          totalSeasons: years.length,
+          ambiguousPfrIds: 0,
+          invalidPercentages,
+          mappedPfrIds: mappedPfrIds.size,
+          mappedGsisIds: [...mappedGsisIds],
+          errors
+        };
+
+      } catch (error) {
+        errors.push(`PerformanceDB Snap-Daten: ${error.message}`);
+
+        return {
+          matched: 0,
+          loadedSeasons: 0,
+          totalSeasons: years.length,
+          ambiguousPfrIds: 0,
+          invalidPercentages,
+          mappedPfrIds: 0,
+          mappedGsisIds: [],
+          errors
+        };
+      }
+    }
+
       
   
 
