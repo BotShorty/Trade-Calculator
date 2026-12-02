@@ -612,45 +612,168 @@ Object.values(appState.players).forEach(player => {
     sleeperPositionsByGsis.set(gsisId, positions);
   }
 });
-      const downloads = await Promise.all(years.map(async year => {
-        try {
-          const response = await fetch(NFLVERSE_STATS_URL(year), { cache: "no-cache" });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const csv = await response.text();
-          if (!csv || !csv.includes("player_id") || !csv.includes("season")) throw new Error("CSV-Format unerwartet");
-          return { year, rows: parseCsv(csv) };
-        } catch (error) {
-          errors.push(`${year}: ${error.message}`);
-          return null;
-        }
-      }));
-
       
-      const weeklyDownloads = await Promise.all(years.map(async year => {
-        try {
-          const rows = await loadNflverseWeeklyCsv(year);
-          return { year, rows };
-        } catch (error) {
-          errors.push(`Weekly ${year}: ${error.message}`);
-          return null;
-        }
-      }));
+      let downloads = [];
+      let weeklyDownloads = [];
 
-      // Sicherheitsprüfung: Bei unvollständigen Downloads
-      // bleiben sämtliche bisherigen Leistungsdaten unverändert.
-      if (
-        downloads.some(item => !item) ||
-        weeklyDownloads.some(item => !item)
-      ) {
+      try {
+        const response = await fetch("./performance_database.json", {
+          cache: "no-cache"
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const performanceDatabase = await response.json();
+
+        if (
+          !performanceDatabase ||
+          performanceDatabase.version !== 1 ||
+          !performanceDatabase.players ||
+          typeof performanceDatabase.players !== "object" ||
+          Array.isArray(performanceDatabase.players)
+        ) {
+          throw new Error("PerformanceDB hat ein ungültiges Format.");
+        }
+
+        // App-Spieler anhand ihrer dauerhaften BS-ID zuordnen.
+        const appPlayersByBsId = new Map();
+
+        Object.values(appState.players).forEach(player => {
+          const bsId = String(player.internal_id || "").trim();
+          if (!bsId) return;
+
+          if (appPlayersByBsId.has(bsId)) {
+            throw new Error(`BS-ID mehrfach in der App vorhanden: ${bsId}`);
+          }
+
+          appPlayersByBsId.set(bsId, player);
+        });
+
+        const regularRowsByYear = new Map(
+          years.map(year => [year, []])
+        );
+
+        const weeklyRowsByYear = new Map(
+          years.map(year => [year, []])
+        );
+
+        Object.entries(performanceDatabase.players).forEach(
+          ([bsId, dbPlayer]) => {
+            if (
+              !dbPlayer ||
+              dbPlayer.bs_id !== bsId ||
+              !dbPlayer.seasons ||
+              typeof dbPlayer.seasons !== "object"
+            ) {
+              throw new Error(`Ungültiger PerformanceDB-Spieler: ${bsId}`);
+            }
+
+            const appPlayer = appPlayersByBsId.get(bsId);
+
+            // Spieler außerhalb des aktuellen App-Spielerbestands
+            // bleiben in der PerformanceDB erhalten.
+            if (!appPlayer) return;
+
+            const dbGsisId = String(dbPlayer.gsis_id || "").trim();
+            const appGsisId = String(appPlayer.gsis_id || "").trim();
+
+            if (!dbGsisId || dbGsisId !== appGsisId) {
+              throw new Error(
+                `BS-ID-/GSIS-Zuordnung stimmt nicht überein: ${bsId}`
+              );
+            }
+
+            Object.entries(dbPlayer.seasons).forEach(
+              ([season, seasonData]) => {
+                const year = Number(season);
+
+                if (!regularRowsByYear.has(year)) return;
+
+                if (!seasonData || typeof seasonData !== "object") {
+                  throw new Error(
+                    `Ungültiger Saison-Datensatz: ${bsId}, ${season}`
+                  );
+                }
+
+                const regularRows = seasonData.regular_season;
+                const weeklyRows = seasonData.weekly;
+
+                if (
+                  !Array.isArray(regularRows) ||
+                  !Array.isArray(weeklyRows)
+                ) {
+                  throw new Error(
+                    `Fehlende Rohdaten-Arrays: ${bsId}, ${season}`
+                  );
+                }
+
+                regularRows.forEach(row => {
+                  if (
+                    !row ||
+                    String(row.bs_id || "") !== bsId ||
+                    String(row.player_id || "") !== dbGsisId
+                  ) {
+                    throw new Error(
+                      `Ungültiger Regular-Season-Rohdatensatz: ${bsId}`
+                    );
+                  }
+
+                  regularRowsByYear.get(year).push(row);
+                });
+
+                weeklyRows.forEach(row => {
+                  if (
+                    !row ||
+                    String(row.bs_id || "") !== bsId ||
+                    String(row.player_id || "") !== dbGsisId
+                  ) {
+                    throw new Error(
+                      `Ungültiger Weekly-Rohdatensatz: ${bsId}`
+                    );
+                  }
+
+                  weeklyRowsByYear.get(year).push(row);
+                });
+              }
+            );
+          }
+        );
+
+        downloads = years.map(year => ({
+          year,
+          rows: regularRowsByYear.get(year)
+        }));
+
+        weeklyDownloads = years.map(year => ({
+          year,
+          rows: weeklyRowsByYear.get(year)
+        }));
+
+        if (
+          !downloads.some(item => item.rows.length > 0) ||
+          !weeklyDownloads.some(item => item.rows.length > 0)
+        ) {
+          throw new Error("PerformanceDB enthält keine verwertbaren Leistungsdaten.");
+        }
+
+      } catch (error) {
+        errors.push(`PerformanceDB: ${error.message}`);
+
         return {
           matched: 0,
-          loadedSeasons: downloads.filter(Boolean).length,
+          loadedSeasons: 0,
           totalSeasons: years.length,
           ambiguousGsis: 0,
           invalidRows,
-          errors: [...errors, "Abbruch: Nicht alle Leistungsdateien konnten geladen werden. Bestehende Daten wurden beibehalten."]
+          errors: [
+            ...errors,
+            "Abbruch: PerformanceDB konnte nicht vollständig geladen und geprüft werden. Bestehende Leistungsdaten wurden beibehalten."
+          ]
         };
       }
+
 
             const weeklyConsistencyByIdAndPosition = new Map();
             weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
