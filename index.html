@@ -2706,7 +2706,7 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
           !mapData ||
           !mapData.players ||
           typeof mapData.players !== "object" ||
-          mapData.id_format !== "BS0001-BSFFFF"
+          mapData.id_format !== "BS_0001-BS_FFFF"
         ) {
           throw new Error("BS-ID-Zuordnung hat ein ungültiges Format.");
         }
@@ -2722,7 +2722,7 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
 
           if (
             key !== internalId ||
-            !/^BS[0-9A-F]{4}$/.test(internalId || "") ||
+            !/^BS_[0-9A-F]{4}$/.test(internalId || "") ||
             !sleeperId
           ) {
             throw new Error("Ungültiger Eintrag in der BS-ID-Zuordnung.");
