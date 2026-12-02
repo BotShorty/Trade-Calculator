@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "generated_at": "2026-12-02T09:59:31.681708+00:00",
+  "generated_at": "2026-12-02T10:00:22.748998+00:00",
   "source": "Sleeper NFL player database",
-  "id_format": "BS0001-BSFFFF",
+  "id_format": "BS_0001-BS_FFFF",
   "player_count": 12229,
   "registry_count": 12229,
   "reserved_sleeper_ids": {
