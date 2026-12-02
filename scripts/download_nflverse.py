@@ -731,7 +731,7 @@ def build_contract_database():
     players_by_sleeper = defaultdict(list)
 
     for bs_id, player in players.items():
-        sleeper_id = clean(player.get("sleeper_id"))
+        sleeper_id = sleeper_id = clean_contract_id(player.get("sleeper_id"))(player.get("sleeper_id"))
 
         if sleeper_id:
             players_by_sleeper[sleeper_id].append(bs_id)
@@ -741,7 +741,7 @@ def build_contract_database():
 
     # Bereits vorhandene, eindeutig gespeicherte OTC-IDs übernehmen.
     for bs_id, player in players.items():
-        otc_id = clean(player.get("otc_id"))
+        otc_id = sleeper_id = clean_contract_id(player.get("sleeper_id"))(player.get("otc_id"))
 
         if otc_id:
             otc_candidates[otc_id].add(bs_id)
@@ -753,9 +753,9 @@ def build_contract_database():
     otc_to_gsis = defaultdict(set)
 
     for row in nflverse_rows:
-        gsis_id = clean(row.get("gsis_id"))
-        otc_id = clean(row.get("otc_id"))
-        pfr_id = clean(row.get("pfr_id"))
+        gsis_id =sleeper_id = clean_contract_id(player.get("sleeper_id")) (row.get("gsis_id"))
+        otc_id =sleeper_id =  clean_contract_id(player.get("sleeper_id")) (row.get("otc_id"))
+        pfr_id =sleeper_id =  clean_contract_id(player.get("sleeper_id")) (row.get("pfr_id"))
 
         if not gsis_id:
             continue
@@ -773,9 +773,9 @@ def build_contract_database():
         "r", encoding="utf-8-sig", newline=""
     ) as file:
         for row in csv.DictReader(file):
-            sleeper_id = clean(row.get("sleeper_id"))
-            gsis_id = clean(row.get("gsis_id"))
-            pfr_id = clean(row.get("pfr_id"))
+            sleeper_id =sleeper_id = clean_contract_id(player.get("sleeper_id")) (row.get("sleeper_id"))
+            gsis_id =sleeper_id =    clean_contract_id(player.get("sleeper_id")) (row.get("gsis_id"))
+            pfr_id =sleeper_id =     clean_contract_id(player.get("sleeper_id")) (row.get("pfr_id"))
 
             if not all([sleeper_id, gsis_id, pfr_id]):
                 continue
@@ -810,7 +810,7 @@ def build_contract_database():
 
         gsis_id, pfr_id = next(iter(pairs))
 
-        existing_gsis = clean(player.get("gsis_id"))
+        existing_gsis =sleeper_id = clean_contract_id(player.get("sleeper_id")) (player.get("gsis_id"))
 
         # Bestehende GSIS-ID niemals überschreiben.
         if existing_gsis and existing_gsis != gsis_id:
@@ -881,7 +881,7 @@ def build_contract_database():
 
             for row_number, row in enumerate(reader, start=2):
                 raw_record = dict(row)
-                otc_id = clean(row.get("otc_id"))
+                otc_id =sleeper_id = clean_contract_id(player.get("sleeper_id")) (row.get("otc_id"))
 
                 bs_id = otc_to_bs.get(otc_id) if otc_id else None
 
