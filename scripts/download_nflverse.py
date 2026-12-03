@@ -1030,35 +1030,14 @@ def build_player_id_map():
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
 
-    
-
-def build_contract_database():
-    def clean_contract_id(value):
-        value = str(value or "").strip()
-        return (
-            value
-            if value and value.lower() not in {
-                "na", "n/a", "nan", "none", "null"
-            }
-            else None
-        )
-
+    def build_contract_database():
     player_db_path = ROOT / "_site" / "player_database.json"
-
-    historical_path = DATA / "historical_contracts.csv"
-    history_path = DATA / "contract_history.csv"
+    current_contract_path = DATA / "current_contracts.csv"
 
     output_path = ROOT / "_site" / "contract_database.json"
     unmatched_path = ROOT / "_site" / "unmatched_contract_records.json"
 
-    # Alle benötigten Quelldateien müssen vorhanden sein.
-    required_files = [
-        player_db_path,
-        historical_path,
-        history_path
-    ]
-
-    for path in required_files:
+    for path in (player_db_path, current_contract_path):
         if not path.exists():
             raise RuntimeError(
                 f"VertragsDB kann nicht erstellt werden. "
@@ -1074,144 +1053,172 @@ def build_contract_database():
     if not players:
         raise RuntimeError("SpielerDB enthält keine Spieler.")
 
-    
-        # Alte Statusfelder vorerst für die Ausgabe beibehalten.
-    crosswalk_conflicts = []
-    existing_gsis_conflicts = []
-    
-    # Zentralen externen ID-Resolver verwenden.
     resolve_external_id = build_external_id_resolver(players)
 
-    otc_to_bs = {}
-    ambiguous_otc_ids = set()
+    def parse_contract_year(value):
+        try:
+            year = int(float(str(value or "").strip()))
+            if year < 1900 or year > 2200:
+                return None
+            return year
+        except (TypeError, ValueError):
+            return None
 
-    # OTC-IDs direkt über die externe ID-Datenbank zuordnen.
-    for bs_id, player in players.items():
-        external_ids = player.get("external_ids")
-
-        if not isinstance(external_ids, dict):
-            external_ids = {}
-
-        otc_id = normalize_external_id(
-            external_ids.get("otc_id")
-            or player.get("otc_id")
-        )
-
-        if not otc_id:
-            continue
-
-        resolution = resolve_external_id("otc_id", otc_id)
-
-        if resolution["status"] == "matched":
-            otc_to_bs[otc_id] = resolution["bs_id"]
-
-        elif resolution["status"] == "ambiguous":
-            ambiguous_otc_ids.add(otc_id)
-    sources = {}
+    candidates_by_bs = {}
     unmatched_records = []
+    source_record_count = 0
 
-    source_files = [
-        ("historical_contracts", historical_path),
-        ("contract_history", history_path)
-    ]
+    with current_contract_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.DictReader(file)
 
-    for source_name, source_path in source_files:
-
-        with source_path.open(
-            "r", encoding="utf-8-sig", newline=""
-        ) as file:
-            reader = csv.DictReader(file)
-
-            if not reader.fieldnames or "otc_id" not in reader.fieldnames:
-                raise RuntimeError(
-                    f"{source_path.name}: OTC-ID-Spalte fehlt."
-                )
-
-            records = []
-            matched_count = 0
-
-            for row_number, row in enumerate(reader, start=2):
-                raw_record = dict(row)
-                otc_id = clean_contract_id(row.get("otc_id"))
-
-                bs_id = otc_to_bs.get(otc_id) if otc_id else None
-
-                # Originalfelder erhalten. BS_ID ist die einzige
-                # zusätzliche Zuordnungsspalte.
-                record = {
-                    **raw_record,
-                    "bs_id": bs_id
-                }
-
-                records.append(record)
-
-                if bs_id:
-                    matched_count += 1
-                else:
-                    if not otc_id:
-                        reason = "Missing OTC-ID"
-                    elif otc_id in ambiguous_otc_ids:
-                        reason = "OTC-ID assigned to multiple players"
-                    else:
-                        reason = "No unique BS-ID mapping"
-
-                    unmatched_records.append({
-                        "source": source_name,
-                        "source_row": row_number,
-                        "otc_id": otc_id,
-                        "reason": reason,
-                        "raw_record": raw_record
-                    })
-
-        sources[source_name] = {
-            "record_count": len(records),
-            "matched_count": matched_count,
-            "unmatched_count": len(records) - matched_count,
-            "records": records
+        required_fields = {
+            "otc_id",
+            "contract_start",
+            "contract_end"
         }
 
-        # Sicherstellen, dass kein Rohdatensatz verloren ging.
-        if (
-            sources[source_name]["record_count"]
-            != sources[source_name]["matched_count"]
-            + sources[source_name]["unmatched_count"]
+        if not reader.fieldnames or not required_fields.issubset(
+            set(reader.fieldnames)
         ):
             raise RuntimeError(
-                f"Datensatzanzahl stimmt nicht: {source_name}"
+                "current_contracts.csv: "
+                "Benötigte Spalten fehlen."
             )
+
+        for row_number, row in enumerate(reader, start=2):
+            source_record_count += 1
+            raw_record = dict(row)
+
+            otc_id = normalize_external_id(row.get("otc_id"))
+
+            if not otc_id:
+                unmatched_records.append({
+                    "source_row": row_number,
+                    "reason": "Missing OTC-ID",
+                    "raw_record": raw_record
+                })
+                continue
+
+            resolution = resolve_external_id("otc_id", otc_id)
+
+            if resolution["status"] != "matched":
+                unmatched_records.append({
+                    "source_row": row_number,
+                    "otc_id": otc_id,
+                    "reason": (
+                        "Ambiguous OTC-ID"
+                        if resolution["status"] == "ambiguous"
+                        else "No unique BS-ID mapping"
+                    ),
+                    "candidate_bs_ids": resolution.get(
+                        "candidates", []
+                    ),
+                    "raw_record": raw_record
+                })
+                continue
+
+            bs_id = resolution["bs_id"]
+
+            contract_start = parse_contract_year(
+                row.get("contract_start")
+            )
+            contract_end = parse_contract_year(
+                row.get("contract_end")
+            )
+
+            if contract_start is None or contract_end is None:
+                unmatched_records.append({
+                    "source_row": row_number,
+                    "otc_id": otc_id,
+                    "bs_id": bs_id,
+                    "reason": "Incomplete contract dates",
+                    "raw_record": raw_record
+                })
+                continue
+
+            if contract_start > contract_end:
+                unmatched_records.append({
+                    "source_row": row_number,
+                    "otc_id": otc_id,
+                    "bs_id": bs_id,
+                    "reason": "Invalid contract date range",
+                    "raw_record": raw_record
+                })
+                continue
+
+            candidates_by_bs.setdefault(bs_id, []).append({
+                "source_row": row_number,
+                "otc_id": otc_id,
+                "contract_start": contract_start,
+                "contract_end": contract_end,
+                "raw_record": raw_record
+            })
+
+    contract_players = {}
+
+    for bs_id, candidates in candidates_by_bs.items():
+        if len(candidates) != 1:
+            for candidate in candidates:
+                unmatched_records.append({
+                    "source_row": candidate["source_row"],
+                    "otc_id": candidate["otc_id"],
+                    "bs_id": bs_id,
+                    "reason": (
+                        "Multiple active contract records "
+                        "for the same BS-ID"
+                    ),
+                    "raw_record": candidate["raw_record"]
+                })
+            continue
+
+        candidate = candidates[0]
+
+        contract_players[bs_id] = {
+            "contract_start": candidate["contract_start"],
+            "contract_end": candidate["contract_end"]
+        }
+
+    matched_count = len(contract_players)
+    unmatched_count = len(unmatched_records)
+
+    if source_record_count != matched_count + unmatched_count:
+        raise RuntimeError(
+            "VertragsDB: Datensatzanzahl stimmt nicht. "
+            "Es könnten Quelldatensätze verloren gegangen sein."
+        )
+
+    generated_at = datetime.now(timezone.utc).isoformat()
 
     result = {
         "version": 1,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Player database external OTC IDs",
+        "generated_at": generated_at,
+        "source": "NFLverse active contracts",
         "id_format": "BS_0001-BS_FFFF",
-        "player_count": len(players),
-        "unique_otc_mappings": len(otc_to_bs),
-        "ambiguous_otc_ids": sorted(ambiguous_otc_ids),
-        "crosswalk_conflicts": crosswalk_conflicts,
-        "existing_gsis_conflicts": existing_gsis_conflicts,
-        "sources": sources
+        "player_count": matched_count,
+        "players": contract_players
     }
 
     unmatched_result = {
         "version": 1,
-        "generated_at": result["generated_at"],
-        "record_count": len(unmatched_records),
+        "generated_at": generated_at,
+        "source": "NFLverse active contracts",
+        "record_count": unmatched_count,
         "records": unmatched_records
     }
 
-    # Erst vollständig erzeugen, dann Dateien ersetzen.
-    for path, data in [
+    for path, data in (
         (output_path, result),
         (unmatched_path, unmatched_result)
-    ]:
+    ):
         temporary_path = path.with_suffix(".tmp")
 
         temporary_path.write_text(
             json.dumps(
                 data,
                 ensure_ascii=False,
-                separators=(",", ":")
+                indent=2
             ) + "\n",
             encoding="utf-8"
         )
@@ -1220,34 +1227,30 @@ def build_contract_database():
 
     print(
         "Contract database created: "
-        f"{len(otc_to_bs)} unique OTC mappings"
+        f"{matched_count} players with unique BS-ID mappings"
     )
-
-    for source_name, source_data in sources.items():
-        print(
-            f"{source_name}: "
-            f"{source_data['matched_count']}/"
-            f"{source_data['record_count']} matched"
-        )
-
     print(
-        f"Ambiguous OTC IDs: {len(ambiguous_otc_ids)}"
+        f"Unmatched active contracts: {unmatched_count}"
     )
 
-    print(
-        f"Crosswalk conflicts: {len(crosswalk_conflicts)}"
-    )
+        
+    
 
-    print(
-        f"Existing GSIS conflicts: "
-        f"{len(existing_gsis_conflicts)}"
-    )
+    
+                    
 
-    print(
-        f"Unmatched contract records: "
-        f"{len(unmatched_records)}"
-    )
+        
+       
 
+    
+
+    
+
+    
+
+    
+
+    
 
 def build_performance_database():
     player_db_path = ROOT / "_site" / "player_database.json"
