@@ -703,6 +703,30 @@ def build_player_id_map():
         for field, value in external_ids.items():
             external_id_owners[(field, value)].add(bs_id)
 
+        # Doppelte GSIS-IDs mit den betroffenen Spielern melden.
+    gsis_conflicts = []
+
+    for (field, value), owners in external_id_owners.items():
+        if field == "gsis_id" and len(owners) > 1:
+            names = [
+                players[bs_id].get("name") or bs_id
+                
+    for bs_id in sorted(owners)
+            ]
+            gsis_conflicts.append(
+                f"GSIS-ID: {value} – "
+                + " – ".join(
+                    f"Spieler {i + 1}: {name}"
+                    for i, name in enumerate(names)
+                )
+            )
+
+    if gsis_conflicts:
+        raise RuntimeError(
+            "Doppelte GSIS-IDs gefunden:\n"
+            + "\n".join(gsis_conflicts)
+        )
+
     for bs_id, external_ids in external_ids_by_bs.items():
         for field, value in list(external_ids.items()):
             if len(external_id_owners[(field, value)]) != 1:
