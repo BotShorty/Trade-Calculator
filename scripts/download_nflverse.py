@@ -800,6 +800,39 @@ def build_player_id_map():
                 "values": sorted(values)
             })
 
+        
+        # Fehlende OTC-ID unabhängig über die PFR-ID ergänzen.
+        pfr_id = external_ids.get("pfr_id")
+        otc_candidates = pfr_to_otc.get(pfr_id, set()) if pfr_id else set()
+        existing_otc_id = external_ids.get("otc_id")
+
+        if len(otc_candidates) == 1:
+            mapped_otc_id = next(iter(otc_candidates))
+
+            if not existing_otc_id:
+                external_ids["otc_id"] = mapped_otc_id
+
+            elif existing_otc_id != mapped_otc_id:
+                unresolved.append({
+                    "internal_id": bs_id,
+                    "sleeper_id": sleeper_id,
+                    "id_type": "otc_id",
+                    "reason": "PFR mapping conflicts with existing OTC ID",
+                    "existing_value": existing_otc_id,
+                    "mapped_value": mapped_otc_id
+                })
+
+        elif len(otc_candidates) > 1:
+            unresolved.append({
+                "internal_id": bs_id,
+                "sleeper_id": sleeper_id,
+                "id_type": "otc_id",
+                "reason": "Multiple OTC IDs found for PFR ID",
+                "pfr_id": pfr_id,
+                "values": sorted(otc_candidates)
+            })
+
+
         if sleeper_id:
             external_ids["sleeper_id"] = sleeper_id
 
