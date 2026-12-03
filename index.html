@@ -1754,8 +1754,8 @@ if (sleeperPlayer) {
 
     }
 
-             // Spieler ohne Sleeper-Zuordnung vollständig ignorieren.
-  if (!sleeperPlayer && !ambiguousOtc.has(otc)) return;
+   // Nur echte Sleeper-Spieler dürfen Vertragsdaten erhalten.
+  if (!sleeperPlayer || !String(sleeperPlayer.id || "").trim()) return;
 
   activeContractRows++;
   activeContractRows++;
