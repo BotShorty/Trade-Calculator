@@ -1053,7 +1053,7 @@ def build_contract_database():
     result = {
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "NFLverse + Sleeper player database + ID crosswalk",
+        "source": "Player database external OTC IDs",
         "id_format": "BS_0001-BS_FFFF",
         "player_count": len(players),
         "unique_otc_mappings": len(otc_to_bs),
