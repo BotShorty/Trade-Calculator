@@ -961,44 +961,7 @@ def build_contract_database():
 
 
 
-    # Eindeutige Crosswalk-Zuordnungen prüfen.
-    for sleeper_id, pairs in crosswalk_candidates.items():
-
-        # Mehrere unterschiedliche GSIS/PFR-Paare:
-        # keine automatische Zuordnung.
-        if len(pairs) != 1:
-            crosswalk_conflicts.append({
-                "sleeper_id": sleeper_id,
-                "candidates": sorted(pairs)
-            })
-            continue
-
-        # Auch die Sleeper-ID muss genau einem Spieler gehören.
-        matching_bs_ids = players_by_sleeper.get(sleeper_id, [])
-
-        if len(matching_bs_ids) != 1:
-            continue
-
-        bs_id = matching_bs_ids[0]
-        player = players[bs_id]
-
-        gsis_id, pfr_id = next(iter(pairs))
-
-        existing_gsis = clean_contract_id(player.get("gsis_id"))
-
-        # Bestehende GSIS-ID niemals überschreiben.
-        if existing_gsis and existing_gsis != gsis_id:
-            existing_gsis_conflicts.append({
-                "bs_id": bs_id,
-                "sleeper_id": sleeper_id,
-                "existing_gsis_id": existing_gsis,
-                "crosswalk_gsis_id": gsis_id
-            })
-            continue
-
-        # GSIS muss genau einem NFLverse-Datensatz entsprechen.
-        nflverse_matches = nflverse_by_gsis.get(gsis_id, set())
-
+    
     # Zentralen externen ID-Resolver verwenden.
     resolve_external_id = build_external_id_resolver(players)
 
