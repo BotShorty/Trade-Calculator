@@ -1751,13 +1751,20 @@ if (sleeperPlayer) {
   gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
 }
   }
+
+    }
+
+             // Spieler ohne Sleeper-Zuordnung vollständig ignorieren.
+  if (!sleeperPlayer && !ambiguousOtc.has(otc)) return;
+
+  activeContractRows++;
   activeContractRows++;
 
 
   if (gsisId) {
             if (isActive) activeContractGsisIds.add(gsisId);
           } else if (sleeperPlayer) {
-            // Eindeutige Sleeper-Zuordnung auch ohne GSIS-ID.
+    // Eindeutige Sleeper-Zuordnung auch ohne GSIS-ID.
           } else if (ambiguousOtc.has(otc)) {
             const detail = contractAmbiguityDetails.find(item => item.otcId === otc);
 
