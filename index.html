@@ -1925,31 +1925,31 @@ if (gsisId && isActive) {
           }
 
           if (activeContracts.length === 1) {
-            c = activeContracts[0];
-          } else {
-            const newestYear = Math.max(...all.map(contract => contract.yearSigned));
-            const newest = all.filter(contract => contract.yearSigned === newestYear);
-            const signatures = new Set(newest.map(contract => String(contract.years)));
+  c = activeContracts[0];
+} else {
+  const newestYear = Math.max(...all.map(contract => contract.yearSigned));
+  const newest = all.filter(contract => contract.yearSigned === newestYear);
+  const signatures = new Set(newest.map(contract => String(contract.years)));
 
-            if (signatures.size !== 1) {
-              ambiguous++;
-              players.forEach(p => p.contractStatus = "ambiguous");
-              contractAmbiguityDetails.push({
-                type: "Widersprüchliche Vertragsdaten",
-                gsisId,
-                players: players.map(p => ({
-                  name: p.name || "",
-                  sleeperId: String(p.id || ""),
-                  position: p.pos || "",
-                  team: p.team || ""
-                })),
-                contracts: newest
-              });
-              return;
-            }
+  if (signatures.size !== 1) {
+    ambiguous++;
+    players.forEach(p => p.contractStatus = "ambiguous");
+    contractAmbiguityDetails.push({
+      type: "Widersprüchliche Vertragsdaten",
+      gsisId,
+      players: players.map(p => ({
+        name: p.name || "",
+        sleeperId: String(p.id || ""),
+        position: p.pos || "",
+        team: p.team || ""
+      })),
+      contracts: newest
+    });
+    return;
+  }
 
-            c = newest[0];
-          }
+  c = newest[0];
+}
 
           const player = players[0];
           
