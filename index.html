@@ -1666,13 +1666,8 @@ addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
         const contractsByGsis = new Map();
         const contractsBySleeperId = new Map();
 
-        const contractAmbiguityDetails = ambiguousOtcDetails.map(item => ({
-          type: "Mehrdeutige OTC-ID",
-          otcId: item.otcId,
-          gsisIds: item.gsisIds,
-          contracts: []
-        }));
 
+        const contractAmbiguityDetails = [];
         
         let activeContractRows = 0;
         let invalidContractRows = 0;
@@ -1699,9 +1694,7 @@ rows.forEach(r => {
     String(player.gsis_id || "").trim() === String(gsisId).trim()
 ) || null;
 
-  
-if (!sleeperPlayer && !ambiguousOtc.has(otc)) {
-    
+if (!sleeperPlayer) {
 const playerName = normalizeContractName(r.player);
 const otcGroup = contractPositionGroup(r.position);
 
