@@ -1173,6 +1173,7 @@ def build_contract_database():
             for candidate in candidates:
                 unmatched_records.append({
                     "source_row": candidate["source_row"],
+                    "player": candidate["raw_record"].get("player"),
                     "otc_id": candidate["otc_id"],
                     "bs_id": bs_id,
                     "reason": (
