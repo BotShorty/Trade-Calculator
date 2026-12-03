@@ -4047,63 +4047,10 @@ function selectTradeManager(userId) {
       }
     }
 
-      function updateValuationWeights() {
-      const keys = ["performance", "age", "snaps", "contract", "draft"];
-      let total = 0;
-      let valid = true;
-      const weights = {};
-
-      keys.forEach(key => {
-        const input = document.getElementById(`weight-${key}`);
-        const value = input.value.trim() === "" ? NaN : Number(input.value);
-
-        if (!Number.isFinite(value) || value < 0 || value > 100) {
-          valid = false;
-        } else {
-          total += value;
-          weights[key] = value;
-        }
-      });
-
-      const valueEl = document.getElementById("valuation-weight-total-value");
-      const statusEl = document.getElementById("valuation-weight-total-status");
-      const correct = valid && total === 100;
-
-      valueEl.textContent = valid ? `${total} %` : "Ungültige Eingabe";
-      valueEl.style.color = correct ? "#16a34a" : "#dc2626";
-      statusEl.style.color = correct ? "#16a34a" : "#dc2626";
-      statusEl.textContent = correct
-        ? "Die Gewichtungen ergeben zusammen 100 %."
-        : "Die Gewichtungen ergeben nicht 100 %.";
-
-      if (valid) {
-        appState.valuationWeights = weights;
-        persistLocalState();
-      }
-    }
-
-      keys.forEach(key => {
-        const input = document.getElementById(`weight-${key}`);
-        const value = input.value.trim() === "" ? NaN : Number(input.value);
-
-        if (!Number.isFinite(value) || value < 0 || value > 100) {
-          valid = false;
-        } else {
-          total += value;
-        }
-      });
-
-      const valueEl = document.getElementById("valuation-weight-total-value");
-      const statusEl = document.getElementById("valuation-weight-total-status");
-      const correct = valid && total === 100;
-
-      valueEl.textContent = valid ? `${total} %` : "Ungültige Eingabe";
-      valueEl.style.color = correct ? "#16a34a" : "#dc2626";
-      statusEl.style.color = correct ? "#16a34a" : "#dc2626";
-      statusEl.textContent = correct
-        ? "Die Gewichtungen ergeben zusammen 100 %."
-        : "Die Gewichtungen ergeben nicht 100 %.";
-    }
+      
+    
+    
+      
     
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
