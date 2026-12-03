@@ -3295,11 +3295,9 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
 
-        const [nflPerfResult, snapResult, contractResult] = await Promise.all([
-  loadNflPerformanceData(),
-  loadNflSnapData(),
-  loadNflContractData()
-]);
+  const nflPerfResult = await loadNflPerformanceData();
+const snapResult = await loadNflSnapData();
+const contractResult = await loadNflContractData();
         const snapSourceComplete =
   snapResult.totalSeasons > 0 &&    
   snapResult.loadedSeasons === snapResult.totalSeasons &&
