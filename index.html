@@ -4071,6 +4071,11 @@ function selectTradeManager(userId) {
       const valueEl = document.getElementById("valuation-weight-total-value");
       const statusEl = document.getElementById("valuation-weight-total-status");
       const correct = valid && total === 100;
+      keys.forEach(key => {
+        const input = document.getElementById(`weight-${key}`);
+        input.style.color = correct ? "#16a34a" : "#dc2626";
+        input.style.fontWeight = "bold";
+      });
 
       valueEl.textContent = valid ? `${total} %` : "Ungültige Eingabe";
       valueEl.style.color = correct ? "#16a34a" : "#dc2626";
