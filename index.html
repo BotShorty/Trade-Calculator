@@ -2020,7 +2020,7 @@ player.contractStatus = c.isActive ? "active" :
 
         // Vertragsdaten erst nach erfolgreicher Verarbeitung übernehmen.
 Object.entries(stagedPlayers).forEach(([id, staged]) => {
-  Object.assign(appState.players[id], staged);
+appState.players[id] = staged;
 });
         return {
           matched,
