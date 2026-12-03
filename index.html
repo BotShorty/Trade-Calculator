@@ -1854,7 +1854,7 @@ if (gsisId && isActive) {
   if (!normalizeContractTeam(player.team)) {
     player.contractStatus = "FA";
     delete player.contractYearsRemaining;
-    delete player.contractScore;
+    player.contractScore = 0;
     delete player.contractUpdatedAt;
     return;
   }
@@ -1864,7 +1864,7 @@ if (gsisId && isActive) {
                    if (!id || EXCLUDED_GSIS_IDS.has(id)) {
             player.contractStatus = "unknown";
             delete player.contractYearsRemaining;
-            delete player.contractScore;
+            player.contractScore = 0;
             delete player.contractUpdatedAt;
             return;
           }
@@ -1872,14 +1872,14 @@ if (gsisId && isActive) {
           if (ambiguousContractGsisIds.has(id)) {
             player.contractStatus = "ambiguous";
             delete player.contractYearsRemaining;
-            delete player.contractScore;
+            player.contractScore = 0;
             delete player.contractUpdatedAt;
           } else if (activeContractGsisIds.has(id)) {
             player.contractStatus = "active";
           } else {
             player.contractStatus = "FA";
             delete player.contractYearsRemaining;
-            delete player.contractScore;
+            player.contractScore = 0;
             delete player.contractUpdatedAt;
           }
 
@@ -1922,7 +1922,10 @@ if (gsisId && isActive) {
 
           if (activeContracts.length > 1) {
             ambiguous++;
-            players.forEach(p => p.contractStatus = "ambiguous");
+            players.forEach(p => {
+            p.contractStatus = "ambiguous";
+            p.contractScore = 0;
+          });
             contractAmbiguityDetails.push({
               type: "Mehrere aktive Verträge",
               gsisId,
@@ -1941,7 +1944,7 @@ if (gsisId && isActive) {
   players.forEach(p => {
     p.contractStatus = "FA";
     delete p.contractYearsRemaining;
-    delete p.contractScore;
+    p.contractScore = 0;
     delete p.contractUpdatedAt;
   });
   return;
@@ -1978,6 +1981,7 @@ player.contractStatus = c.isActive ? "active" :
 
           if (activeContracts.length > 1) {
             ambiguous++;
+            player.contractScore = 0;
             player.contractStatus = "ambiguous";
             contractAmbiguityDetails.push({
               type: "Mehrere aktive Verträge",
@@ -1995,7 +1999,7 @@ player.contractStatus = c.isActive ? "active" :
                     if (activeContracts.length !== 1) {
             player.contractStatus = "FA";
             delete player.contractYearsRemaining;
-            delete player.contractScore;
+            player.contractScore = 0;
             delete player.contractUpdatedAt;
             return;
           }
