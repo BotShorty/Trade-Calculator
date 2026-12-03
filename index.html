@@ -436,29 +436,62 @@
         <h2>Oberkategorien</h2>
 
         <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <strong>Performance</strong>
+        
+        <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <strong>Performance</strong>
+            <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="30" id="weight-performance" style="width:72px;text-align:right;padding:8px;">
+              <span>%</span>
+            </div>
+          </div>
           <p class="muted">Sportliche Leistungsdaten und deren Gewichtung.</p>
         </div>
 
         <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <strong>Alter / Zukunftspotenzial</strong>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <strong>Alter / Zukunftspotenzial</strong>
+            <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="30" id="weight-age" style="width:72px;text-align:right;padding:8px;">
+              <span>%</span>
+            </div>
+          </div>
           <p class="muted">Alterskurven, Peak-Alter, Leistungsabfall und Rollenwahrscheinlichkeit.</p>
         </div>
 
         <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <strong>Einsatzzeit / Snaps</strong>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <strong>Einsatzzeit / Snaps</strong>
+            <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="10" id="weight-snaps" style="width:72px;text-align:right;padding:8px;">
+              <span>%</span>
+            </div>
+          </div>
           <p class="muted">Snap-Anteil nach Positionsgruppe.</p>
         </div>
 
         <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <strong>Team / Vertrag</strong>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <strong>Team / Vertrag</strong>
+            <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="15" id="weight-contract" style="width:72px;text-align:right;padding:8px;">
+              <span>%</span>
+            </div>
+          </div>
           <p class="muted">Vertragslaufzeit, Restlaufzeit und Vertragsstatus.</p>
         </div>
 
         <div style="padding:10px 0;">
-          <strong>Draftkapital</strong>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <strong>Draftkapital</strong>
+            <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="10" id="weight-draft" style="width:72px;text-align:right;padding:8px;">
+              <span>%</span>
+            </div>
+          </div>
           <p class="muted">Ursprüngliche Draftposition, Uptrade, Erfahrung und Rookie-Abwertung.</p>
         </div>
+
       </div>
 
       <div class="card">
