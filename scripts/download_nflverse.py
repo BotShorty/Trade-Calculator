@@ -668,17 +668,28 @@ def build_player_id_map():
 
     external_ids_by_bs = {}
 
+    # Alle bisherigen und neu gefundenen IDs zusammenführen.
+    id_fields = set(crosswalk_fields) | {"otc_id"}
+
     for bs_id, record in players.items():
         sleeper_id = clean_crosswalk_id(record.get("sleeper_id"))
         candidates = defaultdict(set)
 
-        # Crosswalk-Daten nur verwenden, wenn der Spielername
-        # innerhalb derselben Sleeper-ID nicht widersprüchlich ist.
+        # Neue IDs nur bei widerspruchsfreien Sleeper-Zuordnungen übernehmen.
         if sleeper_id and len(crosswalk_names[sleeper_id]) <= 1:
             for field, values in crosswalk_candidates[sleeper_id].items():
                 candidates[field].update(values)
 
-        # Bereits vorhandene IDs ebenfalls berücksichtigen.
+        # Bereits gespeicherte externe IDs erhalten.
+        previous_external_ids = record.get("external_ids")
+        if isinstance(previous_external_ids, dict):
+            for field, value in previous_external_ids.items():
+                if field in id_fields:
+                    value = clean_crosswalk_id(value)
+                    if value:
+                        candidates[field].add(value)
+
+        # Vorhandene Legacy-Felder ebenfalls berücksichtigen.
         for field in ("gsis_id", "pfr_id", "otc_id"):
             value = clean_crosswalk_id(record.get(field))
             if value:
@@ -686,58 +697,76 @@ def build_player_id_map():
 
         external_ids = {}
 
-        # Pro ID-Typ nur einen eindeutigen Wert übernehmen.
         for field, values in candidates.items():
             if len(values) == 1:
                 external_ids[field] = next(iter(values))
+                continue
+
+            # Bei widersprüchlichen Werten eine bisherige ID bevorzugen.
+            previous_value = None
+            if isinstance(previous_external_ids, dict):
+                previous_value = clean_crosswalk_id(
+                    previous_external_ids.get(field)
+                )
+
+            if not previous_value:
+                previous_value = clean_crosswalk_id(record.get(field))
+
+            if previous_value:
+                external_ids[field] = previous_value
+
+            unresolved.append({
+                "internal_id": bs_id,
+                "sleeper_id": sleeper_id,
+                "id_type": field,
+                "reason": "Conflicting values for external ID",
+                "values": sorted(values)
+            })
 
         if sleeper_id:
             external_ids["sleeper_id"] = sleeper_id
 
         external_ids_by_bs[bs_id] = external_ids
 
-    # Dieselbe externe ID darf nicht mehreren BS-IDs gehören.
+    # Jede externe ID darf nur einem Spieler gehören.
     external_id_owners = defaultdict(set)
 
     for bs_id, external_ids in external_ids_by_bs.items():
         for field, value in external_ids.items():
             external_id_owners[(field, value)].add(bs_id)
 
-    # Doppelte GSIS-IDs mit den betroffenen Spielern melden.
-    gsis_conflicts = []
+    # Konflikte über sämtliche ID-Typen sammeln.
+    id_conflicts = []
 
     for (field, value), owners in external_id_owners.items():
-        if field == "gsis_id" and len(owners) > 1:
+        if len(owners) > 1:
             names = [
-                players[bs_id].get("name") or bs_id
-                for bs_id in sorted(owners)
+                players[owner].get("name") or owner
+                for owner in sorted(owners)
             ]
-            gsis_conflicts.append(
-                f"GSIS-ID: {value} – "
+
+            id_conflicts.append(
+                f"{field}: {value} – "
                 + " – ".join(
                     f"Spieler {i + 1}: {name}"
                     for i, name in enumerate(names)
                 )
             )
-            
-    if gsis_conflicts:
+
+    if id_conflicts:
         raise RuntimeError(
-            "Doppelte GSIS-IDs gefunden:\n"
-            + "\n".join(gsis_conflicts)
+            "Doppelte externe IDs gefunden:\n"
+            + "\n".join(id_conflicts)
         )
 
+    # Geprüfte IDs in die SpielerDB übernehmen.
     for bs_id, external_ids in external_ids_by_bs.items():
-        for field, value in list(external_ids.items()):
-            if len(external_id_owners[(field, value)]) != 1:
-                del external_ids[field]
-
         record = players[bs_id]
         record["external_ids"] = external_ids
 
-        # Bestehende Felder für die bisherige App kompatibel halten.
+        # Bestehende Felder für die App kompatibel halten.
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
-
     # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
     # nicht länger als ungelöst führen.
     unresolved = [
