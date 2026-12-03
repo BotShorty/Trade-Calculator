@@ -913,7 +913,6 @@ def build_contract_database():
             else None
         )
 
-    player_db_path = ROOT / "_site" / "player_database.json"
         player_db_path = ROOT / "_site" / "player_database.json"
 
     historical_path = DATA / "historical_contracts.csv"
