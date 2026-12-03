@@ -858,6 +858,13 @@ def build_player_id_map():
                 "values": sorted(otc_candidates)
             })
 
+        # Alle externen IDs ihren Spielern zuordnen.
+    external_id_owners = defaultdict(set)
+
+    for bs_id, external_ids in external_ids_by_bs.items():
+        for field, value in external_ids.items():
+            external_id_owners[(field, value)].add(bs_id)
+
     # Doppelte externe IDs als ungelöste Konflikte speichern.
     # Die IDs bleiben in der PlayerDB erhalten.
     # Der zentrale Resolver behandelt sie später als mehrdeutig.
