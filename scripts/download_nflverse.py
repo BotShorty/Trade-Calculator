@@ -339,8 +339,8 @@ def download_contracts():
         )
         
     
-    if not current_contract_rows:
-        raise RuntimeError(
+        if not current_contract_rows:
+            raise RuntimeError(
                 "Keine aktiven Verträge gefunden. "
                 "ContractDB-Export wird abgebrochen."
             )
