@@ -1096,6 +1096,7 @@ def build_contract_database():
             if not otc_id:
                 unmatched_records.append({
                     "source_row": row_number,
+                    "player": raw_record.get("player"),
                     "reason": "Missing OTC-ID",
                     "raw_record": raw_record
                 })
