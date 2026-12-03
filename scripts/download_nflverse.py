@@ -949,60 +949,17 @@ def build_contract_database():
     # Spieler ausschließlich über ihre Sleeper-ID identifizieren.
     players_by_sleeper = defaultdict(list)
 
-    for bs_id, player in players.items():
-        sleeper_id = clean_contract_id(player.get("sleeper_id"))
-        if sleeper_id:
-            players_by_sleeper[sleeper_id].append(bs_id)
+    
 
-    # OTC-Kandidaten sammeln.
-    otc_candidates = defaultdict(set)
+    
 
-    # Bereits vorhandene, eindeutig gespeicherte OTC-IDs übernehmen.
-    for bs_id, player in players.items():
-        otc_id = clean_contract_id(player.get("otc_id"))
-        if otc_id:
-            otc_candidates[otc_id].add(bs_id)
+    
+    
 
-    # NFLverse-ID-Verknüpfungen vorbereiten.
-    nflverse_rows = load_nflverse_players()
+    
+        
 
-    nflverse_by_gsis = defaultdict(set)
-    otc_to_gsis = defaultdict(set)
 
-    for row in nflverse_rows:
-        gsis_id = clean_contract_id(row.get("gsis_id"))
-        otc_id =  clean_contract_id(row.get("otc_id"))
-        pfr_id =  clean_contract_id(row.get("pfr_id"))
-
-        if not gsis_id:
-            continue
-
-        nflverse_by_gsis[gsis_id].add((otc_id, pfr_id))
-
-        if otc_id:
-            otc_to_gsis[otc_id].add(gsis_id)
-
-    # Crosswalk ausschließlich über eindeutige Kombinationen
-    # aus Sleeper-ID, GSIS-ID und PFR-ID verwenden.
-    crosswalk_candidates = defaultdict(set)
-
-    with crosswalk_path.open(
-        "r", encoding="utf-8-sig", newline=""
-    ) as file:
-        for row in csv.DictReader(file):
-            sleeper_id = clean_contract_id(row.get("sleeper_id"))
-            gsis_id = clean_contract_id(row.get("gsis_id"))
-            pfr_id = clean_contract_id(row.get("pfr_id"))
-
-            if not all([sleeper_id, gsis_id, pfr_id]):
-                continue
-
-            crosswalk_candidates[sleeper_id].add(
-                (gsis_id, pfr_id)
-            )
-
-    crosswalk_conflicts = []
-    existing_gsis_conflicts = []
 
     # Eindeutige Crosswalk-Zuordnungen prüfen.
     for sleeper_id, pairs in crosswalk_candidates.items():
