@@ -1981,8 +1981,8 @@ player.contractStatus = c.isActive ? "active" :
 
           if (activeContracts.length > 1) {
             ambiguous++;
-            player.contractScore = 0;
             player.contractStatus = "ambiguous";
+            player.contractScore = 0;
             contractAmbiguityDetails.push({
               type: "Mehrere aktive Verträge",
               players: [{
