@@ -946,21 +946,10 @@ def build_contract_database():
     if not players:
         raise RuntimeError("SpielerDB enthält keine Spieler.")
 
-    # Spieler ausschließlich über ihre Sleeper-ID identifizieren.
-    players_by_sleeper = defaultdict(list)
-
     
-
-    
-
-    
-    
-
-    
-        
-
-
-
+        # Alte Statusfelder vorerst für die Ausgabe beibehalten.
+    crosswalk_conflicts = []
+    existing_gsis_conflicts = []
     
     # Zentralen externen ID-Resolver verwenden.
     resolve_external_id = build_external_id_resolver(players)
