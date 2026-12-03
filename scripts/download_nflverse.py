@@ -1107,6 +1107,7 @@ def build_contract_database():
             if resolution["status"] != "matched":
                 unmatched_records.append({
                     "source_row": row_number,
+                    "player": raw_record.get("player"),
                     "otc_id": otc_id,
                     "reason": (
                         "Ambiguous OTC-ID"
