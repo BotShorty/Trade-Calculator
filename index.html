@@ -1792,7 +1792,13 @@ if (sleeperPlayer) {
 
    // Nur echte Sleeper-Spieler dürfen Vertragsdaten erhalten.
   if (!sleeperPlayer || !String(sleeperPlayer.id || "").trim()) return;
+  
+  const sleeperTeam = normalizeContractTeam(sleeperPlayer.team);
+  const contractTeam = normalizeContractTeam(r.team);
 
+  // Nur aktive Verträge des aktuellen Sleeper-Teams berücksichtigen.
+  if (!sleeperTeam || !contractTeam ||
+      sleeperTeam !== contractTeam || !isActive) return;
   activeContractRows++;
 
 
