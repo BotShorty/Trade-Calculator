@@ -1234,10 +1234,14 @@ def build_performance_database():
                         "id_field": id_field,
                         "external_id": external_id,
                         "reason": (
-                            "Missing external ID"
-                            if not external_id
-                            else "No unique BS-ID mapping"
-                        ),
+                       "Missing external ID"
+                       if resolution["status"] == "missing"
+                       else (
+                      "Ambiguous external ID mapping"
+                       if resolution["status"] == "ambiguous"
+                       else "No BS-ID mapping found"
+    )
+),
                         "raw_record": dict(row)
                     })
                     continue
