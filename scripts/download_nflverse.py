@@ -1242,6 +1242,7 @@ def build_performance_database():
                                 else "No BS-ID mapping found"
                             )
                         ),
+                        "candidate_bs_ids": resolution.get("candidates", []),
                         "raw_record": dict(row)
                     })
                     continue
