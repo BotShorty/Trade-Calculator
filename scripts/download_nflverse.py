@@ -307,7 +307,7 @@ def download_contracts():
                 except (TypeError, ValueError):
                     continue
 
-        current_contract_rows.append({
+            current_contract_rows.append({
                 "otc_id": source_row.get("otc_id"),
                 "player": source_row.get("player"),
                 "position": source_row.get("position"),
