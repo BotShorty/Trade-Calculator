@@ -710,9 +710,15 @@ def build_player_id_map():
         if field == "gsis_id" and len(owners) > 1:
             names = [
                 players[bs_id].get("name") or bs_id
-                
-    for bs_id in sorted(owners)
+                for bs_id in sorted(owners)
             ]
+            gsis_conflicts.append(
+                f"GSIS-ID: {value} – "
+                + " – ".join(
+                    f"Spieler {i + 1}: {name}"
+                    for i, name in enumerate(names)
+                )
+            )
             gsis_conflicts.append(
                 f"GSIS-ID: {value} – "
                 + " – ".join(
