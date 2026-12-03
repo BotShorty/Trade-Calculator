@@ -1694,7 +1694,10 @@ rows.forEach(r => {
 
     const otc = String(r.otc_id || "").trim();
   let gsisId = otcToGsis.get(otc);
-  let sleeperPlayer = null;
+  let sleeperPlayer = [...regularPlayers, ...lookupPlayers].find(
+  player => gsisId &&
+    String(player.gsis_id || "").trim() === String(gsisId).trim()
+) || null;
 
   
   if (!gsisId && !ambiguousOtc.has(otc)) {
