@@ -1979,21 +1979,20 @@ player.contractStatus = c.isActive ? "active" :
             return;
           }
 
-          if (activeContracts.length === 1) {
-          
-          if (activeContracts.length !== 1) {
-              player.contractStatus = "FA";
-          delete player.contractYearsRemaining;
-          delete player.contractScore;
-          delete player.contractUpdatedAt;
-  return;
-}
+                    if (activeContracts.length !== 1) {
+            player.contractStatus = "FA";
+            delete player.contractYearsRemaining;
+            delete player.contractScore;
+            delete player.contractUpdatedAt;
+            return;
+          }
 
-c = activeContracts[0];
-            const contractEndYear = c.yearSigned + c.years;
-player.contractStatus = c.isActive ? "active" :
-  (currentYear - contractEndYear < 2 ? "inactive" : "reserve");
-          const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
+          c = activeContracts[0];
+
+          const contractEndYear = c.yearSigned + c.years;
+          player.contractStatus = "active";
+
+          const remaining = Math.max(0, contractEndYear - currentYear);
 
           player.contractYearsRemaining = remaining;
           player.contractScore = clampScore((remaining / 5) * 100);
