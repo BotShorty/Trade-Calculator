@@ -322,6 +322,73 @@ def load_nflverse_players():
         return list(csv.DictReader(file))
                     
 
+
+def normalize_external_id(value):
+    value = clean(value)
+
+    if not value or value.lower() in {"na", "n/a", "0"}:
+        return None
+
+    return value
+    
+def build_external_id_resolver(players):
+    indexes = defaultdict(set)
+
+    for bs_id, player in players.items():
+        external_ids = player.get("external_ids")
+
+        if isinstance(external_ids, dict):
+            for id_type, value in external_ids.items():
+                value = normalize_external_id(value)
+
+                if value:
+                    indexes[(id_type.lower(), value)].add(bs_id)
+
+        # Legacy-Felder weiterhin berücksichtigen.
+        for id_type in (
+            "sleeper_id",
+            "gsis_id",
+            "pfr_id",
+            "otc_id"
+        ):
+            value = normalize_external_id(player.get(id_type))
+
+            if value:
+                indexes[(id_type, value)].add(bs_id)
+
+    def resolve(id_type, external_id):
+        id_type = str(id_type or "").strip().lower()
+        external_id = normalize_external_id(external_id)
+
+        if not id_type or not external_id:
+            return {
+                "status": "missing",
+                "bs_id": None
+            }
+
+        matches = indexes.get((id_type, external_id), set())
+
+        if len(matches) == 1:
+            return {
+                "status": "matched",
+                "bs_id": next(iter(matches))
+            }
+
+        if len(matches) > 1:
+            return {
+                "status": "ambiguous",
+                "bs_id": None,
+                "candidates": sorted(matches)
+            }
+
+        return {
+            "status": "not_found",
+            "bs_id": None
+        }
+
+    return resolve
+
+
 def build_player_id_map():
     raw_players = load_sleeper_players()
     public_sleeper_file = DATA / "sleeper_players.json"
