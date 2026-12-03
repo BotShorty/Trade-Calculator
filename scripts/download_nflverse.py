@@ -580,6 +580,7 @@ def build_player_id_map():
             "pfr_id": clean(record.get("pfr_id")),
             "name": clean(player.get("full_name")) or (
                 f"{clean(player.get('first_name')) or ''} "
+                f"{clean(player.get('last_name')) or ''}"
             ).strip(),
             "position": clean(player.get("position")),
             "team": clean(player.get("team")),
