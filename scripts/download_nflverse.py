@@ -914,7 +914,7 @@ def build_contract_database():
         )
 
     player_db_path = ROOT / "_site" / "player_database.json"
-    crosswalk_path = ROOT / "data" / "db_playerids.csv"
+        player_db_path = ROOT / "_site" / "player_database.json"
 
     historical_path = DATA / "historical_contracts.csv"
     history_path = DATA / "contract_history.csv"
@@ -925,7 +925,6 @@ def build_contract_database():
     # Alle benötigten Quelldateien müssen vorhanden sein.
     required_files = [
         player_db_path,
-        crosswalk_path,
         historical_path,
         history_path
     ]
