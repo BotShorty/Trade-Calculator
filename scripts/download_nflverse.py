@@ -1129,11 +1129,21 @@ def build_contract_database():
             )
 
             if contract_start is None or contract_end is None:
+                missing_fields = []
+
+                if contract_start is None:
+                    missing_fields.append("contract_start")
+
+                if contract_end is None:
+                    missing_fields.append("contract_end")
+
                 unmatched_records.append({
                     "source_row": row_number,
+                    "player": raw_record.get("player"),
                     "otc_id": otc_id,
                     "bs_id": bs_id,
                     "reason": "Incomplete contract dates",
+                    "missing_fields": missing_fields,
                     "raw_record": raw_record
                 })
                 continue
