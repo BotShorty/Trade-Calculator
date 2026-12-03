@@ -4117,6 +4117,22 @@ function selectTradeManager(userId) {
   return;
 }
       }
+
+      appState.valuationWeights = {
+        performance: 30,
+        age: 30,
+        snaps: 10,
+        contract: 15,
+        draft: 10,
+        ...(appState.valuationWeights || {})
+      };
+
+      Object.entries(appState.valuationWeights).forEach(([key, value]) => {
+        const input = document.getElementById(`weight-${key}`);
+        if (input) input.value = value;
+      });
+
+      updateValuationWeights();
       
      const syncLight = document.getElementById("sync-status-light");
 
