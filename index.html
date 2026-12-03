@@ -1980,31 +1980,16 @@ player.contractStatus = c.isActive ? "active" :
           }
 
           if (activeContracts.length === 1) {
-            c = activeContracts[0];
-          } else {
-            const newestYear = Math.max(...all.map(contract => contract.yearSigned));
-            const newest = all.filter(contract => contract.yearSigned === newestYear);
-            const signatures = new Set(newest.map(contract => String(contract.years)));
-
-            if (signatures.size !== 1) {
-              ambiguous++;
-              player.contractStatus = "ambiguous";
-              contractAmbiguityDetails.push({
-                type: "Widersprüchliche Vertragsdaten",
-                players: [{
-                  name: player.name || "",
-                  sleeperId,
-                  position: player.pos || "",
-                  team: player.team || ""
-                }],
-                contracts: newest
-              });
-              return;
-            }
-
-            c = newest[0];
-          }
           
+          if (activeContracts.length !== 1) {
+              player.contractStatus = "FA";
+          delete player.contractYearsRemaining;
+          delete player.contractScore;
+          delete player.contractUpdatedAt;
+  return;
+}
+
+c = activeContracts[0];
             const contractEndYear = c.yearSigned + c.years;
 player.contractStatus = c.isActive ? "active" :
   (currentYear - contractEndYear < 2 ? "inactive" : "reserve");
