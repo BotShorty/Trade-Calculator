@@ -1861,16 +1861,30 @@ if (gsisId && isActive) {
 
   const id = String(player.gsis_id || "").trim();
 
-          if (!id || EXCLUDED_GSIS_IDS.has(id)) {
+                   if (!id || EXCLUDED_GSIS_IDS.has(id)) {
             player.contractStatus = "unknown";
+            delete player.contractYearsRemaining;
+            delete player.contractScore;
+            delete player.contractUpdatedAt;
             return;
           }
 
-            player.contractStatus = ambiguousContractGsisIds.has(id)
-            ? "ambiguous"
-            : activeContractGsisIds.has(id)
-              ? "active"
-              : "FA";
+          if (ambiguousContractGsisIds.has(id)) {
+            player.contractStatus = "ambiguous";
+            delete player.contractYearsRemaining;
+            delete player.contractScore;
+            delete player.contractUpdatedAt;
+          } else if (activeContractGsisIds.has(id)) {
+            player.contractStatus = "active";
+          } else {
+            player.contractStatus = "FA";
+            delete player.contractYearsRemaining;
+            delete player.contractScore;
+            delete player.contractUpdatedAt;
+          }
+
+          if (!playersByGsis.has(id)) playersByGsis.set(id, []);
+          playersByGsis.get(id).push(player);
           if (!playersByGsis.has(id)) playersByGsis.set(id, []);
           playersByGsis.get(id).push(player);
         });
