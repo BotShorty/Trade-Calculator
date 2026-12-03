@@ -1179,28 +1179,20 @@ def build_performance_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     player_db = json.loads(player_db_path.read_text(encoding="utf-8"))
     
-    def build_id_indexes(field):
-        candidates = defaultdict(set)
+    
+    # Zentralen externen ID-Resolver verwenden.
+    resolve_external_id = build_external_id_resolver(
+        player_db["players"]
+    )
 
-        for bs_id, player in player_db["players"].items():
-            external_id = clean(player.get(field))
-            if external_id:
-                candidates[external_id].add(bs_id)
+    # Quellenspezifische Resolver für Performance-Datensätze.
+    gsis_to_bs = lambda external_id: resolve_external_id(
+        "gsis_id", external_id
+    )
 
-        unique_index = {}
-        ambiguous_ids = set()
-
-        for external_id, bs_ids in candidates.items():
-            if len(bs_ids) == 1:
-                unique_index[external_id] = next(iter(bs_ids))
-            else:
-                ambiguous_ids.add(external_id)
-
-        return unique_index, ambiguous_ids
-
-    gsis_to_bs, gsis_ambiguous = build_id_indexes("gsis_id")
-    pfr_to_bs, pfr_ambiguous = build_id_indexes("pfr_id")
-
+    pfr_to_bs = lambda external_id: resolve_external_id(
+        "pfr_id", external_id
+    )
     performance_players = {}
 
     unmatched_records = []
@@ -1224,8 +1216,16 @@ def build_performance_database():
         with source_file as file:
             for row in csv.DictReader(file):
                 external_id = clean(row.get(id_field))
-                bs_id = id_index.get(external_id)
-
+                                resolution = (
+                    id_index(external_id)
+                    if external_id
+                    else {"status": "missing", "bs_id": None}
+                )
+                bs_id = (
+                    resolution["bs_id"]
+                    if resolution["status"] == "matched"
+                    else None
+                )
                 
                 if not bs_id:
                     unmatched_records.append({
