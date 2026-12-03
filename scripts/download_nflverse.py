@@ -1030,7 +1030,7 @@ def build_player_id_map():
     print(f"Total registered IDs: {result['registry_count']}")
     print(f"Unresolved ID links: {len(unresolved)}")
 
-    def build_contract_database():
+def build_contract_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     current_contract_path = DATA / "current_contracts.csv"
 
