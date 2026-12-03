@@ -858,37 +858,22 @@ def build_player_id_map():
                 "values": sorted(otc_candidates)
             })
 
-
-    # Jede externe ID darf nur einem Spieler gehören.
-    external_id_owners = defaultdict(set)
-
-    for bs_id, external_ids in external_ids_by_bs.items():
-        for field, value in external_ids.items():
-            external_id_owners[(field, value)].add(bs_id)
-
-    # Konflikte über sämtliche ID-Typen sammeln.
-    id_conflicts = []
-
+    # Doppelte externe IDs als ungelöste Konflikte speichern.
+    # Die IDs bleiben in der PlayerDB erhalten.
+    # Der zentrale Resolver behandelt sie später als mehrdeutig.
     for (field, value), owners in external_id_owners.items():
         if len(owners) > 1:
-            names = [
-                players[owner].get("name") or owner
-                for owner in sorted(owners)
-            ]
+            # PFR-Konflikte wurden bereits gesondert erfasst.
+            if field == "pfr_id":
+                continue
 
-            id_conflicts.append(
-                f"{field}: {value} – "
-                + " – ".join(
-                    f"Spieler {i + 1}: {name}"
-                    for i, name in enumerate(names)
-                )
-            )
-
-    if id_conflicts:
-        raise RuntimeError(
-            "Doppelte externe IDs gefunden:\n"
-            + "\n".join(id_conflicts)
-        )
+            unresolved.append({
+                "id_type": field,
+                "external_id": value,
+                "reason": "External ID belongs to multiple players",
+                "players": sorted(owners)
+            })
+ 
 
     # Geprüfte IDs in die SpielerDB übernehmen.
     for bs_id, external_ids in external_ids_by_bs.items():
