@@ -297,15 +297,115 @@ def download_contracts():
             if not is_active:
                 continue
 
+
             contract_years = []
 
-            for season in source_row.get("season_history") or []:
-                raw_year = season.get("year")
+            contract_events = []
+            invalid_active_event = False
+
+            for event in source_row.get("contract_history") or []:
+                status = str(
+                    event.get("status") or ""
+                ).strip().lower()
 
                 try:
-                    contract_years.append(int(float(raw_year)))
+                    year_signed = int(float(event.get("year_signed")))
+                    years = int(float(event.get("yrs")))
                 except (TypeError, ValueError):
+                    if status == "active":
+                        invalid_active_event = True
                     continue
+
+                if (
+                    year_signed < 1900
+                    or year_signed > 2200
+                    or years <= 0
+                ):
+                    if status == "active":
+                        invalid_active_event = True
+                    continue
+
+                contract_events.append({
+                    "year_signed": year_signed,
+                    "years": years,
+                    "contract_type": str(
+                        event.get("contract_type") or ""
+                    ).strip().lower(),
+                    "status": status
+                })
+
+            # Doppelte Ereignisse erkennen.
+            status_priority = {
+                "active": 4,
+                "extended": 3,
+                "traded": 2,
+                "renegotiated": 1
+            }
+
+            unique_events = {}
+
+            for event in contract_events:
+                key = (
+                    event["year_signed"],
+                    event["contract_type"],
+                    event["years"]
+                )
+
+                existing = unique_events.get(key)
+
+                if (
+                    existing is None
+                    or status_priority.get(event["status"], 0)
+                    > status_priority.get(existing["status"], 0)
+                ):
+                    unique_events[key] = event
+
+            contract_events = sorted(
+                unique_events.values(),
+                key=lambda event: event["year_signed"]
+            )
+
+            active_events = [
+                event for event in contract_events
+                if event["status"] == "active"
+            ]
+
+            if len(active_events) == 1 and not invalid_active_event:
+                active_event = active_events[0]
+                active_index = contract_events.index(active_event)
+
+                contract_chain = [active_event]
+                chain_is_valid = True
+
+                for event in reversed(contract_events[:active_index]):
+                    if event["status"] == "extended":
+                        contract_chain.append(event)
+
+                    elif event["status"] == "renegotiated":
+                        chain_is_valid = False
+                        break
+
+                    else:
+                        break
+
+                if chain_is_valid:
+                    contract_start = min(
+                        event["year_signed"]
+                        for event in contract_chain
+                    )
+
+                    total_years = sum(
+                        event["years"]
+                        for event in contract_chain
+                    )
+
+                    contract_end = contract_start + total_years
+
+                    contract_years = [
+                        contract_start,
+                        contract_end
+                    ]
+
 
             current_contract_rows.append({
                 "otc_id": source_row.get("otc_id"),
