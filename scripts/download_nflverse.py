@@ -1042,37 +1042,34 @@ def build_contract_database():
         # GSIS muss genau einem NFLverse-Datensatz entsprechen.
         nflverse_matches = nflverse_by_gsis.get(gsis_id, set())
 
-        if len(nflverse_matches) != 1:
-            continue
+    # Zentralen externen ID-Resolver verwenden.
+    resolve_external_id = build_external_id_resolver(players)
 
-        otc_id, nflverse_pfr_id = next(iter(nflverse_matches))
-
-        # OTC- und PFR-Verknüpfung müssen eindeutig sein.
-        if not otc_id or not nflverse_pfr_id:
-            continue
-
-        if nflverse_pfr_id != pfr_id:
-            continue
-
-        if otc_to_gsis.get(otc_id) != {gsis_id}:
-            continue
-
-        otc_candidates[otc_id].add(bs_id)
-
-    # OTC-IDs nur übernehmen, wenn genau ein Spieler dazugehört.
     otc_to_bs = {}
     ambiguous_otc_ids = set()
 
-    for otc_id, bs_ids in otc_candidates.items():
-        if len(bs_ids) == 1:
-            otc_to_bs[otc_id] = next(iter(bs_ids))
-        else:
+    # OTC-IDs direkt über die externe ID-Datenbank zuordnen.
+    for bs_id, player in players.items():
+        external_ids = player.get("external_ids")
+
+        if not isinstance(external_ids, dict):
+            external_ids = {}
+
+        otc_id = normalize_external_id(
+            external_ids.get("otc_id")
+            or player.get("otc_id")
+        )
+
+        if not otc_id:
+            continue
+
+        resolution = resolve_external_id("otc_id", otc_id)
+
+        if resolution["status"] == "matched":
+            otc_to_bs[otc_id] = resolution["bs_id"]
+
+        elif resolution["status"] == "ambiguous":
             ambiguous_otc_ids.add(otc_id)
-
-    # Mehrdeutige IDs ausdrücklich aus dem Index entfernen.
-    for otc_id in ambiguous_otc_ids:
-        otc_to_bs.pop(otc_id, None)
-
     sources = {}
     unmatched_records = []
 
