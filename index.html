@@ -1841,7 +1841,17 @@ if (gsisId && isActive) {
         const playersByGsis = new Map();
 
         Object.values(stagedPlayers).forEach(player => {
-          const id = String(player.gsis_id || "").trim();
+
+  // Spieler ohne aktuelles Sleeper-Team sind Free Agents.
+  if (!normalizeContractTeam(player.team)) {
+    player.contractStatus = "FA";
+    delete player.contractYearsRemaining;
+    delete player.contractScore;
+    delete player.contractUpdatedAt;
+    return;
+  }
+
+  const id = String(player.gsis_id || "").trim();
 
           if (!id || EXCLUDED_GSIS_IDS.has(id)) {
             player.contractStatus = "unknown";
