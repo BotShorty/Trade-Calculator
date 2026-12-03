@@ -1153,6 +1153,7 @@ def build_contract_database():
             if contract_start > contract_end:
                 unmatched_records.append({
                     "source_row": row_number,
+                    "player": raw_record.get("player"),
                     "otc_id": otc_id,
                     "bs_id": bs_id,
                     "reason": "Invalid contract date range",
