@@ -271,6 +271,75 @@ def download_contracts():
             f"({len(review_otc_ids)} Spieler, {len(audit_rows)} Zeilen)"
         )
 
+        
+        # Aktuelle Verträge separat und ohne Vertragshistorie exportieren.
+        current_contract_fields = [
+            "otc_id",
+            "player",
+            "position",
+            "team",
+            "contract_start",
+            "contract_end"
+        ]
+
+        current_contract_rows = []
+
+        for source_row in source_rows:
+            is_active = str(
+                source_row.get("is_active") or ""
+            ).strip().lower() in {"true", "1"}
+
+            if not is_active:
+                continue
+
+            contract_years = []
+
+            for season in source_row.get("season_history") or []:
+                raw_year = season.get("year")
+
+                try:
+                    contract_years.append(int(float(raw_year)))
+                except (TypeError, ValueError):
+                    continue
+
+            current_contract_rows.append({
+                "otc_id": source_row.get("otc_id"),
+                "player": source_row.get("player"),
+                "position": source_row.get("position"),
+                "team": source_row.get("team"),
+                "contract_start": (
+                    min(contract_years) if contract_years else None
+                ),
+                "contract_end": (
+                    max(contract_years) if contract_years else None
+                )
+            })
+
+        current_contract_path = DATA / "current_contracts.csv"
+
+        with current_contract_path.open(
+            "w", encoding="utf-8", newline=""
+        ) as file:
+            writer = csv.DictWriter(
+                file,
+                fieldnames=current_contract_fields
+            )
+            writer.writeheader()
+            writer.writerows(current_contract_rows)
+
+        missing_dates = sum(
+            1 for row in current_contract_rows
+            if row["contract_start"] is None
+            or row["contract_end"] is None
+        )
+
+        print(
+            f"OK: {current_contract_path.name} "
+            f"({len(current_contract_rows)} aktive Verträge, "
+            f"{missing_dates} ohne vollständige Vertragsjahre)"
+        )
+
+
         required = [
     "player",
     "position",
