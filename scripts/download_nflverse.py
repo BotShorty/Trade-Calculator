@@ -135,6 +135,11 @@ def download_contracts():
                 "Contract Parquet missing column: contract_history"
             )
 
+        if "season_history" not in table.column_names:
+            raise RuntimeError(
+                "Contract Parquet missing column: season_history"
+            )
+
         history_fields = [
             "otc_id",
             "player",
