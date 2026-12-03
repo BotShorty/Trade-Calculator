@@ -1700,7 +1700,7 @@ rows.forEach(r => {
 ) || null;
 
   
-  if (!gsisId && !ambiguousOtc.has(otc)) {
+if (!sleeperPlayer && !ambiguousOtc.has(otc)) {
     
 const playerName = normalizeContractName(r.player);
 const otcGroup = contractPositionGroup(r.position);
@@ -1751,8 +1751,6 @@ if (sleeperPlayer) {
   gsisId = String(sleeperPlayer.gsis_id || "").trim() || null;
 }
   }
-
-    }
 
    // Nur echte Sleeper-Spieler dürfen Vertragsdaten erhalten.
   if (!sleeperPlayer || !String(sleeperPlayer.id || "").trim()) return;
