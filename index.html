@@ -439,7 +439,8 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <strong>Performance</strong>
             <div style="display:flex;align-items:center;gap:6px;width:100px;flex-shrink:0;">
-              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="30" id="weight-performance" style="width:72px;text-align:right;padding:8px;">
+              <input type="number" inputmode="decimal" min="0" max="100" step="1" value="30" id="weight-performance" style="width:72px;text-align:right;padding:8px;"
+              oninput="updateValuationWeights()">
               <span>%</span>
             </div>
           </div>
