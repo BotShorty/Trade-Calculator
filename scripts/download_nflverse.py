@@ -338,13 +338,6 @@ def download_contracts():
             or row["contract_end"] is None
         )
         
-    
-        if not current_contract_rows:
-            raise RuntimeError(
-                "Keine aktiven Verträge gefunden. "
-                "ContractDB-Export wird abgebrochen."
-            )
-
         print(
             f"OK: {current_contract_path.name} "
             f"({len(current_contract_rows)} aktive Verträge, "
