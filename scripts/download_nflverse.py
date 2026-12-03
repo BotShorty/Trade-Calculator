@@ -1216,7 +1216,7 @@ def build_performance_database():
         with source_file as file:
             for row in csv.DictReader(file):
                 external_id = clean(row.get(id_field))
-                    resolution = (
+                resolution = (
                     id_index(external_id)
                     if external_id
                     else {"status": "missing", "bs_id": None}
