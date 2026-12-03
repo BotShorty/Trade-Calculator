@@ -529,16 +529,25 @@ def build_player_id_map():
 
             old_by_sleeper[sleeper_id] = record
 
+    
     # NFLverse-Verknüpfungen vorbereiten.
     nflverse_by_gsis = defaultdict(set)
     otc_to_gsis = defaultdict(set)
     pfr_to_gsis = defaultdict(set)
+
+    # Unabhängige Zuordnung: PFR-ID -> OTC-ID.
+    pfr_to_otc = defaultdict(set)
 
     for row in nflverse_rows:
         gsis = clean(row.get("gsis_id"))
         otc_id = clean(row.get("otc_id"))
         pfr_id = clean(row.get("pfr_id"))
 
+        # PFR und OTC unabhängig von GSIS erfassen.
+        if pfr_id and otc_id:
+            pfr_to_otc[pfr_id].add(otc_id)
+
+        # Bisherige GSIS-Zuordnung vorerst beibehalten.
         if gsis:
             nflverse_by_gsis[gsis].add((otc_id, pfr_id))
 
@@ -547,6 +556,7 @@ def build_player_id_map():
 
             if pfr_id:
                 pfr_to_gsis[pfr_id].add(gsis)
+
 
     
     # Doppelte GSIS-IDs nur unter den tatsächlich zugelassenen
