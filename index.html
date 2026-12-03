@@ -1536,6 +1536,51 @@ if (code) {
       return null;
     }
 
+    
+    const CONTRACT_TEAM_MAP = {
+      "cardinals": "ARI",
+      "falcons": "ATL",
+      "ravens": "BAL",
+      "bills": "BUF",
+      "panthers": "CAR",
+      "bears": "CHI",
+      "bengals": "CIN",
+      "browns": "CLE",
+      "cowboys": "DAL",
+      "broncos": "DEN",
+      "lions": "DET",
+      "packers": "GB",
+      "texans": "HOU",
+      "colts": "IND",
+      "jaguars": "JAX",
+      "chiefs": "KC",
+      "raiders": "LV",
+      "chargers": "LAC",
+      "rams": "LAR",
+      "dolphins": "MIA",
+      "vikings": "MIN",
+      "patriots": "NE",
+      "saints": "NO",
+      "giants": "NYG",
+      "jets": "NYJ",
+      "eagles": "PHI",
+      "steelers": "PIT",
+      "49ers": "SF",
+      "seahawks": "SEA",
+      "buccaneers": "TB",
+      "titans": "TEN",
+      "commanders": "WAS"
+    };
+
+    function normalizeContractTeam(team) {
+      const value = String(team || "").trim().toLowerCase();
+
+      if (!value || value.includes("/")) return null;
+
+      return CONTRACT_TEAM_MAP[value] || value.toUpperCase();
+    }
+
+
     function clampScore(v) { return Math.max(0, Math.min(100, v)); }
 
     
