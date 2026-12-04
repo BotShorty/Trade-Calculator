@@ -3016,18 +3016,6 @@ const matches = diagnosisPlayers.filter(player =>
             `).join("")}
           </div>
         ` : ""}
-            ${report.excludedPlayers.map(player => `
-              <div style="margin-top:8px;font-size:12px;">
-                <strong>${escapeHtml(player.name)}</strong>
-                <div class="muted">
-                  Sleeper-ID: ${escapeHtml(player.sleeperId)}
-                  · ${escapeHtml(player.position)}
-                  · ${escapeHtml(player.team)}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        ` : ""}
         
         ${report.contractSource?.unsupportedPositionRows ? `<p class="muted">${report.contractSource.unsupportedPositionRows} aktive Vertragszeilen für nicht unterstützte Positionen (z. B. Offensive Line) wurden übersprungen und nicht als Fehler gezählt.</p>` : ''}
         ${report.issues.length ? `<ul class="quality-issues">${report.issues.map(i => `<li><strong>${i.severity === "bad" ? "Fehler" : "Hinweis"}:</strong> ${escapeHtml(i.message)}</li>`).join("")}</ul>` : '<p class="muted" style="margin-top:8px;">Alle eingebauten Plausibilitäts- und Zuordnungsprüfungen bestanden. Das bestätigt die Datenstruktur, nicht die absolute Richtigkeit der externen Quelle.</p>'}
