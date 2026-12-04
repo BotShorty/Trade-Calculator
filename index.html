@@ -2657,6 +2657,7 @@ const matches = diagnosisPlayers.filter(player =>
       perf: {loaded: perf.loadedSeasons, total: perf.totalSeasons},
       snaps: {loaded: snaps.loadedSeasons, total: snaps.totalSeasons}
     },
+    gameLevelDiagnostics: perf.gameLevelDiagnostics || null,
     contractSource: {
       activeRows: contracts.activeContractRows || 0,
       invalidRows: contracts.invalidContractRows || 0,
