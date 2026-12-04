@@ -3478,13 +3478,14 @@ const AGE_CURVES = {
 
       const normalized0to100 = validWeightSum > 0 ? (weightedSum / validWeightSum) : null;
       if (normalized0to100 == null) return { value: 0, pos: normalizedPos, isPreferred: true, missingFields: ["Keine Bewertungsdaten"] };
-      player.contractDurationScore = getContractDurationScore(player);
+      
       const finalValue = Math.round(Math.pow(normalized0to100 / 100, 1.35) * 9500);
 
       return { value: finalValue, pos: normalizedPos, isPreferred: true, missingFields };
     }
 
     function getBestPlayerEvaluation(player, strategyKey) {
+      player.contractDurationScore = getContractDurationScore(player);
       const positions = (player.positions && player.positions.length) ? player.positions : [player.pos || "WR"];
       let best = null;
       positions.forEach(p => {
