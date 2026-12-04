@@ -3391,6 +3391,13 @@ const AGE_CURVES = {
         }
       }
 
+      const ageWeight = Number(appState.valuationWeights?.age ?? 30);
+
+      player.ageContributionByPosition ??= {};
+      player.ageContributionByPosition[posGroup] = projectedAgePot != null
+        ? (projectedAgePot / 100) * (ageWeight / 100) * 9999
+        : null;
+      
       const snapGroup = snapPositionGroup(pos);
       const snapValue = snapGroup ? (player.snapPctByGroup?.[snapGroup] ?? player.snapPct ?? null) : null;
       const snapScore = snapValue != null ? Math.min(100, snapValue) : null;
