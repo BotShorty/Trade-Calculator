@@ -911,7 +911,11 @@ if (
 
                   snapRowsByYear.get(year).push(row);
                 });
-
+                
+              }
+            );
+          }
+        );
         downloads = years.map(year => ({
           year,
           rows: regularRowsByYear.get(year)
