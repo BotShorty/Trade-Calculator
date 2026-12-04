@@ -1789,11 +1789,8 @@ seasonGroups.forEach(item => {
     const NFLVERSE_SCHEDULES_URL = "./data/games.csv";
 
     function snapPositionGroup(position) {
-      const p = String(position || "").toUpperCase();
-      if (["QB", "RB", "WR", "TE"].includes(p)) return "OFF";
-      if (["DL", "DE", "DT", "NT", "EDGE", "LB", "DB", "CB", "S", "FS", "SS"].includes(p)) return "DEF";
-      return null; // Kicker und unbekannte Positionen erhalten keine Snap-Bewertung.
-    }
+    return nflPositionGroup(position);
+}
       
     async function loadNflSnapData() {
       const currentSeason =
@@ -1910,9 +1907,9 @@ seasonGroups.forEach(item => {
 
                 appearanceSleeperIds.add(sleeperId);
 
-                const fields = group === "OFF"
-                  ? ["offense_pct"]
-                  : ["defense_pct"];
+                const fields = ["QB", "RB", "WR", "TE"].includes(group)
+                ? ["offense_pct"]
+                : ["defense_pct"];
 
                 const recency = getSeasonWeight(year, currentSeason);
 
@@ -1937,14 +1934,25 @@ seasonGroups.forEach(item => {
                     return;
                   }
 
-                  if (!accum.has(sleeperId)) {
-                    accum.set(sleeperId, {
-                      OFF: { weighted: 0, weight: 0 },
-                      DEF: { weighted: 0, weight: 0 },
-                      seasons: new Set()
-                    });
-                  }
+if (!accum.has(sleeperId)) {
+  accum.set(sleeperId, {
+    byPosition: {},
+    seasons: new Set()
+  });
+}
 
+const value = accum.get(sleeperId);
+
+if (!value.byPosition[group]) {
+  value.byPosition[group] = {
+    weighted: 0,
+    weight: 0
+  };
+}
+
+value.byPosition[group].weighted += pct * recency;
+value.byPosition[group].weight += recency;
+value.seasons.add(year);
                   const value = accum.get(sleeperId);
                   value[group].weighted += pct * recency;
                   value[group].weight += recency;
@@ -1987,12 +1995,12 @@ seasonGroups.forEach(item => {
 
           const byGroup = {};
 
-          ["OFF", "DEF"].forEach(group => {
-            if (value[group].weight > 0) {
-              byGroup[group] =
-                value[group].weighted / value[group].weight;
-            }
-          });
+Object.entries(value.byPosition).forEach(([group, groupValue]) => {
+  if (groupValue.weight > 0) {
+    byGroup[group] =
+      groupValue.weighted / groupValue.weight;
+  }
+});
 
           if (!Object.keys(byGroup).length) return;
 
