@@ -1004,12 +1004,21 @@ Object.values(appState.players).forEach(player => {
 
             if (!bsId) return;
 
-            const key = `${bsId}|${year}|${gameId}`;
-            const game = gameLevelData.get(key);
+                        const key = `${bsId}|${year}|${gameId}`;
+            let game = gameLevelData.get(key);
 
             if (!game) {
               gameLevelDiagnostics.unmatchedSnapGames++;
-              return;
+
+              game = {
+                bsId,
+                season: year,
+                gameId,
+                weeklyRows: [],
+                snapRows: []
+              };
+
+              gameLevelData.set(key, game);
             }
 
             if (game.snapRows.length > 0) {
