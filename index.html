@@ -689,6 +689,68 @@ async function loadRegularSeasonGamesPerYear(currentSeason) {
       return null;
     }
 
+    
+    // Einheitliche Bewertungsfunktion:
+    // schlechteste 30 % = 0 Punkte
+    // übrige Spieler = 1 bis 100 Punkte
+    // Gleichstände erhalten dieselbe, bessere Punktzahl.
+    function calculateRankScores(items, higherIsBetter = true) {
+      const scores = new Map();
+
+      const validItems = items
+        .filter(item =>
+          item &&
+          item.id != null &&
+          Number.isFinite(item.value)
+        )
+        .slice()
+        .sort((a, b) =>
+          higherIsBetter
+            ? b.value - a.value
+            : a.value - b.value
+        );
+
+      const total = validItems.length;
+
+      if (total < 2) return scores;
+
+      const excludedCount = Math.floor(total * 0.30);
+      const eligibleCount = total - excludedCount;
+
+      let index = 0;
+
+      while (index < total) {
+        const value = validItems[index].value;
+        let tieEnd = index;
+
+        while (
+          tieEnd + 1 < total &&
+          validItems[tieEnd + 1].value === value
+        ) {
+          tieEnd++;
+        }
+
+        let score = 0;
+
+        if (index < eligibleCount) {
+          score = eligibleCount > 1
+            ? 100 - (index / (eligibleCount - 1)) * 99
+            : 100;
+
+          score = Math.round(score * 10) / 10;
+        }
+
+        for (let i = index; i <= tieEnd; i++) {
+          scores.set(validItems[i].id, score);
+        }
+
+        index = tieEnd + 1;
+      }
+
+      return scores;
+    }
+
+
     function scoreNflSeason(row, posGroup) {
       const s = LEAGUE_SCORING;
       if (posGroup === "QB" || posGroup === "RB" || posGroup === "WR" || posGroup === "TE") {
