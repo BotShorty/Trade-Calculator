@@ -3098,10 +3098,33 @@ const matches = diagnosisPlayers.filter(player =>
     ];
     const excludedPlayerRecords = new Map();
 
-    function rememberExcludedPlayer(id, player = {}) {
+        function rememberExcludedPlayer(id, player = {}) {
       const sleeperId = String(id || player.id || "");
       if (!EXCLUDED_SLEEPER_IDS.has(sleeperId)) return false;
 
+      const previous = excludedPlayerRecords.get(sleeperId) || {};
+      const name = player.name || player.full_name ||
+        [player.first_name, player.last_name].filter(Boolean).join(" ") ||
+        previous.name || `Sleeper-Spieler ${sleeperId}`;
+
+      const gsisId = String(player.gsis_id || previous.gsisId || "").trim();
+      const bsId = String(player.bsId || previous.bsId || "").trim();
+
+      excludedPlayerRecords.set(sleeperId, {
+        sleeperId,
+        name,
+        position: player.pos || player.position || previous.position || "Unbekannt",
+        team: player.team || previous.team || "Unbekannt",
+        gsisId,
+        bsId,
+        reason: player.reason ||
+          EXCLUDED_PLAYER_REASONS[sleeperId] ||
+          previous.reason ||
+          "Gezielter Ausschluss – Grund nicht hinterlegt"
+      });
+
+      return true;
+    }
       const previous = excludedPlayerRecords.get(sleeperId) || {};
       const name = player.name || player.full_name ||
         [player.first_name, player.last_name].filter(Boolean).join(" ") ||
