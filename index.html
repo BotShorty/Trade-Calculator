@@ -928,6 +928,11 @@ Object.values(appState.players).forEach(player => {
           rows: weeklyRowsByYear.get(year)
         }));
 
+        snapDownloads = years.map(year => ({
+  year,
+  rows: snapRowsByYear.get(year)
+}));
+
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
