@@ -772,6 +772,8 @@ Object.values(appState.players).forEach(player => {
       let downloads = [];
       let weeklyDownloads = [];
       let snapDownloads = [];
+      let gameLevelData = new Map();
+      let gameLevelDiagnostics = null;
 
       try {
         const response = await fetch("./performance_database.json", {
@@ -933,11 +935,11 @@ Object.values(appState.players).forEach(player => {
   rows: snapRowsByYear.get(year)
 }));
 
-                // Gemeinsame Spielstruktur: BS-ID + Saison + Game-ID.
+        // Gemeinsame Spielstruktur: BS-ID + Saison + Game-ID.
         // Rohdatensätze bleiben unverändert und werden nur referenziert.
-        const gameLevelData = new Map();
+        gameLevelData = new Map();
 
-        const gameLevelDiagnostics = {
+        gameLevelDiagnostics = {
           weeklyRows: 0,
           snapRows: 0,
           linkedGames: 0,
