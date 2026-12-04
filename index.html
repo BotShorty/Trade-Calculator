@@ -3081,16 +3081,21 @@ const matches = diagnosisPlayers.filter(player =>
   "OL", "C", "G", "T", "OT", "OG",
   "LS", "P"
 ]);
-    const EXCLUDED_PERFORMANCE_GSIS_IDS = new Set(["00-0040718"]);
+        const EXCLUDED_PLAYER_REASONS = {
+      "2110": "GSIS-Duplikatprüfung – Offensive Lineman",
+      "6618": "GSIS-Duplikatprüfung – seit fünf Jahren kein NFL-Spiel"
+    };
+
     const EXCLUDED_PERFORMANCE_PLAYERS = [
-  {
-    name: "Travis Hunter",
-    sleeperId: "—",
-    position: "WR / CB",
-    team: "JAX",
-    reason: "Two-Way-Spieler – bewusst aus der Performance-Mittelwertbildung ausgeschlossen"
-  }
-];
+      {
+        name: "Travis Hunter",
+        sleeperId: "12530",
+        bsId: "BS_063A",
+        position: "WR / CB",
+        team: "JAX",
+        reason: "Performance-Mittelwertbildung – Two-Way-Sonderfall (Offense- und Defense-Snaps)"
+      }
+    ];
     const excludedPlayerRecords = new Map();
 
     function rememberExcludedPlayer(id, player = {}) {
