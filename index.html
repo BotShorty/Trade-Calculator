@@ -815,6 +815,10 @@ Object.values(appState.players).forEach(player => {
           years.map(year => [year, []])
         );
 
+        const snapRowsByYear = new Map(
+  years.map(year => [year, []])
+);
+
         Object.entries(performanceDatabase.players).forEach(
           ([bsId, dbPlayer]) => {
             if (
