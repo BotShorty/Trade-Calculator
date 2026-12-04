@@ -1702,6 +1702,32 @@ seasonGroups.forEach(item => {
         matched++;
       });
 
+      
+      careerPpgItemsByPosition.forEach((items, posGroup) => {
+        careerPpgScoresByPosition.set(
+          posGroup,
+          calculateRankScores(items, true)
+        );
+      });
+
+      stagedPlayers.forEach(({ data: player }) => {
+        const gsisId = String(player.gsis_id || "").trim();
+        if (!gsisId) return;
+
+        Object.keys(player.careerPpgByPosition || {}).forEach(posGroup => {
+          const score = careerPpgScoresByPosition
+            .get(posGroup)
+            ?.get(gsisId);
+
+          player.careerPpgScoresByPosition ??= {};
+
+          if (score != null) {
+            player.careerPpgScoresByPosition[posGroup] = score;
+          }
+        });
+      });
+
+
       // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
       stagedPlayers.forEach(({ id, data }) => {
         Object.assign(appState.players[id], data);
