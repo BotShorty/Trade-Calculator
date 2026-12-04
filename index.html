@@ -3457,6 +3457,11 @@ const AGE_CURVES = {
         : null;
 
       const draftScore = getDraftCapitalScore(player);
+      const draftWeight = Number(appState.valuationWeights?.draft ?? 10);
+
+      player.draftCapitalContribution = draftScore != null
+  ? (draftScore / 100) * (draftWeight / 100) * 9999
+  : null;
 
       const components = [
         { val: perfScore, w: baseWeights.perf },
