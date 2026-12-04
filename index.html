@@ -1122,6 +1122,45 @@ Object.values(appState.players).forEach(player => {
         };
       }
 
+            // Saisonbasis für Performance-Kennzahlen.
+      // Nur Saisons mit mindestens 40 % qualifizierten Spielen zählen.
+      const metricSeasonGroups = new Map();
+
+      gameLevelData.forEach(game => {
+        const year = Number(game.season);
+        const possibleGames = regularSeasonGamesByYear.get(year) || 0;
+
+        if (possibleGames <= 0) return;
+
+        game.metricRows.forEach(metricRow => {
+          const key = `${year}|${metricRow.gsisId}|${metricRow.posGroup}`;
+
+          if (!metricSeasonGroups.has(key)) {
+            metricSeasonGroups.set(key, {
+              year,
+              gsisId: metricRow.gsisId,
+              posGroup: metricRow.posGroup,
+              possibleGames,
+              gamePoints: new Map()
+            });
+          }
+
+          metricSeasonGroups.get(key).gamePoints.set(
+            game.gameId,
+            metricRow.points
+          );
+        });
+      });
+
+      // Unvollständige Saisons aus der Kennzahlenbasis ausschließen.
+      metricSeasonGroups.forEach((season, key) => {
+        const requiredGames = Math.ceil(season.possibleGames * 0.4);
+
+        if (season.gamePoints.size < requiredGames) {
+          metricSeasonGroups.delete(key);
+        }
+      });
+
 
             const weeklyConsistencyByIdAndPosition = new Map();
             weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
