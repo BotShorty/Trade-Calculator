@@ -947,6 +947,8 @@ Object.values(appState.players).forEach(player => {
           snapMissingGameId: 0,
           duplicateWeeklyGames: 0,
           duplicateSnapGames: 0
+          ambiguousWeeklyGames: 0,
+          ambiguousSnapGames: 0
         };
 
         weeklyDownloads.forEach(({ year, rows }) => {
