@@ -3341,7 +3341,6 @@ const AGE_CURVES = {
       return p;
     }
 
-const draftScore = getDraftCapitalScore(player);
     
   // Altersbereich begrenzen
   age = Math.max(curve.minAge, Math.min(curve.maxAge, age));
@@ -3457,17 +3456,7 @@ const draftScore = getDraftCapitalScore(player);
         ? (player.snapScoreByPosition?.[snapGroup] ?? null)
         : null;
 
-      let draftScore = 0;
-      if (player.draftRound && player.draftPick) {
-        const rawDraft = Math.max(5, 100 - ((player.draftRound - 1) * 14 + (player.draftPick % 32) * 0.4));
-        const withUptrade = player.uptrade ? Math.min(100, rawDraft * 1.10) : rawDraft;
-        draftScore = withUptrade * getDraftCapitalFactor(player.yearsExp || 1);
-      }
-
-      const week = appState.settings.currentWeek || 1;
-      const isRookie = (player.yearsExp || 0) === 0;
-      const rookieWeight = isRookie ? Math.max(0, 1 - week * 0.06) : 0;
-      const effectiveDraftScore = isRookie ? Math.max(draftScore, (player.rookieBase || 60) * rookieWeight) : draftScore;
+      const draftScore = getDraftCapitalScore(player);
 
       const components = [
         { val: perfScore, w: baseWeights.perf },
