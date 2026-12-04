@@ -1462,17 +1462,18 @@ seasonGroups.forEach(item => {
           });
         });
 
-        valuesByPosition.forEach((items, posGroup) => {
-          items.sort((a, b) => a.ppg - b.ppg);
+                valuesByPosition.forEach((items, posGroup) => {
+          const rankedItems = items.map(item => ({
+            id: item.gsisId,
+            value: item.ppg
+          }));
 
-          if (items.length < 2) return;
+          const scores = calculateRankScores(rankedItems, true);
 
-          items.forEach((item, index) => {
-            const score = (index / (items.length - 1)) * 100;
-
+          scores.forEach((score, gsisId) => {
             lastTwoSeasonPpgScoresByPosition.set(
-              `${item.gsisId}|${posGroup}`,
-              Math.round(score * 10) / 10
+              `${gsisId}|${posGroup}`,
+              score
             );
           });
         });
