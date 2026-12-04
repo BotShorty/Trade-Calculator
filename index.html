@@ -1438,9 +1438,10 @@ seasonGroups.forEach(item => {
 
       const byPosition = new Map();
       histories.forEach(item => {
-      histories.forEach(item => {
-      if (item.weightedGames <= 0) return;
-      item.weightedPpg = item.weightedPoints / item.weightedGames;
+  if (item.weightedGames <= 0) return;
+  if (item.qualifiedGames < 8) return;
+
+  item.weightedPpg = item.weightedPoints / item.weightedGames;
         if (!byPosition.has(item.posGroup)) byPosition.set(item.posGroup, []);
         byPosition.get(item.posGroup).push(item);
       });
