@@ -1050,6 +1050,55 @@ Object.values(appState.players).forEach(player => {
           }
         });
 
+            // Qualifizierte Spiele für spätere Mittelwertberechnungen.
+        // Die Rohdaten bleiben unverändert.
+        gameLevelData.forEach(game => {
+          game.metricRows = [];
+
+          if (game.snapRows.length !== 1) return;
+          if (game.weeklyRows.length > 1) return;
+
+          const player = appPlayersByBsId.get(game.bsId);
+          if (!player) return;
+
+          const gsisId = String(player.gsis_id || "").trim();
+          if (!gsisId || EXCLUDED_GSIS_IDS.has(gsisId)) return;
+
+          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+          const snapRow = game.snapRows[0];
+          const weeklyRow = game.weeklyRows[0] || null;
+
+          positions.forEach(posGroup => {
+            const snapGroup = snapPositionGroup(posGroup);
+            if (!snapGroup) return;
+
+            const snapField = snapGroup === "OFF"
+              ? "offense_pct"
+              : "defense_pct";
+
+            let snapPct = statNum(snapRow, snapField);
+
+            if (snapPct >= 0 && snapPct <= 1) {
+              snapPct *= 100;
+            }
+
+            if (snapPct < 10) return;
+
+            const points = weeklyRow
+              ? scoreNflSeason(weeklyRow, posGroup)
+              : 0;
+
+            if (!Number.isFinite(points)) return;
+
+            game.metricRows.push({
+              gsisId,
+              posGroup,
+              points,
+              snapPct
+            });
+          });
+        });
+
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
