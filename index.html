@@ -1975,6 +1975,7 @@ value.seasons.add(year);
             {
               snapPct: null,
               snapPctByGroup: null,
+              snapScoreByPosition: {},
               snapDataSeasons: 0,
               snapUpdatedAt: null,
               perfHasNflAppearance: appearanceSleeperIds.has(id)
@@ -2012,6 +2013,36 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
           staged.snapUpdatedAt = Date.now();
 
           matched++;
+        });
+
+            // Snap-Ranglisten getrennt nach Positionsgruppe berechnen.
+        const snapRankItemsByPosition = new Map();
+
+        stagedPlayers.forEach((staged, id) => {
+          const player = appState.players[id];
+          const group = snapPositionGroup(player?.pos);
+          const rawValue = group
+            ? staged.snapPctByGroup?.[group]
+            : null;
+
+          if (!Number.isFinite(rawValue)) return;
+
+          if (!snapRankItemsByPosition.has(group)) {
+            snapRankItemsByPosition.set(group, []);
+          }
+
+          snapRankItemsByPosition.get(group).push({
+            id,
+            value: rawValue
+          });
+        });
+
+        snapRankItemsByPosition.forEach((items, group) => {
+          const scores = calculateRankScores(items, true);
+
+          scores.forEach((score, id) => {
+            stagedPlayers.get(id).snapScoreByPosition[group] = score;
+          });
         });
 
         // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
