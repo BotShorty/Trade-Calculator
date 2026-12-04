@@ -858,18 +858,19 @@ Object.values(appState.players).forEach(player => {
                 }
 
                 const regularRows = seasonData.regular_season;
-const weeklyRows = seasonData.weekly;
-const snapRows = seasonData.snap_counts;
+                const weeklyRows = seasonData.weekly;
+                const snapRows = Array.isArray(seasonData.snap_counts)
+                  ? seasonData.snap_counts
+                  : [];
 
-if (
-  !Array.isArray(regularRows) ||
-  !Array.isArray(weeklyRows) ||
-  !Array.isArray(snapRows)
-) {
-  throw new Error(
-    `Fehlende Rohdaten-Arrays: ${bsId}, ${season}`
-  );
-}
+                if (
+                  !Array.isArray(regularRows) ||
+                  !Array.isArray(weeklyRows)
+                ) {
+                  throw new Error(
+                    `Fehlende Performance-Rohdaten-Arrays: ${bsId}, ${season}`
+                  );
+                }
 
                 regularRows.forEach(row => {
                   if (
