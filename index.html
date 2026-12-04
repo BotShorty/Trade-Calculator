@@ -1235,6 +1235,53 @@ seasonGroups.forEach(item => {
         player.consistencyScoresByPosition = {};
         player.lastTwoSeasonPpgByPosition = {};
         player.lastTwoSeasonPpgScoresByPosition = {};
+        
+        player.careerPpgByPosition = {};
+        player.careerFantasyPointsByPosition = {};
+        player.careerPossibleGamesByPosition = {};
+
+        const yearsExp = player.yearsExp != null &&
+          Number.isFinite(Number(player.yearsExp))
+            ? Math.max(0, Number(player.yearsExp))
+            : NFL_PERFORMANCE_YEARS;
+
+        const firstCareerSeason = Math.max(
+          years[years.length - 1],
+          currentSeason - yearsExp
+        );
+
+        positions.forEach(posGroup => {
+          let careerFantasyPoints = 0;
+          let careerPossibleGames = 0;
+
+          years.forEach(year => {
+            if (year < firstCareerSeason) return;
+
+            careerPossibleGames +=
+              regularSeasonGamesByYear.get(year) || 0;
+
+            const seasonData = seasonGroups.get(
+              `${year}|${gsisId}|${posGroup}`
+            );
+
+            if (seasonData) {
+              careerFantasyPoints +=
+                [...seasonData.gamePoints.values()]
+                  .reduce((sum, points) => sum + points, 0);
+            }
+          });
+
+          if (careerPossibleGames > 0) {
+            player.careerFantasyPointsByPosition[posGroup] =
+              careerFantasyPoints;
+
+            player.careerPossibleGamesByPosition[posGroup] =
+              careerPossibleGames;
+
+            player.careerPpgByPosition[posGroup] =
+              careerFantasyPoints / careerPossibleGames;
+          }
+        });
 
         positions.forEach(posGroup => {
           const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
