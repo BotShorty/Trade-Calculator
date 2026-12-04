@@ -885,7 +885,7 @@ if (
                   regularRowsByYear.get(year).push(row);
                 });
 
-                weeklyRows.forEach(row => {
+                                weeklyRows.forEach(row => {
                   if (
                     !row ||
                     String(row.bs_id || "") !== bsId ||
@@ -898,23 +898,19 @@ if (
 
                   weeklyRowsByYear.get(year).push(row);
                 });
-              }
-            );
-          }
-        );
 
-    snapRows.forEach(row => {
-  if (
-    !row ||
-    String(row.bs_id || "") !== bsId
-  ) {
-    throw new Error(
-      `Ungültiger Snap-Rohdatensatz: ${bsId}`
-    );
-  }
+                snapRows.forEach(row => {
+                  if (
+                    !row ||
+                    String(row.bs_id || "") !== bsId
+                  ) {
+                    throw new Error(
+                      `Ungültiger Snap-Rohdatensatz: ${bsId}`
+                    );
+                  }
 
-  snapRowsByYear.get(year).push(row);
-});
+                  snapRowsByYear.get(year).push(row);
+                });
 
         downloads = years.map(year => ({
           year,
