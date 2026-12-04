@@ -3348,16 +3348,10 @@ const matches = diagnosisPlayers.filter(player =>
       const normalizedPos = normalizePosition(pos);
       const baseWeights = PLAYER_WEIGHTS;
       
-      const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
-      const rawPerfScore = Number.isFinite(perfScoreByPosition)
+            const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
+      const perfScore = Number.isFinite(perfScoreByPosition)
         ? perfScoreByPosition
         : (Number.isFinite(player.perfScore) ? player.perfScore : null);
-
-      const performanceWeight = Number(appState.valuationWeights?.performance ?? 30);
-
-      const perfScore = rawPerfScore != null
-        ? rawPerfScore * (performanceWeight / 100) * 99.99
-        : null;
       
       const horizon = STRATEGY_HORIZONS[strategyKey] || STRATEGY_HORIZONS.balanced;
       let projectedAgePot = null;
