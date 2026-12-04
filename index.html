@@ -623,7 +623,62 @@
         if (row[key] !== undefined && row[key] !== "" && Number.isFinite(value)) return value;
       }
       return 0;
+      }
+
+    
+async function loadRegularSeasonGamesPerYear(currentSeason) {
+  const response = await fetch(NFLVERSE_SCHEDULES_URL, {
+    cache: "no-cache"
+  });
+
+  if (!response.ok) {
+    throw new Error(`Spielplan konnte nicht geladen werden: HTTP ${response.status}`);
+  }
+
+  const rows = parseCsv(await response.text());
+  const gamesBySeasonAndTeam = new Map();
+
+  rows.forEach(row => {
+    const season = Number(row.season);
+    if (!Number.isInteger(season)) return;
+
+    if (String(row.game_type || "").toUpperCase() !== "REG") return;
+
+    // In der laufenden Saison zählen nur bereits absolvierte Spiele.
+    if (season === Number(currentSeason)) {
+      if (
+        String(row.home_score ?? "").trim() === "" ||
+        String(row.away_score ?? "").trim() === ""
+      ) return;
     }
+
+    const teams = [
+      String(row.home_team || "").trim(),
+      String(row.away_team || "").trim()
+    ].filter(Boolean);
+
+    teams.forEach(team => {
+      const key = `${season}|${team}`;
+      gamesBySeasonAndTeam.set(
+        key,
+        (gamesBySeasonAndTeam.get(key) || 0) + 1
+      );
+    });
+  });
+
+  const gamesPerYear = new Map();
+
+  gamesBySeasonAndTeam.forEach((games, key) => {
+    const season = Number(key.split("|")[0]);
+    gamesPerYear.set(
+      season,
+      Math.max(gamesPerYear.get(season) || 0, games)
+    );
+  });
+
+  return gamesPerYear;
+}
+
 
     function nflPositionGroup(position) {
       const p = String(position || "").toUpperCase();
