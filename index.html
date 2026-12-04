@@ -1275,7 +1275,11 @@ weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
     if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
 
     const gsisId = String(row.player_id || "").trim();
-    if (!gsisId || EXCLUDED_GSIS_IDS.has(gsisId)) return;
+    if (
+  !gsisId ||
+  EXCLUDED_GSIS_IDS.has(gsisId) ||
+  EXCLUDED_PERFORMANCE_GSIS_IDS.has(gsisId)
+) return;
 
     const positions = sleeperPositionsByGsis.get(gsisId);
     if (!positions?.length) return;
