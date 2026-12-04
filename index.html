@@ -3486,6 +3486,10 @@ const AGE_CURVES = {
 
     function getBestPlayerEvaluation(player, strategyKey) {
       player.contractDurationScore = getContractDurationScore(player);
+      const contractWeight = Number(appState.valuationWeights?.contract ?? 15);
+      player.contractDurationContribution = player.contractDurationScore != null
+        ? (player.contractDurationScore / 100) * (contractWeight / 100) * 9999
+        : null;
       const positions = (player.positions && player.positions.length) ? player.positions : [player.pos || "WR"];
       let best = null;
       positions.forEach(p => {
