@@ -3332,6 +3332,14 @@ const AGE_CURVES = {
       );
     }
 
+    function getPositionGroup(pos) {
+      return nflPositionGroup(normalizePosition(pos));
+    }
+
+    function getAgeMultiplier(pos, age) {
+      const curve = AGE_CURVES[getPositionGroup(pos)];
+      if (!curve) return 1;
+    
     // Einheitliche IDP-Positionsgruppen: alle DL-Varianten werden DL,
     // CB/FS/SS sowie Safety-Varianten werden DB. Keine Positionswarnungen.
     function normalizePosition(pos) {
