@@ -903,6 +903,19 @@ if (
           }
         );
 
+    snapRows.forEach(row => {
+  if (
+    !row ||
+    String(row.bs_id || "") !== bsId
+  ) {
+    throw new Error(
+      `Ungültiger Snap-Rohdatensatz: ${bsId}`
+    );
+  }
+
+  snapRowsByYear.get(year).push(row);
+});
+
         downloads = years.map(year => ({
           year,
           rows: regularRowsByYear.get(year)
