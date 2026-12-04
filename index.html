@@ -1004,7 +1004,7 @@ Object.values(appState.players).forEach(player => {
 
             if (!bsId) return;
 
-                        const key = `${bsId}|${year}|${gameId}`;
+            const key = `${bsId}|${year}|${gameId}`;
             let game = gameLevelData.get(key);
 
             if (!game) {
@@ -1030,7 +1030,7 @@ Object.values(appState.players).forEach(player => {
           });
         });
 
-                gameLevelData.forEach(game => {
+            gameLevelData.forEach(game => {
           if (game.weeklyRows.length > 1) {
             gameLevelDiagnostics.ambiguousWeeklyGames++;
           }
