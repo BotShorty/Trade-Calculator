@@ -3459,49 +3459,49 @@ const AGE_CURVES = {
         ? (projectedAgePot / 100) * (ageWeight / 100) * 9999
         : null;
       
-      const snapGroup = snapPositionGroup(pos);
+            const snapGroup = snapPositionGroup(pos);
       const snapScore = snapGroup
         ? (player.snapScoreByPosition?.[snapGroup] ?? null)
+        : null;
+
+      const snapWeight = Number(appState.valuationWeights?.snaps ?? 10);
+
+      player.snapContributionByPosition ??= {};
+      player.snapContributionByPosition[posGroup] = snapScore != null
+        ? (snapScore / 100) * (snapWeight / 100) * 9999
         : null;
 
       const draftScore = getDraftCapitalScore(player);
       const draftWeight = Number(appState.valuationWeights?.draft ?? 10);
 
       player.draftCapitalContribution = draftScore != null
-  ? (draftScore / 100) * (draftWeight / 100) * 9999
-  : null;
+        ? (draftScore / 100) * (draftWeight / 100) * 9999
+        : null;
 
-      const components = [
-        { val: perfScore, w: baseWeights.perf },
-        { val: projectedAgePot, w: baseWeights.agePot },
-        { val: snapScore, w: baseWeights.snap },
-
-        
-      ];
-
-      let validWeightSum = 0;
-      let weightedSum = 0;
       const missingFields = [];
 
-      components.forEach((c, idx) => {
-        if (c.w > 0 && c.val != null) {
-          validWeightSum += c.w;
-          weightedSum += c.val * c.w;
-        } else if (c.w > 0 && c.val == null) {
-          if (idx === 0) missingFields.push("NFL-Leistung");
-          if (idx === 1) missingFields.push("Alter/Projektion");
-          if (idx === 2 && snapGroup) missingFields.push("Snaps");
-         
-        }
-      });
+      if (perfScore == null) missingFields.push("NFL-Leistung");
+      if (projectedAgePot == null) missingFields.push("Alter/Projektion");
+      if (snapGroup && snapScore == null) missingFields.push("Snaps");
 
-      const normalized0to100 = validWeightSum > 0 ? (weightedSum / validWeightSum) : null;
-      if (normalized0to100 == null) return { value: 0, pos: normalizedPos, isPreferred: true, missingFields: ["Keine Bewertungsdaten"] };
-      
-      const finalValue = Math.round(Math.pow(normalized0to100 / 100, 1.35) * 9500);
+      const contributions = [
+        player.performanceContributionByPosition[posGroup],
+        player.ageContributionByPosition[posGroup],
+        player.snapContributionByPosition[posGroup],
+        player.contractDurationContribution,
+        player.draftCapitalContribution
+      ];
 
-      return { value: finalValue, pos: normalizedPos, isPreferred: true, missingFields };
-    }
+      const totalScore = contributions
+        .filter(value => Number.isFinite(value))
+        .reduce((sum, value) => sum + value, 0);
+
+      return {
+        value: Math.round(totalScore),
+        pos: normalizedPos,
+        isPreferred: true,
+        missingFields
+      };
 
     function getBestPlayerEvaluation(player, strategyKey) {
       player.contractDurationScore = getContractDurationScore(player);
