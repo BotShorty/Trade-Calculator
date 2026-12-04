@@ -2766,7 +2766,10 @@ const matches = diagnosisPlayers.filter(player =>
     checkedAt: Date.now(),
     severity,
     players: players.length,
-    excludedPlayers: [...excludedPlayerRecords.values()],
+    excludedPlayers: [
+  ...excludedPlayerRecords.values(),
+  ...EXCLUDED_PERFORMANCE_PLAYERS
+],
     missingGsisPlayers,
     matched,
     missing,
