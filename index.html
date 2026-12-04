@@ -3384,7 +3384,7 @@ const AGE_CURVES = {
     return null;
   }
 
-  const overallPick = Math.min(224, pick);
+  const overallPick = Math.min(224, (round - 1) * 32 + pick);
   const baseScore = Math.ceil(
     100 - ((overallPick - 1) * 99) / 223
   );
