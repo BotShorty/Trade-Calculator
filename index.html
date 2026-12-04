@@ -1019,11 +1019,23 @@ Object.values(appState.players).forEach(player => {
           });
         });
 
-        gameLevelData.forEach(game => {
-          if (game.snapRows.length > 0) {
-            gameLevelDiagnostics.linkedGames++;
-          } else {
+                gameLevelData.forEach(game => {
+          if (game.weeklyRows.length > 1) {
+            gameLevelDiagnostics.ambiguousWeeklyGames++;
+          }
+
+          if (game.snapRows.length === 0) {
             gameLevelDiagnostics.unmatchedWeeklyGames++;
+            return;
+          }
+
+          if (game.snapRows.length > 1) {
+            gameLevelDiagnostics.ambiguousSnapGames++;
+            return;
+          }
+
+          if (game.weeklyRows.length === 1) {
+            gameLevelDiagnostics.linkedGames++;
           }
         });
 
