@@ -3341,17 +3341,8 @@ const AGE_CURVES = {
       return p;
     }
 
-    function getPositionGroup(pos) {
-      return normalizePosition(pos);
-    }
-
-    function isPreferredPosition(pos) {
-      return true;
-    }
-
-    function getAgeMultiplier(posGroup, age) {
-  const curve = AGE_CURVES[posGroup] || AGE_CURVES.WR;
-
+const draftScore = getDraftCapitalScore(player);
+    
   // Altersbereich begrenzen
   age = Math.max(curve.minAge, Math.min(curve.maxAge, age));
 
@@ -3497,6 +3488,7 @@ const AGE_CURVES = {
           if (idx === 0) missingFields.push("NFL-Leistung");
           if (idx === 1) missingFields.push("Alter/Projektion");
           if (idx === 2 && snapGroup) missingFields.push("Snaps");
+          if (idx === 3) missingFields.push("Draftkapital");
         }
       });
 
