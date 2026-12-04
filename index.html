@@ -1062,7 +1062,10 @@ Object.values(appState.players).forEach(player => {
           if (!player) return;
 
           const gsisId = String(player.gsis_id || "").trim();
-          if (!gsisId || EXCLUDED_GSIS_IDS.has(gsisId)) return;
+          if (!gsisId ||
+          EXCLUDED_GSIS_IDS.has(gsisId) ||
+          EXCLUDED_PERFORMANCE_GSIS_IDS.has(gsisId)
+          ) return;
 
           const positions = sleeperPositionsByGsis.get(gsisId) || [];
           const snapRow = game.snapRows[0];
