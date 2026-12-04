@@ -3789,8 +3789,10 @@ ${renderPerformanceLed(p)}
 function selectTradeManager(userId) {
   if (userId === appState.tradeManagerLeft) {
     appState.tradeManagerLeft = null;
+    appState.tradeLeft = [];
   } else if (userId === appState.tradeManagerRight) {
     appState.tradeManagerRight = null;
+    appState.tradeRight = [];
   } else if (!appState.tradeManagerLeft) {
     appState.tradeManagerLeft = userId;
   } else if (!appState.tradeManagerRight) {
@@ -3799,6 +3801,7 @@ function selectTradeManager(userId) {
 
   persistLocalState();
   renderTradeManagerButtons();
+  recalculateTrade();
 }
 
       function openAssetPicker(side) {
