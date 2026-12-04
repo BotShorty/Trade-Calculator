@@ -771,6 +771,7 @@ Object.values(appState.players).forEach(player => {
       
       let downloads = [];
       let weeklyDownloads = [];
+      let snapDownloads = [];
 
       try {
         const response = await fetch("./performance_database.json", {
