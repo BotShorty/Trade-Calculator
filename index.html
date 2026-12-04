@@ -1732,6 +1732,39 @@ seasonGroups.forEach(item => {
         });
       });
 
+      // Gesamt-Performance aus den drei Unterkategorien berechnen.
+      // Fehlende Einzelwerte zählen vorläufig als 0.
+      stagedPlayers.forEach(({ data: player }) => {
+        const posGroups = new Set([
+          ...Object.keys(player.careerPpgScoresByPosition || {}),
+          ...Object.keys(player.lastTwoSeasonPpgScoresByPosition || {}),
+          ...Object.keys(player.consistencyScoresByPosition || {}),
+          getPositionGroup(player.pos)
+        ]);
+
+        player.perfScoresByPosition ??= {};
+
+        posGroups.forEach(posGroup => {
+          const career = player.careerPpgScoresByPosition?.[posGroup];
+          const current = player.lastTwoSeasonPpgScoresByPosition?.[posGroup];
+          const consistency = player.consistencyScoresByPosition?.[posGroup];
+
+          const careerValue = Number.isFinite(career) ? career : 0;
+          const currentValue = Number.isFinite(current) ? current : 0;
+          const consistencyValue = Number.isFinite(consistency) ? consistency : 0;
+
+          player.perfScoresByPosition[posGroup] =
+            careerValue * 0.26 +
+            currentValue * 0.40 +
+            consistencyValue * 0.34;
+        });
+
+        const currentPositionGroup = getPositionGroup(player.pos);
+
+        if (Number.isFinite(player.perfScoresByPosition[currentPositionGroup])) {
+          player.perfScore = player.perfScoresByPosition[currentPositionGroup];
+        }
+      });
 
       // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
       stagedPlayers.forEach(({ id, data }) => {
