@@ -3326,11 +3326,30 @@ const AGE_CURVES = {
     }
 
     function getAgeMultiplier(posGroup, age) {
-      const curve = AGE_CURVES[posGroup] || AGE_CURVES.WR;
-      if (age < curve.peakStart) return Math.max(0.75, 1 - (curve.peakStart - age) * 0.04);
-      if (age <= curve.peakEnd) return 1.0;
-      return Math.max(0.15, 1 - (age - curve.peakEnd) * curve.decay);
-    }
+  const curve = AGE_CURVES[posGroup] || AGE_CURVES.WR;
+
+  // Altersbereich begrenzen
+  age = Math.max(curve.minAge, Math.min(curve.maxAge, age));
+
+  // Vor dem Peak: geringer Abschlag
+  if (age < curve.peakStart) {
+    return Math.max(
+      0.75,
+      1 - (curve.peakStart - age) * curve.earlyDecay
+    );
+  }
+
+  // Peak-Fenster: volle Bewertung
+  if (age <= curve.peakEnd) {
+    return 1.0;
+  }
+
+  // Nach dem Peak: stärkerer Abschlag
+  return Math.max(
+    0.15,
+    1 - (age - curve.peakEnd) * curve.decay
+  );
+}
 
     function getDraftCapitalFactor(yearsExp) {
       if (yearsExp <= 1) return 1.0;
