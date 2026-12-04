@@ -3352,6 +3352,13 @@ const matches = diagnosisPlayers.filter(player =>
       const perfScore = Number.isFinite(perfScoreByPosition)
         ? perfScoreByPosition
         : (Number.isFinite(player.perfScore) ? player.perfScore : null);
+
+            const performanceWeight = Number(appState.valuationWeights?.performance ?? 30);
+
+      player.performanceContributionByPosition ??= {};
+      player.performanceContributionByPosition[posGroup] = perfScore != null
+        ? (perfScore / 100) * (performanceWeight / 100) * 9999
+        : null;
       
       const horizon = STRATEGY_HORIZONS[strategyKey] || STRATEGY_HORIZONS.balanced;
       let projectedAgePot = null;
