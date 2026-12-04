@@ -1289,22 +1289,25 @@ Object.values(appState.players).forEach(player => {
       });
 
 
-      const consistencyScoreByIdAndPosition = new Map();
+            const consistencyScoreByIdAndPosition = new Map();
 
       consistencyByPosition.forEach((items, posGroup) => {
-        items.sort((a, b) => b.weightedDeviation - a.weightedDeviation);
+        const rankedItems = items.map(item => ({
+          id: item.gsisId,
+          value: item.weightedDeviation
+        }));
 
-        const n = items.length;
-        if (n < 2) return;
+        const scores = calculateRankScores(rankedItems, false);
 
-        items.forEach((item, index) => {
-          const score = (index / (n - 1)) * 100;
+        scores.forEach((score, gsisId) => {
           consistencyScoreByIdAndPosition.set(
-            `${item.gsisId}|${posGroup}`,
-            Math.round(score * 10) / 10
+            `${gsisId}|${posGroup}`,
+            score
           );
         });
       });
+
+      
       // Historische PPG-Basis aus qualifizierten Snap-Spielen.
       const historicalSeasonRows = [];
 
