@@ -1191,9 +1191,15 @@ Object.values(appState.players).forEach(player => {
       });
             
 
-            const consistencyByPosition = new Map();
+      const consistencyByPosition = new Map();
 
-      weeklyConsistencyByIdAndPosition.forEach((seasons, key) => {
+            weeklyConsistencyByIdAndPosition.forEach((seasons, key) => {
+        const totalQualifiedGames = seasons.reduce(
+          (sum, season) => sum + season.games, 0
+        );
+
+        if (totalQualifiedGames < 8) return;
+
         let weightedDeviation = 0;
         let totalWeight = 0;
 
@@ -1216,6 +1222,7 @@ Object.values(appState.players).forEach(player => {
           weightedDeviation: weightedDeviation / totalWeight
         });
       });
+
 
       const consistencyScoreByIdAndPosition = new Map();
 
