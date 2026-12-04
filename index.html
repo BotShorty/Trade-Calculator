@@ -3375,14 +3375,38 @@ const AGE_CURVES = {
   );
 }
 
-    function getDraftCapitalFactor(yearsExp) {
-      if (yearsExp <= 1) return 1.0;
-      if (yearsExp === 2) return 0.85;
-      if (yearsExp === 3) return 0.65;
-      if (yearsExp === 4) return 0.40;
-      if (yearsExp === 5) return 0.15;
-      return 0.0;
-    }
+    function getDraftCapitalScore(player) {
+  const round = Number(player.draftRound);
+  const pick = Number(player.draftPick);
+  const draftYear = Number(player.draftYear);
+
+  if (
+    !Number.isInteger(round) ||
+    round < 1 ||
+    round > 7 ||
+    !Number.isInteger(pick) ||
+    pick < 1
+  ) {
+    return 0;
+  }
+
+  if (!Number.isInteger(draftYear) || draftYear < 1936) {
+    return null;
+  }
+
+  const overallPick = Math.min(224, pick);
+  const baseScore = Math.ceil(
+    100 - ((overallPick - 1) * 99) / 223
+  );
+
+  const currentSeason =
+    Number(appState.settings.currentSeason) || new Date().getFullYear();
+
+  const yearsSinceDraft = Math.max(0, currentSeason - draftYear);
+  const divisor = 1 + 0.1 * yearsSinceDraft * (yearsSinceDraft + 1);
+
+  return Math.ceil(baseScore / divisor);
+}
 
     function getContractDurationScore(player) {
       if (player.contractStatus === "FA") return 0;
