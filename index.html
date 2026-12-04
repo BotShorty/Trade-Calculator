@@ -3144,7 +3144,12 @@ const matches = diagnosisPlayers.filter(player =>
             (appState.dataQuality?.excludedPlayers || []).forEach(player => {
         const id = String(player.sleeperId || "");
         if (!EXCLUDED_SLEEPER_IDS.has(id)) return;
-        excludedPlayerRecords.set(id, player);
+        excludedPlayerRecords.set(id, {
+  ...player,
+  reason: EXCLUDED_PLAYER_REASONS[id] ||
+    player.reason ||
+    "Gezielter Ausschluss – Grund nicht hinterlegt"
+});
         
       });
 
