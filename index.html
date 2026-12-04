@@ -3435,8 +3435,9 @@ const AGE_CURVES = {
         : null;
       
       const snapGroup = snapPositionGroup(pos);
-      const snapValue = snapGroup ? (player.snapPctByGroup?.[snapGroup] ?? player.snapPct ?? null) : null;
-      const snapScore = snapValue != null ? Math.min(100, snapValue) : null;
+      const snapScore = snapGroup
+        ? (player.snapScoreByPosition?.[snapGroup] ?? null)
+        : null;
       const contractScore = player.contractScore != null ? player.contractScore : null;
 
       let draftScore = 0;
