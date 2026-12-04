@@ -3173,19 +3173,18 @@ const matches = diagnosisPlayers.filter(player =>
       balanced: [0.20, 0.20, 0.20, 0.20, 0.20, 0.00],
       rebuild:  [0.00, 0.10, 0.15, 0.25, 0.25, 0.25]
     };
-
-    // 4. Positions-Alterskurven (Peak-Fenster)
-    const AGE_CURVES = {
-      QB: { peakStart: 26, peakEnd: 33, decay: 0.04 },
-      RB: { peakStart: 22, peakEnd: 25, decay: 0.14 },
-      WR: { peakStart: 24, peakEnd: 28, decay: 0.09 },
-      TE: { peakStart: 25, peakEnd: 29, decay: 0.08 },
-      K:  { peakStart: 25, peakEnd: 35, decay: 0.02 },
-      DL: { peakStart: 25, peakEnd: 29, decay: 0.08 },
-      LB: { peakStart: 24, peakEnd: 28, decay: 0.09 },
-      DB: { peakStart: 24, peakEnd: 28, decay: 0.10 }
-    };
-
+    
+// 4. Positions-Alterskurven (Peak-Fenster)
+const AGE_CURVES = {
+  QB: { peakStart: 26, peakEnd: 33, earlyDecay: 0.02, decay: 0.04, minAge: 18, maxAge: 50 },
+  RB: { peakStart: 22, peakEnd: 25, earlyDecay: 0.04, decay: 0.14, minAge: 18, maxAge: 40 },
+  WR: { peakStart: 24, peakEnd: 28, earlyDecay: 0.03, decay: 0.09, minAge: 18, maxAge: 40 },
+  TE: { peakStart: 25, peakEnd: 29, earlyDecay: 0.025, decay: 0.08, minAge: 18, maxAge: 40 },
+  K:  { peakStart: 25, peakEnd: 35, earlyDecay: 0.01, decay: 0.02, minAge: 18, maxAge: 40 },
+  DL: { peakStart: 25, peakEnd: 29, earlyDecay: 0.025, decay: 0.08, minAge: 18, maxAge: 40 },
+  LB: { peakStart: 24, peakEnd: 28, earlyDecay: 0.03, decay: 0.09, minAge: 18, maxAge: 40 },
+  DB: { peakStart: 24, peakEnd: 28, earlyDecay: 0.03, decay: 0.10, minAge: 18, maxAge: 40 }
+};
     // 5. Vollständige Basiswerte für alle 84 Picks (Runden 1–7, Plätze 1–12)
     const PICK_BASE_VALUES = {
       1: [5000, 4600, 4250, 3950, 3700, 3450, 3200, 2950, 2700, 2500, 2300, 2100],
@@ -3348,7 +3347,7 @@ const matches = diagnosisPlayers.filter(player =>
       const normalizedPos = normalizePosition(pos);
       const baseWeights = PLAYER_WEIGHTS;
       
-            const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
+      const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
       const perfScore = Number.isFinite(perfScoreByPosition)
         ? perfScoreByPosition
         : (Number.isFinite(player.perfScore) ? player.perfScore : null);
