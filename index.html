@@ -1789,7 +1789,8 @@ seasonGroups.forEach(item => {
     const NFLVERSE_SCHEDULES_URL = "./data/games.csv";
 
     function snapPositionGroup(position) {
-    return nflPositionGroup(position);
+  const group = nflPositionGroup(position);
+  return group === "K" ? null : group;
 }
       
     async function loadNflSnapData() {
