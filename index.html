@@ -2682,7 +2682,52 @@ const matches = diagnosisPlayers.filter(player =>
           <div class="quality-stat"><span class="muted">Verträge</span><strong>${report.coverage.contracts} %</strong><span class="muted">${report.matched.contracts}/${report.eligible.contracts} zugeordnet</span></div>
           <div class="quality-stat"><span class="muted">Doppelte GSIS-IDs</span><strong>${report.duplicateGsis}</strong><span class="muted">mehrdeutige IDs</span></div>
         </div>
+
         
+                ${report.gameLevelDiagnostics ? `
+          <div style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+            <strong style="font-size:13px;">Spielverknüpfung: Weekly ↔ Snaps</strong>
+            <div class="muted" style="font-size:11px;margin-top:4px;">
+              Eindeutige 1:1-Zuordnungen werden getrennt von mehrdeutigen Datensätzen gezählt.
+            </div>
+            <div class="quality-grid" style="margin-top:8px;">
+              <div class="quality-stat">
+                <span class="muted">Weekly-Datensätze</span>
+                <strong>${report.gameLevelDiagnostics.weeklyRows}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Zugeordnete Snap-Datensätze</span>
+                <strong>${report.gameLevelDiagnostics.snapRows}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Eindeutige Spiele</span>
+                <strong>${report.gameLevelDiagnostics.linkedGames}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Weekly ohne Snap</span>
+                <strong>${report.gameLevelDiagnostics.unmatchedWeeklyGames}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Snap ohne Weekly</span>
+                <strong>${report.gameLevelDiagnostics.unmatchedSnapGames}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Fehlende Game-IDs</span>
+                <strong>${report.gameLevelDiagnostics.weeklyMissingGameId + report.gameLevelDiagnostics.snapMissingGameId}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Mehrdeutige Weekly-Spiele</span>
+                <strong>${report.gameLevelDiagnostics.ambiguousWeeklyGames}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Mehrdeutige Snap-Spiele</span>
+                <strong>${report.gameLevelDiagnostics.ambiguousSnapGames}</strong>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <p class="muted">Keine Spielverknüpfungsdiagnose verfügbar.</p>
+        `}
         ${report.perfMissingGroups?.length ? `
           <div style="margin-top:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
             <strong style="font-size:13px;color:#9a3412;">
