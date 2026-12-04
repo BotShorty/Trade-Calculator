@@ -2555,8 +2555,6 @@ if (gsisId && isActive) {
         let unmatchedEligible = 0;
 
         contractsByGsis.forEach((all, gsisId) => {
-          const players = playersByGsis.get(gsisId) || [];
-
           if (!players.length) {
             unmatchedEligible++;
             return;
@@ -2605,7 +2603,6 @@ if (gsisId && isActive) {
   players.forEach(p => {
     p.contractStatus = "FA";
     delete p.contractYearsRemaining;
-    p.contractScore = 0;
     delete p.contractUpdatedAt;
   });
   return;
@@ -2623,7 +2620,6 @@ player.contractStatus = c.isActive ? "active" :
           const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
 
           player.contractYearsRemaining = remaining;
-          player.contractScore = clampScore((remaining / 5) * 100);
           player.contractUpdatedAt = Date.now();
 
           matched++;
@@ -2643,7 +2639,6 @@ player.contractStatus = c.isActive ? "active" :
           if (activeContracts.length > 1) {
             ambiguous++;
             player.contractStatus = "ambiguous";
-            player.contractScore = 0;
             contractAmbiguityDetails.push({
               type: "Mehrere aktive Verträge",
               players: [{
@@ -2673,7 +2668,6 @@ player.contractStatus = c.isActive ? "active" :
           const remaining = Math.max(0, contractEndYear - currentYear);
 
           player.contractYearsRemaining = remaining;
-          player.contractScore = clampScore((remaining / 5) * 100);
           player.contractUpdatedAt = Date.now();
 
           matched++;
@@ -3439,7 +3433,6 @@ const AGE_CURVES = {
       const snapScore = snapGroup
         ? (player.snapScoreByPosition?.[snapGroup] ?? null)
         : null;
-      const contractScore = player.contractScore != null ? player.contractScore : null;
 
       let draftScore = 0;
       if (player.draftRound && player.draftPick) {
@@ -3457,7 +3450,6 @@ const AGE_CURVES = {
         { val: perfScore, w: baseWeights.perf },
         { val: projectedAgePot, w: baseWeights.agePot },
         { val: snapScore, w: baseWeights.snap },
-        { val: contractScore, w: baseWeights.teamContract },
         { val: effectiveDraftScore, w: baseWeights.draftCap }
       ];
 
@@ -3473,7 +3465,6 @@ const AGE_CURVES = {
           if (idx === 0) missingFields.push("NFL-Leistung");
           if (idx === 1) missingFields.push("Alter/Projektion");
           if (idx === 2 && snapGroup) missingFields.push("Snaps");
-          if (idx === 3 && player.contractStatus !== "FA") missingFields.push("Vertrag");
         }
       });
 
