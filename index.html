@@ -2811,6 +2811,10 @@ const matches = diagnosisPlayers.filter(player =>
       const badge = document.getElementById("quality-last-run");
       if (!content || !badge) return;
       if (!report) { content.innerHTML = '<p class="muted">Noch kein Prüfbericht vorhanden. Bitte synchronisieren.</p>'; return; }
+            report.excludedPlayers = [
+        ...excludedPlayerRecords.values(),
+        ...EXCLUDED_PERFORMANCE_PLAYERS
+      ];
       const status = report.severity === "bad" ? "Auffälligkeiten gefunden" : report.severity === "warn" ? "Teilweise geprüft – Hinweise" : "Keine Auffälligkeiten erkannt";
       const dotClass = report.severity === "bad" ? "bad" : report.severity === "warn" ? "warn" : "";
       badge.textContent = new Date(report.checkedAt).toLocaleTimeString("de-DE", {hour:"2-digit",minute:"2-digit"});
