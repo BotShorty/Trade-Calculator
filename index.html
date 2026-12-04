@@ -1426,7 +1426,6 @@ seasonGroups.forEach(item => {
 
         const target = histories.get(key);
         const season = item.history?.[0];
-        if (item.qualifiedGames < 8) return;
         if (!season) return;
 
         target.weightedPoints +=
@@ -1439,8 +1438,9 @@ seasonGroups.forEach(item => {
 
       const byPosition = new Map();
       histories.forEach(item => {
-        if (item.weightedGames <= 0) return;
-        item.weightedPpg = item.weightedPoints / item.weightedGames;
+      histories.forEach(item => {
+      if (item.weightedGames <= 0) return;
+      item.weightedPpg = item.weightedPoints / item.weightedGames;
         if (!byPosition.has(item.posGroup)) byPosition.set(item.posGroup, []);
         byPosition.get(item.posGroup).push(item);
       });
