@@ -1240,6 +1240,30 @@ Object.values(appState.players).forEach(player => {
           );
         });
       });
+      // Historische PPG-Basis aus qualifizierten Snap-Spielen.
+      const historicalSeasonRows = [];
+
+      metricSeasonGroups.forEach(item => {
+        const games = item.gamePoints.size;
+        if (games <= 0) return;
+
+        const points = [...item.gamePoints.values()]
+          .reduce((sum, value) => sum + value, 0);
+
+        historicalSeasonRows.push({
+          gsisId: item.gsisId,
+          posGroup: item.posGroup,
+          points,
+          games,
+          history: [{
+            season: item.year,
+            pointsPerGame: points / games,
+            games,
+            weight: getSeasonWeight(item.year, currentSeason)
+          }]
+        });
+      });
+      
       
       const seasonGroups = new Map();
 
@@ -1383,16 +1407,33 @@ seasonGroups.forEach(item => {
       }
 
     
-      // Zusammenführen der Saisons pro eindeutiger GSIS-ID und Positionsgruppe.
+      // Zusammenführen der qualifizierten Saisons pro Spieler und Position.
       const histories = new Map();
-      seasonRows.forEach(item => {
+
+      historicalSeasonRows.forEach(item => {
         const key = `${item.gsisId}|${item.posGroup}`;
-        if (!histories.has(key)) histories.set(key, { gsisId: item.gsisId, posGroup: item.posGroup, weightedPoints: 0, weightedGames: 0, seasons: 0 });
+
+        if (!histories.has(key)) {
+          histories.set(key, {
+            gsisId: item.gsisId,
+            posGroup: item.posGroup,
+            weightedPoints: 0,
+            weightedGames: 0,
+            qualifiedGames: 0,
+            seasons: 0
+          });
+        }
+
         const target = histories.get(key);
         const season = item.history?.[0];
+        if (item.qualifiedGames < 8) return;
         if (!season) return;
-        target.weightedPoints += season.pointsPerGame * season.games * season.weight;
+
+        target.weightedPoints +=
+          season.pointsPerGame * season.games * season.weight;
+
         target.weightedGames += season.games * season.weight;
+        target.qualifiedGames += season.games;
         target.seasons++;
       });
 
