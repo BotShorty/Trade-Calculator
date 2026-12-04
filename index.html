@@ -1545,6 +1545,9 @@ seasonGroups.forEach(item => {
         data: { ...player }
       }));
 
+      const careerPpgItemsByPosition = new Map();
+      const careerPpgScoresByPosition = new Map();
+    
       let matched = 0;
 
       stagedPlayers.forEach(({ data: player }) => {
@@ -1613,6 +1616,19 @@ seasonGroups.forEach(item => {
 
             player.careerPpgByPosition[posGroup] =
               careerFantasyPoints / careerPossibleGames;
+                        if (
+              !EXCLUDED_GSIS_IDS.has(gsisId) &&
+              !EXCLUDED_PERFORMANCE_GSIS_IDS.has(gsisId)
+            ) {
+              if (!careerPpgItemsByPosition.has(posGroup)) {
+                careerPpgItemsByPosition.set(posGroup, []);
+              }
+
+              careerPpgItemsByPosition.get(posGroup).push({
+                id: gsisId,
+                value: careerFantasyPoints / careerPossibleGames
+              });
+            }
           }
         });
 
