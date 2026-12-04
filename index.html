@@ -3384,6 +3384,21 @@ const AGE_CURVES = {
       return 0.0;
     }
 
+    function getContractDurationScore(player) {
+      if (player.contractStatus === "FA") return 0;
+
+      if (
+        player.contractStatus !== "active" ||
+        !Number.isFinite(player.contractYearsRemaining)
+      ) {
+        return null;
+      }
+
+      const years = Math.max(0, Math.min(5, player.contractYearsRemaining));
+
+      return Math.floor(years) * 20;
+    }
+    
     // Einzelposition eines Spielers bewerten (0 - 9.500 Skala)
     function evaluatePlayerForPosition(player, pos, strategyKey) {
       const posGroup = getPositionGroup(pos);
