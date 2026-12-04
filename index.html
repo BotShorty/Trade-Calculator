@@ -933,6 +933,98 @@ Object.values(appState.players).forEach(player => {
   rows: snapRowsByYear.get(year)
 }));
 
+                // Gemeinsame Spielstruktur: BS-ID + Saison + Game-ID.
+        // Rohdatensätze bleiben unverändert und werden nur referenziert.
+        const gameLevelData = new Map();
+
+        const gameLevelDiagnostics = {
+          weeklyRows: 0,
+          snapRows: 0,
+          linkedGames: 0,
+          unmatchedWeeklyGames: 0,
+          unmatchedSnapGames: 0,
+          weeklyMissingGameId: 0,
+          snapMissingGameId: 0,
+          duplicateWeeklyGames: 0,
+          duplicateSnapGames: 0
+        };
+
+        weeklyDownloads.forEach(({ year, rows }) => {
+          rows.forEach(row => {
+            if (String(row.season_type || "").toUpperCase() !== "REG") return;
+
+            const bsId = String(row.bs_id || "").trim();
+            const gameId = String(row.game_id || "").trim();
+
+            if (!gameId) {
+              gameLevelDiagnostics.weeklyMissingGameId++;
+              return;
+            }
+
+            if (!bsId) return;
+
+            const key = `${bsId}|${year}|${gameId}`;
+
+            if (!gameLevelData.has(key)) {
+              gameLevelData.set(key, {
+                bsId,
+                season: year,
+                gameId,
+                weeklyRows: [],
+                snapRows: []
+              });
+            }
+
+            const game = gameLevelData.get(key);
+
+            if (game.weeklyRows.length > 0) {
+              gameLevelDiagnostics.duplicateWeeklyGames++;
+            }
+
+            game.weeklyRows.push(row);
+            gameLevelDiagnostics.weeklyRows++;
+          });
+        });
+
+        snapDownloads.forEach(({ year, rows }) => {
+          rows.forEach(row => {
+            if (String(row.game_type || "").toUpperCase() !== "REG") return;
+
+            const bsId = String(row.bs_id || "").trim();
+            const gameId = String(row.game_id || "").trim();
+
+            if (!gameId) {
+              gameLevelDiagnostics.snapMissingGameId++;
+              return;
+            }
+
+            if (!bsId) return;
+
+            const key = `${bsId}|${year}|${gameId}`;
+            const game = gameLevelData.get(key);
+
+            if (!game) {
+              gameLevelDiagnostics.unmatchedSnapGames++;
+              return;
+            }
+
+            if (game.snapRows.length > 0) {
+              gameLevelDiagnostics.duplicateSnapGames++;
+            }
+
+            game.snapRows.push(row);
+            gameLevelDiagnostics.snapRows++;
+          });
+        });
+
+        gameLevelData.forEach(game => {
+          if (game.snapRows.length > 0) {
+            gameLevelDiagnostics.linkedGames++;
+          } else {
+            gameLevelDiagnostics.unmatchedWeeklyGames++;
+          }
+        });
+
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
