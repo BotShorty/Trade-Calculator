@@ -2996,9 +2996,26 @@ const matches = diagnosisPlayers.filter(player =>
           </div>
         ` : ""}
 
-               ${report.excludedPlayers?.length ? `
+          ${report.excludedPlayers?.length ? `
           <div style="margin-top:12px;padding:10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;">
             <strong>Bewusst ausgeschlossene Spieler (${report.excludedPlayers.length})</strong>
+            ${report.excludedPlayers.map(player => `
+              <div style="margin-top:8px;font-size:12px;">
+                <strong>${escapeHtml(player.name)}</strong>
+                <div class="muted">
+                  Sleeper-ID: ${escapeHtml(player.sleeperId || "—")}
+                  · BS_ID: ${escapeHtml(player.bsId || "—")}
+                  · ${escapeHtml(player.position || "Unbekannt")}
+                  · ${escapeHtml(player.team || "Unbekannt")}
+                </div>
+                <div style="margin-top:3px;">
+                  <strong>Ausschluss:</strong>
+                  ${escapeHtml(player.reason || "Grund nicht hinterlegt")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
             ${report.excludedPlayers.map(player => `
               <div style="margin-top:8px;font-size:12px;">
                 <strong>${escapeHtml(player.name)}</strong>
