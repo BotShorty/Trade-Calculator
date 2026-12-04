@@ -1492,7 +1492,15 @@ seasonGroups.forEach(item => {
         Object.assign(appState.players[id], data);
       });
 
-      return { matched, loadedSeasons: downloads.filter(Boolean).length, totalSeasons: years.length, ambiguousGsis: ambiguousGsis.size, invalidRows, errors };
+            return {
+        matched,
+        loadedSeasons: downloads.filter(Boolean).length,
+        totalSeasons: years.length,
+        ambiguousGsis: ambiguousGsis.size,
+        invalidRows,
+        gameLevelDiagnostics,
+        errors
+      };
     }
 
     // Snap Counts: ausschließlich Offense-/Defense-Snaps; Special Teams werden ignoriert.
