@@ -1137,7 +1137,7 @@ Object.values(appState.players).forEach(player => {
             const snapGroup = snapPositionGroup(posGroup);
             if (!snapGroup) return;
 
-            const snapField = snapGroup === "OFF"
+              const snapField = ["QB", "RB", "WR", "TE"].includes(snapGroup)
               ? "offense_pct"
               : "defense_pct";
 
