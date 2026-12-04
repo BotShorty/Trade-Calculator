@@ -3467,7 +3467,8 @@ const AGE_CURVES = {
         { val: perfScore, w: baseWeights.perf },
         { val: projectedAgePot, w: baseWeights.agePot },
         { val: snapScore, w: baseWeights.snap },
-        { val: draftScore, w: baseWeights.draftCap }
+
+        
       ];
 
       let validWeightSum = 0;
@@ -3482,7 +3483,7 @@ const AGE_CURVES = {
           if (idx === 0) missingFields.push("NFL-Leistung");
           if (idx === 1) missingFields.push("Alter/Projektion");
           if (idx === 2 && snapGroup) missingFields.push("Snaps");
-          if (idx === 3) missingFields.push("Draftkapital");
+         
         }
       });
 
