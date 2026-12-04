@@ -3131,23 +3131,6 @@ const matches = diagnosisPlayers.filter(player =>
       return true;
     }
       const previous = excludedPlayerRecords.get(sleeperId) || {};
-      const name = player.name || player.full_name ||
-        [player.first_name, player.last_name].filter(Boolean).join(" ") ||
-        previous.name || `Sleeper-Spieler ${sleeperId}`;
-
-      const gsisId = String(player.gsis_id || previous.gsisId || "").trim();
-      
-
-      excludedPlayerRecords.set(sleeperId, {
-        sleeperId,
-        name,
-        position: player.pos || player.position || previous.position || "Unbekannt",
-        team: player.team || previous.team || "Unbekannt",
-        gsisId
-      });
-
-      return true;
-    }
 
     function filterExcludedPlayersFromState() {
       Object.entries(appState.players || {}).forEach(([id, player]) => {
