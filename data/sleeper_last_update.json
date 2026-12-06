@@ -1,6 +1,6 @@
 {
-  "last_successful_date": "2026-12-05",
-  "downloaded_at": "2026-12-05T16:00:30.854008+01:00",
+  "last_successful_date": "2026-12-06",
+  "downloaded_at": "2026-12-06T16:04:06.118047+01:00",
   "source": "https://api.sleeper.app/v1/players/nfl",
   "player_count": 12229
 }

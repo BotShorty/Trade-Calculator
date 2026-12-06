@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-05T15:00:31.854796+00:00",
+  "generated_at": "2026-12-06T15:04:07.201613+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 10024,
@@ -157362,7 +157362,7 @@
       "pfr_id": "MosbAr00",
       "name": "Arron Mosby",
       "position": "LB",
-      "team": "GB",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_21AD",
