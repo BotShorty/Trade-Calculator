@@ -1415,6 +1415,60 @@ weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
   });
 });
 
+    
+      // Top-15-Ranglisten der aktuellen Regular Season
+      const currentSeasonTop15ByPosition = new Map();
+
+      seasonGroups.forEach(item => {
+        if (Number(item.year) !== currentSeason) return;
+
+        const points = [...item.gamePoints.values()]
+          .reduce((sum, value) => sum + value, 0);
+
+        if (!currentSeasonTop15ByPosition.has(item.posGroup)) {
+          currentSeasonTop15ByPosition.set(item.posGroup, []);
+        }
+
+        currentSeasonTop15ByPosition.get(item.posGroup).push({
+          gsisId: item.gsisId,
+          points
+        });
+      });
+
+      const currentSeasonTop15ByGsisAndPosition = new Map();
+
+      currentSeasonTop15ByPosition.forEach((items, posGroup) => {
+        items.sort((a, b) => b.points - a.points);
+
+        let rank = 0;
+
+        items.forEach((item, index) => {
+          if (
+            index === 0 ||
+            item.points < items[index - 1].points
+          ) {
+            rank = index + 1;
+          }
+
+          if (rank > 15) return;
+
+          const multiplier =
+            rank <= 3 ? 1.15 :
+            rank <= 10 ? 1.08 :
+            1.04;
+
+          currentSeasonTop15ByGsisAndPosition.set(
+            `${item.gsisId}|${posGroup}`,
+            {
+              points: item.points,
+              rank,
+              multiplier
+            }
+          );
+        });
+      });
+
+
 seasonGroups.forEach(item => {
   const games = item.gamePoints.size;
   if (games <= 0) return;
