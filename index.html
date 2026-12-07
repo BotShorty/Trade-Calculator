@@ -1649,6 +1649,7 @@ seasonGroups.forEach(item => {
 
       stagedPlayers.forEach(({ data: player }) => {
         const gsisId = String(player.gsis_id || "").trim();
+        player.currentSeasonTop15ByPosition = {};
 
         if (!gsisId) {
           player.perfStatus = "red";
