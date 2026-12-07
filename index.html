@@ -4851,6 +4851,34 @@ function selectTradeManager(userId) {
         persistLocalState();
       }
     }
+
+    function updatePositionWeights() {
+      const keys = ["QB", "RB", "WR", "TE", "K", "DL", "LB", "DB"];
+      const weights = {};
+      let valid = true;
+
+      keys.forEach(key => {
+        const input = document.getElementById(`position-weight-${key}`);
+        const value = input.value.trim() === "" ? NaN : Number(input.value);
+
+        const fieldValid = Number.isFinite(value) && value >= 0 && value <= 100;
+
+        input.style.setProperty("color", fieldValid ? "#16a34a" : "#dc2626", "important");
+        input.style.setProperty("-webkit-text-fill-color", fieldValid ? "#16a34a" : "#dc2626", "important");
+        input.style.setProperty("font-weight", "700", "important");
+
+        if (!fieldValid) {
+          valid = false;
+        } else {
+          weights[key] = value;
+        }
+      });
+
+      if (valid) {
+        appState.positionWeights = weights;
+        persistLocalState();
+      }
+    }
     
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
