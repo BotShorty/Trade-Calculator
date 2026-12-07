@@ -4933,10 +4933,12 @@ function selectTradeManager(userId) {
         ...(appState.valuationWeights || {})
       };
 
-      Object.entries(appState.valuationWeights).forEach(([key, value]) => {
+            Object.entries(appState.valuationWeights).forEach(([key, value]) => {
         const input = document.getElementById(`weight-${key}`);
         if (input) input.value = value;
-        appState.positionWeights = {
+      });
+
+      appState.positionWeights = {
         QB: 70,
         RB: 100,
         WR: 90,
@@ -4954,7 +4956,6 @@ function selectTradeManager(userId) {
       });
 
       updatePositionWeights();
-      });
 
       updateValuationWeights();
       
