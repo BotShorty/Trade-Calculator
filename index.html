@@ -3541,12 +3541,20 @@ const AGE_CURVES = {
         player.draftCapitalContribution
       ];
 
-      const totalScore = contributions
+            const totalScore = contributions
         .filter(value => Number.isFinite(value))
         .reduce((sum, value) => sum + value, 0);
 
+      const positionMultiplier = Number(
+        appState.positionWeights?.[posGroup] ?? 100
+      );
+
+      const adjustedScore = totalScore * (positionMultiplier / 100);
+
       return {
-        value: Math.round(totalScore),
+        value: Math.round(adjustedScore),
+        rawValue: Math.round(totalScore),
+        positionMultiplier,
         pos: normalizedPos,
         isPreferred: true,
         missingFields
