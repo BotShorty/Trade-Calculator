@@ -498,6 +498,46 @@
         </div>
       </div>
 
+            <div class="card">
+        <h2>Positionsbewertung</h2>
+        <p class="muted">Marktgewichtung der einzelnen Positionsgruppen.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+          <div>
+            <label for="position-weight-QB">QB</label>
+            <input type="number" id="position-weight-QB" min="0" max="100" step="1" value="70" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-RB">RB</label>
+            <input type="number" id="position-weight-RB" min="0" max="100" step="1" value="100" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-WR">WR</label>
+            <input type="number" id="position-weight-WR" min="0" max="100" step="1" value="90" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-TE">TE</label>
+            <input type="number" id="position-weight-TE" min="0" max="100" step="1" value="70" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-K">K</label>
+            <input type="number" id="position-weight-K" min="0" max="100" step="1" value="50" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-DL">DL</label>
+            <input type="number" id="position-weight-DL" min="0" max="100" step="1" value="70" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-LB">LB</label>
+            <input type="number" id="position-weight-LB" min="0" max="100" step="1" value="70" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+          <div>
+            <label for="position-weight-DB">DB</label>
+            <input type="number" id="position-weight-DB" min="0" max="100" step="1" value="50" style="width:100%;text-align:center;padding:8px;" oninput="updatePositionWeights()">
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <h2>Strategieprofile</h2>
 
