@@ -3284,6 +3284,16 @@ const AGE_CURVES = {
         snaps: 10,
         contract: 15,
         draft: 10
+        positionWeights: {
+        QB: 70,
+        RB: 100,
+        WR: 90,
+        TE: 70,
+        K: 50,
+        DL: 70,
+        LB: 70,
+        DB: 50
+      },
       },
       dataQuality: null
     };
@@ -4708,7 +4718,8 @@ function selectTradeManager(userId) {
   draftSlotByRosterId: appState.draftSlotByRosterId,
   pickOwnerByKey: appState.pickOwnerByKey,
   dataQuality: appState.dataQuality,
-  valuationWeights: appState.valuationWeights
+  valuationWeights: appState.valuationWeights,
+  positionWeights: appState.positionWeights
       };
       localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
     }
