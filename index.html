@@ -3611,8 +3611,15 @@ const AGE_CURVES = {
         appState.positionWeights?.[posGroup] ?? 100
       );
 
-      const adjustedScore = totalScore * (positionMultiplier / 100);
+      const currentSeasonTop15 = player.currentSeasonTop15ByPosition?.[posGroup];
+const currentSeasonTop15Multiplier =
+  Number(currentSeasonTop15?.multiplier) || 1;
 
+const adjustedScore =
+  totalScore *
+  (positionMultiplier / 100) *
+  currentSeasonTop15Multiplier;
+      
       return {
         value: Math.round(adjustedScore),
         rawValue: Math.round(totalScore),
