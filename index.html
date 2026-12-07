@@ -1379,6 +1379,7 @@ weeklyDownloads.filter(Boolean).forEach(({ year, rows }) => {
     if (String(row.season_type || "REG").toUpperCase() !== "REG") return;
 
     const gsisId = String(row.player_id || "").trim();
+    player.currentSeasonTop15ByPosition = {};
     if (
   !gsisId ||
   EXCLUDED_GSIS_IDS.has(gsisId) ||
@@ -1731,6 +1732,13 @@ seasonGroups.forEach(item => {
         });
 
         positions.forEach(posGroup => {
+          const top15 = currentSeasonTop15ByGsisAndPosition.get(
+  `${gsisId}|${posGroup}`
+);
+
+if (top15) {
+  player.currentSeasonTop15ByPosition[posGroup] = { ...top15 };
+}
           const lastTwoPpg = lastTwoSeasonPpgByPosition.get(
             `${gsisId}|${posGroup}`
           );
