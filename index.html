@@ -3526,7 +3526,7 @@ const AGE_CURVES = {
       const marketEntry = appState.pickMarket[key];
       const currentBase = marketEntry ? marketEntry.value : baseVal;
 
-      const yearDiff = Math.max(0, Math.min(3, (pick.season || appState.settings.currentSeason) - appState.settings.currentSeason));
+      const yearDiff = Math.max(0, Math.min(2, (pick.season || appState.settings.currentSeason) - appState.settings.currentSeason - 1));
       const futureMultiplier = 1 - (yearDiff * 0.10);
       return Math.round(currentBase * futureMultiplier);
     }
