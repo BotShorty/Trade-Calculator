@@ -4885,6 +4885,9 @@ function selectTradeManager(userId) {
       if (valid) {
         appState.positionWeights = weights;
         persistLocalState();
+        renderDashboard();
+        renderSearchResults();
+        recalculateTrade();
       }
     }
     
