@@ -2842,11 +2842,14 @@ if (gsisId && isActive) {
         let ambiguous = 0;
         let unmatchedEligible = 0;
 
-        contractsByGsis.forEach((all, gsisId) => {
-          if (!players.length) {
-            unmatchedEligible++;
-            return;
-          }
+        
+          contractsByGsis.forEach((all, gsisId) => {
+  const players = playersByGsis.get(gsisId) || [];
+
+  if (!players.length) {
+    unmatchedEligible++;
+    return;
+  }
 
                     if (players.length !== 1) {
             ambiguous++;
