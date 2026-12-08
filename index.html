@@ -5920,57 +5920,87 @@ function persistLocalState() {
     
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
-      
-      testIndexedDBStorage()
-        .then(() => {
-          const status = document.getElementById("backup-status");
-          if (status) {
-            status.textContent =
-              "Test erfolgreich: Der neue lokale Speicher funktioniert.";
-          }
-          console.log("IndexedDB-Test erfolgreich.");
-        })
-        .catch(error => {
-          const status = document.getElementById("backup-status");
-          if (status) {
-            status.textContent =
-              "Fehler beim neuen Speicher: " + error.message;
-          }
-          console.error("IndexedDB-Test fehlgeschlagen:", error);
-        });
 
+      let savedState = null;
+      let loadedFromLegacyStorage = false;
+      let indexedDBReadError = null;
 
-      const saved = localStorage.getItem(APP_STORAGE_KEY);
-      if (saved) {
+      try {
+        savedState = await readAppStateFromIndexedDB();
+      } catch (error) {
+        indexedDBReadError = error;
+        console.error("IndexedDB konnte nicht gelesen werden:", error);
+      }
+
+      if (!savedState) {
+        const legacySaved = localStorage.getItem(APP_STORAGE_KEY);
+
+        if (legacySaved) {
+          try {
+            savedState = JSON.parse(legacySaved);
+            loadedFromLegacyStorage = true;
+          } catch (error) {
+            console.error("Alte gespeicherte Daten sind ungültig:", error);
+            alert("FEHLER: Die bisherigen gespeicherten Daten konnten nicht gelesen werden. Der Start wurde abgebrochen, damit keine Daten überschrieben werden.");
+            return;
+          }
+        }
+      }
+
+      if (savedState) {
         try {
-          const parsed = JSON.parse(saved);
-                    if (
-            !parsed ||
-            typeof parsed !== "object" ||
-            Array.isArray(parsed) ||
-            !parsed.settings ||
-            typeof parsed.settings !== "object" ||
-            !parsed.players ||
-            typeof parsed.players !== "object" ||
-            Array.isArray(parsed.players)
+          if (
+            !savedState ||
+            typeof savedState !== "object" ||
+            Array.isArray(savedState) ||
+            !savedState.settings ||
+            typeof savedState.settings !== "object" ||
+            !savedState.players ||
+            typeof savedState.players !== "object" ||
+            Array.isArray(savedState.players)
           ) {
             throw new Error("Gespeicherter Zustand ist unvollständig oder ungültig.");
           }
-          appState = { ...appState, ...parsed };
+
+          appState = { ...appState, ...savedState };
           appState.tradeLeft = [];
           appState.tradeRight = [];
           appState.tradeManagerLeft = null;
           appState.tradeManagerRight = null;
           filterExcludedPlayersFromState();
+
+          if (loadedFromLegacyStorage) {
+            try {
+              await writeAppStateToIndexedDB(savedState);
+              console.log("Bisherige Daten wurden erfolgreich nach IndexedDB übernommen.");
+            } catch (error) {
+              console.error("Übernahme nach IndexedDB fehlgeschlagen:", error);
+              const status = document.getElementById("backup-status");
+              if (status) {
+                status.textContent =
+                  "WARNUNG: Alte Daten geladen, aber Übernahme in IndexedDB fehlgeschlagen: " + error.message;
+              }
+            }
+          }
+
+          if (indexedDBReadError) {
+            const status = document.getElementById("backup-status");
+            if (status) {
+              status.textContent =
+                "WARNUNG: IndexedDB konnte nicht gelesen werden. Alte Daten wurden geladen.";
+            }
+          }
+
           document.getElementById("setting-username").value = appState.settings.username || "";
           document.getElementById("setting-league-id").value = appState.settings.leagueId || "";
         } catch (error) {
-  console.error("Gespeicherte Spielerdaten konnten nicht geladen werden:", error);
-  alert("FEHLER: Die gespeicherten Daten konnten nicht gelesen werden. Der Start wurde abgebrochen, damit keine Daten überschrieben werden.");
-  return;
-}
+          console.error("Gespeicherte Spielerdaten konnten nicht geladen werden:", error);
+          alert("FEHLER: Die gespeicherten Daten konnten nicht gelesen werden. Der Start wurde abgebrochen, damit keine Daten überschrieben werden.");
+          return;
+        }
       }
 
+      
       appState.valuationWeights = {
         performance: 30,
         age: 30,
