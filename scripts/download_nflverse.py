@@ -827,7 +827,7 @@ def build_player_id_map():
         gsis = clean(player.get("gsis_id"))
 
 
-                old_record = old_by_sleeper.get(sleeper_id)
+        old_record = old_by_sleeper.get(sleeper_id)
 
         if old_record:
             internal_id = old_record["internal_id"]
