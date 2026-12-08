@@ -4987,8 +4987,32 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
           );
         }
 
+        
+        // Draftdaten den Spielern zuordnen.
+        const applyDraftInfo = player => {
+          const draftInfo = getNflverseDraftInfo(player);
+          Object.assign(player, draftInfo);
+        };
 
+        Object.values(appState.players || {}).forEach(applyDraftInfo);
+        Object.values(appState.inactivePlayers || {}).forEach(applyDraftInfo);
 
+        const draftStatusCounts = {
+          drafted: 0,
+          undrafted: 0,
+          unknown: 0
+        };
+
+        Object.values({
+          ...(appState.players || {}),
+          ...(appState.inactivePlayers || {})
+        }).forEach(player => {
+          if (draftStatusCounts[player.draftStatus] !== undefined) {
+            draftStatusCounts[player.draftStatus]++;
+          }
+        });
+
+        console.log("Draftstatus der Spieler:", draftStatusCounts);
 
 const nflPerfResult = await loadNflPerformanceData();
 const snapResult = await loadNflSnapData();
