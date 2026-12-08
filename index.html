@@ -3843,6 +3843,33 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   `;
 }
 
+    
+function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
+  const row = trigger.closest(".player-row");
+  if (!row) return;
+
+  const next = row.nextElementSibling;
+  if (next && next.classList.contains("player-evaluation-details")) {
+    next.remove();
+    return;
+  }
+
+  row.parentElement
+    .querySelectorAll(".player-evaluation-details")
+    .forEach(el => el.remove());
+
+  const player = appState.players[String(playerId)];
+  if (!player) return;
+
+  row.insertAdjacentHTML(
+    "afterend",
+    `<div class="player-evaluation-details">
+      ${renderPlayerEvaluationDetails(player, strategyKey, pos)}
+    </div>`
+  );
+}
+
+
     function evaluatePick(pick) {
       const round = pick.round || 1;
       const slot = pick.slot || 6;
