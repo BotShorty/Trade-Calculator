@@ -6527,7 +6527,89 @@ function persistLocalState() {
             throw new Error("Gespeicherter Zustand ist unvollständig oder ungültig.");
           }
 
-          appState = { ...appState, ...savedState };
+          
+const normalizeStoredPlayers = (source, label) => {
+const normalized = {};
+
+  Object.entries(source || {}).forEach(([oldKey, player]) => {
+    if (!player || typeof player !== "object") {
+      throw new Error(`Ungültiger Spielereintrag in ${label}.`);
+    }
+
+    const playerBsId = String(
+      player.internal_id || player.bs_id || ""
+    ).trim();
+
+    const keyBsId = /^BS_[0-9A-F]{4}$/.test(String(oldKey))
+      ? String(oldKey)
+      : "";
+
+    if (
+      playerBsId &&
+      /^BS_[0-9A-F]{4}$/.test(playerBsId) &&
+      keyBsId &&
+      playerBsId !== keyBsId
+    ) {
+      throw new Error(
+        `Widersprüchliche BS_ID bei ${player.name || oldKey} in ${label}.`
+      );
+    }
+
+    const bsId =
+      /^BS_[0-9A-F]{4}$/.test(playerBsId)
+        ? playerBsId
+        : keyBsId;
+
+    if (!bsId) {
+      throw new Error(
+        `${player.name || oldKey} hat keine gültige BS_ID in ${label}. Start abgebrochen.`
+      );
+    }
+
+    if (normalized[bsId]) {
+      throw new Error(`Doppelte BS_ID ${bsId} in ${label}.`);
+    }
+
+    const sleeperId = String(
+      player.sleeper_id ||
+      player.id ||
+      (!keyBsId ? oldKey : "")
+    ).trim();
+
+    normalized[bsId] = {
+      ...player,
+      internal_id: bsId,
+      sleeper_id: sleeperId || player.sleeper_id || null
+    };
+  });
+
+  return normalized;
+};
+
+const normalizedPlayers = normalizeStoredPlayers(
+  savedState.players,
+  "players"
+);
+
+const normalizedInactivePlayers = normalizeStoredPlayers(
+  savedState.inactivePlayers || {},
+  "inactivePlayers"
+);
+
+Object.keys(normalizedPlayers).forEach(bsId => {
+  if (normalizedInactivePlayers[bsId]) {
+    throw new Error(`BS_ID ${bsId} ist gleichzeitig aktiv und inaktiv.`);
+  }
+});
+
+savedState = {
+  ...savedState,
+  players: normalizedPlayers,
+  inactivePlayers: normalizedInactivePlayers
+};
+
+appState = { ...appState, ...savedState };
+
           appState.tradeLeft = [];
           appState.tradeRight = [];
           appState.tradeManagerLeft = null;
