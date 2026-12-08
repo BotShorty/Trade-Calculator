@@ -6251,10 +6251,6 @@ function persistLocalState() {
             sleeper_id: sleeperId || player.sleeper_id || null
           };
         });
-
-        appState.settings = { ...appState.settings, ...parsed.settings };
-        appState.players = restoredPlayers;
-
         
         const restoredInactivePlayers = {};
 
@@ -6290,8 +6286,10 @@ function persistLocalState() {
           };
         });
 
+        
+        appState.settings = { ...appState.settings, ...parsed.settings };
+        appState.players = restoredPlayers;
         appState.inactivePlayers = restoredInactivePlayers;
-
 
         if (parsed.contractLookupPlayers !== undefined) {
           appState.contractLookupPlayers = parsed.contractLookupPlayers;
