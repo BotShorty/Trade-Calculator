@@ -3712,9 +3712,17 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       ? Math.round(value).toLocaleString("de-DE")
       : "–";
 
-  const scoreBar = (score, label, points = null) => {
+  
+  const scoreBar = (score, label, points = null, weight = null) => {
+    const details = `
+      <div class="muted" style="font-size:11px;display:flex;justify-content:space-between;gap:8px;">
+        ${Number.isFinite(weight) ? `<span>Gewichtung: ${format(weight)} %</span>` : ""}
+        ${Number.isFinite(points) ? `<span>Beitrag: ${format(points)} Punkte</span>` : ""}
+      </div>
+    `;
+
     if (!Number.isFinite(score)) {
-      return `<div class="muted">${label}: Keine Daten</div>`;
+      return `<div class="muted">${label}: Keine Daten</div>${details}`;
     }
 
     const value = Math.max(0, Math.min(100, score));
@@ -3730,17 +3738,16 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       <div style="margin:8px 0;">
         <div style="display:flex;justify-content:space-between;font-size:12px;">
           <span>${label}</span>
-          <strong>${format(value)} / 100</strong>
+          <strong>${format(value)} %</strong>
         </div>
         <div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:4px;">
           <div style="height:100%;width:${value}%;background:${color};color:#111827;"></div>
         </div>
-        ${Number.isFinite(points)
-          ? `<div class="muted" style="font-size:11px;">Beitrag: ${format(points)} Punkte</div>`
-          : ""}
+        ${details}
       </div>
     `;
   };
+
 
   const subContribution = (score, subWeight) =>
     Number.isFinite(score)
@@ -3750,19 +3757,20 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         9999
       : null;
 
+  
   const category = (title, score, weight, points, content) => `
     <details style="border-top:1px solid var(--border);padding:9px 0;">
       <summary style="font-weight:700;cursor:pointer;">
         ${title}
-        <span style="float:right;">${format(score)} · ${format(points)} P.</span>
+        <span style="float:right;">${format(points)} P.</span>
       </summary>
       <div style="padding:8px 4px 2px;">
-        ${scoreBar(score, "Kategorie")}
-        <div class="muted">Gewichtung: ${weight} % · Beitrag: ${format(points)} Punkte</div>
+        ${scoreBar(score, "Bewertung", points, weight)}
         ${content || ""}
       </div>
     </details>
   `;
+
 
   const career = player.careerPpgScoresByPosition?.[group];
   const current = player.lastTwoSeasonPpgScoresByPosition?.[group];
@@ -3771,20 +3779,24 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const performanceContent = [
     scoreBar(
       career,
-      "Karriere-PPG · 26 %",
-      subContribution(career, 26)
+      "Karriere-PPG",
+      subContribution(career, 26),
+      26
     ),
     scoreBar(
       current,
-      "Aktuelle 2-Jahres-PPG · 40 %",
-      subContribution(current, 40)
+      "Aktuelle 2-Jahres-PPG",
+      subContribution(current, 40),
+      40
     ),
     scoreBar(
       consistency,
-      "Konstanz · 34 %",
-      subContribution(consistency, 34)
+      "Konstanz",
+      subContribution(consistency, 34),
+      34
     )
   ].join("");
+
 
   const contractScore = getContractDurationScore(player);
 
