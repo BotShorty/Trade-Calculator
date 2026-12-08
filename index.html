@@ -4253,6 +4253,14 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         <span style="float:right;">${format(points)} P.</span>
       </summary>
       <div style="padding:8px 4px 2px;">
+                ${title === "Draftkapital" ? `
+          <div class="muted" style="display:flex;justify-content:space-between;gap:6px;font-size:11px;margin-bottom:8px;flex-wrap:wrap;">
+            <span>Jahr: <strong>${player.draftYear ?? "–"}</strong></span>
+            <span>Runde: <strong>${player.draftRound ?? "–"}</strong></span>
+            <span>Pick: <strong>${player.draftPick ?? "–"}</strong></span>
+            <span>Overall: <strong>${player.draftPick ?? "–"}</strong></span>
+          </div>
+        ` : ""}
         ${scoreBar(score, "Bewertung", points, weight)}
         ${content || ""}
       </div>
