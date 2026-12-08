@@ -2763,8 +2763,8 @@ if (code) {
         if (!playerByGsis.has(id)) playerByGsis.set(id,[]);
         playerByGsis.get(id).push(player);
       });
-      const rosterPlayers = [...byGsis.values()].map(entry => {
-        const sleeperPlayer = entry.sleeperId ? appState.players[entry.sleeperId] : null;
+        const rosterPlayers = [...byGsis.values()].map(entry => {
+        const sleeperPlayer = entry.sleeperId ? getAppPlayerBySleeperId(entry.sleeperId) : null;
         const gsisPlayers = entry.gsisId ? (playerByGsis.get(entry.gsisId) || []) : [];
         const player = sleeperPlayer || (gsisPlayers.length === 1 ? gsisPlayers[0] : null);
         return {...entry, playerId:player?.id || null, player};
