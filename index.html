@@ -4493,7 +4493,7 @@ function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
     async function saveSleeperSettings() {
       appState.settings.username = document.getElementById("setting-username").value.trim();
       appState.settings.leagueId = document.getElementById("setting-league-id").value.trim();
-      persistLocalState();
+      await persistLocalState();
       await manualSync();
     }
 
