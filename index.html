@@ -3685,10 +3685,24 @@ const adjustedScore =
       return best;
     }
 
-    function renderPlayerEvaluationDetails(player, strategyKey, pos) {
-  const best = getBestPlayerEvaluation(player, strategyKey);
-  const evaluation = evaluatePlayerForPosition(player, pos, strategyKey);
-  const group = getPositionGroup(pos);
+    
+function renderPlayerEvaluationDetails(player, strategyKey, pos) {
+  const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
+  const isTravisHunter =
+    String(player.id) === "12530" ||
+    String(player.bsId || "") === "BS_063A";
+
+  const detailPos =
+    !isTravisHunter && /DL.*LB|LB.*DL/i.test(rawPos)
+      ? "DL"
+      : normalizePosition(rawPos);
+
+  const evaluation = evaluatePlayerForPosition(
+    player,
+    detailPos,
+    strategyKey
+  );
+  const group = getPositionGroup(detailPos);
 
   const weights = appState.valuationWeights || {};
   const performanceWeight = Number(weights.performance ?? 30);
@@ -3698,7 +3712,7 @@ const adjustedScore =
       ? Math.round(value).toLocaleString("de-DE")
       : "–";
 
-  const scoreBar = (score, label) => {
+  const scoreBar = (score, label, points = null) => {
     if (!Number.isFinite(score)) {
       return `<div class="muted">${label}: Keine Daten</div>`;
     }
@@ -3721,13 +3735,19 @@ const adjustedScore =
         <div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:4px;">
           <div style="height:100%;width:${value}%;background:${color};color:#111827;"></div>
         </div>
+        ${Number.isFinite(points)
+          ? `<div class="muted" style="font-size:11px;">Beitrag: ${format(points)} Punkte</div>`
+          : ""}
       </div>
     `;
   };
 
-  const contribution = (score, weight) =>
+  const subContribution = (score, subWeight) =>
     Number.isFinite(score)
-      ? (score / 100) * (weight / 100) * 9999
+      ? (score / 100) *
+        (subWeight / 100) *
+        (performanceWeight / 100) *
+        9999
       : null;
 
   const category = (title, score, weight, points, content) => `
@@ -3749,35 +3769,35 @@ const adjustedScore =
   const consistency = player.consistencyScoresByPosition?.[group];
 
   const performanceContent = [
-    scoreBar(career, "Karriere-PPG · 26 %"),
-    scoreBar(current, "Aktuelle 2-Jahres-PPG · 40 %"),
-    scoreBar(consistency, "Konstanz · 34 %")
+    scoreBar(
+      career,
+      "Karriere-PPG · 26 %",
+      subContribution(career, 26)
+    ),
+    scoreBar(
+      current,
+      "Aktuelle 2-Jahres-PPG · 40 %",
+      subContribution(current, 40)
+    ),
+    scoreBar(
+      consistency,
+      "Konstanz · 34 %",
+      subContribution(consistency, 34)
+    )
   ].join("");
 
-  const ageScore = Number.isFinite(player.ageContributionByPosition?.[group])
-    ? player.ageContributionByPosition[group] /
-      ((Number(weights.age ?? 30) / 100) * 9999) * 100
-    : null;
-
-  const snapGroup = snapPositionGroup(pos);
-  const snapScore = snapGroup
-    ? player.snapScoreByPosition?.[snapGroup]
-    : null;
-
-  const performanceScore = player.perfScoresByPosition?.[group];
-  const draftScore = getDraftCapitalScore(player);
   const contractScore = getContractDurationScore(player);
 
   return `
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;">
-      <strong>Bewertungsdetails · ${pos}</strong>
+      <strong>Bewertungsdetails · ${detailPos}</strong>
       <div style="font-size:20px;font-weight:800;color:var(--primary);margin:8px 0;">
-        ${format(best.value)} Punkte
+        ${format(evaluation.value)} Punkte
       </div>
 
       ${category(
         "Performance",
-        performanceScore,
+        evaluation.performanceScore,
         performanceWeight,
         player.performanceContributionByPosition?.[group],
         performanceContent
@@ -3785,7 +3805,7 @@ const adjustedScore =
 
       ${category(
         "Alter / Zukunftspotenzial",
-        ageScore,
+        evaluation.ageScore,
         Number(weights.age ?? 30),
         player.ageContributionByPosition?.[group],
         ""
@@ -3793,7 +3813,7 @@ const adjustedScore =
 
       ${category(
         "Einsatzzeit / Snaps",
-        snapScore,
+        evaluation.snapScore,
         Number(weights.snaps ?? 10),
         player.snapContributionByPosition?.[group],
         ""
@@ -3809,7 +3829,7 @@ const adjustedScore =
 
       ${category(
         "Draftkapital",
-        draftScore,
+        evaluation.draftScore,
         Number(weights.draft ?? 10),
         player.draftCapitalContribution,
         ""
