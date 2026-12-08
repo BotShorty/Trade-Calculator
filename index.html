@@ -1045,11 +1045,12 @@
       // Ein tatsächlicher Draft-Pick hat immer Vorrang.
       if (pickInfo) {
         return {
-          draftStatus: "drafted",
-          draftYear: pickInfo.draftYear,
-          draftRound: pickInfo.draftRound,
-          draftPick: pickInfo.overallPick
-        };
+  draftStatus: "drafted",
+  draftYear: pickInfo.draftYear,
+  draftRound: pickInfo.draftRound,
+  draftPick: pickInfo.overallPick,
+  draftMaxPick: nflverseDraftMaxPickByYear.get(pickInfo.draftYear) || null
+};
       }
 
       // Ergänzende Draft-Angaben aus der Spielerdatei.
