@@ -4179,7 +4179,7 @@ const adjustedScore =
 function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
   const isTravisHunter =
-    String(player.id) === "12530" ||
+    String(player.sleeper_id || "") === "12530" ||
     String(player.bsId || "") === "BS_063A";
 
   const detailPos =
@@ -4402,7 +4402,7 @@ function setTravisHunterDetailPosition(playerId, strategyKey, pos, trigger) {
   if (!player) return;
 
   const isTravisHunter =
-    String(player.id) === "12530" ||
+    String(player.sleeper_id || "") === "12530" ||
     String(player.bsId || "") === "BS_063A";
 
   if (!isTravisHunter) return;
