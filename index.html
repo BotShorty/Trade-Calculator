@@ -5522,6 +5522,26 @@ function selectTradeManager(userId) {
     
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
+      
+      testIndexedDBStorage()
+        .then(() => {
+          const status = document.getElementById("backup-status");
+          if (status) {
+            status.textContent =
+              "Test erfolgreich: Der neue lokale Speicher funktioniert.";
+          }
+          console.log("IndexedDB-Test erfolgreich.");
+        })
+        .catch(error => {
+          const status = document.getElementById("backup-status");
+          if (status) {
+            status.textContent =
+              "Fehler beim neuen Speicher: " + error.message;
+          }
+          console.error("IndexedDB-Test fehlgeschlagen:", error);
+        });
+
+
       const saved = localStorage.getItem(APP_STORAGE_KEY);
       if (saved) {
         try {
