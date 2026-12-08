@@ -5132,15 +5132,17 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           const draftMaxPick = draftMatch
   ? playerIdCrosswalk.draftMaxPickByYear.get(draftMatch.draftYear) || null
   : previousPlayer.draftMaxPick ?? null;
-          refreshedPlayers[id] = {
+
+          
+          refreshedPlayers[internalId] = {
             ...previousPlayer,
             sleeper_id: String(id),
             internal_id: internalId,
             draftStatus: draftMatch?.draftStatus || previousPlayer.draftStatus || "unknown",
-draftYear: draftMatch?.draftYear ?? previousPlayer.draftYear ?? null,
-draftRound: draftMatch?.draftRound ?? previousPlayer.draftRound ?? null,
-draftPick: draftMatch?.draftPick ?? previousPlayer.draftPick ?? null,
-draftMaxPick,
+            draftYear: draftMatch?.draftYear ?? previousPlayer.draftYear ?? null,
+            draftRound: draftMatch?.draftRound ?? previousPlayer.draftRound ?? null,
+            draftPick: draftMatch?.draftPick ?? previousPlayer.draftPick ?? null,
+            draftMaxPick,
 
             pfr_id: String(p.pfr_id || "").trim() ||
               crosswalkMatch?.pfrId ||
@@ -5170,53 +5172,91 @@ draftMaxPick,
             injuryOver50LastSeason: previousPlayer.injuryOver50LastSeason ?? false,
           };
         });
+
         const mergedInactivePlayers = {
-  ...(appState.inactivePlayers || {})
-};
+          ...(appState.inactivePlayers || {})
+        };
 
-Object.entries(inactiveCandidates).forEach(([id, p]) => {
-  const existingPlayer = getAppPlayerBySleeperId(id);
+        Object.entries(inactiveCandidates).forEach(([id, p]) => {
+          const existingPlayer =
+            getAppPlayerBySleeperId(id) ||
+            Object.values(appState.inactivePlayers || {}).find(
+              player => String(player?.sleeper_id || "").trim() === String(id)
+            );
 
-  if (existingPlayer) {
-    mergedInactivePlayers[id] = {
-      ...existingPlayer,
-      team: p.team || null
-    };
-  }
-});
+          if (existingPlayer) {
+            mergedInactivePlayers[id] = {
+              ...existingPlayer,
+              sleeper_id: String(id),
+              team: p.team || null
+            };
+          }
+        });
 
-Object.keys(refreshedPlayers).forEach(id => {
-  delete mergedInactivePlayers[id];
-});
+        Object.values(refreshedPlayers).forEach(player => {
+          const sleeperId = String(player?.sleeper_id || "").trim();
+          if (sleeperId) delete mergedInactivePlayers[sleeperId];
+        });
 
-appState.inactivePlayers = mergedInactivePlayers;
+        appState.inactivePlayers = mergedInactivePlayers;
 
-Object.keys(inactiveCandidates).forEach(id => {
-  delete appState.players[id];
-});
+        const inactiveSleeperIds = new Set(
+          Object.keys(inactiveCandidates).map(id => String(id))
+        );
+
         const mergedPlayers = {};
 
-Object.entries(appState.players || {}).forEach(([id, player]) => {
-  if (!player || typeof player !== "object") return;
+        Object.entries(appState.players || {}).forEach(([oldKey, player]) => {
+          if (!player || typeof player !== "object") return;
 
-  if (
-    EXCLUDED_SLEEPER_IDS.has(String(id)) ||
-    EXCLUDED_SLEEPER_IDS.has(String(player.id || "")) ||
-    String(player.name || "").trim() === "Duplicate Player"
-  ) return;
+          const bsId = String(
+            player.internal_id || player.bs_id || ""
+          ).trim();
 
-  const positions = [
-    player.pos,
-    ...(Array.isArray(player.positions) ? player.positions : [])
-  ]
-    .map(pos => String(pos || "").trim().toUpperCase())
-    .filter(Boolean);
+          if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+            throw new Error(
+              `Spieler ${player.name || oldKey} hat keine gültige BS_ID. Refresh abgebrochen.`
+            );
+          }
 
-  if (positions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) return;
-  if (positions.some(pos => ["DEF", "D/ST", "DST"].includes(pos))) return;
+          const sleeperId = String(
+            player.sleeper_id ||
+            player.id ||
+            (!/^BS_[0-9A-F]{4}$/.test(String(oldKey)) ? oldKey : "")
+          ).trim();
 
-  mergedPlayers[id] = player;
-});
+          if (
+            EXCLUDED_SLEEPER_IDS.has(sleeperId) ||
+            String(player.name || "").trim() === "Duplicate Player"
+          ) return;
+
+          if (inactiveSleeperIds.has(sleeperId)) return;
+
+          const positions = [
+            player.pos,
+            ...(Array.isArray(player.positions) ? player.positions : [])
+          ]
+            .map(pos => String(pos || "").trim().toUpperCase())
+            .filter(Boolean);
+
+          if (positions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) return;
+          if (positions.some(pos => ["DEF", "D/ST", "DST"].includes(pos))) return;
+
+          if (mergedPlayers[bsId]) {
+            throw new Error(
+              `Doppelte BS_ID ${bsId} beim Zusammenführen der Spielerdaten. Refresh abgebrochen.`
+            );
+          }
+
+          mergedPlayers[bsId] = {
+            ...player,
+            internal_id: bsId,
+            sleeper_id: sleeperId || player.sleeper_id || null
+          };
+        });
+
+        Object.assign(mergedPlayers, refreshedPlayers);
+        appState.players = mergedPlayers;
 
 Object.assign(mergedPlayers, refreshedPlayers);
 appState.players = mergedPlayers;
