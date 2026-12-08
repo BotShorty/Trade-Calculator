@@ -4377,21 +4377,53 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
 }
 
     
-function getAppPlayerBySleeperId(sleeperId) {
-  const id = String(sleeperId || "").trim();
-  if (!id) return null;
 
-  // Übergangsweise weiterhin direkten Zugriff über den alten Schlüssel erlauben.
+function getAppPlayerByBsId(bsId) {
+  const id = String(bsId || "").trim();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(id)) return null;
+
+  if (appState.bsIdResolver) {
+    const resolution = appState.bsIdResolver.resolveBsId(id);
+    if (resolution.status !== "matched") return null;
+  }
+
   const directMatch = appState.players?.[id];
-  if (directMatch) return directMatch;
 
-  // Nach der Umstellung über die im Spieler gespeicherte Sleeper-ID suchen.
+  if (
+    directMatch &&
+    String(directMatch.internal_id || directMatch.bs_id || "").trim() === id
+  ) {
+    return directMatch;
+  }
+
   const matches = Object.values(appState.players || {}).filter(player =>
-  String(player?.sleeper_id || "").trim() === id
+    String(player?.internal_id || player?.bs_id || "").trim() === id
   );
 
   return matches.length === 1 ? matches[0] : null;
 }
+
+function getAppPlayerBySleeperId(sleeperId) {
+  const id = String(sleeperId || "").trim();
+  if (!id) return null;
+
+  if (appState.bsIdResolver) {
+    const resolution = appState.bsIdResolver.resolveSleeperId(id);
+
+    if (resolution.status !== "matched") return null;
+
+    return getAppPlayerByBsId(resolution.bs_id);
+  }
+
+  // Übergang für bereits gespeicherte Daten vor dem Laden des Resolvers.
+  const matches = Object.values(appState.players || {}).filter(player =>
+    String(player?.sleeper_id || "").trim() === id
+  );
+
+  return matches.length === 1 ? matches[0] : null;
+}
+
 
 
     
