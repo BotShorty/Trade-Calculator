@@ -3992,7 +3992,10 @@ const AGE_CURVES = {
         return null;
       }
 
-      const maxPick = nflverseDraftMaxPickByYear.get(draftYear);
+      const storedMaxPick = Number(player.draftMaxPick);
+const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
+  ? storedMaxPick
+  : nflverseDraftMaxPickByYear.get(draftYear);
 
       if (
         !Number.isInteger(maxPick) ||
