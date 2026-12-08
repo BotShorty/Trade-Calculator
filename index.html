@@ -3941,20 +3941,20 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const current = player.lastTwoSeasonPpgScoresByPosition?.[group];
   const consistency = player.consistencyScoresByPosition?.[group];
 
-  const performanceContent = [
-    scoreBar(
+    const performanceContent = [
+    subScoreBar(
       career,
       "Karriere-PPG",
       subContribution(career, 26),
       26
     ),
-    scoreBar(
+    subScoreBar(
       current,
       "Aktuelle 2-Jahres-PPG",
       subContribution(current, 40),
       40
     ),
-    scoreBar(
+    subScoreBar(
       consistency,
       "Konstanz",
       subContribution(consistency, 34),
