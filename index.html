@@ -5866,7 +5866,7 @@ function persistLocalState() {
 
         filterExcludedPlayersFromState();
         buildLeaguePicksFromStandings();
-        persistLocalState();
+        await persistLocalState();
         renderDashboard();
         status.textContent = "Backup erfolgreich validiert und wiederhergestellt.";
       } catch (e) {
