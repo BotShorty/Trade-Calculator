@@ -602,7 +602,123 @@
   </div>
 
   <script>
-    const APP_STORAGE_KEY = "dynasty_calc_state_v2";
+    const APP_STORAGE_KEY = "dynasty_calc_state_v2"; 
+    const APP_DB_NAME = "DynastyTradeCalculator";
+    const APP_DB_VERSION = 1;
+    const APP_DB_STORE = "appState";
+
+    let appStorageDbPromise = null;
+    let appStateWriteQueue = Promise.resolve();
+
+    function openAppStorageDatabase() {
+      if (!window.indexedDB) {
+        return Promise.reject(
+          new Error("IndexedDB wird von diesem Browser nicht unterstützt.")
+        );
+      }
+
+      if (!appStorageDbPromise) {
+        appStorageDbPromise = new Promise((resolve, reject) => {
+          const request = window.indexedDB.open(
+            APP_DB_NAME,
+            APP_DB_VERSION
+          );
+
+          request.onupgradeneeded = () => {
+            const db = request.result;
+
+            if (!db.objectStoreNames.contains(APP_DB_STORE)) {
+              db.createObjectStore(APP_DB_STORE, {
+                keyPath: "id"
+              });
+            }
+          };
+
+          request.onsuccess = () => {
+            resolve(request.result);
+          };
+
+          request.onerror = () => {
+            appStorageDbPromise = null;
+            reject(
+              request.error ||
+              new Error("Der lokale Datenspeicher konnte nicht geöffnet werden.")
+            );
+          };
+        });
+      }
+
+      return appStorageDbPromise;
+    }
+
+    async function readAppStateFromIndexedDB() {
+      const db = await openAppStorageDatabase();
+
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction(
+          APP_DB_STORE,
+          "readonly"
+        );
+
+        const request = transaction
+          .objectStore(APP_DB_STORE)
+          .get("current");
+
+        request.onsuccess = () => {
+          resolve(request.result ? request.result.state : null);
+        };
+
+        request.onerror = () => {
+          reject(
+            request.error ||
+            new Error("Die gespeicherten Daten konnten nicht gelesen werden.")
+          );
+        };
+
+        transaction.onabort = () => {
+          reject(
+            transaction.error ||
+            new Error("Der Lesevorgang wurde abgebrochen.")
+          );
+        };
+      });
+    }
+
+    async function writeAppStateToIndexedDB(state) {
+      const db = await openAppStorageDatabase();
+
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction(
+          APP_DB_STORE,
+          "readwrite"
+        );
+
+        transaction.objectStore(APP_DB_STORE).put({
+          id: "current",
+          state: state,
+          updatedAt: Date.now()
+        });
+
+        transaction.oncomplete = () => {
+          resolve(true);
+        };
+
+        transaction.onerror = () => {
+          reject(
+            transaction.error ||
+            new Error("Die Daten konnten nicht gespeichert werden.")
+          );
+        };
+
+        transaction.onabort = () => {
+          reject(
+            transaction.error ||
+            new Error("Der Speichervorgang wurde abgebrochen.")
+          );
+        };
+      });
+    }
+
     const PREFERRED_IDP = new Set(["DL", "LB", "DB"]);
     const POS_SORT_ORDER = { QB: 1, RB: 2, WR: 3, TE: 4, K: 5, DL: 6, EDGE: 6, DT: 6, NT: 6, DE: 6, LB: 7, DB: 8, S: 8, Safety: 8, CB: 8, Cornerback: 8 };
 
