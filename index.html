@@ -5695,8 +5695,6 @@ function renderMissingGsisPlayers() {
           <div class="player-meta">
             <div>
               <strong>${index + 1}.</strong>
-              <span class="pos-tag">${escapeHtml(entry.evaluation.pos)}</span>
-              
             </div><span class="player-name clickable" onclick="togglePlayerEvaluationDetails('${entry.player.id}', '${strat}', '${entry.evaluation.pos}', this)">${escapeHtml(formatPlayerName(entry.player))}</span>
           </div>
           <div class="player-val">${entry.evaluation.value.toLocaleString("de-DE")}</div>
