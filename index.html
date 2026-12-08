@@ -830,6 +830,9 @@
     let nflverseDraftPickByPfr = new Map();
     let nflverseDraftMaxPickByYear = new Map();
 
+    let nflverseDraftPlayerByGsis = new Map();
+    let nflverseDraftPlayerByPfr = new Map();
+
     async function loadNflverseDraftPicks() {
       const response = await fetch(NFLVERSE_DRAFT_PICKS_URL, {
         cache: "no-cache"
