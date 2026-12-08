@@ -3681,6 +3681,144 @@ const adjustedScore =
       return best;
     }
 
+    function renderPlayerEvaluationDetails(player, strategyKey, pos) {
+  const best = getBestPlayerEvaluation(player, strategyKey);
+  const evaluation = evaluatePlayerForPosition(player, pos, strategyKey);
+  const group = getPositionGroup(pos);
+
+  const weights = appState.valuationWeights || {};
+  const performanceWeight = Number(weights.performance ?? 30);
+
+  const format = value =>
+    Number.isFinite(value)
+      ? Math.round(value).toLocaleString("de-DE")
+      : "–";
+
+  const scoreBar = (score, label) => {
+    if (!Number.isFinite(score)) {
+      return `<div class="muted">${label}: Keine Daten</div>`;
+    }
+
+    const value = Math.max(0, Math.min(100, score));
+    let color = "#EF4444";
+
+    if (value >= 90) color = "#22A06B";
+    else if (value >= 80) color = "#86EFAC";
+    else if (value >= 50) color = "#FACC15";
+    else if (value >= 30) color = "#FB923C";
+    else if (value >= 11) color = "#C2185B";
+
+    return `
+      <div style="margin:8px 0;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;">
+          <span>${label}</span>
+          <strong>${format(value)} / 100</strong>
+        </div>
+        <div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:4px;">
+          <div style="height:100%;width:${value}%;background:${color};color:#111827;"></div>
+        </div>
+      </div>
+    `;
+  };
+
+  const contribution = (score, weight) =>
+    Number.isFinite(score)
+      ? (score / 100) * (weight / 100) * 9999
+      : null;
+
+  const category = (title, score, weight, points, content) => `
+    <details style="border-top:1px solid var(--border);padding:9px 0;">
+      <summary style="font-weight:700;cursor:pointer;">
+        ${title}
+        <span style="float:right;">${format(score)} · ${format(points)} P.</span>
+      </summary>
+      <div style="padding:8px 4px 2px;">
+        ${scoreBar(score, "Kategorie")}
+        <div class="muted">Gewichtung: ${weight} % · Beitrag: ${format(points)} Punkte</div>
+        ${content || ""}
+      </div>
+    </details>
+  `;
+
+  const career = player.careerPpgScoresByPosition?.[group];
+  const current = player.lastTwoSeasonPpgScoresByPosition?.[group];
+  const consistency = player.consistencyScoresByPosition?.[group];
+
+  const performanceContent = [
+    scoreBar(career, "Karriere-PPG · 26 %"),
+    scoreBar(current, "Aktuelle 2-Jahres-PPG · 40 %"),
+    scoreBar(consistency, "Konstanz · 34 %")
+  ].join("");
+
+  const ageScore = Number.isFinite(player.ageContributionByPosition?.[group])
+    ? player.ageContributionByPosition[group] /
+      ((Number(weights.age ?? 30) / 100) * 9999) * 100
+    : null;
+
+  const snapGroup = snapPositionGroup(pos);
+  const snapScore = snapGroup
+    ? player.snapScoreByPosition?.[snapGroup]
+    : null;
+
+  const performanceScore = player.perfScoresByPosition?.[group];
+  const draftScore = getDraftCapitalScore(player);
+  const contractScore = getContractDurationScore(player);
+
+  return `
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;">
+      <strong>Bewertungsdetails · ${pos}</strong>
+      <div style="font-size:20px;font-weight:800;color:var(--primary);margin:8px 0;">
+        ${format(best.value)} Punkte
+      </div>
+
+      ${category(
+        "Performance",
+        performanceScore,
+        performanceWeight,
+        player.performanceContributionByPosition?.[group],
+        performanceContent
+      )}
+
+      ${category(
+        "Alter / Zukunftspotenzial",
+        ageScore,
+        Number(weights.age ?? 30),
+        player.ageContributionByPosition?.[group],
+        ""
+      )}
+
+      ${category(
+        "Einsatzzeit / Snaps",
+        snapScore,
+        Number(weights.snaps ?? 10),
+        player.snapContributionByPosition?.[group],
+        ""
+      )}
+
+      ${category(
+        "Team / Vertrag",
+        contractScore,
+        Number(weights.contract ?? 15),
+        player.contractDurationContribution,
+        ""
+      )}
+
+      ${category(
+        "Draftkapital",
+        draftScore,
+        Number(weights.draft ?? 10),
+        player.draftCapitalContribution,
+        ""
+      )}
+
+      <div class="muted" style="margin-top:10px;">
+        Positionsfaktor: ${evaluation.positionMultiplier} % ·
+        Rohwert vor Positionsfaktor: ${format(evaluation.rawValue)}
+      </div>
+    </div>
+  `;
+}
+
     function evaluatePick(pick) {
       const round = pick.round || 1;
       const slot = pick.slot || 6;
