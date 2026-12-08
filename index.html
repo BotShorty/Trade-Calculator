@@ -5251,16 +5251,34 @@ function selectTradeManager(userId) {
         if (parsed.schemaVersion !== "2.0" || typeof parsed.settings !== "object" || typeof parsed.players !== "object") {
           throw new Error("Schema-Validierung fehlgeschlagen.");
         }
-        appState.settings = { ...appState.settings, ...parsed.settings };
+                appState.settings = { ...appState.settings, ...parsed.settings };
         appState.players = parsed.players;
         appState.inactivePlayers = parsed.inactivePlayers || {};
-        filterExcludedPlayersFromState();
+
+        if (parsed.contractLookupPlayers !== undefined) {
+          appState.contractLookupPlayers = parsed.contractLookupPlayers;
+        }
+        if (parsed.rosters !== undefined) {
+          appState.rosters = parsed.rosters;
+        }
+        if (parsed.users !== undefined) {
+          appState.users = parsed.users;
+        }
+        if (parsed.valuationWeights !== undefined) {
+          appState.valuationWeights = parsed.valuationWeights;
+        }
+        if (parsed.positionWeights !== undefined) {
+          appState.positionWeights = parsed.positionWeights;
+        }
+
         appState.pickMarket = parsed.pickMarket || {};
         appState.draftSlotByRosterId = parsed.draftSlotByRosterId || {};
         appState.pickOwnerByKey = parsed.pickOwnerByKey || {};
         appState.dataQuality = parsed.dataQuality || null;
-        filterExcludedPlayersFromState();
         appState.lastSyncTimestamp = parsed.lastSyncTimestamp || null;
+        appState.lastPlayerDatabaseRefresh = parsed.lastPlayerDatabaseRefresh || null;
+
+        filterExcludedPlayersFromState();
         buildLeaguePicksFromStandings();
         persistLocalState();
         renderDashboard();
