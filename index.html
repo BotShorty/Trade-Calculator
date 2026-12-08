@@ -5144,7 +5144,6 @@ const contractResult = await loadNflContractData();
         
         buildLeaguePicksFromStandings();
         appState.lastSyncTimestamp = Date.now();
-        await persistLocalState();
         renderDashboard();
         renderTradeManagerButtons();
         const perfStatus = nflPerfResult.loadedSeasons > 0
@@ -5155,6 +5154,8 @@ const contractResult = await loadNflContractData();
         const dataErrors = [...nflPerfResult.errors, ...snapResult.errors, ...contractResult.errors];
         const qualityLabel = appState.dataQuality.severity === "bad" ? "Datenqualität: Fehler gefunden" : appState.dataQuality.severity === "warn" ? "Datenqualität: Hinweise" : "Datenqualität: unauffällig";
         statusEl.textContent = `Stand: ${new Date(appState.lastSyncTimestamp).toLocaleString("de-DE")} (Woche ${appState.settings.currentWeek}) · ${perfStatus} · ${snapStatus} · ${contractStatus} · ${qualityLabel}${dataErrors.length ? ` · Datenhinweise: ${dataErrors.join("; ")}` : ""}`;
+        appState.lastSyncStatusText = statusEl.textContent;
+        await persistLocalState();
         lightEl.style.background = "#22c55e";
         lightEl.title = "Letzte Synchronisierung erfolgreich";
       } catch (err) {
