@@ -5158,7 +5158,19 @@ function selectTradeManager(userId) {
   valuationWeights: appState.valuationWeights,
   positionWeights: appState.positionWeights
       };
-      localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
+            try {
+        localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
+      } catch (error) {
+        if (error.name === "QuotaExceededError") {
+          console.warn("Lokaler Speicher ist voll. Daten bleiben vorerst im Arbeitsspeicher.");
+          const status = document.getElementById("backup-status");
+          if (status) {
+            status.textContent = "Warnung: Lokaler Speicher ist voll. Bitte erst ein vollständiges Backup erstellen.";
+          }
+          return;
+        }
+        throw error;
+      }
     }
 
     async function deriveKey(password, salt) {
