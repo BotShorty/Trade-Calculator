@@ -719,6 +719,45 @@
       });
     }
 
+    
+    async function testIndexedDBStorage() {
+      const db = await openAppStorageDatabase();
+
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction(
+          APP_DB_STORE,
+          "readwrite"
+        );
+
+        const store = transaction.objectStore(APP_DB_STORE);
+        const testId = "__storage_test__";
+
+        store.put({
+          id: testId,
+          state: { test: true }
+        });
+
+        const request = store.get(testId);
+
+        request.onsuccess = () => {
+          if (!request.result || request.result.state?.test !== true) {
+            transaction.abort();
+            reject(new Error("Der Speichertest ist fehlgeschlagen."));
+            return;
+          }
+
+          store.delete(testId);
+        };
+
+        transaction.oncomplete = () => resolve(true);
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(
+          transaction.error || new Error("Der Speichertest wurde abgebrochen.")
+        );
+      });
+    }
+
+
     const PREFERRED_IDP = new Set(["DL", "LB", "DB"]);
     const POS_SORT_ORDER = { QB: 1, RB: 2, WR: 3, TE: 4, K: 5, DL: 6, EDGE: 6, DT: 6, NT: 6, DE: 6, LB: 7, DB: 8, S: 8, Safety: 8, CB: 8, Cornerback: 8 };
 
