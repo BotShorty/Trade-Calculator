@@ -4677,6 +4677,171 @@ const draftMaxPickByYear = new Map();
     ambiguousDraftCount: ambiguousSleeperDraftIds.size
   };
   }
+
+
+function buildBsIdResolver(mapData) {
+  if (
+    !mapData ||
+    !mapData.players ||
+    typeof mapData.players !== "object" ||
+    Array.isArray(mapData.players)
+  ) {
+    throw new Error("Ungültige BS-ID-Registry.");
+  }
+
+  const playersByBsId = new Map();
+  const externalIdOwners = new Map();
+
+  const idFields = [
+    "sleeper_id",
+    "gsis_id",
+    "pfr_id",
+    "otc_id",
+    "espn_id",
+    "yahoo_id",
+    "sportradar_id",
+    "fantasypros_id",
+    "mfl_id",
+    "fleaflicker_id",
+    "cbs_id",
+    "rotowire_id",
+    "rotoworld_id",
+    "ktc_id",
+    "stats_id",
+    "stats_global_id",
+    "fantasy_data_id",
+    "swish_id",
+    "nfl_id",
+    "pff_id",
+    "cfbref_id"
+  ];
+
+  Object.entries(mapData.players).forEach(([key, record]) => {
+    if (!record || typeof record !== "object") {
+      throw new Error(`Ungültiger Spieler-Datensatz: ${key}`);
+    }
+
+    const bsId = String(
+      record.bs_id || record.internal_id || ""
+    ).trim();
+
+    if (
+      !/^BS_[0-9A-F]{4}$/.test(bsId) ||
+      key !== bsId ||
+      (record.bs_id && record.bs_id !== bsId) ||
+      (record.internal_id && record.internal_id !== bsId)
+    ) {
+      throw new Error(`Ungültige oder widersprüchliche BS-ID: ${key}`);
+    }
+
+    if (playersByBsId.has(bsId)) {
+      throw new Error(`BS-ID mehrfach vergeben: ${bsId}`);
+    }
+
+    playersByBsId.set(bsId, record);
+
+    const externalIds = {
+      ...(record.external_ids || {}),
+      ...Object.fromEntries(
+        idFields
+          .filter(field => record[field] != null)
+          .map(field => [field, record[field]])
+      )
+    };
+
+    Object.entries(externalIds).forEach(([field, value]) => {
+      const normalizedField = String(field).trim().toLowerCase();
+      const normalizedValue = String(value || "").trim();
+
+      if (
+        !idFields.includes(normalizedField) ||
+        !normalizedValue ||
+        normalizedValue.toUpperCase() === "NA"
+      ) {
+        return;
+      }
+
+      const lookupKey = `${normalizedField}:${normalizedValue}`;
+
+      if (!externalIdOwners.has(lookupKey)) {
+        externalIdOwners.set(lookupKey, new Set());
+      }
+
+      externalIdOwners.get(lookupKey).add(bsId);
+    });
+  });
+
+  function resolveBsId(bsId) {
+    const normalized = String(bsId || "").trim();
+
+    if (!/^BS_[0-9A-F]{4}$/.test(normalized)) {
+      return {
+        status: "invalid",
+        bs_id: null
+      };
+    }
+
+    return playersByBsId.has(normalized)
+      ? {
+          status: "matched",
+          bs_id: normalized
+        }
+      : {
+          status: "not_found",
+          bs_id: null
+        };
+  }
+
+  function resolveExternalId(idType, externalId) {
+    const field = String(idType || "").trim().toLowerCase();
+    const value = String(externalId || "").trim();
+
+    if (!idFields.includes(field) || !value || value.toUpperCase() === "NA") {
+      return {
+        status: "missing",
+        bs_id: null
+      };
+    }
+
+    const owners = externalIdOwners.get(`${field}:${value}`);
+
+    if (!owners || owners.size === 0) {
+      return {
+        status: "not_found",
+        bs_id: null
+      };
+    }
+
+    if (owners.size > 1) {
+      return {
+        status: "ambiguous",
+        bs_id: null,
+        candidates: [...owners].sort()
+      };
+    }
+
+    return {
+      status: "matched",
+      bs_id: [...owners][0]
+    };
+  }
+
+  return {
+    resolveBsId,
+    resolveExternalId,
+    resolveSleeperId: sleeperId =>
+      resolveExternalId("sleeper_id", sleeperId),
+    getPlayerByBsId: bsId => {
+      const result = resolveBsId(bsId);
+      return result.status === "matched"
+        ? playersByBsId.get(result.bs_id)
+        : null;
+    },
+    playerCount: playersByBsId.size
+  };
+}
+
+    
     async function refreshPlayerDatabase() {
       const statusEl = document.getElementById("sync-status-text");
       const lightEl = document.getElementById("player-db-status-light");
