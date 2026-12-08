@@ -6106,7 +6106,7 @@ if (appState.lastSyncTimestamp) {
         }
       }
       buildLeaguePicksFromStandings();
-      persistLocalState();
+      await persistLocalState();
       renderDashboard();
       renderTradeManagerButtons();
       renderDataQualityReport(appState.dataQuality || null);
