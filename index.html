@@ -922,17 +922,13 @@
       nflverseDraftPickByPfr = picksByPfr;
       nflverseDraftMaxPickByYear = maxPickByYear;
 
-      if (!picksByGsis.size || !maxPickByYear.size) {
-        throw new Error("Draftdaten konnten nicht zugeordnet werden");
-      }
-
-      nflverseDraftPickByGsis = picksByGsis;
-      nflverseDraftMaxPickByYear = maxPickByYear;
-
-      return {
-        matchedPlayers: picksByGsis.size,
+        return {
+        matchedPlayersByGsis: picksByGsis.size,
+        matchedPlayersByPfr: picksByPfr.size,
         draftYears: maxPickByYear.size,
-        duplicateGsis: duplicateGsis.size
+        duplicateGsis: duplicateGsis.size,
+        duplicatePfr: duplicatePfr.size
+      };
       };
     }
 
