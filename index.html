@@ -4527,8 +4527,92 @@ function renderMissingGsisPlayers() {
     `;
   }).join("");
 }
+
+    
+    let dashboardTop10Mode = "overall";
+
+    function setTop10Mode(mode) {
+      dashboardTop10Mode = mode === "position" ? "position" : "overall";
+
+      document.getElementById("top10-mode-overall").className =
+        dashboardTop10Mode === "overall" ? "btn" : "btn secondary";
+      document.getElementById("top10-mode-position").className =
+        dashboardTop10Mode === "position" ? "btn" : "btn secondary";
+
+      document.getElementById("top10-position-select-wrap").style.display =
+        dashboardTop10Mode === "position" ? "block" : "none";
+
+      renderDashboardTop10();
+    }
+
+    function renderDashboardTop10(strategyKey) {
+      const strat = strategyKey ||
+        document.getElementById("dashboard-strategy").value;
+
+      const listEl = document.getElementById("dashboard-top10-list");
+      if (!listEl) return;
+
+      const players = Object.values(appState.players || {}).filter(Boolean);
+      const selectedPosition =
+        document.getElementById("top10-position-select").value;
+
+      const ranked = players.map(player => {
+        if (dashboardTop10Mode === "position") {
+          const positions = (player.positions && player.positions.length)
+            ? player.positions
+            : [player.pos || "WR"];
+
+          const matchingPositions = positions.filter(pos =>
+            getPositionGroup(pos) === getPositionGroup(selectedPosition)
+          );
+
+          if (!matchingPositions.length) return null;
+
+          let best = null;
+          matchingPositions.forEach(pos => {
+            const result = evaluatePlayerForPosition(player, pos, strat);
+            if (!best || result.value > best.value) best = result;
+          });
+
+          return best ? { player, evaluation: best } : null;
+        }
+
+        return {
+          player,
+          evaluation: getBestPlayerEvaluation(player, strat)
+        };
+      }).filter(Boolean);
+
+      ranked.sort((a, b) =>
+        b.evaluation.value - a.evaluation.value ||
+        formatPlayerName(a.player).localeCompare(formatPlayerName(b.player))
+      );
+
+      const top10 = ranked.slice(0, 10);
+
+      if (!top10.length) {
+        listEl.innerHTML = '<p class="muted">Keine passenden Spieler gefunden.</p>';
+        return;
+      }
+
+      listEl.innerHTML = top10.map((entry, index) => `
+        <div class="player-row">
+          <div class="player-meta">
+            <div>
+              <strong>${index + 1}.</strong>
+              <span class="pos-tag">${escapeHtml(entry.evaluation.pos)}</span>
+              <span class="player-name">${escapeHtml(formatPlayerName(entry.player))}</span>
+            </div>
+          </div>
+          <div class="player-val">${entry.evaluation.value.toLocaleString("de-DE")}</div>
+        </div>
+      `).join("");
+    }
+
+    
     function renderDashboard() {
       const strat = document.getElementById("dashboard-strategy").value;
+      renderDashboardTop10(strat);
       const listEl = document.getElementById("dashboard-roster-list");
       const myRoster = appState.rosters.find(r => r.owner_id === appState.settings.userId);
       if (!myRoster) {
