@@ -6111,6 +6111,11 @@ if (appState.lastSyncTimestamp) {
       buildLeaguePicksFromStandings();
       await persistLocalState();
       renderDashboard();
+      const savedSyncStatus = document.getElementById("sync-status-text");
+if (savedSyncStatus) {
+  savedSyncStatus.textContent = appState.lastSyncStatusText ||
+    "Stand: Noch nicht synchronisiert (Auto-Sync Do. 06:00 Uhr)";
+}
       renderTradeManagerButtons();
       renderDataQualityReport(appState.dataQuality || null);
       if (shouldAutoSync()) await manualSync();
