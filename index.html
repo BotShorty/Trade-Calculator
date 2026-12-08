@@ -1028,6 +1028,75 @@
     }
 
     
+    function getNflverseDraftInfo(player) {
+      const gsisId = String(player.gsis_id || "").trim();
+      const pfrId = String(player.pfr_id || "").trim();
+
+      const pickInfo =
+        (gsisId && nflverseDraftPickByGsis.get(gsisId)) ||
+        (pfrId && nflverseDraftPickByPfr.get(pfrId)) ||
+        null;
+
+      const playerInfo =
+        (gsisId && nflverseDraftPlayerByGsis.get(gsisId)) ||
+        (pfrId && nflverseDraftPlayerByPfr.get(pfrId)) ||
+        null;
+
+      // Ein tatsächlicher Draft-Pick hat immer Vorrang.
+      if (pickInfo) {
+        return {
+          draftStatus: "drafted",
+          draftYear: pickInfo.draftYear,
+          draftRound: pickInfo.draftRound,
+          draftPick: pickInfo.overallPick
+        };
+      }
+
+      // Ergänzende Draft-Angaben aus der Spielerdatei.
+      if (
+        playerInfo &&
+        Number.isInteger(playerInfo.draftYear) &&
+        playerInfo.draftYear >= 1936 &&
+        Number.isInteger(playerInfo.draftRound) &&
+        playerInfo.draftRound >= 1 &&
+        playerInfo.draftRound <= 7 &&
+        Number.isInteger(playerInfo.draftPick) &&
+        playerInfo.draftPick >= 1
+      ) {
+        return {
+          draftStatus: "drafted",
+          draftYear: playerInfo.draftYear,
+          draftRound: playerInfo.draftRound,
+          draftPick: playerInfo.draftPick
+        };
+      }
+
+      // Undrafted nur bei eindeutigem Spieler-Match und
+      // vorhandener Draftdaten-Abdeckung der Rookie-Saison.
+      if (
+        playerInfo &&
+        Number.isInteger(playerInfo.rookieSeason) &&
+        nflverseDraftMaxPickByYear.has(playerInfo.rookieSeason)
+      ) {
+        return {
+          draftStatus: "undrafted",
+          draftYear: null,
+          draftRound: null,
+          draftPick: null
+        };
+      }
+
+      // Datenlage nicht ausreichend.
+      return {
+        draftStatus: "unknown",
+        draftYear: null,
+        draftRound: null,
+        draftPick: null
+      };
+    }
+
+
+    
     async function loadNflverseWeeklyCsv(year) {
       const response = await fetch(NFLVERSE_WEEKLY_STATS_URL(year), {
         cache: "no-cache"
