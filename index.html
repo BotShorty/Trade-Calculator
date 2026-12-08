@@ -4561,6 +4561,60 @@ const draftMaxPickByYear = new Map();
   const ambiguousIds = new Set();
 
   rows.forEach(row => {
+    const sleeperId = String(row.sleeper_id || "").trim();
+    const draftYear = Number(row.draft_year);
+    const draftRound = Number(row.draft_round);
+    const draftOverallPick = Number(row.draft_ovr);
+
+    if (
+      Number.isInteger(draftYear) &&
+      draftYear >= 1936 &&
+      Number.isInteger(draftOverallPick) &&
+      draftOverallPick >= 1
+    ) {
+      draftMaxPickByYear.set(
+        draftYear,
+        Math.max(
+          draftMaxPickByYear.get(draftYear) || 0,
+          draftOverallPick
+        )
+      );
+    }
+
+    if (
+      sleeperId &&
+      sleeperId !== "NA" &&
+      Number.isInteger(draftYear) &&
+      draftYear >= 1936 &&
+      Number.isInteger(draftRound) &&
+      draftRound >= 1 &&
+      draftRound <= 7 &&
+      Number.isInteger(draftOverallPick) &&
+      draftOverallPick >= 1
+    ) {
+      const draftInfo = {
+        draftStatus: "drafted",
+        draftYear,
+        draftRound,
+        draftPick: draftOverallPick
+      };
+
+      const existing = bySleeper.get(sleeperId);
+
+      if (
+        existing &&
+        (
+          existing.draftYear !== draftInfo.draftYear ||
+          existing.draftRound !== draftInfo.draftRound ||
+          existing.draftPick !== draftInfo.draftPick
+        )
+      ) {
+        ambiguousSleeperDraftIds.add(sleeperId);
+      } else {
+        bySleeper.set(sleeperId, draftInfo);
+      }
+    }
+
     const pfrId = String(row.pfr_id || "").trim();
     const gsisId = String(row.gsis_id || "").trim();
 
