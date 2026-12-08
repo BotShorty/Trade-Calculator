@@ -3872,6 +3872,29 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
 }
 
     
+function setTravisHunterDetailPosition(playerId, strategyKey, pos, trigger) {
+  if (!["WR", "DB"].includes(pos)) return;
+
+  const player = appState.players[String(playerId)];
+  if (!player) return;
+
+  const isTravisHunter =
+    String(player.id) === "12530" ||
+    String(player.bsId || "") === "BS_063A";
+
+  if (!isTravisHunter) return;
+
+  const container = trigger.closest(".player-evaluation-details");
+  if (!container) return;
+
+  container.innerHTML = renderPlayerEvaluationDetails(
+    player,
+    strategyKey,
+    pos
+  );
+}
+
+    
 function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
   const row = trigger.closest(".player-row");
   if (!row) return;
