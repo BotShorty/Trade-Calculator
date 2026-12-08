@@ -3962,7 +3962,7 @@ const AGE_CURVES = {
   );
 }
 
-  
+    
     function getDraftCapitalScore(player) {
       if (player.draftStatus === "undrafted") {
         return 0;
@@ -3973,37 +3973,53 @@ const AGE_CURVES = {
       }
 
       const round = Number(player.draftRound);
-      const pick = Number(player.draftPick);
+      const overallPick = Number(player.draftPick);
       const draftYear = Number(player.draftYear);
 
-
-  if (
-    !Number.isInteger(round) ||
-    round < 1 ||
-    round > 7 ||
-    !Number.isInteger(pick) ||
-    pick < 1
-  ) {
+      if (
+        !Number.isInteger(round) ||
+        round < 1 ||
+        round > 7 ||
+        !Number.isInteger(overallPick) ||
+        overallPick < 1
+      ) {
         return null;
-  }
+      }
 
-  if (!Number.isInteger(draftYear) || draftYear < 1936) {
-    return null;
-  }
+      if (!Number.isInteger(draftYear) || draftYear < 1936) {
+        return null;
+      }
 
-  const overallPick = Math.min(224, (round - 1) * 32 + pick);
-  const baseScore = Math.ceil(
-    100 - ((overallPick - 1) * 99) / 223
-  );
+      const maxPick = nflverseDraftMaxPickByYear.get(draftYear);
 
-  const currentSeason =
-    Number(appState.settings.currentSeason) || new Date().getFullYear();
+      if (
+        !Number.isInteger(maxPick) ||
+        maxPick < 2 ||
+        overallPick > maxPick
+      ) {
+        return null;
+      }
 
-  const yearsSinceDraft = Math.max(0, currentSeason - draftYear);
-  const divisor = 1 + 0.1 * yearsSinceDraft * (yearsSinceDraft + 1);
+      const baseScore = Math.ceil(
+        100 - ((overallPick - 1) * 99) / (maxPick - 1)
+      );
 
-  return Math.ceil(baseScore / divisor);
-}
+      const yearFactors = {
+        2026: 1.00,
+        2025: 0.90,
+        2024: 0.75,
+        2023: 0.55,
+        2022: 0.30,
+        2021: 0.01
+      };
+
+      const factor = yearFactors[draftYear] ?? 0;
+
+      return Math.ceil(baseScore * factor);
+    }
+
+  
+    
 
     function getContractDurationScore(player) {
       if (player.contractStatus === "FA") return 0;
