@@ -5018,9 +5018,18 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         
         // Draftdaten den Spielern zuordnen.
         const applyDraftInfo = player => {
-          const draftInfo = getNflverseDraftInfo(player);
-          Object.assign(player, draftInfo);
-        };
+        const draftInfo = getNflverseDraftInfo(player);
+
+  if (
+    draftInfo.draftStatus === "unknown" &&
+    (player.draftStatus === "drafted" ||
+     player.draftStatus === "undrafted")
+  ) {
+    return;
+  }
+
+  Object.assign(player, draftInfo);
+};
 
         Object.values(appState.players || {}).forEach(applyDraftInfo);
         Object.values(appState.inactivePlayers || {}).forEach(applyDraftInfo);
