@@ -800,6 +800,8 @@
     const NFLVERSE_WEEKLY_STATS_URL = year =>
     `./data/stats_player_week_${year}.csv.gz`;
     const NFL_PERFORMANCE_YEARS = 7; // aktuelle Saison plus sieben zurückliegende Spielzeiten
+    const NFLVERSE_DRAFT_PICKS_URL =
+    "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv";
 
     function parseCsv(text) {
       const rows = [];
