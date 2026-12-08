@@ -5177,21 +5177,33 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           ...(appState.inactivePlayers || {})
         };
 
+        
         Object.entries(inactiveCandidates).forEach(([id, p]) => {
+          const internalId = idBySleeper.get(String(id));
+
+          if (!internalId) {
+            throw new Error(
+              `Keine eindeutige BS_ID für inaktiven Sleeper-Spieler ${id} gefunden.`
+            );
+          }
+
           const existingPlayer =
-            getAppPlayerBySleeperId(id) ||
+            getAppPlayerByBsId(internalId) ||
+            appState.inactivePlayers?.[internalId] ||
             Object.values(appState.inactivePlayers || {}).find(
-              player => String(player?.sleeper_id || "").trim() === String(id)
+              player => String(player?.internal_id || "").trim() === internalId
             );
 
           if (existingPlayer) {
-            mergedInactivePlayers[id] = {
+            mergedInactivePlayers[internalId] = {
               ...existingPlayer,
+              internal_id: internalId,
               sleeper_id: String(id),
               team: p.team || null
             };
           }
         });
+
 
         Object.values(refreshedPlayers).forEach(player => {
           const sleeperId = String(player?.sleeper_id || "").trim();
