@@ -5683,7 +5683,8 @@ function selectTradeManager(userId) {
     }
 
     // --- LOKALE SPEICHERUNG & AES-GCM BACKUP ---
-    
+
+
 function persistLocalState() {
   const safeCopy = {
     settings: {
@@ -5711,20 +5712,25 @@ function persistLocalState() {
 
   const stateSnapshot = JSON.parse(JSON.stringify(safeCopy));
 
-  appStateWriteQueue = appStateWriteQueue
-    .then(() => writeAppStateToIndexedDB(stateSnapshot))
-    .catch(error => {
-      console.error("Speichern in IndexedDB fehlgeschlagen:", error);
+  const writePromise = appStateWriteQueue
+    .catch(() => {})
+    .then(() => writeAppStateToIndexedDB(stateSnapshot));
 
-      const status = document.getElementById("backup-status");
-      if (status) {
-        status.textContent =
-          "FEHLER: Lokale Speicherung fehlgeschlagen: " + error.message;
-      }
-    });
+  appStateWriteQueue = writePromise;
 
-  return appStateWriteQueue;
+  return writePromise.catch(error => {
+    console.error("Speichern in IndexedDB fehlgeschlagen:", error);
+
+    const status = document.getElementById("backup-status");
+    if (status) {
+      status.textContent =
+        "FEHLER: Lokale Speicherung fehlgeschlagen: " + error.message;
+    }
+
+    throw error;
+  });
 }
+
 
     async function deriveKey(password, salt) {
       const enc = new TextEncoder();
