@@ -660,15 +660,11 @@ def build_player_id_map():
             "Doppelte BS-IDs in bisherigen Spielerdatensätzen."
         )
 
-    id_owners = {}
-
+    # Historische Sleeper-IDs dürfen dieselbe BS-ID referenzieren.
+    # Eine BS-ID bleibt auch bei einer Änderung der Sleeper-ID erhalten.
+    # Die Eindeutigkeit der aktuell aktiven Spieler wird separat geprüft.
     for sleeper_id, internal_id in reserved_sleeper_ids.items():
-        internal_id = convert_bs_id(internal_id)
-
-        if internal_id in id_owners and id_owners[internal_id] != sleeper_id:
-            raise RuntimeError(f"BS-ID mehrfach vergeben: {internal_id}")
-
-        id_owners[internal_id] = sleeper_id
+        convert_bs_id(internal_id)
 
     used_numbers = {
         int(internal_id[3:], 16)
