@@ -988,9 +988,10 @@
         const gsisId = String(row.gsis_id || "").trim();
         const pfrId = String(row.pfr_id || "").trim();
 
-        const playerInfo = {
+          const playerInfo = {
           gsisId: gsisId || null,
           pfrId: pfrId || null,
+          rookieSeason: Number(row.rookie_season) || null,
           draftYear: Number(row.draft_year) || null,
           draftRound: Number(row.draft_round) || null,
           draftPick: Number(row.draft_pick) || null
