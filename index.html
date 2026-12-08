@@ -4315,7 +4315,7 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       ${["WR", "DB"].map(p => `
         <button
           type="button"
-          onclick="setTravisHunterDetailPosition('${player.id}', '${strategyKey}', '${p}', this)"
+          onclick="setTravisHunterDetailPosition('${player.sleeper_id}', '${strategyKey}', '${p}', this)"
           style="padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:${detailPos === p ? "var(--primary)" : "var(--surface)"};color:${detailPos === p ? "#fff" : "var(--text)"};font-weight:700;">
           ${p}
         </button>
