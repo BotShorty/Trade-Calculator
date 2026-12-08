@@ -4384,7 +4384,7 @@ function getAppPlayerBySleeperId(sleeperId) {
 
   // Nach der Umstellung über die im Spieler gespeicherte Sleeper-ID suchen.
   const matches = Object.values(appState.players || {}).filter(player =>
-    String(player?.sleeper_id || player?.id || "").trim() === id
+  String(player?.sleeper_id || "").trim() === id
   );
 
   return matches.length === 1 ? matches[0] : null;
