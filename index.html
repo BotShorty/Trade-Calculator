@@ -4867,6 +4867,8 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
           throw new Error("BS-ID-Zuordnung hat ein ungültiges Format.");
         }
 
+        appState.bsIdResolver = buildBsIdResolver(mapData);
+
         const idBySleeper = new Map();
         const usedInternalIds = new Set();
 
