@@ -5173,9 +5173,63 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           };
         });
 
-        const mergedInactivePlayers = {
-          ...(appState.inactivePlayers || {})
-        };
+        
+
+const mergedInactivePlayers = {};
+
+Object.entries(appState.inactivePlayers || {}).forEach(([oldKey, player]) => {
+  if (!player || typeof player !== "object") {
+    throw new Error("Ungültiger Eintrag in inactivePlayers. Refresh abgebrochen.");
+  }
+
+  const playerBsId = String(
+    player.internal_id || player.bs_id || ""
+  ).trim();
+
+  const keyBsId = /^BS_[0-9A-F]{4}$/.test(String(oldKey))
+    ? String(oldKey)
+    : "";
+
+  if (
+    playerBsId &&
+    /^BS_[0-9A-F]{4}$/.test(playerBsId) &&
+    keyBsId &&
+    playerBsId !== keyBsId
+  ) {
+    throw new Error(
+      `Widersprüchliche BS_ID bei inaktivem Spieler ${player.name || oldKey}.`
+    );
+  }
+
+  const sleeperId = String(
+    player.sleeper_id ||
+    player.id ||
+    (!keyBsId ? oldKey : "")
+  ).trim();
+
+  const internalId =
+    /^BS_[0-9A-F]{4}$/.test(playerBsId)
+      ? playerBsId
+      : keyBsId || idBySleeper.get(sleeperId);
+
+  if (!internalId || !/^BS_[0-9A-F]{4}$/.test(internalId)) {
+    throw new Error(
+      `Keine eindeutige BS_ID für bisherigen inaktiven Spieler ${player.name || oldKey} gefunden. Refresh abgebrochen.`
+    );
+  }
+
+  if (mergedInactivePlayers[internalId]) {
+    throw new Error(
+      `Doppelte BS_ID ${internalId} in inactivePlayers. Refresh abgebrochen.`
+    );
+  }
+
+  mergedInactivePlayers[internalId] = {
+    ...player,
+    internal_id: internalId,
+    sleeper_id: sleeperId || player.sleeper_id || null
+  };
+});
 
         
         Object.entries(inactiveCandidates).forEach(([id, p]) => {
