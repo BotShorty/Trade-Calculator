@@ -3906,6 +3906,13 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     `;
   };
 
+  
+  const subScoreBar = (score, label, points = null, weight = null) =>
+    Number.isFinite(score)
+      ? scoreBar(score, label, points, weight)
+      : `<div class="muted" style="margin:8px 0;">
+           ${label}: <strong>-1</strong> (keine Bewertung)
+         </div>`;
 
   const subContribution = (score, subWeight) =>
     Number.isFinite(score)
