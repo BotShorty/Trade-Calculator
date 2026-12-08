@@ -1458,6 +1458,9 @@ Object.values(appState.players).forEach(player => {
 
       const weeklyConsistencyByIdAndPosition = new Map();
 
+      
+      const weeklyConsistencyByIdAndPosition = new Map();
+
       metricSeasonGroups.forEach(season => {
         const scores = [...season.gamePoints.values()];
 
@@ -1467,9 +1470,17 @@ Object.values(appState.players).forEach(player => {
           (sum, value) => sum + value, 0
         ) / scores.length;
 
+        // Ein Variationskoeffizient ist nur bei positivem
+        // Durchschnitt sinnvoll berechenbar.
+        if (!Number.isFinite(mean) || mean <= 0) return;
+
         const variance = scores.reduce(
           (sum, value) => sum + Math.pow(value - mean, 2), 0
         ) / scores.length;
+
+        const standardDeviation = Math.sqrt(variance);
+        const coefficientOfVariation =
+          (standardDeviation / mean) * 100;
 
         const key = `${season.gsisId}|${season.posGroup}`;
 
@@ -1479,27 +1490,27 @@ Object.values(appState.players).forEach(player => {
 
         weeklyConsistencyByIdAndPosition.get(key).push({
           season: season.year,
-          standardDeviation: Math.sqrt(variance),
+          coefficientOfVariation,
           games: scores.length,
           weight: getSeasonWeight(season.year, currentSeason)
         });
       });
-            
 
       const consistencyByPosition = new Map();
 
-            weeklyConsistencyByIdAndPosition.forEach((seasons, key) => {
+      weeklyConsistencyByIdAndPosition.forEach((seasons, key) => {
         const totalQualifiedGames = seasons.reduce(
           (sum, season) => sum + season.games, 0
         );
 
         if (totalQualifiedGames < 8) return;
 
-        let weightedDeviation = 0;
+        let weightedVariation = 0;
         let totalWeight = 0;
 
         seasons.forEach(season => {
-          weightedDeviation += season.standardDeviation * season.weight;
+          weightedVariation +=
+            season.coefficientOfVariation * season.weight;
           totalWeight += season.weight;
         });
 
@@ -1514,7 +1525,8 @@ Object.values(appState.players).forEach(player => {
         consistencyByPosition.get(posGroup).push({
           gsisId,
           posGroup,
-          weightedDeviation: weightedDeviation / totalWeight
+          weightedCoefficientOfVariation:
+            weightedVariation / totalWeight
         });
       });
 
