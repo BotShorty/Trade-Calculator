@@ -3262,8 +3262,11 @@ player.contractStatus = c.isActive ? "active" :
         });
 
         // Vertragsdaten erst nach erfolgreicher Verarbeitung übernehmen.
-Object.entries(stagedPlayers).forEach(([id, staged]) => {
-appState.players[id] = staged;
+  Object.entries(stagedPlayers).forEach(([id, staged]) => {
+  const appPlayer = getAppPlayerBySleeperId(id);
+  if (!appPlayer) return;
+
+  Object.assign(appPlayer, staged);
 });
         return {
           matched,
