@@ -5122,7 +5122,11 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
           
           const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
           const previousPlayer =
-          getAppPlayerBySleeperId(id) || appState.inactivePlayers?.[id] || {};
+            getAppPlayerByBsId(internalId) ||
+            Object.values(appState.inactivePlayers || {}).find(
+              player => String(player?.internal_id || "").trim() === internalId
+            ) ||
+            {};
           
           const draftMatch = playerIdCrosswalk.draftBySleeper.get(String(id));
           const draftMaxPick = draftMatch
