@@ -4886,13 +4886,16 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         appState.rosters = rostersData;
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
-
         
         let draftResult = null;
+        let draftPlayerResult = null;
 
         nflverseDraftPickByGsis = new Map();
         nflverseDraftPickByPfr = new Map();
         nflverseDraftMaxPickByYear = new Map();
+
+        nflverseDraftPlayerByGsis = new Map();
+        nflverseDraftPlayerByPfr = new Map();
 
         try {
           draftResult = await loadNflverseDraftPicks();
@@ -4900,6 +4903,20 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         } catch (draftError) {
           console.error("Draftdaten konnten nicht geladen werden:", draftError);
         }
+
+        try {
+          draftPlayerResult = await loadNflverseDraftPlayers();
+          console.log(
+            "Draft-Spielerdaten erfolgreich geladen:",
+            draftPlayerResult
+          );
+        } catch (draftPlayerError) {
+          console.error(
+            "Draft-Spielerdaten konnten nicht geladen werden:",
+            draftPlayerError
+          );
+        }
+
 
 
 
