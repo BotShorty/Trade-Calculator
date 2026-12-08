@@ -2633,7 +2633,10 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
 
         // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
         stagedPlayers.forEach((staged, id) => {
-          Object.assign(appState.players[id], staged);
+        const player = getAppPlayerBySleeperId(id);
+        if (!player) return;
+
+Object.assign(player, staged);
         });
 
         return {
