@@ -5940,7 +5940,8 @@ function selectTradeManager(userId) {
         let sum = 0;
         document.getElementById(containerId).innerHTML = items.map((item, idx) => {
           let label = "", val = 0;
-          if (item.type === "player" && appState.players[item.id]) {
+          const player = item.type === "player" ? getAppPlayerBySleeperId(item.id) : null;
+          if (player) {
             const p = appState.players[item.id];
             label = `${p.pos} ${formatPlayerName(p)}`;
             val = getBestPlayerEvaluation(p, strat).value;
