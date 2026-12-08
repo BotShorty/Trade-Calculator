@@ -4833,9 +4833,6 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
             positions: p.fantasy_positions || [p.position],
             age: Number.isFinite(Number(p.age)) && p.age !== null ? Number(p.age) : null,
             yearsExp: p.years_exp ?? 1,
-            draftRound: p.draft_round || null,
-            draftPick: p.draft_pick || null,
-            draftYear: p.draft_year || null,
             injuryOver50LastSeason: previousPlayer.injuryOver50LastSeason ?? false,
           };
         });
