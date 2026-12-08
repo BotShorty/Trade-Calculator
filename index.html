@@ -6255,7 +6255,43 @@ function persistLocalState() {
         appState.settings = { ...appState.settings, ...parsed.settings };
         appState.players = restoredPlayers;
 
-        appState.inactivePlayers = parsed.inactivePlayers || {};
+        
+        const restoredInactivePlayers = {};
+
+        Object.entries(parsed.inactivePlayers || {}).forEach(([oldKey, player]) => {
+          if (!player || typeof player !== "object") {
+            throw new Error("Ungültiger inaktiver Spielereintrag im Backup.");
+          }
+
+          const bsId = String(
+            player.internal_id || player.bs_id || ""
+          ).trim();
+
+          if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+            throw new Error(
+              `Inaktiver Spieler ${player.name || oldKey} hat keine gültige BS_ID. Backup-Import abgebrochen.`
+            );
+          }
+
+          const sleeperId = String(
+            player.sleeper_id ||
+            player.id ||
+            (!/^BS_[0-9A-F]{4}$/.test(String(oldKey)) ? oldKey : "")
+          ).trim();
+
+          if (restoredPlayers[bsId] || restoredInactivePlayers[bsId]) {
+            throw new Error(`Doppelte BS_ID ${bsId} im Backup.`);
+          }
+
+          restoredInactivePlayers[bsId] = {
+            ...player,
+            internal_id: bsId,
+            sleeper_id: sleeperId || player.sleeper_id || null
+          };
+        });
+
+        appState.inactivePlayers = restoredInactivePlayers;
+
 
         if (parsed.contractLookupPlayers !== undefined) {
           appState.contractLookupPlayers = parsed.contractLookupPlayers;
