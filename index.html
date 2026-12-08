@@ -222,6 +222,16 @@
 }
     .player-meta { display: flex; flex-direction: column; gap: 3px; }
     .player-name { font-weight: 600; font-size: 14px; }
+    .player-name.clickable {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.player-name.clickable:hover {
+  opacity: 0.75;
+}
     .player-val { font-weight: 800; font-size: 15px; color: var(--primary); white-space: nowrap; }
 
     #modal-backdrop {
