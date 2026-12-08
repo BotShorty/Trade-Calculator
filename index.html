@@ -272,9 +272,16 @@
     <!-- 1. DASHBOARD -->
     <section id="view-dashboard" class="view active">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2>Liga- &amp; Team-Übersicht</h2>
-          <button class="btn secondary" onclick="manualSync()">Sync</button>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button class="btn secondary" onclick="manualSync()">Sync</button>
+            <div
+              id="local-storage-status-light"
+              title="Speicherstatus noch unbekannt"
+              style="width:16px; height:16px; min-width:16px; border-radius:50%; background:#9ca3af; border:2px solid #6b7280;"
+            ></div>
+          </div>
         </div>
         <p class="muted" id="sync-status-text">Stand: Noch nicht synchronisiert (Auto-Sync Do. 06:00 Uhr)</p>
         <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
