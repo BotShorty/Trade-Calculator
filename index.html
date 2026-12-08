@@ -1536,7 +1536,7 @@ Object.values(appState.players).forEach(player => {
       consistencyByPosition.forEach((items, posGroup) => {
         const rankedItems = items.map(item => ({
           id: item.gsisId,
-          value: item.weightedDeviation
+          value: item.weightedCoefficientOfVariation
         }));
 
         const scores = calculateRankScores(rankedItems, false);
