@@ -5074,6 +5074,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
 
           
           const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
+          sleeper_id: String(id),
           const previousPlayer =
           appState.players[id] || appState.inactivePlayers?.[id] || {};
           
