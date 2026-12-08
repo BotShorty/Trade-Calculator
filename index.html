@@ -5136,7 +5136,7 @@ const contractResult = await loadNflContractData();
         
         buildLeaguePicksFromStandings();
         appState.lastSyncTimestamp = Date.now();
-        persistLocalState();
+        await persistLocalState();
         renderDashboard();
         renderTradeManagerButtons();
         const perfStatus = nflPerfResult.loadedSeasons > 0
