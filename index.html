@@ -5127,7 +5127,7 @@ draftMaxPick,
 };
 
 Object.entries(inactiveCandidates).forEach(([id, p]) => {
-  const existingPlayer = appState.players?.[id];
+  const existingPlayer = getAppPlayerBySleeperId(id);
 
   if (existingPlayer) {
     mergedInactivePlayers[id] = {
