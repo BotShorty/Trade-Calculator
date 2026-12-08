@@ -282,6 +282,32 @@
           </div>
         </div>
       </div>
+
+
+      <div class="card" id="dashboard-top10-card">
+        <h3>Top 10 Spieler</h3>
+        <div style="display:flex;gap:8px;margin:10px 0;">
+          <button type="button" class="btn secondary" id="top10-mode-overall" onclick="setTop10Mode('overall')">Gesamt</button>
+          <button type="button" class="btn secondary" id="top10-mode-position" onclick="setTop10Mode('position')">Position</button>
+        </div>
+        <div id="top10-position-select-wrap" style="display:none;margin-bottom:10px;">
+          <label class="muted">Position auswählen</label>
+          <select id="top10-position-select" onchange="renderDashboardTop10()">
+            <option value="QB">QB</option>
+            <option value="RB">RB</option>
+            <option value="WR">WR</option>
+            <option value="TE">TE</option>
+            <option value="K">K</option>
+            <option value="DL">DL</option>
+            <option value="LB">LB</option>
+            <option value="DB">DB</option>
+          </select>
+        </div>
+        <div id="dashboard-top10-list">
+          <p class="muted">Top 10 wird geladen …</p>
+        </div>
+      </div>
+
       
       <div class="card">
         <h3>Dein Kader (inkl. Taxi Squad &amp; IR – 100 % Wertung)</h3>
