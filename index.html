@@ -3656,11 +3656,15 @@ const adjustedScore =
   (positionMultiplier / 100) *
   currentSeasonTop15Multiplier;
       
-      return {
+            return {
         value: Math.round(adjustedScore),
         rawValue: Math.round(totalScore),
         positionMultiplier,
         pos: normalizedPos,
+        ageScore: projectedAgePot,
+        performanceScore: perfScore,
+        snapScore,
+        draftScore,
         isPreferred: true,
         missingFields
       };
