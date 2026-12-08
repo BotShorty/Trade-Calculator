@@ -4603,8 +4603,10 @@ function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
   
   const bySleeper = new Map();
 const ambiguousSleeperDraftIds = new Set();
+const draftByExternalId = new Map();
+const ambiguousDraftExternalIds = new Set();
 const draftMaxPickByYear = new Map();
-  
+      
   const idFields = [
     "sleeper_id",
     "espn_id",
