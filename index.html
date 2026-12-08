@@ -6217,8 +6217,44 @@ function persistLocalState() {
         if (parsed.schemaVersion !== "2.0" || typeof parsed.settings !== "object" || typeof parsed.players !== "object") {
           throw new Error("Schema-Validierung fehlgeschlagen.");
         }
-                appState.settings = { ...appState.settings, ...parsed.settings };
-        appState.players = parsed.players;
+        
+        const restoredPlayers = {};
+
+        Object.entries(parsed.players).forEach(([oldKey, player]) => {
+          if (!player || typeof player !== "object") {
+            throw new Error("Ungültiger Spielereintrag im Backup.");
+          }
+
+          const bsId = String(
+            player.internal_id || player.bs_id || ""
+          ).trim();
+
+          if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+            throw new Error(
+              `Spieler ${player.name || oldKey} hat keine gültige BS_ID. Backup-Import abgebrochen.`
+            );
+          }
+
+          const sleeperId = String(
+            player.sleeper_id ||
+            player.id ||
+            (!/^BS_[0-9A-F]{4}$/.test(String(oldKey)) ? oldKey : "")
+          ).trim();
+
+          if (restoredPlayers[bsId]) {
+            throw new Error(`Doppelte BS_ID ${bsId} im Backup.`);
+          }
+
+          restoredPlayers[bsId] = {
+            ...player,
+            internal_id: bsId,
+            sleeper_id: sleeperId || player.sleeper_id || null
+          };
+        });
+
+        appState.settings = { ...appState.settings, ...parsed.settings };
+        appState.players = restoredPlayers;
+
         appState.inactivePlayers = parsed.inactivePlayers || {};
 
         if (parsed.contractLookupPlayers !== undefined) {
