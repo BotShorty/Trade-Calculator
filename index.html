@@ -4773,8 +4773,8 @@ function renderMissingGsisPlayers() {
             <div>
               <strong>${index + 1}.</strong>
               <span class="pos-tag">${escapeHtml(entry.evaluation.pos)}</span>
-              <span class="player-name">${escapeHtml(formatPlayerName(entry.player))}</span>
-            </div>
+              
+            </div><span class="player-name clickable" onclick="togglePlayerEvaluationDetails('${entry.player.id}', '${strat}', '${entry.evaluation.pos}', this)">${escapeHtml(formatPlayerName(entry.player))}</span>
           </div>
           <div class="player-val">${entry.evaluation.value.toLocaleString("de-DE")}</div>
         </div>
@@ -4807,7 +4807,7 @@ function renderMissingGsisPlayers() {
               <div>
                 <span class="pos-tag">${evalRes.pos}</span>
 ${renderPerformanceLed(p)}
-<span class="player-name">${escapeHtml(formatPlayerName(p))}</span>
+<span class="player-name clickable" onclick="togglePlayerEvaluationDetails('${p.id}', '${strat}', '${evalRes.pos}', this)">${escapeHtml(formatPlayerName(p))}</span>
               </div>
               <div>
                 ${isTaxi ? '<span class="badge info">Taxi</span>' : ""}
@@ -4843,7 +4843,7 @@ ${renderPerformanceLed(p)}
             <div>
   <span class="pos-tag">${evalRes.pos}</span>
   ${renderPerformanceLed(p)}
-  <span class="player-name">${escapeHtml(formatPlayerName(p))}</span>
+  <span class="player-name clickable" onclick="togglePlayerEvaluationDetails('${p.id}', '${strat}', '${evalRes.pos}', this)">${escapeHtml(formatPlayerName(p))}</span>
 </div>
               <div>
                 ${p.injuryOver50LastSeason ? '<span class="badge warn">&gt;50% verletzt</span>' : ""}
