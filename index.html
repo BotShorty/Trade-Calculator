@@ -5471,7 +5471,10 @@ const contractResult = await loadNflContractData();
         });
       } else if (side2Picks.length === 0 && side1Picks.length > 0) {
         const addsSide1 = Object.keys(trade.adds || {}).filter(pid => trade.adds[pid] === r1 && !EXCLUDED_SLEEPER_IDS.has(String(pid)));
-        const playerSum = addsSide1.reduce((sum, pid) => sum + (appState.players[pid] ? getBestPlayerEvaluation(appState.players[pid], "balanced").value : 1500), 0);
+        const playerSum = addsSide1.reduce((sum, pid) => {
+        const player = getAppPlayerBySleeperId(pid);
+        return sum + (player ? getBestPlayerEvaluation(player, "balanced").value : 1500);
+}, 0);
         const totalBase = side1Picks.reduce((s, p) => s + (PICK_BASE_VALUES[p.round]?.[5] || 100), 0);
         side1Picks.forEach(p => {
           const base = PICK_BASE_VALUES[p.round]?.[5] || 100;
