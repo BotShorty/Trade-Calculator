@@ -5893,7 +5893,7 @@ function selectTradeManager(userId) {
 
   const players = sortPlayersStrict(
     rosterPlayerIds
-      .map(id => appState.players[id])
+      .map(id => getAppPlayerBySleeperId(id))
       .filter(p => p && POS_SORT_ORDER[getPositionGroup(p.pos)] && p.name.toLowerCase().includes(term))
   ).slice(0, 40);
 
