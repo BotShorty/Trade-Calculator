@@ -4775,7 +4775,22 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
 
-  const nflPerfResult = await loadNflPerformanceData();
+        
+        let draftResult = null;
+
+        nflverseDraftPickByGsis = new Map();
+        nflverseDraftMaxPickByYear = new Map();
+
+        try {
+          draftResult = await loadNflverseDraftPicks();
+          console.log("Draftdaten erfolgreich geladen:", draftResult);
+        } catch (draftError) {
+          console.error("Draftdaten konnten nicht geladen werden:", draftError);
+        }
+
+
+
+const nflPerfResult = await loadNflPerformanceData();
 const snapResult = await loadNflSnapData();
 const contractResult = await loadNflContractData();
         const snapSourceComplete =
