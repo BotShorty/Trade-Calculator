@@ -3802,7 +3802,23 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
 
   return `
     <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;">
-      <strong>Bewertungsdetails · ${detailPos}</strong>
+      
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+  <strong>Bewertungsdetails</strong>
+  ${isTravisHunter ? `
+    <div style="display:flex;gap:6px;">
+      ${["WR", "DB"].map(p => `
+        <button
+          type="button"
+          onclick="setTravisHunterDetailPosition('${player.id}', '${strategyKey}', '${p}', this)"
+          style="padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:${detailPos === p ? "var(--primary)" : "var(--card)"};color:${detailPos === p ? "#fff" : "var(--text)"};font-weight:700;">
+          ${p}
+        </button>
+      `).join("")}
+    </div>
+  ` : `<strong>${detailPos}</strong>`}
+</div>
+
       <div style="font-size:20px;font-weight:800;color:var(--primary);margin:8px 0;">
         ${format(evaluation.value)} Punkte
       </div>
