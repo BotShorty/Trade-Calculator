@@ -3699,7 +3699,7 @@ const AGE_CURVES = {
     !Number.isInteger(pick) ||
     pick < 1
   ) {
-    return 0;
+        return null;
   }
 
   if (!Number.isInteger(draftYear) || draftYear < 1936) {
