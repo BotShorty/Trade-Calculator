@@ -4395,7 +4395,7 @@ function getAppPlayerBySleeperId(sleeperId) {
 function setTravisHunterDetailPosition(playerId, strategyKey, pos, trigger) {
   if (!["WR", "DB"].includes(pos)) return;
 
-  const player = appState.players[String(playerId)];
+  const player = getAppPlayerBySleeperId(playerId);
   if (!player) return;
 
   const isTravisHunter =
