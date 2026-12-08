@@ -5717,7 +5717,15 @@ function persistLocalState() {
     positionWeights: appState.positionWeights
   };
 
+  
   const stateSnapshot = JSON.parse(JSON.stringify(safeCopy));
+
+  const storageLight = document.getElementById("local-storage-status-light");
+  if (storageLight) {
+    storageLight.style.background = "#facc15";
+    storageLight.style.borderColor = "#ca8a04";
+    storageLight.title = "Speichern läuft...";
+  }
 
   const writePromise = appStateWriteQueue
     .catch(() => {})
@@ -5725,7 +5733,19 @@ function persistLocalState() {
 
   appStateWriteQueue = writePromise;
 
-  return writePromise.catch(error => {
+  return writePromise.then(() => {
+    if (storageLight) {
+      storageLight.style.background = "#22c55e";
+      storageLight.style.borderColor = "#15803d";
+      storageLight.title = "Speichern erfolgreich";
+    }
+  }).catch(error => {
+    if (storageLight) {
+      storageLight.style.background = "#ef4444";
+      storageLight.style.borderColor = "#b91c1c";
+      storageLight.title = "Speichern fehlgeschlagen";
+    }
+
     console.error("Speichern in IndexedDB fehlgeschlagen:", error);
 
     const status = document.getElementById("backup-status");
