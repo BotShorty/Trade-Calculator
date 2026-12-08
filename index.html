@@ -5707,7 +5707,7 @@ function renderMissingGsisPlayers() {
         return;
       }
       const allIds = [...new Set([...(myRoster.players || []), ...(myRoster.taxi || []), ...(myRoster.reserve || [])])];
-      const rosterPlayers = sortPlayersStrict(allIds.map(id => appState.players[id]).filter(Boolean));
+      const rosterPlayers = sortPlayersStrict(allIds.map(id => getAppPlayerBySleeperId(id)).filter(Boolean));
 
       let totalVal = 0;
       listEl.innerHTML = rosterPlayers.map(p => {
