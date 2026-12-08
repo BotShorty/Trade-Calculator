@@ -5257,10 +5257,7 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
 
         Object.assign(mergedPlayers, refreshedPlayers);
         appState.players = mergedPlayers;
-
-Object.assign(mergedPlayers, refreshedPlayers);
-appState.players = mergedPlayers;
-appState.lastPlayerDatabaseRefresh = new Date().toISOString();
+        appState.lastPlayerDatabaseRefresh = new Date().toISOString();
         await persistLocalState();
         renderDashboard();
 lightEl.style.background = "#22c55e";
