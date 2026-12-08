@@ -936,6 +936,96 @@
     }
 
 
+    async function loadNflverseDraftPlayers() {
+      const response = await fetch(NFLVERSE_DRAFT_PLAYERS_URL, {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Draft-Spielerdaten: HTTP ${response.status}`
+        );
+      }
+
+      const csvText = await response.text();
+
+      if (
+        !csvText ||
+        !csvText.includes("gsis_id") ||
+        !csvText.includes("pfr_id") ||
+        !csvText.includes("draft_year") ||
+        !csvText.includes("draft_pick")
+      ) {
+        throw new Error("Draft-Spieler-CSV: Format unerwartet");
+      }
+
+      const rows = parseCsv(csvText);
+
+      if (!rows.length) {
+        throw new Error("Draft-Spieler-CSV enthält keine Datensätze");
+      }
+
+      const playersByGsis = new Map();
+      const playersByPfr = new Map();
+      const duplicateGsis = new Set();
+      const duplicatePfr = new Set();
+
+      const addPlayer = (map, duplicates, id, playerInfo) => {
+        if (!id) return;
+
+        if (map.has(id)) {
+          duplicates.add(id);
+          map.delete(id);
+          return;
+        }
+
+        if (duplicates.has(id)) return;
+
+        map.set(id, playerInfo);
+      };
+
+      rows.forEach(row => {
+        const gsisId = String(row.gsis_id || "").trim();
+        const pfrId = String(row.pfr_id || "").trim();
+
+        const playerInfo = {
+          gsisId: gsisId || null,
+          pfrId: pfrId || null,
+          draftYear: Number(row.draft_year) || null,
+          draftRound: Number(row.draft_round) || null,
+          draftPick: Number(row.draft_pick) || null
+        };
+
+        addPlayer(
+          playersByGsis,
+          duplicateGsis,
+          gsisId,
+          playerInfo
+        );
+
+        addPlayer(
+          playersByPfr,
+          duplicatePfr,
+          pfrId,
+          playerInfo
+        );
+      });
+
+      if (!playersByGsis.size && !playersByPfr.size) {
+        throw new Error("Keine Spieler-IDs in der Draft-Spieler-CSV gefunden");
+      }
+
+      nflverseDraftPlayerByGsis = playersByGsis;
+      nflverseDraftPlayerByPfr = playersByPfr;
+
+      return {
+        matchedPlayersByGsis: playersByGsis.size,
+        matchedPlayersByPfr: playersByPfr.size,
+        duplicateGsis: duplicateGsis.size,
+        duplicatePfr: duplicatePfr.size
+      };
+    }
+
     
     async function loadNflverseWeeklyCsv(year) {
       const response = await fetch(NFLVERSE_WEEKLY_STATS_URL(year), {
