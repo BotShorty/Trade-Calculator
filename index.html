@@ -1065,11 +1065,12 @@
         playerInfo.draftPick >= 1
       ) {
         return {
-          draftStatus: "drafted",
-          draftYear: playerInfo.draftYear,
-          draftRound: playerInfo.draftRound,
-          draftPick: playerInfo.draftPick
-        };
+  draftStatus: "drafted",
+  draftYear: playerInfo.draftYear,
+  draftRound: playerInfo.draftRound,
+  draftPick: playerInfo.draftPick,
+  draftMaxPick: nflverseDraftMaxPickByYear.get(playerInfo.draftYear) || null
+};
       }
 
       // Undrafted nur bei eindeutigem Spieler-Match und
