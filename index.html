@@ -2121,10 +2121,18 @@ seasonGroups.forEach(item => {
       ambiguousGsis.forEach(id => sleeperByGsis.delete(id));
 
       // Spieler zunächst nur in Arbeitskopien bearbeiten.
-      const stagedPlayers = Object.entries(appState.players).map(([id, player]) => ({
-        id,
-        data: { ...player }
-      }));
+            const stagedPlayers = Object.values(appState.players).map(player => {
+        const bsId = String(player?.internal_id || "").trim();
+
+        if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+          throw new Error(`Ungültige BS-ID in der Performance-Berechnung: ${bsId || "fehlt"}`);
+        }
+
+        return {
+          id: bsId,
+          data: { ...player }
+        };
+      });
 
       const careerPpgItemsByPosition = new Map();
       const careerPpgScoresByPosition = new Map();
@@ -2352,13 +2360,12 @@ if (top15) {
       });
 
       // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
-      stagedPlayers.forEach(({ id, data }) => {
-      const appPlayer = getAppPlayerBySleeperId(id);
-      if (!appPlayer) return;
+            stagedPlayers.forEach(({ id, data }) => {
+        const appPlayer = getAppPlayerByBsId(id);
+        if (!appPlayer) return;
 
-Object.assign(appPlayer, data);
+        Object.assign(appPlayer, data);
       });
-
             return {
         matched,
         loadedSeasons: downloads.filter(Boolean).length,
