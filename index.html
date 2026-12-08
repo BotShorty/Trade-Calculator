@@ -2573,7 +2573,7 @@ value.seasons.add(year);
 
         accum.forEach((value, sleeperId) => {
           const staged = stagedPlayers.get(sleeperId);
-          const player = appState.players[sleeperId];
+          const player = getAppPlayerBySleeperId(sleeperId);
 
           if (!player || !staged) return;
 
