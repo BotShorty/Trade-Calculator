@@ -802,9 +802,9 @@
     const NFL_PERFORMANCE_YEARS = 7; // aktuelle Saison plus sieben zurückliegende Spielzeiten
     const NFLVERSE_DRAFT_PICKS_URL =
     "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv";
-    const NFLVERSE_PLAYERS_URL =
+        const NFLVERSE_DRAFT_PLAYERS_URL =
     "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv";
-
+    
     function parseCsv(text) {
       const rows = [];
       let row = [], field = "", quoted = false;
