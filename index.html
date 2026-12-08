@@ -5177,15 +5177,30 @@ function selectTradeManager(userId) {
       const pw = document.getElementById("backup-password").value;
       const status = document.getElementById("backup-status");
       if (!pw || pw.length < 6) { status.textContent = "Bitte ein Passwort mit mindestens 6 Zeichen eingeben."; return; }
-      const payload = JSON.stringify({
+            const payload = JSON.stringify({
         schemaVersion: "2.0",
         exportedAt: new Date().toISOString(),
-        settings: { username: appState.settings.username, leagueId: appState.settings.leagueId, currentWeek: appState.settings.currentWeek, currentSeason: appState.settings.currentSeason },
+        settings: {
+          username: appState.settings.username,
+          leagueId: appState.settings.leagueId,
+          userId: appState.settings.userId,
+          currentWeek: appState.settings.currentWeek,
+          currentSeason: appState.settings.currentSeason
+        },
+        lastSyncTimestamp: appState.lastSyncTimestamp,
+        lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
         players: appState.players,
         inactivePlayers: appState.inactivePlayers || {},
+        contractLookupPlayers: appState.contractLookupPlayers,
+        rosters: appState.rosters,
+        users: appState.users,
         pickMarket: appState.pickMarket,
+        leaguePicks: appState.leaguePicks,
+        draftSlotByRosterId: appState.draftSlotByRosterId,
+        pickOwnerByKey: appState.pickOwnerByKey,
         dataQuality: appState.dataQuality,
-        lastSyncTimestamp: appState.lastSyncTimestamp
+        valuationWeights: appState.valuationWeights,
+        positionWeights: appState.positionWeights
       });
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
