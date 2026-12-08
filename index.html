@@ -5205,10 +5205,26 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
         });
 
 
-        Object.values(refreshedPlayers).forEach(player => {
+          Object.values(refreshedPlayers).forEach(player => {
+          const bsId = String(
+            player?.internal_id || player?.bs_id || ""
+          ).trim();
+
           const sleeperId = String(player?.sleeper_id || "").trim();
-          if (sleeperId) delete mergedInactivePlayers[sleeperId];
+
+          if (bsId) delete mergedInactivePlayers[bsId];
+
+          Object.entries(mergedInactivePlayers).forEach(([key, inactivePlayer]) => {
+            if (
+              sleeperId &&
+              String(inactivePlayer?.sleeper_id || inactivePlayer?.id || "").trim() === sleeperId
+            ) {
+              delete mergedInactivePlayers[key];
+            }
+          });
         });
+
+        
 
         appState.inactivePlayers = mergedInactivePlayers;
 
