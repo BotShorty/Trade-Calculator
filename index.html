@@ -5683,37 +5683,49 @@ function selectTradeManager(userId) {
     }
 
     // --- LOKALE SPEICHERUNG & AES-GCM BACKUP ---
-    function persistLocalState() {
-      const safeCopy = {
-  settings: { username: appState.settings.username, leagueId: appState.settings.leagueId, userId: appState.settings.userId, currentWeek: appState.settings.currentWeek, currentSeason: appState.settings.currentSeason },
-  lastSyncTimestamp: appState.lastSyncTimestamp,
-  lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
-  players: appState.players,
-  inactivePlayers: appState.inactivePlayers || {}, 
-  contractLookupPlayers: appState.contractLookupPlayers,
-  rosters: appState.rosters,
-  users: appState.users,
-  pickMarket: appState.pickMarket,   
-  leaguePicks: appState.leaguePicks,
-  draftSlotByRosterId: appState.draftSlotByRosterId,
-  pickOwnerByKey: appState.pickOwnerByKey,
-  dataQuality: appState.dataQuality,
-  valuationWeights: appState.valuationWeights,
-  positionWeights: appState.positionWeights
-      };
-            try {
-        localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(safeCopy));
-      } catch (error) {
-        if (error.name === "QuotaExceededError") {
-          console.warn("Lokaler Speicher ist voll. Daten bleiben vorerst im Arbeitsspeicher.");
-          const status = document.getElementById("backup-status");
-          if (status) {
-            status.textContent = "Warnung: Lokaler Speicher ist voll. Bitte erst ein vollständiges Backup erstellen.";
-          }
-          return;
-        }
-        throw error;
+    
+function persistLocalState() {
+  const safeCopy = {
+    settings: {
+      username: appState.settings.username,
+      leagueId: appState.settings.leagueId,
+      userId: appState.settings.userId,
+      currentWeek: appState.settings.currentWeek,
+      currentSeason: appState.settings.currentSeason
+    },
+    lastSyncTimestamp: appState.lastSyncTimestamp,
+    lastPlayerDatabaseRefresh: appState.lastPlayerDatabaseRefresh,
+    players: appState.players,
+    inactivePlayers: appState.inactivePlayers || {},
+    contractLookupPlayers: appState.contractLookupPlayers,
+    rosters: appState.rosters,
+    users: appState.users,
+    pickMarket: appState.pickMarket,
+    leaguePicks: appState.leaguePicks,
+    draftSlotByRosterId: appState.draftSlotByRosterId,
+    pickOwnerByKey: appState.pickOwnerByKey,
+    dataQuality: appState.dataQuality,
+    valuationWeights: appState.valuationWeights,
+    positionWeights: appState.positionWeights
+  };
+
+  const stateSnapshot = JSON.parse(JSON.stringify(safeCopy));
+
+  appStateWriteQueue = appStateWriteQueue
+    .then(() => writeAppStateToIndexedDB(stateSnapshot))
+    .catch(error => {
+      console.error("Speichern in IndexedDB fehlgeschlagen:", error);
+
+      const status = document.getElementById("backup-status");
+      if (status) {
+        status.textContent =
+          "FEHLER: Lokale Speicherung fehlgeschlagen: " + error.message;
       }
+    });
+
+  return appStateWriteQueue;
+}
+
     }
 
     async function deriveKey(password, salt) {
