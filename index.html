@@ -2424,21 +2424,23 @@ if (top15) {
         // App-Spieler ausschließlich über ihre BS-ID zuordnen.
         const appPlayersByBsId = new Map();
 
-        Object.entries(appState.players).forEach(([sleeperId, player]) => {
+                Object.values(appState.players).forEach(player => {
           const bsId = String(player.internal_id || "").trim();
-          if (!bsId) return;
+          if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+            throw new Error(`Ungültige BS-ID in der Snap-Berechnung: ${bsId || "fehlt"}`);
+          }
 
           if (appPlayersByBsId.has(bsId)) {
             throw new Error(`BS-ID mehrfach in der App vorhanden: ${bsId}`);
           }
 
-          appPlayersByBsId.set(bsId, { sleeperId, player });
+          appPlayersByBsId.set(bsId, player);
         });
 
         const availableYears = new Set();
         const mappedGsisIds = new Set();
         const mappedPfrIds = new Set();
-        const appearanceSleeperIds = new Set();
+        const appearanceBsIds = new Set();
         const accum = new Map();
 
         Object.entries(performanceDatabase.players).forEach(
@@ -2456,7 +2458,7 @@ if (top15) {
 
             if (!appEntry) return;
 
-            const { sleeperId, player } = appEntry;
+            const player = appEntry;
             const dbGsisId = String(dbPlayer.gsis_id || "").trim();
             const appGsisId = String(player.gsis_id || "").trim();
 
@@ -2501,8 +2503,7 @@ if (top15) {
                   return;
                 }
 
-                appearanceSleeperIds.add(sleeperId);
-
+                appearanceBsIds.add(bsId);
                 const fields = ["QB", "RB", "WR", "TE"].includes(group)
                 ? ["offense_pct"]
                 : ["defense_pct"];
@@ -2530,15 +2531,15 @@ if (top15) {
                     return;
                   }
 
-if (!accum.has(sleeperId)) {
-  accum.set(sleeperId, {
-    byPosition: {},
-    seasons: new Set()
-  });
-}
 
-const value = accum.get(sleeperId);
+                if (!accum.has(bsId)) {
+                  accum.set(bsId, {
+                    byPosition: {},
+                    seasons: new Set()
+                  });
+                }
 
+                const value = accum.get(bsId);
 if (!value.byPosition[group]) {
   value.byPosition[group] = {
     weighted: 0,
@@ -2565,25 +2566,29 @@ value.seasons.add(year);
         }
 
         // Ergebnisse zunächst vollständig vorbereiten.
-        const stagedPlayers = new Map(
-          Object.entries(appState.players).map(([id]) => [
-            id,
-            {
-              snapPct: null,
-              snapPctByGroup: null,
-              snapScoreByPosition: {},
-              snapDataSeasons: 0,
-              snapUpdatedAt: null,
-              perfHasNflAppearance: appearanceSleeperIds.has(id)
-            }
-          ])
+                const stagedPlayers = new Map(
+          Object.values(appState.players).map(player => {
+            const bsId = String(player.internal_id || "").trim();
+
+            return [
+              bsId,
+              {
+                snapPct: null,
+                snapPctByGroup: null,
+                snapScoreByPosition: {},
+                snapDataSeasons: 0,
+                snapUpdatedAt: null,
+                perfHasNflAppearance: appearanceBsIds.has(bsId)
+              }
+            ];
+          })
         );
 
         let matched = 0;
 
-        accum.forEach((value, sleeperId) => {
-          const staged = stagedPlayers.get(sleeperId);
-          const player = getAppPlayerBySleeperId(sleeperId);
+        accum.forEach((value, bsId) => {
+          const staged = stagedPlayers.get(bsId);
+          const player = getAppPlayerByBsId(bsId);
 
           if (!player || !staged) return;
 
@@ -2614,8 +2619,8 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
             // Snap-Ranglisten getrennt nach Positionsgruppe berechnen.
         const snapRankItemsByPosition = new Map();
 
-        stagedPlayers.forEach((staged, id) => {
-          const player = getAppPlayerBySleeperId(id);
+          stagedPlayers.forEach((staged, bsId) => {
+          const player = getAppPlayerByBsId(bsId);
           const group = snapPositionGroup(player?.pos);
           const rawValue = group
             ? staged.snapPctByGroup?.[group]
@@ -2642,11 +2647,11 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
         });
 
         // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
-        stagedPlayers.forEach((staged, id) => {
-        const player = getAppPlayerBySleeperId(id);
-        if (!player) return;
+                stagedPlayers.forEach((staged, bsId) => {
+          const player = getAppPlayerByBsId(bsId);
+          if (!player) return;
 
-Object.assign(player, staged);
+          Object.assign(player, staged);
         });
 
         return {
