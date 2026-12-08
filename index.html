@@ -3962,7 +3962,17 @@ const AGE_CURVES = {
   );
 }
 
-    function getDraftCapitalScore(player) {
+    
+
+      if (player.draftStatus === "undrafted") {
+        return 0;
+      }
+
+      if (player.draftStatus === "unknown") {
+        return null;
+      }
+
+  function getDraftCapitalScore(player) {
   const round = Number(player.draftRound);
   const pick = Number(player.draftPick);
   const draftYear = Number(player.draftYear);
