@@ -2605,7 +2605,7 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
         const snapRankItemsByPosition = new Map();
 
         stagedPlayers.forEach((staged, id) => {
-          const player = appState.players[id];
+          const player = getAppPlayerBySleeperId(id);
           const group = snapPositionGroup(player?.pos);
           const rawValue = group
             ? staged.snapPctByGroup?.[group]
