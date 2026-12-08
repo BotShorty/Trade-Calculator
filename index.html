@@ -824,6 +824,97 @@
     }
 
     
+    let nflverseDraftPickByGsis = new Map();
+    let nflverseDraftMaxPickByYear = new Map();
+
+    async function loadNflverseDraftPicks() {
+      const response = await fetch(NFLVERSE_DRAFT_PICKS_URL, {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Draftdaten: HTTP ${response.status}`
+        );
+      }
+
+      const csvText = await response.text();
+
+      if (
+        !csvText ||
+        !csvText.includes("gsis_id") ||
+        !csvText.includes("season") ||
+        !csvText.includes("pick")
+      ) {
+        throw new Error("Draft-CSV: Format unerwartet");
+      }
+
+      const rows = parseCsv(csvText);
+
+      if (!rows.length) {
+        throw new Error("Draft-CSV enthält keine Datensätze");
+      }
+
+      const picksByGsis = new Map();
+      const maxPickByYear = new Map();
+      const duplicateGsis = new Set();
+
+      rows.forEach(row => {
+        const year = Number(row.season);
+        const round = Number(row.round);
+        const overallPick = Number(row.pick);
+        const gsisId = String(row.gsis_id || "").trim();
+
+        if (
+          !Number.isInteger(year) ||
+          year < 1936 ||
+          !Number.isInteger(overallPick) ||
+          overallPick < 1
+        ) {
+          return;
+        }
+
+        maxPickByYear.set(
+          year,
+          Math.max(
+            maxPickByYear.get(year) || 0,
+            overallPick
+          )
+        );
+
+        if (!gsisId) return;
+
+        if (picksByGsis.has(gsisId)) {
+          duplicateGsis.add(gsisId);
+          picksByGsis.delete(gsisId);
+          return;
+        }
+
+        if (duplicateGsis.has(gsisId)) return;
+
+        picksByGsis.set(gsisId, {
+          draftYear: year,
+          draftRound: Number.isInteger(round) ? round : null,
+          overallPick
+        });
+      });
+
+      if (!picksByGsis.size || !maxPickByYear.size) {
+        throw new Error("Draftdaten konnten nicht zugeordnet werden");
+      }
+
+      nflverseDraftPickByGsis = picksByGsis;
+      nflverseDraftMaxPickByYear = maxPickByYear;
+
+      return {
+        matchedPlayers: picksByGsis.size,
+        draftYears: maxPickByYear.size,
+        duplicateGsis: duplicateGsis.size
+      };
+    }
+
+
+    
     async function loadNflverseWeeklyCsv(year) {
       const response = await fetch(NFLVERSE_WEEKLY_STATS_URL(year), {
         cache: "no-cache"
