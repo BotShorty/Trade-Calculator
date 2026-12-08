@@ -4429,7 +4429,7 @@ function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
     .querySelectorAll(".player-evaluation-details")
     .forEach(el => el.remove());
 
-  const player = appState.players[String(playerId)];
+  const player = getAppPlayerBySleeperId(playerId);
   if (!player) return;
 
   row.insertAdjacentHTML(
