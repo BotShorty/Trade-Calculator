@@ -4667,9 +4667,14 @@ const draftMaxPickByYear = new Map();
       : null;
   }
 
+    ambiguousSleeperDraftIds.forEach(id => bySleeper.delete(id));
+
   return {
     resolve,
-    ambiguousCount: ambiguousIds.size
+    ambiguousCount: ambiguousIds.size,
+    draftBySleeper: bySleeper,
+    draftMaxPickByYear,
+    ambiguousDraftCount: ambiguousSleeperDraftIds.size
   };
   }
     async function refreshPlayerDatabase() {
