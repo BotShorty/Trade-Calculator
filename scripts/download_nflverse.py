@@ -703,6 +703,29 @@ def build_player_id_map():
 
             old_by_sleeper[sleeper_id] = record
 
+    # Alte Datensätze zusätzlich über eindeutige GSIS-IDs wiederfinden.
+    # Mehrdeutige GSIS-Zuordnungen werden niemals automatisch verwendet.
+    old_by_gsis = defaultdict(dict)
+
+    for record in old_records:
+        external_ids = record.get("external_ids")
+        if not isinstance(external_ids, dict):
+            external_ids = {}
+
+        gsis_values = {
+            value
+            for value in (
+                clean(record.get("gsis_id")),
+                clean(external_ids.get("gsis_id"))
+            )
+            if value
+        }
+
+        for gsis_id in gsis_values:
+            internal_id = record.get("internal_id")
+            if internal_id:
+                old_by_gsis[gsis_id][internal_id] = record
+
     
     # NFLverse-Verknüpfungen vorbereiten.
     nflverse_by_gsis = defaultdict(set)
@@ -808,14 +831,21 @@ def build_player_id_map():
         gsis = clean(player.get("gsis_id"))
 
 
-        old_record = old_by_sleeper.get(sleeper_id)
+                old_record = old_by_sleeper.get(sleeper_id)
 
         if old_record:
             internal_id = old_record["internal_id"]
             record = dict(old_record)
+
         elif sleeper_id in reserved_sleeper_ids:
             internal_id = reserved_sleeper_ids[sleeper_id]
             record = {}
+
+        elif gsis and len(old_by_gsis.get(gsis, {})) == 1:
+            old_record = next(iter(old_by_gsis[gsis].values()))
+            internal_id = old_record["internal_id"]
+            record = dict(old_record)
+
         else:
             internal_id = new_internal_id()
             record = {}
