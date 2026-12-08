@@ -857,15 +857,32 @@
         throw new Error("Draft-CSV enthält keine Datensätze");
       }
 
-      const picksByGsis = new Map();
+            const picksByGsis = new Map();
+      const picksByPfr = new Map();
       const maxPickByYear = new Map();
       const duplicateGsis = new Set();
+      const duplicatePfr = new Set();
+
+      const addPick = (map, duplicates, id, pickInfo) => {
+        if (!id) return;
+
+        if (map.has(id)) {
+          duplicates.add(id);
+          map.delete(id);
+          return;
+        }
+
+        if (duplicates.has(id)) return;
+
+        map.set(id, pickInfo);
+      };
 
       rows.forEach(row => {
         const year = Number(row.season);
         const round = Number(row.round);
         const overallPick = Number(row.pick);
         const gsisId = String(row.gsis_id || "").trim();
+        const pfrId = String(row.pfr_player_id || "").trim();
 
         if (
           !Number.isInteger(year) ||
@@ -884,22 +901,26 @@
           )
         );
 
-        if (!gsisId) return;
-
-        if (picksByGsis.has(gsisId)) {
-          duplicateGsis.add(gsisId);
-          picksByGsis.delete(gsisId);
-          return;
-        }
-
-        if (duplicateGsis.has(gsisId)) return;
-
-        picksByGsis.set(gsisId, {
+        const pickInfo = {
           draftYear: year,
           draftRound: Number.isInteger(round) ? round : null,
           overallPick
-        });
+        };
+
+        addPick(picksByGsis, duplicateGsis, gsisId, pickInfo);
+        addPick(picksByPfr, duplicatePfr, pfrId, pickInfo);
       });
+
+      if (
+        (!picksByGsis.size && !picksByPfr.size) ||
+        !maxPickByYear.size
+      ) {
+        throw new Error("Draftdaten konnten nicht zugeordnet werden");
+      }
+
+      nflverseDraftPickByGsis = picksByGsis;
+      nflverseDraftPickByPfr = picksByPfr;
+      nflverseDraftMaxPickByYear = maxPickByYear;
 
       if (!picksByGsis.size || !maxPickByYear.size) {
         throw new Error("Draftdaten konnten nicht zugeordnet werden");
