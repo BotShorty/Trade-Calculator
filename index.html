@@ -5783,7 +5783,7 @@ function renderMissingGsisPlayers() {
             ${escapeHtml(p.team || "Unbekannt")}
             ${status ? " · NFL-Status: " + escapeHtml(status) : ""}
           </div>
-          <div class="muted">Sleeper-ID: ${escapeHtml(p.id)}</div>
+          <div class="muted">Sleeper-ID:${escapeHtml(p.sleeper_id || "Unbekannt")}</div>
         </div>
       </div>
     `;
