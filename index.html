@@ -5942,7 +5942,7 @@ function selectTradeManager(userId) {
           let label = "", val = 0;
           const player = item.type === "player" ? getAppPlayerBySleeperId(item.id) : null;
           if (player) {
-            const p = appState.players[item.id];
+            const p = player;
             label = `${p.pos} ${formatPlayerName(p)}`;
             val = getBestPlayerEvaluation(p, strat).value;
           } else if (item.type === "pick") {
