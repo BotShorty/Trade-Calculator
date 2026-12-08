@@ -2353,7 +2353,10 @@ if (top15) {
 
       // Erst nach vollständiger Berechnung alle Ergebnisse übernehmen.
       stagedPlayers.forEach(({ id, data }) => {
-        Object.assign(appState.players[id], data);
+      const appPlayer = getAppPlayerBySleeperId(id);
+      if (!appPlayer) return;
+
+Object.assign(appPlayer, data);
       });
 
             return {
