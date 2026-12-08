@@ -4368,6 +4368,24 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
 }
 
     
+function getAppPlayerBySleeperId(sleeperId) {
+  const id = String(sleeperId || "").trim();
+  if (!id) return null;
+
+  // Übergangsweise weiterhin direkten Zugriff über den alten Schlüssel erlauben.
+  const directMatch = appState.players?.[id];
+  if (directMatch) return directMatch;
+
+  // Nach der Umstellung über die im Spieler gespeicherte Sleeper-ID suchen.
+  const matches = Object.values(appState.players || {}).filter(player =>
+    String(player?.sleeper_id || player?.id || "").trim() === id
+  );
+
+  return matches.length === 1 ? matches[0] : null;
+}
+
+
+    
 function setTravisHunterDetailPosition(playerId, strategyKey, pos, trigger) {
   if (!["WR", "DB"].includes(pos)) return;
 
