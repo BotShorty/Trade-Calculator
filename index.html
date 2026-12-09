@@ -2718,7 +2718,7 @@ value.seasons.add(year);
         }
 
         // Ergebnisse zunächst vollständig vorbereiten.
-                const stagedPlayers = new Map(
+        const stagedPlayers = new Map(
           Object.values(appState.players).map(player => {
             const bsId = String(player.internal_id || "").trim();
 
@@ -2730,9 +2730,12 @@ value.seasons.add(year);
                 snapScoreByPosition: {},
                 snapDataSeasons: 0,
                 snapUpdatedAt: null,
+                snapDataStatus: "no_data",
                 perfHasNflAppearance: appearanceBsIds.has(bsId)
               }
             ];
+          })
+        );
           })
         );
 
