@@ -2754,7 +2754,13 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
   }
 });
 
-          if (!Object.keys(byGroup).length) return;
+                    if (!Object.keys(byGroup).length) return;
+
+          staged.snapDataStatus = Object.values(byGroup).some(
+            value => value > 0
+          )
+            ? "valid"
+            : "valid_zero";
 
           staged.snapPctByGroup = byGroup;
 
