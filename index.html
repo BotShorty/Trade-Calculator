@@ -2814,6 +2814,19 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
           });
         });
 
+                stagedPlayers.forEach((staged, bsId) => {
+          if (!["no_data", "unmapped"].includes(staged.snapDataStatus)) {
+            return;
+          }
+
+          const player = getAppPlayerByBsId(bsId);
+          const group = snapPositionGroup(player?.pos);
+
+          if (group) {
+            staged.snapScoreByPosition[group] = -1;
+          }
+        });
+
         // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
                 stagedPlayers.forEach((staged, bsId) => {
           const player = getAppPlayerByBsId(bsId);
