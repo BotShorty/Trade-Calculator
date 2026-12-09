@@ -4844,17 +4844,19 @@ const draftMaxPickByYear = new Map();
       : null;
   }
 
-    ambiguousSleeperDraftIds.forEach(id => bySleeper.delete(id));
+    ambiguousDraftExternalIds.forEach(key => {
+  draftByExternalId.delete(key);
+});
 
-    return {
-    resolve,
-    resolveSleeperIdFromCsv: buildSleeperCsvIdResolver(rows),
-    ambiguousCount: ambiguousIds.size,
-    draftBySleeper: bySleeper,
-    draftMaxPickByYear,
-    ambiguousDraftCount: ambiguousSleeperDraftIds.size
-  };
-  }
+return {
+  resolve,
+  resolveSleeperIdFromCsv: buildSleeperCsvIdResolver(rows),
+  ambiguousCount: ambiguousIds.size,
+  draftBySleeper: bySleeper,
+  draftByExternalId,
+  draftMaxPickByYear,
+  ambiguousDraftCount: ambiguousDraftExternalIds.size
+};
 
 
 function buildBsIdResolver(mapData) {
