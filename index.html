@@ -1467,7 +1467,38 @@ Object.values(appState.players).forEach(player => {
             // bleiben in der PerformanceDB erhalten.
             if (!appPlayer) return;
 
-            const dbGsisId = String(dbPlayer.gsis_id || "").trim();
+            const registryPlayer =
+  appState.bsIdResolver?.getPlayerByBsId(bsId);
+
+if (!registryPlayer) {
+  throw new Error(
+    `BS_ID fehlt in der zentralen SpielerDB: ${bsId}`
+  );
+}
+
+const dbGsisId = String(dbPlayer.gsis_id || "").trim();
+const registryGsisId = String(
+  registryPlayer.external_ids?.gsis_id ||
+  registryPlayer.gsis_id ||
+  ""
+).trim();
+
+const dbPfrId = String(dbPlayer.pfr_id || "").trim();
+const registryPfrId = String(
+  registryPlayer.external_ids?.pfr_id ||
+  registryPlayer.pfr_id ||
+  ""
+).trim();
+
+if (
+  dbGsisId !== registryGsisId ||
+  dbPfrId !== registryPfrId ||
+  (!dbGsisId && !dbPfrId)
+) {
+  throw new Error(
+    `BS-ID-/externe-ID-Zuordnung stimmt nicht überein: ${bsId}`
+  );
+}
             const appGsisId = String(appPlayer.gsis_id || "").trim();
 
             if (!dbGsisId || dbGsisId !== appGsisId) {
