@@ -949,6 +949,69 @@ def build_player_id_map():
                 value = clean_crosswalk_id(row.get(field))
                 if value:
                     crosswalk_candidates[sleeper_id][field].add(value)
+
+        # CSV-Datensätze ohne Sleeper-ID sicher über Name und Position zuordnen.
+    def normalize_player_position(value):
+        position = clean(value).upper()
+
+        position_groups = {
+            "S": "DB",
+            "FS": "DB",
+            "SS": "DB",
+            "CB": "DB",
+            "DE": "DL",
+            "DT": "DL",
+            "NT": "DL",
+            "EDGE": "DL",
+            "OLB": "LB",
+            "ILB": "LB",
+            "MLB": "LB",
+            "PK": "K"
+        }
+
+        return position_groups.get(position, position)
+
+    players_by_name = defaultdict(list)
+
+    for bs_id, record in players.items():
+        name = clean(record.get("name"))
+
+        if name:
+            normalized_name = " ".join(name.casefold().split())
+            players_by_name[normalized_name].append((bs_id, record))
+
+    crosswalk_rows_by_bs = {}
+
+    for normalized_name, csv_rows in crosswalk_by_name.items():
+        # Nur genau einen CSV-Datensatz ohne Sleeper-ID akzeptieren.
+        if len(csv_rows) != 1:
+            continue
+
+        csv_row = csv_rows[0]
+
+        if clean_crosswalk_id(csv_row.get("sleeper_id")):
+            continue
+
+        # Auch der Spielername muss in der SpielerDB eindeutig sein.
+        db_matches = players_by_name.get(normalized_name, [])
+
+        if len(db_matches) != 1:
+            continue
+
+        bs_id, player_record = db_matches[0]
+
+        csv_position = normalize_player_position(
+            csv_row.get("position")
+        )
+        player_position = normalize_player_position(
+            player_record.get("position")
+        )
+
+        # Keine Zuordnung bei fehlender oder abweichender Positionsgruppe.
+        if not csv_position or csv_position != player_position:
+            continue
+
+        crosswalk_rows_by_bs[bs_id] = csv_row
     
     external_ids_by_bs = {}
 
