@@ -2810,12 +2810,6 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
                 : (scores.get(item.id) ?? null);
           });
         });
-          const scores = calculateRankScores(items, true);
-
-          scores.forEach((score, id) => {
-            stagedPlayers.get(id).snapScoreByPosition[group] = score;
-          });
-        });
 
         // Erst nach vollständiger Prüfung alle Ergebnisse übernehmen.
                 stagedPlayers.forEach((staged, bsId) => {
