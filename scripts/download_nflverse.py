@@ -952,7 +952,7 @@ def build_player_id_map():
 
         # CSV-Datensätze ohne Sleeper-ID sicher über Name und Position zuordnen.
     def normalize_player_position(value):
-        position = clean(value).upper()
+        position = (clean(value) or "").upper()
 
         position_groups = {
             "S": "DB",
