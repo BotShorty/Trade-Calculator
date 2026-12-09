@@ -1027,6 +1027,15 @@ def build_player_id_map():
             for field, values in crosswalk_candidates[sleeper_id].items():
                 candidates[field].update(values)
 
+        # Fehlende Sleeper-ID-Zuordnungen über den geprüften Namen ergänzen.
+        name_matched_row = crosswalk_rows_by_bs.get(bs_id)
+
+        if name_matched_row:
+            for field in crosswalk_fields:
+                value = clean_crosswalk_id(name_matched_row.get(field))
+                if value:
+                    candidates[field].add(value)
+
         # Bereits gespeicherte externe IDs erhalten.
         previous_external_ids = record.get("external_ids")
         if isinstance(previous_external_ids, dict):
