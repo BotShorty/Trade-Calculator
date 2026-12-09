@@ -5982,7 +5982,7 @@ const contractResult = await loadNflContractData();
 }
        function renderPerformanceLed(player) {
     const status =
-    player.snapDataStatus === "no_data" && player.perfStatus !== "red"
+        snapPositionGroup(player.pos) && player.snapDataStatus === "no_data" && player.perfStatus !== "red"
       ? "yellow"
       : player.perfStatus;
   const isFa = player.contractStatus === "FA";
