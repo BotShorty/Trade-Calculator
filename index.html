@@ -4753,9 +4753,7 @@ const draftMaxPickByYear = new Map();
       );
     }
 
-    if (
-      sleeperId &&
-      sleeperId !== "NA" &&
+        if (
       Number.isInteger(draftYear) &&
       draftYear >= 1936 &&
       Number.isInteger(draftRound) &&
@@ -4771,20 +4769,27 @@ const draftMaxPickByYear = new Map();
         draftPick: draftOverallPick
       };
 
-      const existing = bySleeper.get(sleeperId);
+      idFields.forEach(field => {
+        const value = String(row[field] || "").trim();
 
-      if (
-        existing &&
-        (
-          existing.draftYear !== draftInfo.draftYear ||
-          existing.draftRound !== draftInfo.draftRound ||
-          existing.draftPick !== draftInfo.draftPick
-        )
-      ) {
-        ambiguousSleeperDraftIds.add(sleeperId);
-      } else {
-        bySleeper.set(sleeperId, draftInfo);
-      }
+        if (!value || value.toUpperCase() === "NA") return;
+
+        const key = `${field}:${value}`;
+        const existing = draftByExternalId.get(key);
+
+        if (
+          existing &&
+          (
+            existing.draftYear !== draftInfo.draftYear ||
+            existing.draftRound !== draftInfo.draftRound ||
+            existing.draftPick !== draftInfo.draftPick
+          )
+        ) {
+          ambiguousDraftExternalIds.add(key);
+        } else {
+          draftByExternalId.set(key, draftInfo);
+        }
+      });
     }
 
     const pfrId = String(row.pfr_id || "").trim();
