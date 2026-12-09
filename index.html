@@ -5981,7 +5981,10 @@ const contractResult = await loadNflContractData();
   return "";
 }
        function renderPerformanceLed(player) {
-  const status = player.perfStatus;
+    const status =
+    player.snapDataStatus === "no_data" && player.perfStatus !== "red"
+      ? "yellow"
+      : player.perfStatus;
   const isFa = player.contractStatus === "FA";
   const rosterLabel = isFa ? "FA" : getNflRosterStatusLabel(player.nflRosterStatus);
 
