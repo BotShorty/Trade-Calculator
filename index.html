@@ -2380,8 +2380,13 @@ if (top15) {
             } else {
               player.perfStatusReason = "Leistungsdaten vorhanden, aber keine gültige Positionszuordnung für den Score";
             }
-          }
-          return
+          
+                    }
+          return;
+        }
+
+        player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
+          ?? availableScores[0];
 
         player.perfScore = player.perfScoresByPosition[nflPositionGroup(player.pos)]
           ?? availableScores[0];
