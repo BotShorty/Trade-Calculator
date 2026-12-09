@@ -3358,35 +3358,22 @@ if (gsisId && isActive) {
           const activeContracts = all.filter(c => c.isActive);
           let c;
 
-          if (activeContracts.length > 1) {
-            ambiguous++;
+          if (activeContracts.length === 0) {
             players.forEach(p => {
-            p.contractStatus = "ambiguous";
-          });
-            contractAmbiguityDetails.push({
-              type: "Mehrere aktive Verträge",
-              gsisId,
-              players: players.map(p => ({
-                name: p.name || "",
-                sleeperId: String(p.id || ""),
-                position: p.pos || "",
-                team: p.team || ""
-              })),
-              contracts: activeContracts
+              p.contractStatus = "FA";
+              delete p.contractYearsRemaining;
+              delete p.contractUpdatedAt;
             });
             return;
           }
 
- if (activeContracts.length !== 1) {
-  players.forEach(p => {
-    p.contractStatus = "FA";
-    delete p.contractYearsRemaining;
-    delete p.contractUpdatedAt;
-  });
-  return;
-}
-
-c = activeContracts[0];
+          // Bei mehreren aktiven Verträgen den mit dem spätesten Vertragsende wählen.
+          c = activeContracts.reduce((longest, candidate) =>
+            candidate.yearSigned + candidate.years >
+            longest.yearSigned + longest.years
+              ? candidate
+              : longest
+          );
 
           const player = players[0];
           
