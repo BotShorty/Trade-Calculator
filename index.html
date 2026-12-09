@@ -4794,8 +4794,9 @@ const draftMaxPickByYear = new Map();
 
     ambiguousSleeperDraftIds.forEach(id => bySleeper.delete(id));
 
-  return {
+    return {
     resolve,
+    resolveSleeperIdFromCsv: buildSleeperCsvIdResolver(rows),
     ambiguousCount: ambiguousIds.size,
     draftBySleeper: bySleeper,
     draftMaxPickByYear,
