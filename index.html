@@ -5913,7 +5913,7 @@ const contractResult = await loadNflContractData();
       ? `${reason} · NFL-Kaderstatus: ${rosterLabel}`
       : reason;
 
-  return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${rosterLabel}</span>`;
+  return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" onclick="event.stopPropagation(); alert('${escapeHtml(title).replace(/'/g, "\\'")}')" style="cursor:pointer">${rosterLabel}</span>`;
 }
 
     // --- DASHBOARD & SPIELERSUCHE ---
