@@ -5912,8 +5912,7 @@ const contractResult = await loadNflContractData();
     : rosterLabel
       ? `${reason} · NFL-Kaderstatus: ${rosterLabel}`
       : reason;
-
-  return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" onclick="event.stopPropagation(); alert('${escapeHtml(title).replace(/'/g, "\\'")}')" style="cursor:pointer">${rosterLabel}</span>`;
+return `<span class="perf-led ${status || ""}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" onclick="event.stopPropagation(); alert(this.getAttribute('aria-label'))" style="cursor:pointer">${rosterLabel}</span>`;
 }
 
     // --- DASHBOARD & SPIELERSUCHE ---
