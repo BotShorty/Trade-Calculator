@@ -3398,33 +3398,23 @@ player.contractStatus = c.isActive ? "active" :
             return;
           }
 
-                      const activeContracts = all.filter(c => c.isActive);
+                                const activeContracts = all.filter(c => c.isActive);
           let c;
 
-          if (activeContracts.length > 1) {
-            ambiguous++;
-            player.contractStatus = "ambiguous";
-            contractAmbiguityDetails.push({
-              type: "Mehrere aktive Verträge",
-              players: [{
-                name: player.name || "",
-                sleeperId,
-                position: player.pos || "",
-                team: player.team || ""
-              }],
-              contracts: activeContracts
-            });
-            return;
-          }
-
-                    if (activeContracts.length !== 1) {
+          if (activeContracts.length === 0) {
             player.contractStatus = "FA";
             delete player.contractYearsRemaining;
             delete player.contractUpdatedAt;
             return;
           }
 
-          c = activeContracts[0];
+          // Bei mehreren aktiven Verträgen den mit dem spätesten Vertragsende wählen.
+          c = activeContracts.reduce((longest, candidate) =>
+            candidate.yearSigned + candidate.years >
+            longest.yearSigned + longest.years
+              ? candidate
+              : longest
+          );
 
           const contractEndYear = c.yearSigned + c.years;
           player.contractStatus = "active";
