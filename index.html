@@ -2602,19 +2602,52 @@ if (dbPfrId) mappedPfrIds.add(dbPfrId);
                   return;
                 }
 
-                appearanceBsIds.add(bsId);
-                const fields = ["QB", "RB", "WR", "TE"].includes(group)
-                ? ["offense_pct"]
-                : ["defense_pct"];
+                const hasActualNflSnap = [
+  "offense_snaps",
+  "defense_snaps",
+  "st_snaps"
+].some(field => {
+  const value = row[field];
+  return value != null &&
+    value !== "" &&
+    Number.isFinite(Number(value)) &&
+    Number(value) > 0;
+});
 
-                const recency = getSeasonWeight(year, currentSeason);
+if (hasActualNflSnap) appearanceBsIds.add(bsId);
 
-                fields.forEach(field => {
-                  const rawPct = row[field];
+const fields = ["QB", "RB", "WR", "TE"].includes(group)
+  ? ["offense_pct"]
+  : ["defense_pct"];
 
-                  if (rawPct == null || rawPct === "") return;
+const recency = getSeasonWeight(year, currentSeason);
 
-                  let pct = Number(rawPct);
+fields.forEach(field => {
+  const rawPct = row[field];
+  let pct;
+
+  if (rawPct == null || rawPct === "") {
+    const countField = field === "offense_pct"
+      ? "offense_snaps"
+      : "defense_snaps";
+
+    const rawCount = row[countField];
+
+    if (rawCount == null || rawCount === "") return;
+
+    const snapCount = Number(rawCount);
+
+    if (!Number.isFinite(snapCount) || snapCount < 0) {
+      invalidPercentages++;
+      return;
+    }
+
+    if (snapCount !== 0) return;
+
+    pct = 0;
+  } else {
+    pct = Number(rawPct);
+  }
 
                   // nflverse-Werte können als Anteil oder Prozent vorliegen.
                   if (Number.isFinite(pct) && pct >= 0 && pct <= 1) {
