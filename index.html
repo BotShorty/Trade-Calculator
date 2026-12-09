@@ -832,6 +832,58 @@
       return rows.filter(r => r.length === headers.length).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
     }
 
+    function buildSleeperCsvIdResolver(rows) {
+  const byGsis = new Map();
+  const byPfr = new Map();
+  const ambiguousGsis = new Set();
+  const ambiguousPfr = new Set();
+
+  function clean(value) {
+    const result = String(value ?? "").trim();
+    return !result || result.toUpperCase() === "NA"
+      ? ""
+      : result;
+  }
+
+  function add(map, ambiguous, externalId, sleeperId) {
+    if (!externalId || !sleeperId || ambiguous.has(externalId)) return;
+
+    const existing = map.get(externalId);
+
+    if (existing && existing !== sleeperId) {
+      map.delete(externalId);
+      ambiguous.add(externalId);
+      return;
+    }
+
+    map.set(externalId, sleeperId);
+  }
+
+  (rows || []).forEach(row => {
+    const sleeperId = clean(row.sleeper_id);
+    if (!sleeperId) return;
+
+    add(byGsis, ambiguousGsis, clean(row.gsis_id), sleeperId);
+    add(byPfr, ambiguousPfr, clean(row.pfr_id), sleeperId);
+  });
+
+  return function(player) {
+    const matches = new Set();
+    const gsisId = clean(player?.gsis_id);
+    const pfrId = clean(player?.pfr_id);
+
+    if (gsisId && !ambiguousGsis.has(gsisId) && byGsis.has(gsisId)) {
+      matches.add(byGsis.get(gsisId));
+    }
+
+    if (pfrId && !ambiguousPfr.has(pfrId) && byPfr.has(pfrId)) {
+      matches.add(byPfr.get(pfrId));
+    }
+
+    return matches.size === 1 ? [...matches][0] : null;
+  };
+}
+
     
     let nflverseDraftPickByGsis = new Map();
     let nflverseDraftPickByPfr = new Map();
