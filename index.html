@@ -5823,42 +5823,83 @@ const contractResult = await loadNflContractData();
 
     if (
       !id ||
-      gsisCounts.get(id) !== 1 ||
-      !mappedGsis.has(id) ||
-      player.perfHasNflAppearance
-    ) {
-      return;
-    }
 
-    if (
-      player.perfStatus !== "green" &&
-      player.perfStatus !== "red"
-    ) {
-      player.perfScore = 0;
-      player.perfDataSeasons = 0;
-      player.perfStatus = "green";
-      player.perfStatusReason =
-        "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
-    }
+                if (
+          snapSourceComplete &&
+          nflPerfResult.totalSeasons > 0 &&
+          nflPerfResult.loadedSeasons === nflPerfResult.totalSeasons &&
+          nflPerfResult.errors.length === 0
+        ) {
+          const gsisCounts = new Map();
 
-    const snapGroup = snapPositionGroup(player.pos);
+          Object.values(appState.players).forEach(player => {
+            const id = String(player.gsis_id || "").trim();
+            if (id) {
+              gsisCounts.set(id, (gsisCounts.get(id) || 0) + 1);
+            }
+          });
 
-    player.snapPct = 0;
-    player.snapPctByGroup = {
-      ...(player.snapPctByGroup || {}),
-      ...(snapGroup ? { [snapGroup]: 0 } : {})
-    };
-    player.snapScoreByPosition = snapGroup
-      ? { [snapGroup]: 0 }
-      : {};
-    player.snapDataSeasons = 0;
-  });
-}
-            
+          const mappedGsis = new Set(snapResult.mappedGsisIds || []);
 
-        
+          // Performance: Spieler mit NFL-Einsatz, aber ohne verwertbare Leistungsdaten.
+          Object.values(appState.players).forEach(player => {
+            const id = String(player.gsis_id || "").trim();
+
+            if (
+              id &&
+              gsisCounts.get(id) === 1 &&
+              mappedGsis.has(id) &&
+              player.perfHasNflAppearance &&
+              player.perfStatusReason ===
+                "Keine verwertbaren NFL-Leistungsdaten mit dieser GSIS-ID im betrachteten Zeitraum" &&
+              player.perfStatus !== "green" &&
+              player.perfStatus !== "red"
+            ) {
+              player.perfScore = 0;
+              player.perfDataSeasons = 0;
+              player.perfStatus = "green";
+              player.perfStatusReason =
+                "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
+            }
+          });
+
+          // Keine NFL-Regular-Season-Einsätze: gültige Snap- und Performance-Nullwerte.
+          Object.values(appState.players).forEach(player => {
+            const id = String(player.gsis_id || "").trim();
+
+            if (
+              !id ||
+              gsisCounts.get(id) !== 1 ||
+              !mappedGsis.has(id) ||
+              player.perfHasNflAppearance
+            ) {
+              return;
+            }
+
+            if (
+              player.perfStatus !== "green" &&
+              player.perfStatus !== "red"
+            ) {
+              player.perfScore = 0;
+              player.perfDataSeasons = 0;
+              player.perfStatus = "green";
+              player.perfStatusReason =
+                "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
+            }
+
+            const snapGroup = snapPositionGroup(player.pos);
+
+            player.snapPct = 0;
+            player.snapPctByGroup = {
+              ...(player.snapPctByGroup || {}),
+              ...(snapGroup ? { [snapGroup]: 0 } : {})
+            };
+            player.snapScoreByPosition = snapGroup
+              ? { [snapGroup]: 0 }
+              : {};
+            player.snapDataSeasons = 0;
+          });
         }
-        
         appState.dataQuality = buildDataQualityReport(nflPerfResult, snapResult, contractResult);
         renderDataQualityReport(appState.dataQuality);
 
