@@ -5167,8 +5167,16 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
   return;
 }
 
+          const internalId = idBySleeper.get(String(id));
 
-                    const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
+if (!internalId) {
+  throw new Error(
+    `Keine eindeutige BS_ID für aktiven Sleeper-Spieler ${id} gefunden.`
+  );
+}
+
+
+          const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
 
           const jsonSleeperId =
             String(mapData.players?.[internalId]?.sleeper_id || "").trim() || null;
