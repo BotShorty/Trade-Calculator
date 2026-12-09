@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-09T11:56:56.212845+00:00",
+  "generated_at": "2026-12-09T12:15:40.638797+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 10024,
@@ -24467,7 +24467,7 @@
     "BS_2FC4",
     "BS_2FC5"
   ],
-  "unresolved_count": 3458,
+  "unresolved_count": 3347,
   "players": {
     "BS_1A99": {
       "internal_id": "BS_1A99",
@@ -25216,9 +25216,9 @@
     "BS_0A08": {
       "internal_id": "BS_0A08",
       "sleeper_id": "13618",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041354",
+      "otc_id": "13713",
+      "pfr_id": "ThomJa08",
       "name": "Jacob Thomas",
       "position": "DB",
       "team": "MIN",
@@ -25226,7 +25226,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0A08",
       "external_ids": {
-        "sleeper_id": "13618"
+        "mfl_id": "17753",
+        "gsis_id": "00-0041354",
+        "pff_id": "156722",
+        "nfl_id": "63618",
+        "espn_id": "5082397",
+        "cbs_id": "28878712",
+        "pfr_id": "ThomJa08",
+        "rotowire_id": "19762",
+        "stats_id": "42920",
+        "sleeper_id": "13618",
+        "otc_id": "13713"
       }
     },
     "BS_1787": {
@@ -28555,9 +28565,9 @@
     "BS_09BB": {
       "internal_id": "BS_09BB",
       "sleeper_id": "13523",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040883",
+      "otc_id": "13294",
+      "pfr_id": "JohnDa11",
       "name": "Dalton Johnson",
       "position": "DB",
       "team": "LV",
@@ -28565,7 +28575,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09BB",
       "external_ids": {
-        "sleeper_id": "13523"
+        "mfl_id": "17635",
+        "gsis_id": "00-0040883",
+        "pff_id": "146252",
+        "nfl_id": "62772",
+        "espn_id": "4682488",
+        "cbs_id": "26731360",
+        "pfr_id": "JohnDa11",
+        "rotowire_id": "19576",
+        "stats_id": "42788",
+        "sleeper_id": "13523",
+        "otc_id": "13294"
       }
     },
     "BS_1CC0": {
@@ -29050,7 +29070,7 @@
       "sleeper_id": "4909",
       "gsis_id": null,
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "StalDu00",
       "name": "Duce Staley",
       "position": "RB",
       "team": null,
@@ -29058,6 +29078,13 @@
       "in_sleeper": true,
       "bs_id": "BS_15BA",
       "external_ids": {
+        "mfl_id": "2968",
+        "cbs_id": "1757",
+        "pfr_id": "StalDu00",
+        "cfbref_id": "duce-staley-1",
+        "rotowire_id": "749",
+        "rotoworld_id": "688",
+        "stats_id": "3980",
         "sleeper_id": "4909"
       }
     },
@@ -30069,9 +30096,9 @@
     "BS_09DA": {
       "internal_id": "BS_09DA",
       "sleeper_id": "13567",
-      "gsis_id": null,
+      "gsis_id": "00-0041120",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "PaynVJ00",
       "name": "VJ Payne",
       "position": "DB",
       "team": "NYJ",
@@ -30079,6 +30106,15 @@
       "in_sleeper": true,
       "bs_id": "BS_09DA",
       "external_ids": {
+        "mfl_id": "17684",
+        "gsis_id": "00-0041120",
+        "nfl_id": "62850",
+        "espn_id": "4837388",
+        "cbs_id": "28900837",
+        "pfr_id": "PaynVJ00",
+        "cfbref_id": "vj-payne-1",
+        "rotowire_id": "19586",
+        "stats_id": "42850",
         "sleeper_id": "13567"
       }
     },
@@ -32591,6 +32627,12 @@
       "in_sleeper": true,
       "bs_id": "BS_23C8",
       "external_ids": {
+        "mfl_id": "13458",
+        "cbs_id": "1880838",
+        "rotowire_id": "11417",
+        "rotoworld_id": "11749",
+        "stats_id": "29604",
+        "stats_global_id": "607692",
         "sleeper_id": "3587"
       }
     },
@@ -36069,9 +36111,9 @@
     "BS_06FC": {
       "internal_id": "BS_06FC",
       "sleeper_id": "12752",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040371",
+      "otc_id": "12714",
+      "pfr_id": "GregEr00",
       "name": "Eric Gregory",
       "position": "DT",
       "team": "NE",
@@ -36079,7 +36121,16 @@
       "in_sleeper": true,
       "bs_id": "BS_06FC",
       "external_ids": {
-        "sleeper_id": "12752"
+        "mfl_id": "17417",
+        "gsis_id": "00-0040371",
+        "pff_id": "98930",
+        "nfl_id": "58810",
+        "espn_id": "4567171",
+        "pfr_id": "GregEr00",
+        "rotowire_id": "18709",
+        "stats_id": "42053",
+        "sleeper_id": "12752",
+        "otc_id": "12714"
       }
     },
     "BS_2169": {
@@ -36411,6 +36462,8 @@
       "in_sleeper": true,
       "bs_id": "BS_16F2",
       "external_ids": {
+        "mfl_id": "3513",
+        "rotowire_id": "1115",
         "sleeper_id": "5258"
       }
     },
@@ -38675,9 +38728,9 @@
     "BS_0948": {
       "internal_id": "BS_0948",
       "sleeper_id": "13385",
-      "gsis_id": null,
+      "gsis_id": "00-0041543",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "DelaMa00",
       "name": "Mansoor Delane",
       "position": "DB",
       "team": "KC",
@@ -38685,6 +38738,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0948",
       "external_ids": {
+        "mfl_id": "17562",
+        "gsis_id": "00-0041543",
+        "nfl_id": "62628",
+        "espn_id": "4880124",
+        "cbs_id": "28876570",
+        "pfr_id": "DelaMa00",
+        "cfbref_id": "mansoor-delane-1",
+        "rotowire_id": "19398",
+        "stats_id": "42628",
         "sleeper_id": "13385"
       }
     },
@@ -38940,9 +39002,9 @@
     "BS_09E0": {
       "internal_id": "BS_09E0",
       "sleeper_id": "13574",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041118",
+      "otc_id": "13370",
+      "pfr_id": "RobiLa04",
       "name": "Landon Robinson",
       "position": "NT",
       "team": "CIN",
@@ -38950,7 +39012,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09E0",
       "external_ids": {
-        "sleeper_id": "13574"
+        "mfl_id": "17682",
+        "gsis_id": "00-0041118",
+        "pff_id": "162580",
+        "nfl_id": "62848",
+        "espn_id": "5081542",
+        "cbs_id": "28910527",
+        "pfr_id": "RobiLa04",
+        "cfbref_id": "landon-robinson-1",
+        "rotowire_id": "19619",
+        "stats_id": "42848",
+        "sleeper_id": "13574",
+        "otc_id": "13370"
       }
     },
     "BS_074B": {
@@ -41240,9 +41313,9 @@
     "BS_0886": {
       "internal_id": "BS_0886",
       "sleeper_id": "13195",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040604",
+      "otc_id": "12720",
+      "pfr_id": "HarvJa00",
       "name": "Jahfari Harvey",
       "position": "DE",
       "team": null,
@@ -41250,7 +41323,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0886",
       "external_ids": {
-        "sleeper_id": "13195"
+        "mfl_id": "17451",
+        "gsis_id": "00-0040604",
+        "pff_id": "98118",
+        "nfl_id": "59059",
+        "espn_id": "4427408",
+        "pfr_id": "HarvJa00",
+        "rotowire_id": "19113",
+        "sleeper_id": "13195",
+        "otc_id": "12720"
       }
     },
     "BS_0E1A": {
@@ -42134,9 +42215,9 @@
     "BS_0734": {
       "internal_id": "BS_0734",
       "sleeper_id": "12819",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040089",
+      "otc_id": "12770",
+      "pfr_id": "KnowKe00",
       "name": "Kevin Knowles",
       "position": "DB",
       "team": "TB",
@@ -42144,7 +42225,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0734",
       "external_ids": {
-        "sleeper_id": "12819"
+        "mfl_id": "17376",
+        "gsis_id": "00-0040089",
+        "pff_id": "143885",
+        "nfl_id": "58523",
+        "espn_id": "4602648",
+        "cbs_id": "26697508",
+        "pfr_id": "KnowKe00",
+        "rotowire_id": "19003",
+        "stats_id": "42118",
+        "sleeper_id": "12819",
+        "otc_id": "12770"
       }
     },
     "BS_0354": {
@@ -44525,9 +44616,9 @@
     "BS_0815": {
       "internal_id": "BS_0815",
       "sleeper_id": "13073",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040560",
+      "otc_id": "12877",
+      "pfr_id": "ValdSe00",
       "name": "Sebastian Valdez",
       "position": "DL",
       "team": "SF",
@@ -44535,7 +44626,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0815",
       "external_ids": {
-        "sleeper_id": "13073"
+        "mfl_id": "17796",
+        "gsis_id": "00-0040560",
+        "pff_id": "147682",
+        "nfl_id": "59006",
+        "espn_id": "4775220",
+        "cbs_id": "3163185",
+        "pfr_id": "ValdSe00",
+        "rotowire_id": "19178",
+        "stats_id": "42383",
+        "sleeper_id": "13073",
+        "otc_id": "12877"
       }
     },
     "BS_12BA": {
@@ -45140,6 +45241,12 @@
       "in_sleeper": true,
       "bs_id": "BS_1276",
       "external_ids": {
+        "mfl_id": "12907",
+        "cbs_id": "1996838",
+        "rotowire_id": "11434",
+        "rotoworld_id": "11809",
+        "stats_id": "29659",
+        "stats_global_id": "691355",
         "gsis_id": "00-0032584",
         "pfr_id": "RoseNi00",
         "otc_id": "5159",
@@ -45197,9 +45304,9 @@
     "BS_08CB": {
       "internal_id": "BS_08CB",
       "sleeper_id": "13270",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041399",
+      "otc_id": "13341",
+      "pfr_id": "DaniCJ00",
       "name": "CJ Daniels",
       "position": "WR",
       "team": "LAR",
@@ -45207,7 +45314,20 @@
       "in_sleeper": true,
       "bs_id": "BS_08CB",
       "external_ids": {
-        "sleeper_id": "13270"
+        "mfl_id": "17504",
+        "fantasypros_id": "28125",
+        "gsis_id": "00-0041399",
+        "pff_id": "123874",
+        "nfl_id": "62819",
+        "espn_id": "4605951",
+        "cbs_id": "3167404",
+        "pfr_id": "DaniCJ00",
+        "cfbref_id": "cj-daniels-1",
+        "rotowire_id": "19316",
+        "ktc_id": "1966",
+        "stats_id": "42819",
+        "sleeper_id": "13270",
+        "otc_id": "13341"
       }
     },
     "BS_21AA": {
@@ -45804,8 +45924,18 @@
       "in_sleeper": true,
       "bs_id": "BS_2464",
       "external_ids": {
+        "mfl_id": "8825",
         "gsis_id": "00-0033389",
+        "pff_id": "3761",
+        "nfl_id": "32338",
+        "espn_id": "10588",
+        "fleaflicker_id": "4652",
+        "cbs_id": "1221727",
         "pfr_id": "JoneDa06",
+        "rotowire_id": "5449",
+        "rotoworld_id": "4316",
+        "stats_id": "8399",
+        "stats_global_id": "235014",
         "otc_id": "6128",
         "sleeper_id": "4423"
       }
@@ -50196,9 +50326,9 @@
     "BS_0919": {
       "internal_id": "BS_0919",
       "sleeper_id": "13340",
-      "gsis_id": null,
+      "gsis_id": "00-0041031",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "BainRu00",
       "name": "Rueben Bain Jr.",
       "position": "DL",
       "team": "TB",
@@ -50206,6 +50336,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0919",
       "external_ids": {
+        "mfl_id": "17550",
+        "gsis_id": "00-0041031",
+        "nfl_id": "62637",
+        "espn_id": "4870617",
+        "cbs_id": "29125808",
+        "pfr_id": "BainRu00",
+        "cfbref_id": "rueben-bain-jr-1",
+        "rotowire_id": "19395",
+        "stats_id": "42637",
         "sleeper_id": "13340"
       }
     },
@@ -53247,6 +53386,12 @@
       "in_sleeper": true,
       "bs_id": "BS_150A",
       "external_ids": {
+        "mfl_id": "13368",
+        "cbs_id": "2820050",
+        "rotowire_id": "12270",
+        "rotoworld_id": "12546",
+        "stats_id": "30403",
+        "stats_global_id": "694667",
         "sleeper_id": "4630"
       }
     },
@@ -55133,6 +55278,11 @@
       "in_sleeper": true,
       "bs_id": "BS_24DF",
       "external_ids": {
+        "mfl_id": "13555",
+        "cbs_id": "1984151",
+        "rotowire_id": "11641",
+        "rotoworld_id": "11862",
+        "stats_id": "29736",
         "sleeper_id": "3749"
       }
     },
@@ -56120,9 +56270,9 @@
     "BS_0F40": {
       "internal_id": "BS_0F40",
       "sleeper_id": "256",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0019310",
+      "otc_id": "249",
+      "pfr_id": "linderia01",
       "name": "Rian Lindell",
       "position": "K",
       "team": null,
@@ -56130,7 +56280,21 @@
       "in_sleeper": true,
       "bs_id": "BS_0F40",
       "external_ids": {
-        "sleeper_id": "256"
+        "mfl_id": "5919",
+        "sportradar_id": "f07fcd37-8671-4f9d-9659-455114a6b345",
+        "gsis_id": "00-0019310",
+        "pff_id": "754",
+        "nfl_id": "2504046",
+        "espn_id": "2489",
+        "fleaflicker_id": "1675",
+        "cbs_id": "195697",
+        "pfr_id": "linderia01",
+        "rotowire_id": "1521",
+        "rotoworld_id": "2299",
+        "stats_id": "5388",
+        "stats_global_id": "25507",
+        "sleeper_id": "256",
+        "otc_id": "249"
       }
     },
     "BS_1ED4": {
@@ -57598,9 +57762,9 @@
     "BS_09E2": {
       "internal_id": "BS_09E2",
       "sleeper_id": "13576",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041401",
+      "otc_id": "13368",
+      "pfr_id": "SpeaRo01",
       "name": "Robert Spears-Jennings",
       "position": "DB",
       "team": "PIT",
@@ -57608,7 +57772,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09E2",
       "external_ids": {
-        "sleeper_id": "13576"
+        "mfl_id": "17680",
+        "gsis_id": "00-0041401",
+        "pff_id": "158074",
+        "nfl_id": "62846",
+        "espn_id": "4820584",
+        "cbs_id": "28877887",
+        "pfr_id": "SpeaRo01",
+        "cfbref_id": "robert-spears-jennings-1",
+        "rotowire_id": "19595",
+        "stats_id": "42846",
+        "sleeper_id": "13576",
+        "otc_id": "13368"
       }
     },
     "BS_0E3D": {
@@ -58619,9 +58794,9 @@
     "BS_093B": {
       "internal_id": "BS_093B",
       "sleeper_id": "13373",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041111",
+      "otc_id": "13358",
+      "pfr_id": "CurrCa00",
       "name": "Caden Curry",
       "position": "DL",
       "team": "IND",
@@ -58629,7 +58804,18 @@
       "in_sleeper": true,
       "bs_id": "BS_093B",
       "external_ids": {
-        "sleeper_id": "13373"
+        "mfl_id": "17674",
+        "gsis_id": "00-0041111",
+        "pff_id": "156488",
+        "nfl_id": "62836",
+        "espn_id": "4685324",
+        "cbs_id": "28877692",
+        "pfr_id": "CurrCa00",
+        "cfbref_id": "caden-curry-1",
+        "rotowire_id": "19499",
+        "stats_id": "42836",
+        "sleeper_id": "13373",
+        "otc_id": "13358"
       }
     },
     "BS_004F": {
@@ -58685,9 +58871,9 @@
     "BS_0744": {
       "internal_id": "BS_0744",
       "sleeper_id": "12836",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040357",
+      "otc_id": "12884",
+      "pfr_id": "WashTr00",
       "name": "Trey Washington",
       "position": "DB",
       "team": "IND",
@@ -58695,7 +58881,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0744",
       "external_ids": {
-        "sleeper_id": "12836"
+        "mfl_id": "17392",
+        "gsis_id": "00-0040357",
+        "pff_id": "146822",
+        "nfl_id": "58793",
+        "espn_id": "4599160",
+        "cbs_id": "26694949",
+        "pfr_id": "WashTr00",
+        "rotowire_id": "19084",
+        "stats_id": "42135",
+        "sleeper_id": "12836",
+        "otc_id": "12884"
       }
     },
     "BS_155A": {
@@ -61772,9 +61968,9 @@
     "BS_0AC4": {
       "internal_id": "BS_0AC4",
       "sleeper_id": "13833",
-      "gsis_id": null,
+      "gsis_id": "00-0041145",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "ZvadDo00",
       "name": "Dominic Zvada",
       "position": "K",
       "team": "NYG",
@@ -61782,6 +61978,14 @@
       "in_sleeper": true,
       "bs_id": "BS_0AC4",
       "external_ids": {
+        "mfl_id": "17736",
+        "gsis_id": "00-0041145",
+        "nfl_id": "63212",
+        "espn_id": "5082424",
+        "cbs_id": "28876817",
+        "pfr_id": "ZvadDo00",
+        "rotowire_id": "18509",
+        "stats_id": "43171",
         "sleeper_id": "13833"
       }
     },
@@ -64163,6 +64367,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2562",
       "external_ids": {
+        "mfl_id": "12935",
+        "cbs_id": "2237127",
+        "rotowire_id": "11539",
+        "rotoworld_id": "11828",
+        "stats_id": "29685",
+        "stats_global_id": "732560",
         "sleeper_id": "3782"
       }
     },
@@ -64387,9 +64597,9 @@
     "BS_0800": {
       "internal_id": "BS_0800",
       "sleeper_id": "13049",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040411",
+      "otc_id": "12742",
+      "pfr_id": "HuzzAl00",
       "name": "Alijah Huzzie",
       "position": "DB",
       "team": "JAX",
@@ -64397,7 +64607,16 @@
       "in_sleeper": true,
       "bs_id": "BS_0800",
       "external_ids": {
-        "sleeper_id": "13049"
+        "mfl_id": "17447",
+        "gsis_id": "00-0040411",
+        "pff_id": "101807",
+        "nfl_id": "58853",
+        "espn_id": "4577494",
+        "pfr_id": "HuzzAl00",
+        "rotowire_id": "18610",
+        "stats_id": "42361",
+        "sleeper_id": "13049",
+        "otc_id": "12742"
       }
     },
     "BS_216A": {
@@ -70504,6 +70723,12 @@
       "in_sleeper": true,
       "bs_id": "BS_131C",
       "external_ids": {
+        "mfl_id": "12915",
+        "cbs_id": "2252466",
+        "rotowire_id": "11602",
+        "rotoworld_id": "12090",
+        "stats_id": "30040",
+        "stats_global_id": "925022",
         "sleeper_id": "3911"
       }
     },
@@ -70624,9 +70849,9 @@
     "BS_09EA": {
       "internal_id": "BS_09EA",
       "sleeper_id": "13586",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041119",
+      "otc_id": "13371",
+      "pfr_id": "KuwaJa00",
       "name": "Jackson Kuwatch",
       "position": "LB",
       "team": "CAR",
@@ -70634,7 +70859,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09EA",
       "external_ids": {
-        "sleeper_id": "13586"
+        "mfl_id": "17683",
+        "fantasypros_id": "28494",
+        "gsis_id": "00-0041119",
+        "pff_id": "145075",
+        "nfl_id": "62849",
+        "espn_id": "4875592",
+        "cbs_id": "26702519",
+        "pfr_id": "KuwaJa00",
+        "rotowire_id": "19752",
+        "stats_id": "42849",
+        "sleeper_id": "13586",
+        "otc_id": "13371"
       }
     },
     "BS_229C": {
@@ -71698,9 +71934,9 @@
     "BS_093A": {
       "internal_id": "BS_093A",
       "sleeper_id": "13372",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041501",
+      "otc_id": "13184",
+      "pfr_id": "MasoR01",
       "name": "R Mason Thomas",
       "position": "DL",
       "team": "KC",
@@ -71708,7 +71944,17 @@
       "in_sleeper": true,
       "bs_id": "BS_093A",
       "external_ids": {
-        "sleeper_id": "13372"
+        "mfl_id": "17583",
+        "gsis_id": "00-0041501",
+        "pff_id": "158080",
+        "nfl_id": "62662",
+        "espn_id": "5081927",
+        "cbs_id": "28910131",
+        "pfr_id": "MasoR01",
+        "rotowire_id": "19416",
+        "stats_id": "42662",
+        "sleeper_id": "13372",
+        "otc_id": "13184"
       }
     },
     "BS_0AA6": {
@@ -72931,6 +73177,12 @@
       "in_sleeper": true,
       "bs_id": "BS_25D9",
       "external_ids": {
+        "mfl_id": "14174",
+        "cbs_id": "2239522",
+        "rotowire_id": "13571",
+        "rotoworld_id": "14355",
+        "stats_id": "32453",
+        "stats_global_id": "913532",
         "gsis_id": "00-0035326",
         "pfr_id": "LamaTr01",
         "otc_id": "8284",
@@ -74311,9 +74563,9 @@
     "BS_0553": {
       "internal_id": "BS_0553",
       "sleeper_id": "12282",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039332",
+      "otc_id": "11933",
+      "pfr_id": "RaveCJ00",
       "name": "C.J. Ravenell",
       "position": "DL",
       "team": "CAR",
@@ -74321,7 +74573,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0553",
       "external_ids": {
-        "sleeper_id": "12282"
+        "mfl_id": "17374",
+        "gsis_id": "00-0039332",
+        "pff_id": "134584",
+        "nfl_id": "57486",
+        "espn_id": "4700676",
+        "cbs_id": "29376328",
+        "pfr_id": "RaveCJ00",
+        "rotowire_id": "18224",
+        "stats_id": "41582",
+        "sleeper_id": "12282",
+        "otc_id": "11933"
       }
     },
     "BS_00B6": {
@@ -79334,6 +79596,12 @@
       "in_sleeper": true,
       "bs_id": "BS_262E",
       "external_ids": {
+        "mfl_id": "12892",
+        "cbs_id": "2010563",
+        "rotowire_id": "11581",
+        "rotoworld_id": "11916",
+        "stats_id": "29820",
+        "stats_global_id": "702781",
         "sleeper_id": "3754"
       }
     },
@@ -80126,9 +80394,9 @@
     "BS_09E4": {
       "internal_id": "BS_09E4",
       "sleeper_id": "13578",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041130",
+      "otc_id": "13390",
+      "pfr_id": "ScotMi00",
       "name": "Miles Scott",
       "position": "DB",
       "team": "DEN",
@@ -80136,7 +80404,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09E4",
       "external_ids": {
-        "sleeper_id": "13578"
+        "mfl_id": "17694",
+        "gsis_id": "00-0041130",
+        "pff_id": "144809",
+        "nfl_id": "62868",
+        "espn_id": "4880014",
+        "cbs_id": "3163329",
+        "pfr_id": "ScotMi00",
+        "rotowire_id": "19760",
+        "stats_id": "42868",
+        "sleeper_id": "13578",
+        "otc_id": "13390"
       }
     },
     "BS_1F0C": {
@@ -83540,9 +83818,9 @@
     "BS_09AF": {
       "internal_id": "BS_09AF",
       "sleeper_id": "13510",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041088",
+      "otc_id": "13315",
+      "pfr_id": "PrunKa00",
       "name": "Karon Prunty",
       "position": "DB",
       "team": "NE",
@@ -83550,7 +83828,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09AF",
       "external_ids": {
-        "sleeper_id": "13510"
+        "mfl_id": "17649",
+        "gsis_id": "00-0041088",
+        "pff_id": "122574",
+        "nfl_id": "62793",
+        "espn_id": "4606666",
+        "cbs_id": "3162507",
+        "pfr_id": "PrunKa00",
+        "rotowire_id": "19835",
+        "stats_id": "42783",
+        "sleeper_id": "13510",
+        "otc_id": "13315"
       }
     },
     "BS_06FE": {
@@ -86328,9 +86616,9 @@
     "BS_095E": {
       "internal_id": "BS_095E",
       "sleeper_id": "13406",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041466",
+      "otc_id": "13285",
+      "pfr_id": "RamsKa01",
       "name": "Kamari Ramsey",
       "position": "DB",
       "team": "HOU",
@@ -86338,7 +86626,18 @@
       "in_sleeper": true,
       "bs_id": "BS_095E",
       "external_ids": {
-        "sleeper_id": "13406"
+        "mfl_id": "17564",
+        "gsis_id": "00-0041466",
+        "pff_id": "162465",
+        "nfl_id": "62763",
+        "espn_id": "4685518",
+        "cbs_id": "28926952",
+        "pfr_id": "RamsKa01",
+        "cfbref_id": "kamari-ramsey-1",
+        "rotowire_id": "19589",
+        "stats_id": "42765",
+        "sleeper_id": "13406",
+        "otc_id": "13285"
       }
     },
     "BS_0EF3": {
@@ -86604,9 +86903,9 @@
     "BS_0994": {
       "internal_id": "BS_0994",
       "sleeper_id": "13474",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041055",
+      "otc_id": "13244",
+      "pfr_id": "HuskJa00",
       "name": "Jalen Huskey",
       "position": "DB",
       "team": "JAX",
@@ -86614,7 +86913,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0994",
       "external_ids": {
-        "sleeper_id": "13474"
+        "mfl_id": "17610",
+        "gsis_id": "00-0041055",
+        "pff_id": "163106",
+        "nfl_id": "62722",
+        "espn_id": "4912185",
+        "cbs_id": "28901425",
+        "pfr_id": "HuskJa00",
+        "cfbref_id": "jalen-huskey-1",
+        "rotowire_id": "19386",
+        "stats_id": "42722",
+        "sleeper_id": "13474",
+        "otc_id": "13244"
       }
     },
     "BS_12F9": {
@@ -87610,9 +87920,9 @@
     "BS_09B5": {
       "internal_id": "BS_09B5",
       "sleeper_id": "13517",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041528",
+      "otc_id": "13302",
+      "pfr_id": "TaafMi00",
       "name": "Michael Taaffe",
       "position": "DB",
       "team": "MIA",
@@ -87620,7 +87930,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09B5",
       "external_ids": {
-        "sleeper_id": "13517"
+        "mfl_id": "17640",
+        "gsis_id": "00-0041528",
+        "pff_id": "144732",
+        "nfl_id": "62780",
+        "espn_id": "4880346",
+        "cbs_id": "26730988",
+        "pfr_id": "TaafMi00",
+        "cfbref_id": "michael-taaffe-1",
+        "rotowire_id": "19598",
+        "stats_id": "42787",
+        "sleeper_id": "13517",
+        "otc_id": "13302"
       }
     },
     "BS_1F02": {
@@ -87872,6 +88193,12 @@
       "in_sleeper": true,
       "bs_id": "BS_269C",
       "external_ids": {
+        "mfl_id": "13429",
+        "cbs_id": "2708409",
+        "rotowire_id": "11708",
+        "rotoworld_id": "12194",
+        "stats_id": "30099",
+        "stats_global_id": "479086",
         "gsis_id": "00-0033185",
         "pfr_id": "BighAd00",
         "otc_id": "5557",
@@ -88252,9 +88579,9 @@
     "BS_0957": {
       "internal_id": "BS_0957",
       "sleeper_id": "13399",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041064",
+      "otc_id": "13275",
+      "pfr_id": "SmitGe01",
       "name": "Genesis Smith",
       "position": "DB",
       "team": "LAC",
@@ -88262,7 +88589,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0957",
       "external_ids": {
-        "sleeper_id": "13399"
+        "mfl_id": "17626",
+        "gsis_id": "00-0041064",
+        "pff_id": "171868",
+        "nfl_id": "62753",
+        "espn_id": "4950551",
+        "cbs_id": "29123553",
+        "pfr_id": "SmitGe01",
+        "cfbref_id": "genesis-smith-1",
+        "rotowire_id": "19594",
+        "stats_id": "42753",
+        "sleeper_id": "13399",
+        "otc_id": "13275"
       }
     },
     "BS_0CE7": {
@@ -89792,8 +90130,15 @@
       "in_sleeper": true,
       "bs_id": "BS_1752",
       "external_ids": {
-        "gsis_id": "00-0034338",
+        "mfl_id": "13843",
+        "cbs_id": "2139771",
         "pfr_id": "FrazJo00",
+        "cfbref_id": "joshua-frazier-1",
+        "rotowire_id": "12908",
+        "rotoworld_id": "13342",
+        "stats_id": "31217",
+        "stats_global_id": "835802",
+        "gsis_id": "00-0034338",
         "otc_id": "7131",
         "sleeper_id": "5364"
       }
@@ -94875,9 +95220,9 @@
     "BS_02CE": {
       "internal_id": "BS_02CE",
       "sleeper_id": "11552",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039207",
+      "otc_id": "11600",
+      "pfr_id": "NchaDu00",
       "name": "Durell Nchami",
       "position": "LB",
       "team": null,
@@ -94885,7 +95230,17 @@
       "in_sleeper": true,
       "bs_id": "BS_02CE",
       "external_ids": {
-        "sleeper_id": "11552"
+        "mfl_id": "17409",
+        "gsis_id": "00-0039207",
+        "pff_id": "81292",
+        "nfl_id": "57034",
+        "espn_id": "4360638",
+        "cbs_id": "2966063",
+        "pfr_id": "NchaDu00",
+        "rotowire_id": "17294",
+        "stats_id": "40867",
+        "sleeper_id": "11552",
+        "otc_id": "11600"
       }
     },
     "BS_194B": {
@@ -95114,9 +95469,9 @@
     "BS_07F1": {
       "internal_id": "BS_07F1",
       "sleeper_id": "13028",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040537",
+      "otc_id": "12680",
+      "pfr_id": "DaviEl00",
       "name": "Elliott Davison",
       "position": "DB",
       "team": "NE",
@@ -95124,7 +95479,17 @@
       "in_sleeper": true,
       "bs_id": "BS_07F1",
       "external_ids": {
-        "sleeper_id": "13028"
+        "mfl_id": "17812",
+        "gsis_id": "00-0040537",
+        "pff_id": "133219",
+        "nfl_id": "58983",
+        "espn_id": "4688366",
+        "cbs_id": "3168403",
+        "pfr_id": "DaviEl00",
+        "rotowire_id": "19169",
+        "stats_id": "42346",
+        "sleeper_id": "13028",
+        "otc_id": "12680"
       }
     },
     "BS_0E19": {
@@ -95368,9 +95733,9 @@
     "BS_09D3": {
       "internal_id": "BS_09D3",
       "sleeper_id": "13560",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041580",
+      "otc_id": "13395",
+      "pfr_id": "BernUa00",
       "name": "Uar Bernard",
       "position": "DT",
       "team": "PHI",
@@ -95378,7 +95743,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09D3",
       "external_ids": {
-        "sleeper_id": "13560"
+        "mfl_id": "17698",
+        "gsis_id": "00-0041580",
+        "pff_id": "217399",
+        "nfl_id": "62873",
+        "espn_id": "5344966",
+        "cbs_id": "50046961",
+        "pfr_id": "BernUa00",
+        "rotowire_id": "19901",
+        "stats_id": "42873",
+        "sleeper_id": "13560",
+        "otc_id": "13395"
       }
     },
     "BS_19BF": {
@@ -95588,6 +95963,8 @@
       "in_sleeper": true,
       "bs_id": "BS_19EB",
       "external_ids": {
+        "mfl_id": "14133",
+        "rotowire_id": "13606",
         "sleeper_id": "6240"
       }
     },
@@ -96605,9 +96982,9 @@
     "BS_0949": {
       "internal_id": "BS_0949",
       "sleeper_id": "13386",
-      "gsis_id": null,
+      "gsis_id": "00-0041038",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "PondDA00",
       "name": "D'Angelo Ponds",
       "position": "DB",
       "team": "NYJ",
@@ -96615,6 +96992,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0949",
       "external_ids": {
+        "mfl_id": "17590",
+        "gsis_id": "00-0041038",
+        "nfl_id": "62672",
+        "espn_id": "5118340",
+        "cbs_id": "29145935",
+        "pfr_id": "PondDA00",
+        "cfbref_id": "dangelo-ponds-1",
+        "rotowire_id": "19397",
+        "stats_id": "42672",
         "sleeper_id": "13386"
       }
     },
@@ -100967,9 +101353,9 @@
     "BS_0ABA": {
       "internal_id": "BS_0ABA",
       "sleeper_id": "13823",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040928",
+      "otc_id": "13659",
+      "pfr_id": "GushKa00",
       "name": "Kapena Gushiken",
       "position": "DB",
       "team": "IND",
@@ -100977,7 +101363,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0ABA",
       "external_ids": {
-        "sleeper_id": "13823"
+        "mfl_id": "17788",
+        "gsis_id": "00-0040928",
+        "pff_id": "174157",
+        "nfl_id": "63005",
+        "espn_id": "5153072",
+        "cbs_id": "29124234",
+        "pfr_id": "GushKa00",
+        "rotowire_id": "19759",
+        "stats_id": "43163",
+        "sleeper_id": "13823",
+        "otc_id": "13659"
       }
     },
     "BS_17FD": {
@@ -102319,9 +102715,9 @@
     "BS_274C": {
       "internal_id": "BS_274C",
       "sleeper_id": "420",
-      "gsis_id": null,
+      "gsis_id": "00-0021096",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "ManuMa20",
       "name": "Marquand Manuel",
       "position": "SS",
       "team": null,
@@ -102329,6 +102725,18 @@
       "in_sleeper": true,
       "bs_id": "BS_274C",
       "external_ids": {
+        "mfl_id": "6689",
+        "gsis_id": "00-0021096",
+        "pff_id": "1166",
+        "nfl_id": "27314",
+        "espn_id": "3724",
+        "cbs_id": "302079",
+        "pfr_id": "ManuMa20",
+        "cfbref_id": "marquand-manuel-1",
+        "rotowire_id": "2684",
+        "rotoworld_id": "2518",
+        "stats_id": "6082",
+        "stats_global_id": "81175",
         "sleeper_id": "420"
       }
     },
@@ -102886,9 +103294,9 @@
     "BS_05AD": {
       "internal_id": "BS_05AD",
       "sleeper_id": "12388",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039480",
+      "otc_id": "12065",
+      "pfr_id": "ColbJo00",
       "name": "Jordan Colbert",
       "position": "DB",
       "team": null,
@@ -102896,7 +103304,17 @@
       "in_sleeper": true,
       "bs_id": "BS_05AD",
       "external_ids": {
-        "sleeper_id": "12388"
+        "mfl_id": "17378",
+        "gsis_id": "00-0039480",
+        "pff_id": "106063",
+        "nfl_id": "57595",
+        "espn_id": "4367504",
+        "cbs_id": "2966765",
+        "pfr_id": "ColbJo00",
+        "rotowire_id": "18252",
+        "stats_id": "41691",
+        "sleeper_id": "12388",
+        "otc_id": "12065"
       }
     },
     "BS_19CC": {
@@ -103359,9 +103777,9 @@
     "BS_09EB": {
       "internal_id": "BS_09EB",
       "sleeper_id": "13587",
-      "gsis_id": null,
+      "gsis_id": "00-0041127",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "HughPa00",
       "name": "Parker Hughes",
       "position": "LB",
       "team": "JAX",
@@ -103369,6 +103787,15 @@
       "in_sleeper": true,
       "bs_id": "BS_09EB",
       "external_ids": {
+        "mfl_id": "17690",
+        "fantasypros_id": "28489",
+        "gsis_id": "00-0041127",
+        "nfl_id": "62862",
+        "espn_id": "4880861",
+        "cbs_id": "26731288",
+        "pfr_id": "HughPa00",
+        "rotowire_id": "19803",
+        "stats_id": "42862",
         "sleeper_id": "13587"
       }
     },
@@ -107127,9 +107554,9 @@
     "BS_094C": {
       "internal_id": "BS_094C",
       "sleeper_id": "13389",
-      "gsis_id": null,
+      "gsis_id": "00-0041469",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "TerrAv00",
       "name": "Avieon Terrell",
       "position": "DB",
       "team": "ATL",
@@ -107137,6 +107564,15 @@
       "in_sleeper": true,
       "bs_id": "BS_094C",
       "external_ids": {
+        "mfl_id": "17572",
+        "gsis_id": "00-0041469",
+        "nfl_id": "62670",
+        "espn_id": "4870988",
+        "cbs_id": "29123901",
+        "pfr_id": "TerrAv00",
+        "cfbref_id": "avieon-terrell-1",
+        "rotowire_id": "19413",
+        "stats_id": "42670",
         "sleeper_id": "13389"
       }
     },
@@ -109743,6 +110179,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2798",
       "external_ids": {
+        "mfl_id": "12983",
+        "cbs_id": "2174816",
+        "rotowire_id": "10782",
+        "rotoworld_id": "10840",
+        "stats_id": "28806",
+        "stats_global_id": "605931",
         "sleeper_id": "2670"
       }
     },
@@ -109907,6 +110349,12 @@
       "in_sleeper": true,
       "bs_id": "BS_16E7",
       "external_ids": {
+        "mfl_id": "13925",
+        "cbs_id": "2925212",
+        "rotowire_id": "13093",
+        "rotoworld_id": "13551",
+        "stats_id": "31361",
+        "stats_global_id": "753609",
         "gsis_id": "00-0034147",
         "otc_id": "7485",
         "sleeper_id": "5247"
@@ -110492,9 +110940,9 @@
     "BS_092E": {
       "internal_id": "BS_092E",
       "sleeper_id": "13360",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041471",
+      "otc_id": "13202",
+      "pfr_id": "McNeEm00",
       "name": "Emmanuel McNeil-Warren",
       "position": "DB",
       "team": "CLE",
@@ -110502,7 +110950,18 @@
       "in_sleeper": true,
       "bs_id": "BS_092E",
       "external_ids": {
-        "sleeper_id": "13360"
+        "mfl_id": "17575",
+        "gsis_id": "00-0041471",
+        "pff_id": "163155",
+        "nfl_id": "62680",
+        "espn_id": "4837186",
+        "cbs_id": "28912466",
+        "pfr_id": "McNeEm00",
+        "cfbref_id": "emmanuel-mcneil-warren-1",
+        "rotowire_id": "19407",
+        "stats_id": "42680",
+        "sleeper_id": "13360",
+        "otc_id": "13202"
       }
     },
     "BS_01DA": {
@@ -110578,9 +111037,9 @@
     "BS_0B30": {
       "internal_id": "BS_0B30",
       "sleeper_id": "13968",
-      "gsis_id": null,
+      "gsis_id": "00-0041182",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "StevDr00",
       "name": "Drew Stevens",
       "position": "K",
       "team": "WAS",
@@ -110588,6 +111047,14 @@
       "in_sleeper": true,
       "bs_id": "BS_0B30",
       "external_ids": {
+        "mfl_id": "17726",
+        "gsis_id": "00-0041182",
+        "nfl_id": "63249",
+        "espn_id": "5081335",
+        "cbs_id": "28873746",
+        "pfr_id": "StevDr00",
+        "rotowire_id": "18511",
+        "stats_id": "43370",
         "sleeper_id": "13968"
       }
     },
@@ -112296,9 +112763,9 @@
     "BS_0793": {
       "internal_id": "BS_0793",
       "sleeper_id": "12923",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040397",
+      "otc_id": "12941",
+      "pfr_id": "ClarJo00",
       "name": "Jordan Clark",
       "position": "DB",
       "team": "NYJ",
@@ -112306,7 +112773,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0793",
       "external_ids": {
-        "sleeper_id": "12923"
+        "mfl_id": "17430",
+        "gsis_id": "00-0040397",
+        "pff_id": "97324",
+        "nfl_id": "58838",
+        "espn_id": "4429411",
+        "cbs_id": "3120845",
+        "pfr_id": "ClarJo00",
+        "rotowire_id": "19075",
+        "stats_id": "42227",
+        "sleeper_id": "12923",
+        "otc_id": "12941"
       }
     },
     "BS_0EF7": {
@@ -112663,6 +113140,12 @@
       "in_sleeper": true,
       "bs_id": "BS_14E1",
       "external_ids": {
+        "mfl_id": "13533",
+        "cbs_id": "2820002",
+        "rotowire_id": "12124",
+        "rotoworld_id": "12877",
+        "stats_id": "30787",
+        "stats_global_id": "727755",
         "gsis_id": "00-0033661",
         "pfr_id": "NealLe00",
         "otc_id": "6233",
@@ -114701,9 +115184,9 @@
     "BS_0937": {
       "internal_id": "BS_0937",
       "sleeper_id": "13369",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041470",
+      "otc_id": "13196",
+      "pfr_id": "CissBr00",
       "name": "Brandon Cisse",
       "position": "DB",
       "team": "GB",
@@ -114711,7 +115194,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0937",
       "external_ids": {
-        "sleeper_id": "13369"
+        "mfl_id": "17581",
+        "gsis_id": "00-0041470",
+        "pff_id": "170368",
+        "nfl_id": "62674",
+        "espn_id": "5076652",
+        "cbs_id": "29122356",
+        "pfr_id": "CissBr00",
+        "cfbref_id": "brandon-cisse-1",
+        "rotowire_id": "19414",
+        "stats_id": "42674",
+        "sleeper_id": "13369",
+        "otc_id": "13196"
       }
     },
     "BS_1342": {
@@ -116130,9 +116624,9 @@
     "BS_0B1B": {
       "internal_id": "BS_0B1B",
       "sleeper_id": "13934",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041159",
+      "otc_id": "13439",
+      "pfr_id": "McGrRo00",
       "name": "Rodney McGraw",
       "position": "DL",
       "team": "MIA",
@@ -116140,7 +116634,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0B1B",
       "external_ids": {
-        "sleeper_id": "13934"
+        "mfl_id": "17808",
+        "gsis_id": "00-0041159",
+        "pff_id": "145101",
+        "nfl_id": "63226",
+        "espn_id": "4433974",
+        "cbs_id": "26695166",
+        "pfr_id": "McGrRo00",
+        "rotowire_id": "20052",
+        "stats_id": "43341",
+        "sleeper_id": "13934",
+        "otc_id": "13439"
       }
     },
     "BS_0169": {
@@ -119072,7 +119576,7 @@
       "sleeper_id": "6366",
       "gsis_id": null,
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "WillAn20",
       "name": "Andrew Williams",
       "position": "DT",
       "team": null,
@@ -119080,6 +119584,14 @@
       "in_sleeper": true,
       "bs_id": "BS_1A51",
       "external_ids": {
+        "mfl_id": "7017",
+        "cbs_id": "396127",
+        "pfr_id": "WillAn20",
+        "cfbref_id": "andrew-williams-1",
+        "rotowire_id": "3171",
+        "rotoworld_id": "486",
+        "stats_id": "6425",
+        "stats_global_id": "835185",
         "sleeper_id": "6366"
       }
     },
@@ -119307,8 +119819,14 @@
       "in_sleeper": true,
       "bs_id": "BS_2810",
       "external_ids": {
+        "mfl_id": "12926",
         "gsis_id": "00-0032708",
+        "cbs_id": "2007945",
         "pfr_id": "KingDe00",
+        "rotowire_id": "11371",
+        "rotoworld_id": "11947",
+        "stats_id": "29894",
+        "stats_global_id": "699767",
         "otc_id": "5451",
         "sleeper_id": "3703"
       }
@@ -119454,6 +119972,12 @@
       "in_sleeper": true,
       "bs_id": "BS_1233",
       "external_ids": {
+        "mfl_id": "12893",
+        "cbs_id": "2000885",
+        "rotowire_id": "11326",
+        "rotoworld_id": "11719",
+        "stats_id": "29556",
+        "stats_global_id": "694649",
         "sleeper_id": "3579"
       }
     },
@@ -121046,6 +121570,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2821",
       "external_ids": {
+        "mfl_id": "13729",
+        "cbs_id": "2210396",
+        "rotowire_id": "10825",
+        "rotoworld_id": "11234",
+        "stats_id": "29210",
+        "stats_global_id": "609755",
         "sleeper_id": "3072"
       }
     },
@@ -121087,9 +121617,9 @@
     "BS_0930": {
       "internal_id": "BS_0930",
       "sleeper_id": "13362",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041478",
+      "otc_id": "13193",
+      "pfr_id": "HuntLe00",
       "name": "Lee Hunter",
       "position": "DL",
       "team": "CAR",
@@ -121097,7 +121627,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0930",
       "external_ids": {
-        "sleeper_id": "13362"
+        "mfl_id": "17570",
+        "gsis_id": "00-0041478",
+        "pff_id": "146676",
+        "nfl_id": "62671",
+        "espn_id": "4431551",
+        "cbs_id": "26700916",
+        "pfr_id": "HuntLe00",
+        "cfbref_id": "lee-hunter-1",
+        "rotowire_id": "19374",
+        "stats_id": "42671",
+        "sleeper_id": "13362",
+        "otc_id": "13193"
       }
     },
     "BS_2827": {
@@ -121306,9 +121847,9 @@
     "BS_094A": {
       "internal_id": "BS_094A",
       "sleeper_id": "13387",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041390",
+      "otc_id": "13186",
+      "pfr_id": "MillCh01",
       "name": "Christen Miller",
       "position": "DL",
       "team": "NO",
@@ -121316,7 +121857,18 @@
       "in_sleeper": true,
       "bs_id": "BS_094A",
       "external_ids": {
-        "sleeper_id": "13387"
+        "mfl_id": "17585",
+        "gsis_id": "00-0041390",
+        "pff_id": "163747",
+        "nfl_id": "62664",
+        "espn_id": "4685479",
+        "cbs_id": "28901101",
+        "pfr_id": "MillCh01",
+        "cfbref_id": "christen-miller-1",
+        "rotowire_id": "19266",
+        "stats_id": "42664",
+        "sleeper_id": "13387",
+        "otc_id": "13186"
       }
     },
     "BS_0DE1": {
@@ -121581,9 +122133,9 @@
     "BS_081E": {
       "internal_id": "BS_081E",
       "sleeper_id": "13083",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040372",
+      "otc_id": "13036",
+      "pfr_id": "LuxxBr00",
       "name": "Bralyn Lux",
       "position": "DB",
       "team": "CIN",
@@ -121591,7 +122143,17 @@
       "in_sleeper": true,
       "bs_id": "BS_081E",
       "external_ids": {
-        "sleeper_id": "13083"
+        "mfl_id": "17438",
+        "gsis_id": "00-0040372",
+        "pff_id": "97143",
+        "nfl_id": "58811",
+        "espn_id": "4575559",
+        "cbs_id": "3135264",
+        "pfr_id": "LuxxBr00",
+        "rotowire_id": "19054",
+        "stats_id": "42393",
+        "sleeper_id": "13083",
+        "otc_id": "13036"
       }
     },
     "BS_04ED": {
@@ -122241,9 +122803,9 @@
     "BS_0954": {
       "internal_id": "BS_0954",
       "sleeper_id": "13396",
-      "gsis_id": null,
+      "gsis_id": "00-0040873",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "NealJu00",
       "name": "Julian Neal",
       "position": "DB",
       "team": "SEA",
@@ -122251,6 +122813,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0954",
       "external_ids": {
+        "mfl_id": "17609",
+        "gsis_id": "00-0040873",
+        "nfl_id": "62721",
+        "espn_id": "4684543",
+        "cbs_id": "26693409",
+        "pfr_id": "NealJu00",
+        "cfbref_id": "julian-neal-1",
+        "rotowire_id": "19584",
+        "stats_id": "42721",
         "sleeper_id": "13396"
       }
     },
@@ -122608,8 +123179,15 @@
       "in_sleeper": true,
       "bs_id": "BS_283A",
       "external_ids": {
-        "gsis_id": "00-0034282",
+        "mfl_id": "13821",
+        "cbs_id": "2079717",
         "pfr_id": "VictAz00",
+        "cfbref_id": "azeem-victor-1",
+        "rotowire_id": "12487",
+        "rotoworld_id": "13313",
+        "stats_id": "31186",
+        "stats_global_id": "747913",
+        "gsis_id": "00-0034282",
         "otc_id": "7101",
         "sleeper_id": "5380"
       }
@@ -122617,9 +123195,9 @@
     "BS_0780": {
       "internal_id": "BS_0780",
       "sleeper_id": "12902",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040328",
+      "otc_id": "12688",
+      "pfr_id": "DownEt00",
       "name": "Ethan Downs",
       "position": "DE",
       "team": "KC",
@@ -122627,7 +123205,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0780",
       "external_ids": {
-        "sleeper_id": "12902"
+        "mfl_id": "17450",
+        "gsis_id": "00-0040328",
+        "pff_id": "144636",
+        "nfl_id": "58764",
+        "espn_id": "4431534",
+        "pfr_id": "DownEt00",
+        "rotowire_id": "18677",
+        "sleeper_id": "12902",
+        "otc_id": "12688"
       }
     },
     "BS_1791": {
@@ -122985,9 +123571,9 @@
     "BS_098C": {
       "internal_id": "BS_098C",
       "sleeper_id": "13462",
-      "gsis_id": null,
+      "gsis_id": "00-0041054",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "ThomJa07",
       "name": "Jakobe Thomas",
       "position": "DB",
       "team": "MIN",
@@ -122995,6 +123581,14 @@
       "in_sleeper": true,
       "bs_id": "BS_098C",
       "external_ids": {
+        "mfl_id": "17608",
+        "gsis_id": "00-0041054",
+        "nfl_id": "62720",
+        "espn_id": "4710865",
+        "cbs_id": "26701382",
+        "pfr_id": "ThomJa07",
+        "rotowire_id": "19599",
+        "stats_id": "42720",
         "sleeper_id": "13462"
       }
     },
@@ -124638,9 +125232,9 @@
     "BS_093E": {
       "internal_id": "BS_093E",
       "sleeper_id": "13376",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040865",
+      "otc_id": "13155",
+      "pfr_id": "DownCa00",
       "name": "Caleb Downs",
       "position": "DB",
       "team": "DAL",
@@ -124648,7 +125242,18 @@
       "in_sleeper": true,
       "bs_id": "BS_093E",
       "external_ids": {
-        "sleeper_id": "13376"
+        "mfl_id": "17563",
+        "gsis_id": "00-0040865",
+        "pff_id": "172375",
+        "nfl_id": "62633",
+        "espn_id": "4870706",
+        "cbs_id": "28898674",
+        "pfr_id": "DownCa00",
+        "cfbref_id": "caleb-downs-1",
+        "rotowire_id": "19399",
+        "stats_id": "42633",
+        "sleeper_id": "13376",
+        "otc_id": "13155"
       }
     },
     "BS_0306": {
@@ -124831,9 +125436,9 @@
     "BS_285B": {
       "internal_id": "BS_285B",
       "sleeper_id": "3608",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0032502",
+      "otc_id": "5067",
+      "pfr_id": "LouiLa00",
       "name": "Lamar Louis",
       "position": "OLB",
       "team": null,
@@ -124841,7 +125446,16 @@
       "in_sleeper": true,
       "bs_id": "BS_285B",
       "external_ids": {
-        "sleeper_id": "3608"
+        "mfl_id": "12977",
+        "gsis_id": "00-0032502",
+        "cbs_id": "1984269",
+        "pfr_id": "LouiLa00",
+        "rotowire_id": "11296",
+        "rotoworld_id": "11736",
+        "stats_id": "29582",
+        "stats_global_id": "650973",
+        "sleeper_id": "3608",
+        "otc_id": "5067"
       }
     },
     "BS_1347": {
@@ -126052,7 +126666,7 @@
       "sleeper_id": "12405",
       "gsis_id": null,
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "ThomMi21",
       "name": "Mike Thompson",
       "position": "DL",
       "team": null,
@@ -126060,6 +126674,8 @@
       "in_sleeper": true,
       "bs_id": "BS_05BD",
       "external_ids": {
+        "mfl_id": "2269",
+        "pfr_id": "ThomMi21",
         "sleeper_id": "12405"
       }
     },
@@ -126392,9 +127008,9 @@
     "BS_09D4": {
       "internal_id": "BS_09D4",
       "sleeper_id": "13561",
-      "gsis_id": null,
+      "gsis_id": "00-0040905",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "WisnCo00",
       "name": "Cole Wisniewski",
       "position": "DB",
       "team": "PHI",
@@ -126402,6 +127018,15 @@
       "in_sleeper": true,
       "bs_id": "BS_09D4",
       "external_ids": {
+        "mfl_id": "17693",
+        "gsis_id": "00-0040905",
+        "nfl_id": "62866",
+        "espn_id": "4693345",
+        "cbs_id": "3175312",
+        "pfr_id": "WisnCo00",
+        "cfbref_id": "cole-wisniewski-1",
+        "rotowire_id": "19641",
+        "stats_id": "42866",
         "sleeper_id": "13561"
       }
     },
@@ -128245,9 +128870,9 @@
     "BS_0934": {
       "internal_id": "BS_0934",
       "sleeper_id": "13366",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041074",
+      "otc_id": "13291",
+      "pfr_id": "JoseJo00",
       "name": "Joshua Josephs",
       "position": "DL",
       "team": "WAS",
@@ -128255,7 +128880,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0934",
       "external_ids": {
-        "sleeper_id": "13366"
+        "mfl_id": "17633",
+        "gsis_id": "00-0041074",
+        "pff_id": "163768",
+        "nfl_id": "62769",
+        "espn_id": "5081392",
+        "cbs_id": "28912011",
+        "pfr_id": "JoseJo00",
+        "cfbref_id": "joshua-josephs-1",
+        "rotowire_id": "19517",
+        "stats_id": "42784",
+        "sleeper_id": "13366",
+        "otc_id": "13291"
       }
     },
     "BS_0745": {
@@ -128867,9 +129503,9 @@
     "BS_07B5": {
       "internal_id": "BS_07B5",
       "sleeper_id": "12960",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040293",
+      "otc_id": "12834",
+      "pfr_id": "ReidMi01",
       "name": "Mike Reid",
       "position": "CB",
       "team": "NO",
@@ -128877,7 +129513,17 @@
       "in_sleeper": true,
       "bs_id": "BS_07B5",
       "external_ids": {
-        "sleeper_id": "12960"
+        "mfl_id": "17798",
+        "gsis_id": "00-0040293",
+        "pff_id": "142944",
+        "nfl_id": "58729",
+        "espn_id": "4775268",
+        "cbs_id": "3161763",
+        "pfr_id": "ReidMi01",
+        "rotowire_id": "19022",
+        "stats_id": "42265",
+        "sleeper_id": "12960",
+        "otc_id": "12834"
       }
     },
     "BS_2074": {
@@ -130420,6 +131066,13 @@
       "in_sleeper": true,
       "bs_id": "BS_08ED",
       "external_ids": {
+        "mfl_id": "17479",
+        "fantasypros_id": "27323",
+        "espn_id": "4685470",
+        "cbs_id": "28923721",
+        "rotowire_id": "18530",
+        "ktc_id": "1941",
+        "stats_id": "42890",
         "sleeper_id": "13300"
       }
     },
@@ -131028,9 +131681,9 @@
     "BS_085E": {
       "internal_id": "BS_085E",
       "sleeper_id": "13155",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040108",
+      "otc_id": "12790",
+      "pfr_id": "MartCh02",
       "name": "Chandler Martin",
       "position": "LB",
       "team": "NYG",
@@ -131038,7 +131691,17 @@
       "in_sleeper": true,
       "bs_id": "BS_085E",
       "external_ids": {
-        "sleeper_id": "13155"
+        "mfl_id": "17421",
+        "gsis_id": "00-0040108",
+        "pff_id": "139005",
+        "nfl_id": "58542",
+        "espn_id": "4695086",
+        "cbs_id": "3168017",
+        "pfr_id": "MartCh02",
+        "rotowire_id": "18993",
+        "stats_id": "42470",
+        "sleeper_id": "13155",
+        "otc_id": "12790"
       }
     },
     "BS_1050": {
@@ -131562,6 +132225,12 @@
       "in_sleeper": true,
       "bs_id": "BS_14D8",
       "external_ids": {
+        "mfl_id": "13196",
+        "cbs_id": "2819991",
+        "rotowire_id": "12103",
+        "rotoworld_id": "12674",
+        "stats_id": "30547",
+        "stats_global_id": "651540",
         "sleeper_id": "4563"
       }
     },
@@ -131793,9 +132462,9 @@
     "BS_0956": {
       "internal_id": "BS_0956",
       "sleeper_id": "13398",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040868",
+      "otc_id": "13182",
+      "pfr_id": "StukTr00",
       "name": "Treydan Stukes",
       "position": "DB",
       "team": "LV",
@@ -131803,7 +132472,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0956",
       "external_ids": {
-        "sleeper_id": "13398"
+        "mfl_id": "17582",
+        "gsis_id": "00-0040868",
+        "pff_id": "131596",
+        "nfl_id": "62660",
+        "espn_id": "4697757",
+        "cbs_id": "3174857",
+        "pfr_id": "StukTr00",
+        "cfbref_id": "treydan-stukes-1",
+        "rotowire_id": "19596",
+        "stats_id": "42660",
+        "sleeper_id": "13398",
+        "otc_id": "13182"
       }
     },
     "BS_221A": {
@@ -137490,6 +138170,10 @@
       "in_sleeper": true,
       "bs_id": "BS_0927",
       "external_ids": {
+        "mfl_id": "17513",
+        "fantasypros_id": "28134",
+        "cbs_id": "26725442",
+        "rotowire_id": "19325",
         "sleeper_id": "13354"
       }
     },
@@ -141558,7 +142242,7 @@
       "sleeper_id": "12767",
       "gsis_id": null,
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "PortDa20",
       "name": "Daryl Porter",
       "position": "DB",
       "team": null,
@@ -141566,6 +142250,9 @@
       "in_sleeper": true,
       "bs_id": "BS_070A",
       "external_ids": {
+        "mfl_id": "3061",
+        "pfr_id": "PortDa20",
+        "cfbref_id": "daryl-porter-1",
         "sleeper_id": "12767"
       }
     },
@@ -141663,9 +142350,9 @@
     "BS_0410": {
       "internal_id": "BS_0410",
       "sleeper_id": "11916",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039513",
+      "otc_id": "11929",
+      "pfr_id": "EdmoCh01",
       "name": "Christopher Edmonds",
       "position": "DB",
       "team": null,
@@ -141673,7 +142360,16 @@
       "in_sleeper": true,
       "bs_id": "BS_0410",
       "external_ids": {
-        "sleeper_id": "11916"
+        "mfl_id": "17422",
+        "gsis_id": "00-0039513",
+        "pff_id": "105737",
+        "nfl_id": "57629",
+        "espn_id": "4572922",
+        "pfr_id": "EdmoCh01",
+        "rotowire_id": "18289",
+        "stats_id": "41204",
+        "sleeper_id": "11916",
+        "otc_id": "11929"
       }
     },
     "BS_110F": {
@@ -143333,9 +144029,9 @@
     "BS_0935": {
       "internal_id": "BS_0935",
       "sleeper_id": "13367",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041462",
+      "otc_id": "13181",
+      "pfr_id": "HoodCo00",
       "name": "Colton Hood",
       "position": "DB",
       "team": "NYG",
@@ -143343,7 +144039,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0935",
       "external_ids": {
-        "sleeper_id": "13367"
+        "mfl_id": "17574",
+        "gsis_id": "00-0041462",
+        "pff_id": "172450",
+        "nfl_id": "62659",
+        "espn_id": "4921249",
+        "cbs_id": "29128902",
+        "pfr_id": "HoodCo00",
+        "cfbref_id": "colton-hood-1",
+        "rotowire_id": "19404",
+        "stats_id": "42659",
+        "sleeper_id": "13367",
+        "otc_id": "13181"
       }
     },
     "BS_292E": {
@@ -144842,9 +145549,9 @@
     "BS_1D96": {
       "internal_id": "BS_1D96",
       "sleeper_id": "740",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0015754",
+      "otc_id": "7",
+      "pfr_id": "StokBr00",
       "name": "Brandon Stokley",
       "position": "WR",
       "team": null,
@@ -144852,7 +145559,23 @@
       "in_sleeper": true,
       "bs_id": "BS_1D96",
       "external_ids": {
-        "sleeper_id": "740"
+        "mfl_id": "3969",
+        "sportradar_id": "29c9a73e-f66f-437d-8dce-3cbc76aee835",
+        "fantasypros_id": "9067",
+        "gsis_id": "00-0015754",
+        "pff_id": "498",
+        "nfl_id": "2503158",
+        "espn_id": "1858",
+        "yahoo_id": "4755",
+        "cbs_id": "133424",
+        "pfr_id": "StokBr00",
+        "cfbref_id": "brandon-stokley-1",
+        "rotowire_id": "1214",
+        "rotoworld_id": "1501",
+        "stats_id": "4755",
+        "stats_global_id": "24874",
+        "sleeper_id": "740",
+        "otc_id": "7"
       }
     },
     "BS_1C2B": {
@@ -145147,9 +145870,9 @@
     "BS_0AC2": {
       "internal_id": "BS_0AC2",
       "sleeper_id": "13830",
-      "gsis_id": null,
+      "gsis_id": "00-0041318",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "DixoKy00",
       "name": "Kyle Dixon",
       "position": "WR",
       "team": "NE",
@@ -145157,6 +145880,14 @@
       "in_sleeper": true,
       "bs_id": "BS_0AC2",
       "external_ids": {
+        "mfl_id": "17711",
+        "gsis_id": "00-0041318",
+        "nfl_id": "63557",
+        "espn_id": "5011554",
+        "cbs_id": "50049245",
+        "pfr_id": "DixoKy00",
+        "rotowire_id": "19667",
+        "stats_id": "43155",
         "sleeper_id": "13830"
       }
     },
@@ -149249,9 +149980,9 @@
     "BS_09D7": {
       "internal_id": "BS_09D7",
       "sleeper_id": "13564",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040910",
+      "otc_id": "13399",
+      "pfr_id": "DansMi00",
       "name": "Michael Dansby",
       "position": "DB",
       "team": "SEA",
@@ -149259,7 +149990,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09D7",
       "external_ids": {
-        "sleeper_id": "13564"
+        "mfl_id": "17705",
+        "gsis_id": "00-0040910",
+        "pff_id": "157849",
+        "nfl_id": "62877",
+        "espn_id": "2094390",
+        "cbs_id": "28901089",
+        "pfr_id": "DansMi00",
+        "rotowire_id": "19902",
+        "stats_id": "42877",
+        "sleeper_id": "13564",
+        "otc_id": "13399"
       }
     },
     "BS_1405": {
@@ -151750,9 +152491,9 @@
     "BS_07B7": {
       "internal_id": "BS_07B7",
       "sleeper_id": "12962",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040295",
+      "otc_id": "12919",
+      "pfr_id": "ThomTr04",
       "name": "Trevian Thomas",
       "position": "DB",
       "team": null,
@@ -151760,7 +152501,17 @@
       "in_sleeper": true,
       "bs_id": "BS_07B7",
       "external_ids": {
-        "sleeper_id": "12962"
+        "mfl_id": "17393",
+        "gsis_id": "00-0040295",
+        "pff_id": "121544",
+        "nfl_id": "58731",
+        "espn_id": "4570633",
+        "cbs_id": "3161785",
+        "pfr_id": "ThomTr04",
+        "rotowire_id": "19023",
+        "stats_id": "42263",
+        "sleeper_id": "12962",
+        "otc_id": "12919"
       }
     },
     "BS_0069": {
@@ -153072,9 +153823,9 @@
     "BS_09C0": {
       "internal_id": "BS_09C0",
       "sleeper_id": "13532",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041095",
+      "otc_id": "13330",
+      "pfr_id": "JamiBo00",
       "name": "Bobby Jamison-Travis",
       "position": "DL",
       "team": "NYG",
@@ -153082,7 +153833,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09C0",
       "external_ids": {
-        "sleeper_id": "13532"
+        "mfl_id": "17661",
+        "gsis_id": "00-0041095",
+        "pff_id": "175881",
+        "nfl_id": "62808",
+        "espn_id": "5159928",
+        "cbs_id": "29166662",
+        "pfr_id": "JamiBo00",
+        "rotowire_id": "19515",
+        "stats_id": "42808",
+        "sleeper_id": "13532",
+        "otc_id": "13330"
       }
     },
     "BS_18C4": {
@@ -157036,9 +157797,9 @@
     "BS_0489": {
       "internal_id": "BS_0489",
       "sleeper_id": "12051",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039288",
+      "otc_id": "12021",
+      "pfr_id": "SirmJa00",
       "name": "Jackson Sirmon",
       "position": "LB",
       "team": "NO",
@@ -157046,7 +157807,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0489",
       "external_ids": {
-        "sleeper_id": "12051"
+        "mfl_id": "17402",
+        "gsis_id": "00-0039288",
+        "pff_id": "81458",
+        "nfl_id": "57433",
+        "espn_id": "4361101",
+        "pfr_id": "SirmJa00",
+        "rotowire_id": "18058",
+        "sleeper_id": "12051",
+        "otc_id": "12021"
       }
     },
     "BS_117F": {
@@ -157096,6 +157865,12 @@
       "in_sleeper": true,
       "bs_id": "BS_1023",
       "external_ids": {
+        "mfl_id": "13242",
+        "cbs_id": "2175104",
+        "rotowire_id": "11743",
+        "rotoworld_id": "11064",
+        "stats_id": "29057",
+        "stats_global_id": "564890",
         "sleeper_id": "2819"
       }
     },
@@ -157190,6 +157965,11 @@
       "in_sleeper": true,
       "bs_id": "BS_1784",
       "external_ids": {
+        "mfl_id": "13889",
+        "rotowire_id": "13097",
+        "rotoworld_id": "13560",
+        "stats_id": "31376",
+        "stats_global_id": "727740",
         "gsis_id": "00-0034106",
         "otc_id": "7149",
         "sleeper_id": "5425"
@@ -159798,6 +160578,12 @@
       "in_sleeper": true,
       "bs_id": "BS_11F1",
       "external_ids": {
+        "mfl_id": "12885",
+        "cbs_id": "1893066",
+        "rotowire_id": "11097",
+        "rotoworld_id": "11560",
+        "stats_id": "29834",
+        "stats_global_id": "611328",
         "gsis_id": "00-0032616",
         "pfr_id": "KoehMa00",
         "otc_id": "5236",
@@ -160079,7 +160865,7 @@
       "sleeper_id": "13634",
       "gsis_id": null,
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "WilsJe22",
       "name": "Jerry Wilson",
       "position": "CB",
       "team": null,
@@ -160087,6 +160873,10 @@
       "in_sleeper": true,
       "bs_id": "BS_0A18",
       "external_ids": {
+        "mfl_id": "2308",
+        "pfr_id": "WilsJe22",
+        "rotowire_id": "3605",
+        "stats_id": "3368",
         "sleeper_id": "13634"
       }
     },
@@ -162292,6 +163082,10 @@
       "in_sleeper": true,
       "bs_id": "BS_07F6",
       "external_ids": {
+        "mfl_id": "8533",
+        "cbs_id": "413482",
+        "rotoworld_id": "4075",
+        "stats_id": "8029",
         "sleeper_id": "13036"
       }
     },
@@ -163052,9 +163846,9 @@
     "BS_0984": {
       "internal_id": "BS_0984",
       "sleeper_id": "13452",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041463",
+      "otc_id": "13208",
+      "pfr_id": "ClarBu00",
       "name": "Bud Clark",
       "position": "DB",
       "team": "SEA",
@@ -163062,7 +163856,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0984",
       "external_ids": {
-        "sleeper_id": "13452"
+        "mfl_id": "17594",
+        "gsis_id": "00-0041463",
+        "pff_id": "123066",
+        "nfl_id": "62686",
+        "espn_id": "4430262",
+        "cbs_id": "3162273",
+        "pfr_id": "ClarBu00",
+        "cfbref_id": "bud-clark-1",
+        "rotowire_id": "19562",
+        "stats_id": "42686",
+        "sleeper_id": "13452",
+        "otc_id": "13208"
       }
     },
     "BS_1202": {
@@ -163153,9 +163958,9 @@
     "BS_092C": {
       "internal_id": "BS_092C",
       "sleeper_id": "13359",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041537",
+      "otc_id": "13167",
+      "pfr_id": "LawrMa01",
       "name": "Malachi Lawrence",
       "position": "DL",
       "team": "DAL",
@@ -163163,7 +163968,18 @@
       "in_sleeper": true,
       "bs_id": "BS_092C",
       "external_ids": {
-        "sleeper_id": "13359"
+        "mfl_id": "17580",
+        "gsis_id": "00-0041537",
+        "pff_id": "144461",
+        "nfl_id": "62645",
+        "espn_id": "4710067",
+        "cbs_id": "26706096",
+        "pfr_id": "LawrMa01",
+        "cfbref_id": "malachi-lawrence-1",
+        "rotowire_id": "19385",
+        "stats_id": "42645",
+        "sleeper_id": "13359",
+        "otc_id": "13167"
       }
     },
     "BS_145B": {
@@ -164590,9 +165406,9 @@
     "BS_085F": {
       "internal_id": "BS_085F",
       "sleeper_id": "13156",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040104",
+      "otc_id": "12749",
+      "pfr_id": "JackKe03",
       "name": "Keondre Jackson",
       "position": "DB",
       "team": "BAL",
@@ -164600,7 +165416,17 @@
       "in_sleeper": true,
       "bs_id": "BS_085F",
       "external_ids": {
-        "sleeper_id": "13156"
+        "mfl_id": "17398",
+        "gsis_id": "00-0040104",
+        "pff_id": "138208",
+        "nfl_id": "58538",
+        "espn_id": "4878287",
+        "cbs_id": "26716964",
+        "pfr_id": "JackKe03",
+        "rotowire_id": "18806",
+        "stats_id": "42471",
+        "sleeper_id": "13156",
+        "otc_id": "12749"
       }
     },
     "BS_1D9B": {
@@ -165038,9 +165864,9 @@
     "BS_0526": {
       "internal_id": "BS_0526",
       "sleeper_id": "12229",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039938",
+      "otc_id": "12257",
+      "pfr_id": "OlajDa00",
       "name": "David Olajiga",
       "position": "DL",
       "team": "BAL",
@@ -165048,7 +165874,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0526",
       "external_ids": {
-        "sleeper_id": "12229"
+        "mfl_id": "17837",
+        "gsis_id": "00-0039938",
+        "pff_id": "183116",
+        "nfl_id": "57914",
+        "espn_id": "5211114",
+        "cbs_id": "29379145",
+        "pfr_id": "OlajDa00",
+        "rotowire_id": "18367",
+        "stats_id": "41526",
+        "sleeper_id": "12229",
+        "otc_id": "12257"
       }
     },
     "BS_1FC1": {
@@ -165992,9 +166828,9 @@
     "BS_09C7": {
       "internal_id": "BS_09C7",
       "sleeper_id": "13545",
-      "gsis_id": null,
+      "gsis_id": "00-0040899",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "SmacTr00",
       "name": "Trey Smack",
       "position": "K",
       "team": "GB",
@@ -166002,6 +166838,15 @@
       "in_sleeper": true,
       "bs_id": "BS_09C7",
       "external_ids": {
+        "mfl_id": "17668",
+        "gsis_id": "00-0040899",
+        "nfl_id": "62838",
+        "espn_id": "4869461",
+        "cbs_id": "28899321",
+        "pfr_id": "SmacTr00",
+        "cfbref_id": "trey-smack-1",
+        "rotowire_id": "19511",
+        "stats_id": "42838",
         "sleeper_id": "13545"
       }
     },
@@ -166413,9 +167258,9 @@
     "BS_078A": {
       "internal_id": "BS_078A",
       "sleeper_id": "12912",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040339",
+      "otc_id": "12974",
+      "pfr_id": "SilmCa00",
       "name": "Cam'Ron Silmon-Craig",
       "position": "DB",
       "team": "JAX",
@@ -166423,7 +167268,16 @@
       "in_sleeper": true,
       "bs_id": "BS_078A",
       "external_ids": {
-        "sleeper_id": "12912"
+        "mfl_id": "17428",
+        "gsis_id": "00-0040339",
+        "pff_id": "150938",
+        "nfl_id": "58775",
+        "espn_id": "4877475",
+        "pfr_id": "SilmCa00",
+        "rotowire_id": "19147",
+        "stats_id": "42219",
+        "sleeper_id": "12912",
+        "otc_id": "12974"
       }
     },
     "BS_04DB": {
@@ -168234,9 +169088,9 @@
     "BS_033A": {
       "internal_id": "BS_033A",
       "sleeper_id": "11653",
-      "gsis_id": null,
+      "gsis_id": "00-0039229",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "SmytCh00",
       "name": "Charlie Smyth",
       "position": "K",
       "team": "NO",
@@ -168244,6 +169098,15 @@
       "in_sleeper": true,
       "bs_id": "BS_033A",
       "external_ids": {
+        "mfl_id": "17424",
+        "gsis_id": "00-0039229",
+        "pff_id": "183080",
+        "nfl_id": "57112",
+        "espn_id": "5208518",
+        "cbs_id": "29375393",
+        "pfr_id": "SmytCh00",
+        "rotowire_id": "18034",
+        "stats_id": "40873",
         "sleeper_id": "11653"
       }
     },
@@ -168893,9 +169756,9 @@
     "BS_09C3": {
       "internal_id": "BS_09C3",
       "sleeper_id": "13540",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041110",
+      "otc_id": "13357",
+      "pfr_id": "vandJo00",
       "name": "Jordan van den Berg",
       "position": "DL",
       "team": "CHI",
@@ -168903,7 +169766,17 @@
       "in_sleeper": true,
       "bs_id": "BS_09C3",
       "external_ids": {
-        "sleeper_id": "13540"
+        "mfl_id": "17666",
+        "gsis_id": "00-0041110",
+        "pff_id": "145085",
+        "nfl_id": "62835",
+        "espn_id": "4875381",
+        "cbs_id": "26695691",
+        "pfr_id": "vandJo00",
+        "rotowire_id": "19745",
+        "stats_id": "42835",
+        "sleeper_id": "13540",
+        "otc_id": "13357"
       }
     },
     "BS_1D64": {
@@ -172618,9 +173491,9 @@
     "BS_0790": {
       "internal_id": "BS_0790",
       "sleeper_id": "12919",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040384",
+      "otc_id": "12855",
+      "pfr_id": "SimmEl00",
       "name": "Elijah Simmons",
       "position": "DL",
       "team": "TB",
@@ -172628,7 +173501,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0790",
       "external_ids": {
-        "sleeper_id": "12919"
+        "mfl_id": "17388",
+        "gsis_id": "00-0040384",
+        "pff_id": "98915",
+        "nfl_id": "58825",
+        "espn_id": "4430478",
+        "cbs_id": "3123397",
+        "pfr_id": "SimmEl00",
+        "rotowire_id": "18701",
+        "stats_id": "42225",
+        "sleeper_id": "12919",
+        "otc_id": "12855"
       }
     },
     "BS_0ACB": {
@@ -173438,8 +174321,8 @@
       "internal_id": "BS_09C9",
       "sleeper_id": "13548",
       "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "otc_id": "13354",
+      "pfr_id": "RubiGa00",
       "name": "Gabriel Rubio",
       "position": "DL",
       "team": "PIT",
@@ -173447,7 +174330,14 @@
       "in_sleeper": true,
       "bs_id": "BS_09C9",
       "external_ids": {
-        "sleeper_id": "13548"
+        "mfl_id": "17673",
+        "espn_id": "4431533",
+        "cbs_id": "26696498",
+        "pfr_id": "RubiGa00",
+        "rotowire_id": "19899",
+        "stats_id": "42832",
+        "sleeper_id": "13548",
+        "otc_id": "13354"
       }
     },
     "BS_0E6F": {
@@ -175279,6 +176169,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2AA7",
       "external_ids": {
+        "mfl_id": "13386",
+        "cbs_id": "2060402",
+        "rotowire_id": "11960",
+        "rotoworld_id": "12461",
+        "stats_id": "30378",
+        "stats_global_id": "733739",
         "sleeper_id": "4356"
       }
     },
@@ -178395,6 +179291,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2AD2",
       "external_ids": {
+        "mfl_id": "13489",
+        "cbs_id": "2175144",
+        "rotowire_id": "11193",
+        "rotoworld_id": "10687",
+        "stats_id": "28682",
+        "stats_global_id": "606478",
         "sleeper_id": "2660"
       }
     },
@@ -178499,9 +179401,9 @@
     "BS_077B": {
       "internal_id": "BS_077B",
       "sleeper_id": "12899",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040341",
+      "otc_id": "12858",
+      "pfr_id": "SlauDo00",
       "name": "Doneiko Slaughter",
       "position": "DB",
       "team": "PIT",
@@ -178509,7 +179411,17 @@
       "in_sleeper": true,
       "bs_id": "BS_077B",
       "external_ids": {
-        "sleeper_id": "12899"
+        "mfl_id": "17793",
+        "gsis_id": "00-0040341",
+        "pff_id": "124297",
+        "nfl_id": "58777",
+        "espn_id": "4692628",
+        "cbs_id": "3171885",
+        "pfr_id": "SlauDo00",
+        "rotowire_id": "19148",
+        "stats_id": "42208",
+        "sleeper_id": "12899",
+        "otc_id": "12858"
       }
     },
     "BS_2263": {
@@ -185057,9 +185969,9 @@
     "BS_0894": {
       "internal_id": "BS_0894",
       "sleeper_id": "13209",
-      "gsis_id": null,
+      "gsis_id": "00-0040634",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "TurnJo00",
       "name": "Jordan Turner",
       "position": "LB",
       "team": "DEN",
@@ -185067,6 +185979,16 @@
       "in_sleeper": true,
       "bs_id": "BS_0894",
       "external_ids": {
+        "mfl_id": "17408",
+        "fantasypros_id": "27923",
+        "gsis_id": "00-0040634",
+        "pff_id": "129932",
+        "nfl_id": "59089",
+        "espn_id": "4693373",
+        "cbs_id": "3162308",
+        "pfr_id": "TurnJo00",
+        "rotowire_id": "19139",
+        "stats_id": "42528",
         "sleeper_id": "13209"
       }
     },
@@ -185501,6 +186423,12 @@
       "in_sleeper": true,
       "bs_id": "BS_12BB",
       "external_ids": {
+        "mfl_id": "13451",
+        "cbs_id": "2131536",
+        "rotowire_id": "11583",
+        "rotoworld_id": "11905",
+        "stats_id": "29802",
+        "stats_global_id": "823064",
         "sleeper_id": "3773"
       }
     },
@@ -185638,9 +186566,9 @@
     "BS_0438": {
       "internal_id": "BS_0438",
       "sleeper_id": "11966",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039596",
+      "otc_id": "12162",
+      "pfr_id": "WisdRa00",
       "name": "Rashad Wisdom",
       "position": "DB",
       "team": "TB",
@@ -185648,7 +186576,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0438",
       "external_ids": {
-        "sleeper_id": "11966"
+        "mfl_id": "17366",
+        "gsis_id": "00-0039596",
+        "pff_id": "97249",
+        "nfl_id": "57716",
+        "espn_id": "4428917",
+        "pfr_id": "WisdRa00",
+        "rotowire_id": "18402",
+        "sleeper_id": "11966",
+        "otc_id": "12162"
       }
     },
     "BS_150E": {
@@ -186251,9 +187187,9 @@
     "BS_0AA8": {
       "internal_id": "BS_0AA8",
       "sleeper_id": "13804",
-      "gsis_id": null,
+      "gsis_id": "00-0041582",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "MatsKa00",
       "name": "Kansei Matsuzawa",
       "position": "K",
       "team": "LV",
@@ -186261,6 +187197,14 @@
       "in_sleeper": true,
       "bs_id": "BS_0AA8",
       "external_ids": {
+        "mfl_id": "17731",
+        "gsis_id": "00-0041582",
+        "nfl_id": "62948",
+        "espn_id": "5158921",
+        "cbs_id": "29154102",
+        "pfr_id": "MatsKa00",
+        "rotowire_id": "19867",
+        "stats_id": "43135",
         "sleeper_id": "13804"
       }
     },
@@ -187171,9 +188115,9 @@
     "BS_0945": {
       "internal_id": "BS_0945",
       "sleeper_id": "13382",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041057",
+      "otc_id": "13260",
+      "pfr_id": "ScotKe01",
       "name": "Keionte Scott",
       "position": "DB",
       "team": "TB",
@@ -187181,7 +188125,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0945",
       "external_ids": {
-        "sleeper_id": "13382"
+        "mfl_id": "17616",
+        "gsis_id": "00-0041057",
+        "pff_id": "163644",
+        "nfl_id": "62738",
+        "espn_id": "5093694",
+        "cbs_id": "28926125",
+        "pfr_id": "ScotKe01",
+        "cfbref_id": "keionte-scott-1",
+        "rotowire_id": "19591",
+        "stats_id": "42738",
+        "sleeper_id": "13382",
+        "otc_id": "13260"
       }
     },
     "BS_05BC": {
@@ -189136,9 +190091,9 @@
     "BS_0421": {
       "internal_id": "BS_0421",
       "sleeper_id": "11938",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039676",
+      "otc_id": "11928",
+      "pfr_id": "AnusCh00",
       "name": "Chigozie Anusiem",
       "position": "CB",
       "team": "LV",
@@ -189146,7 +190101,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0421",
       "external_ids": {
-        "sleeper_id": "11938"
+        "mfl_id": "17432",
+        "gsis_id": "00-0039676",
+        "pff_id": "83031",
+        "nfl_id": "57817",
+        "espn_id": "4360475",
+        "pfr_id": "AnusCh00",
+        "rotowire_id": "18155",
+        "sleeper_id": "11938",
+        "otc_id": "11928"
       }
     },
     "BS_0977": {
@@ -191744,6 +192707,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2B6D",
       "external_ids": {
+        "mfl_id": "13409",
+        "cbs_id": "1886867",
+        "rotowire_id": "12369",
+        "rotoworld_id": "12967",
+        "stats_id": "30885",
+        "stats_global_id": "608141",
         "sleeper_id": "4737"
       }
     },
@@ -192939,9 +193908,9 @@
     "BS_093C": {
       "internal_id": "BS_093C",
       "sleeper_id": "13374",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041440",
+      "otc_id": "13180",
+      "pfr_id": "McDoKa00",
       "name": "Kayden McDonald",
       "position": "DL",
       "team": "HOU",
@@ -192949,7 +193918,18 @@
       "in_sleeper": true,
       "bs_id": "BS_093C",
       "external_ids": {
-        "sleeper_id": "13374"
+        "mfl_id": "17569",
+        "gsis_id": "00-0041440",
+        "pff_id": "170258",
+        "nfl_id": "62658",
+        "espn_id": "4870893",
+        "cbs_id": "29128875",
+        "pfr_id": "McDoKa00",
+        "cfbref_id": "kayden-mcdonald-1",
+        "rotowire_id": "19274",
+        "stats_id": "42658",
+        "sleeper_id": "13374",
+        "otc_id": "13180"
       }
     },
     "BS_13F3": {
@@ -195073,9 +196053,9 @@
     "BS_0B29": {
       "internal_id": "BS_0B29",
       "sleeper_id": "13959",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041253",
+      "otc_id": "13767",
+      "pfr_id": "GarnAy00",
       "name": "Ayden Garnes",
       "position": "DB",
       "team": "TB",
@@ -195083,7 +196063,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0B29",
       "external_ids": {
-        "sleeper_id": "13959"
+        "mfl_id": "17762",
+        "gsis_id": "00-0041253",
+        "pff_id": "148570",
+        "nfl_id": "63321",
+        "espn_id": "4890885",
+        "pfr_id": "GarnAy00",
+        "rotowire_id": "19793",
+        "sleeper_id": "13959",
+        "otc_id": "13767"
       }
     },
     "BS_00D4": {
@@ -195239,6 +196227,12 @@
       "in_sleeper": true,
       "bs_id": "BS_0D55",
       "external_ids": {
+        "mfl_id": "12959",
+        "cbs_id": "2132685",
+        "rotowire_id": "10443",
+        "rotoworld_id": "10161",
+        "stats_id": "28233",
+        "stats_global_id": "556700",
         "gsis_id": "00-0031225",
         "pfr_id": "WarmJu00",
         "otc_id": "3778",
@@ -195976,6 +196970,8 @@
       "in_sleeper": true,
       "bs_id": "BS_022C",
       "external_ids": {
+        "mfl_id": "4819",
+        "rotowire_id": "2371",
         "sleeper_id": "11366"
       }
     },
@@ -197528,9 +198524,9 @@
     "BS_0717": {
       "internal_id": "BS_0717",
       "sleeper_id": "12783",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040263",
+      "otc_id": "12797",
+      "pfr_id": "McMiDo00",
       "name": "Donovan McMillon",
       "position": "DB",
       "team": "CLE",
@@ -197538,7 +198534,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0717",
       "external_ids": {
-        "sleeper_id": "12783"
+        "mfl_id": "17365",
+        "gsis_id": "00-0040263",
+        "pff_id": "146700",
+        "nfl_id": "58699",
+        "espn_id": "4686027",
+        "cbs_id": "26699008",
+        "pfr_id": "McMiDo00",
+        "rotowire_id": "19047",
+        "stats_id": "42083",
+        "sleeper_id": "12783",
+        "otc_id": "12797"
       }
     },
     "BS_2248": {
@@ -205131,9 +206137,9 @@
     "BS_0939": {
       "internal_id": "BS_0939",
       "sleeper_id": "13371",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041538",
+      "otc_id": "13169",
+      "pfr_id": "ThieDi00",
       "name": "Dillon Thieneman",
       "position": "DB",
       "team": "CHI",
@@ -205141,7 +206147,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0939",
       "external_ids": {
-        "sleeper_id": "13371"
+        "mfl_id": "17576",
+        "gsis_id": "00-0041538",
+        "pff_id": "174971",
+        "nfl_id": "62647",
+        "espn_id": "4954445",
+        "cbs_id": "29125514",
+        "pfr_id": "ThieDi00",
+        "cfbref_id": "dillon-thieneman-1",
+        "rotowire_id": "19410",
+        "stats_id": "42647",
+        "sleeper_id": "13371",
+        "otc_id": "13169"
       }
     },
     "BS_1B61": {
@@ -208032,9 +209049,9 @@
     "BS_067B": {
       "internal_id": "BS_067B",
       "sleeper_id": "12607",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040037",
+      "otc_id": "12689",
+      "pfr_id": "DumaJa00",
       "name": "Jamon Johnson",
       "position": "LB",
       "team": "MIA",
@@ -208042,7 +209059,17 @@
       "in_sleeper": true,
       "bs_id": "BS_067B",
       "external_ids": {
-        "sleeper_id": "12607"
+        "mfl_id": "17445",
+        "gsis_id": "00-0040037",
+        "pff_id": "146721",
+        "nfl_id": "58482",
+        "espn_id": "4569680",
+        "cbs_id": "26694658",
+        "pfr_id": "DumaJa00",
+        "rotowire_id": "18737",
+        "stats_id": "42239",
+        "sleeper_id": "12607",
+        "otc_id": "12689"
       }
     },
     "BS_21CB": {
@@ -210371,9 +211398,9 @@
     "BS_0A2A": {
       "internal_id": "BS_0A2A",
       "sleeper_id": "13655",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041362",
+      "otc_id": "13812",
+      "pfr_id": "StroJa03",
       "name": "Jalen Stroman",
       "position": "DB",
       "team": "SF",
@@ -210381,7 +211408,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0A2A",
       "external_ids": {
-        "sleeper_id": "13655"
+        "mfl_id": "17730",
+        "gsis_id": "00-0041362",
+        "pff_id": "144106",
+        "nfl_id": "63626",
+        "espn_id": "4683155",
+        "cbs_id": "26701823",
+        "pfr_id": "StroJa03",
+        "rotowire_id": "19636",
+        "stats_id": "42967",
+        "sleeper_id": "13655",
+        "otc_id": "13812"
       }
     },
     "BS_0577": {
@@ -210853,6 +211890,12 @@
       "in_sleeper": true,
       "bs_id": "BS_1324",
       "external_ids": {
+        "mfl_id": "13376",
+        "cbs_id": "2805058",
+        "rotowire_id": "11619",
+        "rotoworld_id": "12098",
+        "stats_id": "30048",
+        "stats_global_id": "448251",
         "gsis_id": "00-0033149",
         "pfr_id": "TrueNi00",
         "otc_id": "5576",
@@ -211703,6 +212746,8 @@
       "in_sleeper": true,
       "bs_id": "BS_08A2",
       "external_ids": {
+        "mfl_id": "17765",
+        "rotowire_id": "19195",
         "sleeper_id": "13224"
       }
     },
@@ -211880,9 +212925,9 @@
     "BS_0953": {
       "internal_id": "BS_0953",
       "sleeper_id": "13395",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041508",
+      "otc_id": "13175",
+      "pfr_id": "FaulKe01",
       "name": "Keldric Faulk",
       "position": "DL",
       "team": "TEN",
@@ -211890,7 +212935,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0953",
       "external_ids": {
-        "sleeper_id": "13395"
+        "mfl_id": "17553",
+        "gsis_id": "00-0041508",
+        "pff_id": "172447",
+        "nfl_id": "62653",
+        "espn_id": "4870707",
+        "cbs_id": "29125790",
+        "pfr_id": "FaulKe01",
+        "cfbref_id": "keldric-faulk-1",
+        "rotowire_id": "19411",
+        "stats_id": "42653",
+        "sleeper_id": "13395",
+        "otc_id": "13175"
       }
     },
     "BS_21A5": {
@@ -212465,9 +213521,9 @@
     "BS_080F": {
       "internal_id": "BS_080F",
       "sleeper_id": "13066",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040530",
+      "otc_id": "12850",
+      "pfr_id": "SaulBe00",
       "name": "Ben Sauls",
       "position": "K",
       "team": null,
@@ -212475,7 +213531,17 @@
       "in_sleeper": true,
       "bs_id": "BS_080F",
       "external_ids": {
-        "sleeper_id": "13066"
+        "mfl_id": "17434",
+        "gsis_id": "00-0040530",
+        "pff_id": "123021",
+        "nfl_id": "58976",
+        "espn_id": "4566158",
+        "cbs_id": "3169819",
+        "pfr_id": "SaulBe00",
+        "rotowire_id": "18744",
+        "stats_id": "42379",
+        "sleeper_id": "13066",
+        "otc_id": "12850"
       }
     },
     "BS_06E6": {
@@ -212669,9 +213735,9 @@
     "BS_09CA": {
       "internal_id": "BS_09CA",
       "sleeper_id": "13549",
-      "gsis_id": null,
+      "gsis_id": "00-0040892",
       "otc_id": null,
-      "pfr_id": null,
+      "pfr_id": "MarsJa02",
       "name": "Jackie Marshall",
       "position": "DE",
       "team": "TEN",
@@ -212679,6 +213745,15 @@
       "in_sleeper": true,
       "bs_id": "BS_09CA",
       "external_ids": {
+        "mfl_id": "17659",
+        "gsis_id": "00-0040892",
+        "nfl_id": "62806",
+        "espn_id": "5081785",
+        "cbs_id": "28902115",
+        "pfr_id": "MarsJa02",
+        "cfbref_id": "jackie-marshall-1",
+        "rotowire_id": "19522",
+        "stats_id": "42806",
         "sleeper_id": "13549"
       }
     },
@@ -216562,9 +217637,9 @@
     "BS_0860": {
       "internal_id": "BS_0860",
       "sleeper_id": "13157",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040106",
+      "otc_id": "13007",
+      "pfr_id": "LoweRe00",
       "name": "Reuben Lowery",
       "position": "DB",
       "team": null,
@@ -216572,7 +217647,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0860",
       "external_ids": {
-        "sleeper_id": "13157"
+        "mfl_id": "17394",
+        "gsis_id": "00-0040106",
+        "pff_id": "129393",
+        "nfl_id": "58540",
+        "espn_id": "4692970",
+        "cbs_id": "3164569",
+        "pfr_id": "LoweRe00",
+        "rotowire_id": "18992",
+        "stats_id": "42472",
+        "sleeper_id": "13157",
+        "otc_id": "13007"
       }
     },
     "BS_1F8C": {
@@ -220591,9 +221676,9 @@
     "BS_0896": {
       "internal_id": "BS_0896",
       "sleeper_id": "13210",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040628",
+      "otc_id": "12991",
+      "pfr_id": "DabnDr00",
       "name": "Drake Dabney",
       "position": "TE",
       "team": "GB",
@@ -220601,7 +221686,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0896",
       "external_ids": {
-        "sleeper_id": "13210"
+        "mfl_id": "17442",
+        "fantasypros_id": "27916",
+        "gsis_id": "00-0040628",
+        "pff_id": "122264",
+        "nfl_id": "59083",
+        "espn_id": "4429466",
+        "cbs_id": "3168310",
+        "pfr_id": "DabnDr00",
+        "rotowire_id": "19137",
+        "stats_id": "42523",
+        "sleeper_id": "13210",
+        "otc_id": "12991"
       }
     },
     "BS_1AAC": {
@@ -221948,6 +223044,12 @@
       "in_sleeper": true,
       "bs_id": "BS_11F4",
       "external_ids": {
+        "mfl_id": "12902",
+        "cbs_id": "2079214",
+        "rotowire_id": "11103",
+        "rotoworld_id": "11559",
+        "stats_id": "29960",
+        "stats_global_id": "748676",
         "sleeper_id": "3493"
       }
     },
@@ -222297,9 +223399,9 @@
     "BS_0726": {
       "internal_id": "BS_0726",
       "sleeper_id": "12801",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040458",
+      "otc_id": "12692",
+      "pfr_id": "EdwaTe01",
       "name": "TeRah Edwards",
       "position": "DL",
       "team": "CAR",
@@ -222307,7 +223409,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0726",
       "external_ids": {
-        "sleeper_id": "12801"
+        "mfl_id": "17773",
+        "gsis_id": "00-0040458",
+        "pff_id": "129723",
+        "nfl_id": "58903",
+        "espn_id": "4431077",
+        "cbs_id": "28876402",
+        "pfr_id": "EdwaTe01",
+        "rotowire_id": "18843",
+        "stats_id": "42102",
+        "sleeper_id": "12801",
+        "otc_id": "12692"
       }
     },
     "BS_1F93": {
@@ -222569,6 +223681,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2CCA",
       "external_ids": {
+        "mfl_id": "12904",
+        "cbs_id": "2174932",
+        "rotowire_id": "10375",
+        "rotoworld_id": "10993",
+        "stats_id": "28936",
+        "stats_global_id": "609402",
         "sleeper_id": "2866"
       }
     },
@@ -223742,6 +224860,11 @@
       "in_sleeper": true,
       "bs_id": "BS_0B17",
       "external_ids": {
+        "mfl_id": "17712",
+        "espn_id": "4685365",
+        "cbs_id": "28901530",
+        "rotowire_id": "19507",
+        "stats_id": "43325",
         "sleeper_id": "13927"
       }
     },
@@ -225344,9 +226467,9 @@
     "BS_0784": {
       "internal_id": "BS_0784",
       "sleeper_id": "12907",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040406",
+      "otc_id": "12938",
+      "pfr_id": "SkinQu00",
       "name": "Quentin Skinner",
       "position": "WR",
       "team": "PHI",
@@ -225354,7 +226477,15 @@
       "in_sleeper": true,
       "bs_id": "BS_0784",
       "external_ids": {
-        "sleeper_id": "12907"
+        "mfl_id": "17448",
+        "gsis_id": "00-0040406",
+        "pff_id": "122579",
+        "nfl_id": "58847",
+        "espn_id": "4613050",
+        "pfr_id": "SkinQu00",
+        "rotowire_id": "18908",
+        "sleeper_id": "12907",
+        "otc_id": "12938"
       }
     },
     "BS_1AB3": {
@@ -227637,9 +228768,9 @@
     "BS_0932": {
       "internal_id": "BS_0932",
       "sleeper_id": "13364",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041546",
+      "otc_id": "13185",
+      "pfr_id": "HoweCa00",
       "name": "Cashius Howell",
       "position": "DL",
       "team": "CIN",
@@ -227647,7 +228778,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0932",
       "external_ids": {
-        "sleeper_id": "13364"
+        "mfl_id": "17552",
+        "gsis_id": "00-0041546",
+        "pff_id": "145655",
+        "nfl_id": "62663",
+        "espn_id": "4710752",
+        "cbs_id": "26699728",
+        "pfr_id": "HoweCa00",
+        "cfbref_id": "cashius-howell-1",
+        "rotowire_id": "19405",
+        "stats_id": "42663",
+        "sleeper_id": "13364",
+        "otc_id": "13185"
       }
     },
     "BS_1FE9": {
@@ -228252,9 +229394,9 @@
     "BS_0936": {
       "internal_id": "BS_0936",
       "sleeper_id": "13368",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041563",
+      "otc_id": "13245",
+      "pfr_id": "McCoJe00",
       "name": "Jermod McCoy",
       "position": "DB",
       "team": "LV",
@@ -228262,7 +229404,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0936",
       "external_ids": {
-        "sleeper_id": "13368"
+        "mfl_id": "17561",
+        "gsis_id": "00-0041563",
+        "pff_id": "176404",
+        "nfl_id": "62723",
+        "espn_id": "5157289",
+        "cbs_id": "29168249",
+        "pfr_id": "McCoJe00",
+        "cfbref_id": "jermod-mccoy-1",
+        "rotowire_id": "19403",
+        "stats_id": "42723",
+        "sleeper_id": "13368",
+        "otc_id": "13245"
       }
     },
     "BS_0490": {
@@ -230749,9 +231902,9 @@
     "BS_0847": {
       "internal_id": "BS_0847",
       "sleeper_id": "13131",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040065",
+      "otc_id": "12889",
+      "pfr_id": "WaxtIs00",
       "name": "Isas Waxter",
       "position": "DB",
       "team": "LAC",
@@ -230759,7 +231912,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0847",
       "external_ids": {
-        "sleeper_id": "13131"
+        "mfl_id": "17816",
+        "gsis_id": "00-0040065",
+        "pff_id": "105977",
+        "nfl_id": "58511",
+        "espn_id": "4574105",
+        "cbs_id": "3128661",
+        "pfr_id": "WaxtIs00",
+        "rotowire_id": "18613",
+        "stats_id": "42447",
+        "sleeper_id": "13131",
+        "otc_id": "12889"
       }
     },
     "BS_0CA5": {
@@ -230938,9 +232101,9 @@
     "BS_1AC9": {
       "internal_id": "BS_1AC9",
       "sleeper_id": "654",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0020536",
+      "otc_id": "6386",
+      "pfr_id": "TomlLa00",
       "name": "LaDainian Tomlinson",
       "position": "RB",
       "team": null,
@@ -230948,7 +232111,21 @@
       "in_sleeper": true,
       "bs_id": "BS_1AC9",
       "external_ids": {
-        "sleeper_id": "654"
+        "mfl_id": "4895",
+        "sportradar_id": "d9de982a-cd14-4e48-87ed-cd377869ed66",
+        "gsis_id": "00-0020536",
+        "pff_id": "777",
+        "nfl_id": "2504778",
+        "espn_id": "2553",
+        "cbs_id": "235249",
+        "pfr_id": "TomlLa00",
+        "cfbref_id": "ladainian-tomlinson-1",
+        "rotowire_id": "2196",
+        "rotoworld_id": "561",
+        "stats_id": "5452",
+        "stats_global_id": "25571",
+        "sleeper_id": "654",
+        "otc_id": "6386"
       }
     },
     "BS_1DF4": {
@@ -231926,6 +233103,12 @@
       "in_sleeper": true,
       "bs_id": "BS_2D2C",
       "external_ids": {
+        "mfl_id": "12969",
+        "cbs_id": "2237672",
+        "rotowire_id": "11365",
+        "rotoworld_id": "11814",
+        "stats_id": "29667",
+        "stats_global_id": "691579",
         "sleeper_id": "3696"
       }
     },
@@ -232586,9 +233769,9 @@
     "BS_052A": {
       "internal_id": "BS_052A",
       "sleeper_id": "12232",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0029372",
+      "otc_id": "2885",
+      "pfr_id": "BrowOm00",
       "name": "Omar Brown",
       "position": "CB",
       "team": null,
@@ -232596,7 +233779,20 @@
       "in_sleeper": true,
       "bs_id": "BS_052A",
       "external_ids": {
-        "sleeper_id": "12232"
+        "mfl_id": "10993",
+        "sportradar_id": "f2820583-9faa-4bd1-949e-5bb275f3f467",
+        "gsis_id": "00-0029372",
+        "pff_id": "7503",
+        "nfl_id": "2535971",
+        "espn_id": "15623",
+        "cbs_id": "1979408",
+        "pfr_id": "BrowOm00",
+        "rotowire_id": "8602",
+        "rotoworld_id": "8161",
+        "stats_id": "26441",
+        "stats_global_id": "449770",
+        "sleeper_id": "12232",
+        "otc_id": "2885"
       }
     },
     "BS_023B": {
@@ -234199,9 +235395,9 @@
     "BS_0A9E": {
       "internal_id": "BS_0A9E",
       "sleeper_id": "13793",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040957",
+      "otc_id": "13575",
+      "pfr_id": "NwanXa00",
       "name": "Xavier Nwankpa",
       "position": "DB",
       "team": "KC",
@@ -234209,7 +235405,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0A9E",
       "external_ids": {
-        "sleeper_id": "13793"
+        "mfl_id": "17755",
+        "gsis_id": "00-0040957",
+        "pff_id": "156431",
+        "nfl_id": "63034",
+        "espn_id": "4685491",
+        "cbs_id": "28877292",
+        "pfr_id": "NwanXa00",
+        "rotowire_id": "19585",
+        "stats_id": "43123",
+        "sleeper_id": "13793",
+        "otc_id": "13575"
       }
     },
     "BS_0A1F": {
@@ -235676,6 +236882,12 @@
       "in_sleeper": true,
       "bs_id": "BS_128B",
       "external_ids": {
+        "mfl_id": "13040",
+        "cbs_id": "2006510",
+        "rotowire_id": "11268",
+        "rotoworld_id": "11948",
+        "stats_id": "29891",
+        "stats_global_id": "697800",
         "sleeper_id": "3701"
       }
     },
@@ -236578,6 +237790,12 @@
       "in_sleeper": true,
       "bs_id": "BS_1231",
       "external_ids": {
+        "mfl_id": "13243",
+        "cbs_id": "2007569",
+        "rotowire_id": "11121",
+        "rotoworld_id": "11703",
+        "stats_id": "29769",
+        "stats_global_id": "699149",
         "sleeper_id": "3574"
       }
     },
@@ -238108,9 +239326,9 @@
     "BS_05A9": {
       "internal_id": "BS_05A9",
       "sleeper_id": "12380",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039469",
+      "otc_id": "12202",
+      "pfr_id": "CoucTe00",
       "name": "Te'Cory Couch",
       "position": "CB",
       "team": "BUF",
@@ -238118,7 +239336,17 @@
       "in_sleeper": true,
       "bs_id": "BS_05A9",
       "external_ids": {
-        "sleeper_id": "12380"
+        "mfl_id": "17789",
+        "gsis_id": "00-0039469",
+        "pff_id": "98755",
+        "nfl_id": "57583",
+        "espn_id": "4427348",
+        "cbs_id": "3128150",
+        "pfr_id": "CoucTe00",
+        "rotowire_id": "18312",
+        "stats_id": "41681",
+        "sleeper_id": "12380",
+        "otc_id": "12202"
       }
     },
     "BS_229A": {
@@ -238188,9 +239416,9 @@
     "BS_082F": {
       "internal_id": "BS_082F",
       "sleeper_id": "13107",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040347",
+      "otc_id": "12693",
+      "pfr_id": "EdwaJo00",
       "name": "Johnathan Edwards",
       "position": "DB",
       "team": "IND",
@@ -238198,7 +239426,17 @@
       "in_sleeper": true,
       "bs_id": "BS_082F",
       "external_ids": {
-        "sleeper_id": "13107"
+        "mfl_id": "17390",
+        "gsis_id": "00-0040347",
+        "pff_id": "148086",
+        "nfl_id": "58783",
+        "espn_id": "4695991",
+        "cbs_id": "3162490",
+        "pfr_id": "EdwaJo00",
+        "rotowire_id": "19078",
+        "stats_id": "42425",
+        "sleeper_id": "13107",
+        "otc_id": "12693"
       }
     },
     "BS_1863": {
@@ -238405,9 +239643,9 @@
     "BS_0791": {
       "internal_id": "BS_0791",
       "sleeper_id": "12920",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040396",
+      "otc_id": "12661",
+      "pfr_id": "ClarDe03",
       "name": "Dean Clark",
       "position": "DB",
       "team": "PHI",
@@ -238415,7 +239653,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0791",
       "external_ids": {
-        "sleeper_id": "12920"
+        "mfl_id": "17381",
+        "gsis_id": "00-0040396",
+        "pff_id": "97495",
+        "nfl_id": "58837",
+        "espn_id": "4426921",
+        "cbs_id": "3126656",
+        "pfr_id": "ClarDe03",
+        "rotowire_id": "19074",
+        "stats_id": "42228",
+        "sleeper_id": "12920",
+        "otc_id": "12661"
       }
     },
     "BS_1100": {
@@ -241067,9 +242315,9 @@
     "BS_094E": {
       "internal_id": "BS_094E",
       "sleeper_id": "13390",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041545",
+      "otc_id": "13173",
+      "pfr_id": "WoodPe00",
       "name": "Peter Woods",
       "position": "DL",
       "team": "KC",
@@ -241077,7 +242325,18 @@
       "in_sleeper": true,
       "bs_id": "BS_094E",
       "external_ids": {
-        "sleeper_id": "13390"
+        "mfl_id": "17555",
+        "gsis_id": "00-0041545",
+        "pff_id": "170034",
+        "nfl_id": "62651",
+        "espn_id": "4871063",
+        "cbs_id": "29124883",
+        "pfr_id": "WoodPe00",
+        "cfbref_id": "peter-woods-1",
+        "rotowire_id": "19415",
+        "stats_id": "42651",
+        "sleeper_id": "13390",
+        "otc_id": "13173"
       }
     },
     "BS_1BA8": {
@@ -242662,9 +243921,9 @@
     "BS_0AF0": {
       "internal_id": "BS_0AF0",
       "sleeper_id": "13877",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040923",
+      "otc_id": "13663",
+      "pfr_id": "PullMa00",
       "name": "Maximus Pulley",
       "position": "DB",
       "team": "LAR",
@@ -242672,7 +243931,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0AF0",
       "external_ids": {
-        "sleeper_id": "13877"
+        "mfl_id": "17803",
+        "gsis_id": "00-0040923",
+        "pff_id": "156648",
+        "nfl_id": "63000",
+        "espn_id": "5082391",
+        "cbs_id": "28877283",
+        "pfr_id": "PullMa00",
+        "rotowire_id": "19606",
+        "stats_id": "43211",
+        "sleeper_id": "13877",
+        "otc_id": "13663"
       }
     },
     "BS_05FB": {
@@ -242740,9 +244009,9 @@
     "BS_0757": {
       "internal_id": "BS_0757",
       "sleeper_id": "12856",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040044",
+      "otc_id": "12658",
+      "pfr_id": "ChilZi00",
       "name": "Zion Childress",
       "position": "DB",
       "team": "LAC",
@@ -242750,7 +244019,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0757",
       "external_ids": {
-        "sleeper_id": "12856"
+        "mfl_id": "17372",
+        "gsis_id": "00-0040044",
+        "pff_id": "121963",
+        "nfl_id": "58489",
+        "espn_id": "4685841",
+        "cbs_id": "3162816",
+        "pfr_id": "ChilZi00",
+        "rotowire_id": "18807",
+        "stats_id": "42155",
+        "sleeper_id": "12856",
+        "otc_id": "12658"
       }
     },
     "BS_2DCB": {
@@ -245541,9 +246820,9 @@
     "BS_0A4D": {
       "internal_id": "BS_0A4D",
       "sleeper_id": "13694",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041275",
+      "otc_id": "13414",
+      "pfr_id": "WalkKa00",
       "name": "Kani Walker",
       "position": "DB",
       "team": "BUF",
@@ -245551,7 +246830,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0A4D",
       "external_ids": {
-        "sleeper_id": "13694"
+        "mfl_id": "17804",
+        "gsis_id": "00-0041275",
+        "pff_id": "144177",
+        "nfl_id": "63435",
+        "espn_id": "4682749",
+        "cbs_id": "26700072",
+        "pfr_id": "WalkKa00",
+        "rotowire_id": "19846",
+        "stats_id": "43017",
+        "sleeper_id": "13694",
+        "otc_id": "13414"
       }
     },
     "BS_13BF": {
@@ -245794,9 +247083,9 @@
     "BS_09BA": {
       "internal_id": "BS_09BA",
       "sleeper_id": "13522",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041076",
+      "otc_id": "13295",
+      "pfr_id": "WheaZa00",
       "name": "Zakee Wheatley",
       "position": "DB",
       "team": "CAR",
@@ -245804,7 +247093,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09BA",
       "external_ids": {
-        "sleeper_id": "13522"
+        "mfl_id": "17577",
+        "gsis_id": "00-0041076",
+        "pff_id": "145099",
+        "nfl_id": "62773",
+        "espn_id": "4566384",
+        "cbs_id": "26702801",
+        "pfr_id": "WheaZa00",
+        "cfbref_id": "zakee-wheatley-1",
+        "rotowire_id": "19600",
+        "stats_id": "42785",
+        "sleeper_id": "13522",
+        "otc_id": "13295"
       }
     },
     "BS_0821": {
@@ -247325,9 +248625,9 @@
     "BS_047A": {
       "internal_id": "BS_047A",
       "sleeper_id": "12035",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0039461",
+      "otc_id": "12037",
+      "pfr_id": "KromJa00",
       "name": "Jamree Kromah",
       "position": "DL",
       "team": null,
@@ -247335,7 +248635,17 @@
       "in_sleeper": true,
       "bs_id": "BS_047A",
       "external_ids": {
-        "sleeper_id": "12035"
+        "mfl_id": "17818",
+        "gsis_id": "00-0039461",
+        "pff_id": "82380",
+        "nfl_id": "57575",
+        "espn_id": "4372463",
+        "cbs_id": "2962602",
+        "pfr_id": "KromJa00",
+        "rotowire_id": "18256",
+        "stats_id": "41321",
+        "sleeper_id": "12035",
+        "otc_id": "12037"
       }
     },
     "BS_122E": {
@@ -248117,9 +249427,9 @@
     "BS_077E": {
       "internal_id": "BS_077E",
       "sleeper_id": "12900",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040342",
+      "otc_id": "12863",
+      "pfr_id": "StriDa01",
       "name": "Danny Striggow",
       "position": "DL",
       "team": "JAX",
@@ -248127,7 +249437,16 @@
       "in_sleeper": true,
       "bs_id": "BS_077E",
       "external_ids": {
-        "sleeper_id": "12900"
+        "mfl_id": "17397",
+        "gsis_id": "00-0040342",
+        "pff_id": "129668",
+        "nfl_id": "58778",
+        "espn_id": "4573319",
+        "pfr_id": "StriDa01",
+        "rotowire_id": "19146",
+        "stats_id": "42203",
+        "sleeper_id": "12900",
+        "otc_id": "12863"
       }
     },
     "BS_2E0E": {
@@ -257163,9 +258482,9 @@
     "BS_0A33": {
       "internal_id": "BS_0A33",
       "sleeper_id": "13664",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041358",
+      "otc_id": "13806",
+      "pfr_id": "EasoBr00",
       "name": "Bryson Eason",
       "position": "DL",
       "team": "KC",
@@ -257173,7 +258492,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0A33",
       "external_ids": {
-        "sleeper_id": "13664"
+        "mfl_id": "17790",
+        "gsis_id": "00-0041358",
+        "pff_id": "124276",
+        "nfl_id": "63622",
+        "espn_id": "4431561",
+        "cbs_id": "3171874",
+        "pfr_id": "EasoBr00",
+        "rotowire_id": "19501",
+        "stats_id": "42971",
+        "sleeper_id": "13664",
+        "otc_id": "13806"
       }
     },
     "BS_112F": {
@@ -259106,6 +260435,10 @@
       "in_sleeper": true,
       "bs_id": "BS_0865",
       "external_ids": {
+        "mfl_id": "16638",
+        "fantasypros_id": "23943",
+        "espn_id": "4427225",
+        "rotowire_id": "17006",
         "sleeper_id": "13161"
       }
     },
@@ -262514,8 +263847,14 @@
       "in_sleeper": true,
       "bs_id": "BS_2EBC",
       "external_ids": {
+        "mfl_id": "13556",
         "gsis_id": "00-0033738",
+        "cbs_id": "2820082",
         "pfr_id": "PeteOt00",
+        "rotowire_id": "12471",
+        "rotoworld_id": "12850",
+        "stats_id": "30760",
+        "stats_global_id": "693830",
         "otc_id": "6206",
         "sleeper_id": "4675"
       }
@@ -266021,6 +267360,11 @@
       "in_sleeper": true,
       "bs_id": "BS_2EE1",
       "external_ids": {
+        "mfl_id": "13887",
+        "rotowire_id": "12373",
+        "rotoworld_id": "12796",
+        "stats_id": "30690",
+        "stats_global_id": "651779",
         "sleeper_id": "4514"
       }
     },
@@ -267337,9 +268681,9 @@
     "BS_09FA": {
       "internal_id": "BS_09FA",
       "sleeper_id": "13602",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041194",
+      "otc_id": "13739",
+      "pfr_id": "StraJa00",
       "name": "Jack Strand",
       "position": "QB",
       "team": "ATL",
@@ -267347,7 +268691,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09FA",
       "external_ids": {
-        "sleeper_id": "13602"
+        "mfl_id": "17743",
+        "fantasypros_id": "28428",
+        "gsis_id": "00-0041194",
+        "pff_id": "212592",
+        "nfl_id": "63261",
+        "espn_id": "5344782",
+        "cbs_id": "50048640",
+        "pfr_id": "StraJa00",
+        "rotowire_id": "19642",
+        "ktc_id": "2065",
+        "sleeper_id": "13602",
+        "otc_id": "13739"
       }
     },
     "BS_2EEF": {
@@ -267708,9 +269063,9 @@
     "BS_016C": {
       "internal_id": "BS_016C",
       "sleeper_id": "11151",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0038366",
+      "otc_id": "11162",
+      "pfr_id": "InglTa00",
       "name": "Tanner Ingle",
       "position": "DB",
       "team": "LAR",
@@ -267718,7 +269073,17 @@
       "in_sleeper": true,
       "bs_id": "BS_016C",
       "external_ids": {
-        "sleeper_id": "11151"
+        "mfl_id": "17423",
+        "gsis_id": "00-0038366",
+        "pff_id": "76667",
+        "nfl_id": "56139",
+        "espn_id": "4361651",
+        "cbs_id": "2965588",
+        "pfr_id": "InglTa00",
+        "rotowire_id": "17474",
+        "stats_id": "40389",
+        "sleeper_id": "11151",
+        "otc_id": "11162"
       }
     },
     "BS_10E7": {
@@ -268948,9 +270313,9 @@
     "BS_09B0": {
       "internal_id": "BS_09B0",
       "sleeper_id": "13511",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041086",
+      "otc_id": "13311",
+      "pfr_id": "KilgJa00",
       "name": "Jalon Kilgore",
       "position": "CB",
       "team": "BUF",
@@ -268958,7 +270323,18 @@
       "in_sleeper": true,
       "bs_id": "BS_09B0",
       "external_ids": {
-        "sleeper_id": "13511"
+        "mfl_id": "17646",
+        "gsis_id": "00-0041086",
+        "pff_id": "174323",
+        "nfl_id": "62789",
+        "espn_id": "5076951",
+        "cbs_id": "29123817",
+        "pfr_id": "KilgJa00",
+        "cfbref_id": "jalon-kilgore-1",
+        "rotowire_id": "19392",
+        "stats_id": "42769",
+        "sleeper_id": "13511",
+        "otc_id": "13311"
       }
     },
     "BS_1BDB": {
@@ -269797,9 +271173,9 @@
     "BS_091A": {
       "internal_id": "BS_091A",
       "sleeper_id": "13341",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041544",
+      "otc_id": "13166",
+      "pfr_id": "MesiAk01",
       "name": "Akheem Mesidor",
       "position": "DL",
       "team": "LAC",
@@ -269807,7 +271183,18 @@
       "in_sleeper": true,
       "bs_id": "BS_091A",
       "external_ids": {
-        "sleeper_id": "13341"
+        "mfl_id": "17568",
+        "gsis_id": "00-0041544",
+        "pff_id": "123427",
+        "nfl_id": "62644",
+        "espn_id": "4429190",
+        "cbs_id": "3168300",
+        "pfr_id": "MesiAk01",
+        "cfbref_id": "akheem-mesidor-1",
+        "rotowire_id": "19406",
+        "stats_id": "42644",
+        "sleeper_id": "13341",
+        "otc_id": "13166"
       }
     },
     "BS_144E": {
@@ -270124,9 +271511,9 @@
     "BS_10BA": {
       "internal_id": "BS_10BA",
       "sleeper_id": "300",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0022178",
+      "otc_id": "48",
+      "pfr_id": "McGaWi00",
       "name": "Willis McGahee",
       "position": "RB",
       "team": null,
@@ -270134,7 +271521,23 @@
       "in_sleeper": true,
       "bs_id": "BS_10BA",
       "external_ids": {
-        "sleeper_id": "300"
+        "mfl_id": "6951",
+        "sportradar_id": "9d310afd-c478-48d7-a669-4171b055aaac",
+        "fantasypros_id": "9631",
+        "gsis_id": "00-0022178",
+        "pff_id": "1339",
+        "nfl_id": "2505674",
+        "espn_id": "4481",
+        "yahoo_id": "6359",
+        "cbs_id": "396170",
+        "pfr_id": "McGaWi00",
+        "cfbref_id": "willis-mcgahee-1",
+        "rotowire_id": "2962",
+        "rotoworld_id": "2265",
+        "stats_id": "6359",
+        "stats_global_id": "184525",
+        "sleeper_id": "300",
+        "otc_id": "48"
       }
     },
     "BS_2340": {
@@ -273737,9 +275140,9 @@
     "BS_0947": {
       "internal_id": "BS_0947",
       "sleeper_id": "13384",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0041043",
+      "otc_id": "13222",
+      "pfr_id": "HaulAJ00",
       "name": "A.J. Haulcy",
       "position": "DB",
       "team": "IND",
@@ -273747,7 +275150,18 @@
       "in_sleeper": true,
       "bs_id": "BS_0947",
       "external_ids": {
-        "sleeper_id": "13384"
+        "mfl_id": "17601",
+        "gsis_id": "00-0041043",
+        "pff_id": "163349",
+        "nfl_id": "62700",
+        "espn_id": "4905664",
+        "cbs_id": "28915446",
+        "pfr_id": "HaulAJ00",
+        "cfbref_id": "aj-haulcy-1",
+        "rotowire_id": "19572",
+        "stats_id": "42700",
+        "sleeper_id": "13384",
+        "otc_id": "13222"
       }
     },
     "BS_202B": {
@@ -277657,9 +279071,9 @@
     "BS_0650": {
       "internal_id": "BS_0650",
       "sleeper_id": "12550",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
+      "gsis_id": "00-0040004",
+      "otc_id": "12359",
+      "pfr_id": "MaguTJ00",
       "name": "T.J. Maguranyanga",
       "position": "DE",
       "team": "WAS",
@@ -277667,7 +279081,17 @@
       "in_sleeper": true,
       "bs_id": "BS_0650",
       "external_ids": {
-        "sleeper_id": "12550"
+        "mfl_id": "17426",
+        "gsis_id": "00-0040004",
+        "pff_id": "197942",
+        "nfl_id": "58183",
+        "espn_id": "5278092",
+        "cbs_id": "29729513",
+        "pfr_id": "MaguTJ00",
+        "rotowire_id": "18775",
+        "stats_id": "41783",
+        "sleeper_id": "12550",
+        "otc_id": "12359"
       }
     },
     "BS_1CEF": {
@@ -278098,6 +279522,8 @@
       "in_sleeper": true,
       "bs_id": "BS_1E17",
       "external_ids": {
+        "mfl_id": "15310",
+        "rotowire_id": "15279",
         "sleeper_id": "7545"
       }
     },
@@ -284020,11 +285446,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0A08",
-      "sleeper_id": "13618",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1787",
       "sleeper_id": "5428",
       "reason": "Sleeper player has no GSIS ID"
@@ -284185,11 +285606,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09BB",
-      "sleeper_id": "13523",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2398",
       "sleeper_id": "4712",
       "reason": "Sleeper player has no GSIS ID"
@@ -284307,11 +285723,6 @@
     {
       "internal_id": "BS_0925",
       "sleeper_id": "13352",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09DA",
-      "sleeper_id": "13567",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -284695,11 +286106,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_06FC",
-      "sleeper_id": "12752",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_04FC",
       "sleeper_id": "12180",
       "reason": "Sleeper player has no GSIS ID"
@@ -284915,11 +286321,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0948",
-      "sleeper_id": "13385",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0B41",
       "sleeper_id": "13988",
       "reason": "Sleeper player has no GSIS ID"
@@ -284927,11 +286328,6 @@
     {
       "internal_id": "BS_1CA6",
       "sleeper_id": "7108",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09E0",
-      "sleeper_id": "13574",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -285040,11 +286436,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0886",
-      "sleeper_id": "13195",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_05C4",
       "sleeper_id": "12413",
       "reason": "Sleeper player has no GSIS ID"
@@ -285097,11 +286488,6 @@
     {
       "internal_id": "BS_04E5",
       "sleeper_id": "12155",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0734",
-      "sleeper_id": "12819",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -285230,11 +286616,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0815",
-      "sleeper_id": "13073",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_12BA",
       "sleeper_id": "3772",
       "reason": "Sleeper player has no GSIS ID"
@@ -285277,11 +286658,6 @@
     {
       "internal_id": "BS_157D",
       "sleeper_id": "4798",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_08CB",
-      "sleeper_id": "13270",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -285562,11 +286938,6 @@
     {
       "internal_id": "BS_249F",
       "sleeper_id": "4858",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0919",
-      "sleeper_id": "13340",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -286010,11 +287381,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0F40",
-      "sleeper_id": "256",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0AB4",
       "sleeper_id": "13815",
       "reason": "Sleeper player has no GSIS ID"
@@ -286125,11 +287491,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09E2",
-      "sleeper_id": "13576",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0A10",
       "sleeper_id": "13627",
       "reason": "Sleeper player has no GSIS ID"
@@ -286217,16 +287578,6 @@
     {
       "internal_id": "BS_1F25",
       "sleeper_id": "7857",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_093B",
-      "sleeper_id": "13373",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0744",
-      "sleeper_id": "12836",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -286465,11 +287816,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0AC4",
-      "sleeper_id": "13833",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1D18",
       "sleeper_id": "7249",
       "reason": "Sleeper player has no GSIS ID"
@@ -286647,11 +287993,6 @@
     {
       "internal_id": "BS_1FA1",
       "sleeper_id": "8008",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0800",
-      "sleeper_id": "13049",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -287100,11 +288441,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09EA",
-      "sleeper_id": "13586",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_052C",
       "sleeper_id": "12235",
       "reason": "Sleeper player has no GSIS ID"
@@ -287142,11 +288478,6 @@
     {
       "internal_id": "BS_1FA5",
       "sleeper_id": "8011",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_093A",
-      "sleeper_id": "13372",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -287287,11 +288618,6 @@
     {
       "internal_id": "BS_064B",
       "sleeper_id": "12546",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0553",
-      "sleeper_id": "12282",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -287665,11 +288991,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09E4",
-      "sleeper_id": "13578",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_05BF",
       "sleeper_id": "12408",
       "reason": "Sleeper player has no GSIS ID"
@@ -287890,11 +289211,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09AF",
-      "sleeper_id": "13510",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_06FE",
       "sleeper_id": "12755",
       "reason": "Sleeper player has no GSIS ID"
@@ -288055,11 +289371,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_095E",
-      "sleeper_id": "13406",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_22CB",
       "sleeper_id": "8919",
       "reason": "Sleeper player has no GSIS ID"
@@ -288072,11 +289383,6 @@
     {
       "internal_id": "BS_01F8",
       "sleeper_id": "11308",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0994",
-      "sleeper_id": "13474",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -288170,11 +289476,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09B5",
-      "sleeper_id": "13517",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0A3A",
       "sleeper_id": "13673",
       "reason": "Sleeper player has no GSIS ID"
@@ -288222,11 +289523,6 @@
     {
       "internal_id": "BS_21A2",
       "sleeper_id": "8556",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0957",
-      "sleeper_id": "13399",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -288665,11 +289961,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_02CE",
-      "sleeper_id": "11552",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2197",
       "sleeper_id": "8543",
       "reason": "Sleeper player has no GSIS ID"
@@ -288690,18 +289981,8 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_07F1",
-      "sleeper_id": "13028",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0137",
       "sleeper_id": "11093",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09D3",
-      "sleeper_id": "13560",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -288747,11 +290028,6 @@
     {
       "internal_id": "BS_0B13",
       "sleeper_id": "13921",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0949",
-      "sleeper_id": "13386",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -288980,11 +290256,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0ABA",
-      "sleeper_id": "13823",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_273B",
       "sleeper_id": "4509",
       "reason": "Sleeper player has no GSIS ID"
@@ -289055,11 +290326,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_274C",
-      "sleeper_id": "420",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0258",
       "sleeper_id": "11424",
       "reason": "Sleeper player has no GSIS ID"
@@ -289095,11 +290361,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_05AD",
-      "sleeper_id": "12388",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_07F2",
       "sleeper_id": "13031",
       "reason": "Sleeper player has no GSIS ID"
@@ -289127,11 +290388,6 @@
     {
       "internal_id": "BS_2234",
       "sleeper_id": "8743",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09EB",
-      "sleeper_id": "13587",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -289395,11 +290651,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_094C",
-      "sleeper_id": "13389",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_040A",
       "sleeper_id": "11909",
       "reason": "Sleeper player has no GSIS ID"
@@ -289630,11 +290881,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_092E",
-      "sleeper_id": "13360",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_01DA",
       "sleeper_id": "11275",
       "reason": "Sleeper player has no GSIS ID"
@@ -289642,11 +290888,6 @@
     {
       "internal_id": "BS_27A2",
       "sleeper_id": "5324",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0B30",
-      "sleeper_id": "13968",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -289747,11 +290988,6 @@
     {
       "internal_id": "BS_0A6E",
       "sleeper_id": "13736",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0793",
-      "sleeper_id": "12923",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -289885,11 +291121,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0937",
-      "sleeper_id": "13369",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1342",
       "sleeper_id": "3978",
       "reason": "Sleeper player has no GSIS ID"
@@ -289992,11 +291223,6 @@
     {
       "internal_id": "BS_1CE0",
       "sleeper_id": "7182",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0B1B",
-      "sleeper_id": "13934",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290355,18 +291581,8 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0930",
-      "sleeper_id": "13362",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2827",
       "sleeper_id": "6117",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_094A",
-      "sleeper_id": "13387",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290377,11 +291593,6 @@
     {
       "internal_id": "BS_1319",
       "sleeper_id": "3908",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_081E",
-      "sleeper_id": "13083",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290425,11 +291636,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0954",
-      "sleeper_id": "13396",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_044B",
       "sleeper_id": "11984",
       "reason": "Sleeper player has no GSIS ID"
@@ -290437,11 +291643,6 @@
     {
       "internal_id": "BS_1E5D",
       "sleeper_id": "7616",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0780",
-      "sleeper_id": "12902",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290462,11 +291663,6 @@
     {
       "internal_id": "BS_02BB",
       "sleeper_id": "11532",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_098C",
-      "sleeper_id": "13462",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290575,18 +291771,8 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_093E",
-      "sleeper_id": "13376",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1F1D",
       "sleeper_id": "7845",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_285B",
-      "sleeper_id": "3608",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290672,11 +291858,6 @@
     {
       "internal_id": "BS_0A35",
       "sleeper_id": "13668",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09D4",
-      "sleeper_id": "13561",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290790,11 +291971,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0934",
-      "sleeper_id": "13366",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0745",
       "sleeper_id": "12837",
       "reason": "Sleeper player has no GSIS ID"
@@ -290847,11 +292023,6 @@
     {
       "internal_id": "BS_146C",
       "sleeper_id": "4405",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_07B5",
-      "sleeper_id": "12960",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -290960,11 +292131,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_085E",
-      "sleeper_id": "13155",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1593",
       "sleeper_id": "4827",
       "reason": "Sleeper player has no GSIS ID"
@@ -291007,11 +292173,6 @@
     {
       "internal_id": "BS_154C",
       "sleeper_id": "4725",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0956",
-      "sleeper_id": "13398",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -291640,11 +292801,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0410",
-      "sleeper_id": "11916",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1522",
       "sleeper_id": "4665",
       "reason": "Sleeper player has no GSIS ID"
@@ -291765,11 +292921,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0935",
-      "sleeper_id": "13367",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_292E",
       "sleeper_id": "4667",
       "reason": "Sleeper player has no GSIS ID"
@@ -291860,11 +293011,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_1D96",
-      "sleeper_id": "740",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0CCA",
       "sleeper_id": "1779",
       "reason": "Sleeper player has no GSIS ID"
@@ -291882,11 +293028,6 @@
     {
       "internal_id": "BS_0574",
       "sleeper_id": "12322",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0AC2",
-      "sleeper_id": "13830",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -292165,11 +293306,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09D7",
-      "sleeper_id": "13564",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0700",
       "sleeper_id": "12757",
       "reason": "Sleeper player has no GSIS ID"
@@ -292305,11 +293441,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_07B7",
-      "sleeper_id": "12962",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2999",
       "sleeper_id": "6771",
       "reason": "Sleeper player has no GSIS ID"
@@ -292372,11 +293503,6 @@
     {
       "internal_id": "BS_156C",
       "sleeper_id": "4775",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09C0",
-      "sleeper_id": "13532",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -292672,11 +293798,6 @@
     {
       "internal_id": "BS_0172",
       "sleeper_id": "11158",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0489",
-      "sleeper_id": "12051",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293040,18 +294161,8 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0984",
-      "sleeper_id": "13452",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0502",
       "sleeper_id": "12188",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_092C",
-      "sleeper_id": "13359",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293130,11 +294241,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_085F",
-      "sleeper_id": "13156",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_030A",
       "sleeper_id": "11609",
       "reason": "Sleeper player has no GSIS ID"
@@ -293162,11 +294268,6 @@
     {
       "internal_id": "BS_2A2F",
       "sleeper_id": "3068",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0526",
-      "sleeper_id": "12229",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293215,11 +294316,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09C7",
-      "sleeper_id": "13545",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0839",
       "sleeper_id": "13117",
       "reason": "Sleeper player has no GSIS ID"
@@ -293232,11 +294328,6 @@
     {
       "internal_id": "BS_0BE1",
       "sleeper_id": "1483",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_078A",
-      "sleeper_id": "12912",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293370,11 +294461,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_033A",
-      "sleeper_id": "11653",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1DF8",
       "sleeper_id": "7514",
       "reason": "Sleeper player has no GSIS ID"
@@ -293412,11 +294498,6 @@
     {
       "internal_id": "BS_1CF4",
       "sleeper_id": "7201",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09C3",
-      "sleeper_id": "13540",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293617,11 +294698,6 @@
     {
       "internal_id": "BS_0239",
       "sleeper_id": "11385",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0790",
-      "sleeper_id": "12919",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -293992,11 +295068,6 @@
     {
       "internal_id": "BS_2AD2",
       "sleeper_id": "2660",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_077B",
-      "sleeper_id": "12899",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -294395,11 +295466,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0894",
-      "sleeper_id": "13209",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2279",
       "sleeper_id": "8829",
       "reason": "Sleeper player has no GSIS ID"
@@ -294455,11 +295521,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0438",
-      "sleeper_id": "11966",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1D3E",
       "sleeper_id": "7299",
       "reason": "Sleeper player has no GSIS ID"
@@ -294497,11 +295558,6 @@
     {
       "internal_id": "BS_051B",
       "sleeper_id": "12217",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0AA8",
-      "sleeper_id": "13804",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -294552,11 +295608,6 @@
     {
       "internal_id": "BS_10A1",
       "sleeper_id": "2950",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0945",
-      "sleeper_id": "13382",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -294672,11 +295723,6 @@
     {
       "internal_id": "BS_0AD3",
       "sleeper_id": "13848",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0421",
-      "sleeper_id": "11938",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -294920,11 +295966,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_093C",
-      "sleeper_id": "13374",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0CC0",
       "sleeper_id": "1768",
       "reason": "Sleeper player has no GSIS ID"
@@ -295077,11 +296118,6 @@
     {
       "internal_id": "BS_0E65",
       "sleeper_id": "2299",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0B29",
-      "sleeper_id": "13959",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -295242,11 +296278,6 @@
     {
       "internal_id": "BS_1CD4",
       "sleeper_id": "7167",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0717",
-      "sleeper_id": "12783",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -295720,11 +296751,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0939",
-      "sleeper_id": "13371",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1880",
       "sleeper_id": "5796",
       "reason": "Sleeper player has no GSIS ID"
@@ -295880,11 +296906,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_067B",
-      "sleeper_id": "12607",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2C38",
       "sleeper_id": "4012",
       "reason": "Sleeper player has no GSIS ID"
@@ -295995,11 +297016,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0A2A",
-      "sleeper_id": "13655",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0577",
       "sleeper_id": "12326",
       "reason": "Sleeper player has no GSIS ID"
@@ -296080,11 +297096,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0953",
-      "sleeper_id": "13395",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_21A5",
       "sleeper_id": "8559",
       "reason": "Sleeper player has no GSIS ID"
@@ -296115,11 +297126,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_080F",
-      "sleeper_id": "13066",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1D91",
       "sleeper_id": "7395",
       "reason": "Sleeper player has no GSIS ID"
@@ -296127,11 +297133,6 @@
     {
       "internal_id": "BS_1FF5",
       "sleeper_id": "8103",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09CA",
-      "sleeper_id": "13549",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -296352,11 +297353,6 @@
     {
       "internal_id": "BS_1D97",
       "sleeper_id": "7400",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0860",
-      "sleeper_id": "13157",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -296630,11 +297626,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0896",
-      "sleeper_id": "13210",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0E61",
       "sleeper_id": "2293",
       "reason": "Sleeper player has no GSIS ID"
@@ -296727,11 +297718,6 @@
     {
       "internal_id": "BS_012C",
       "sleeper_id": "11080",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0726",
-      "sleeper_id": "12801",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -296945,11 +297931,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0784",
-      "sleeper_id": "12907",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1D3D",
       "sleeper_id": "7294",
       "reason": "Sleeper player has no GSIS ID"
@@ -297095,11 +298076,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0932",
-      "sleeper_id": "13364",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_1FE9",
       "sleeper_id": "8093",
       "reason": "Sleeper player has no GSIS ID"
@@ -297152,11 +298128,6 @@
     {
       "internal_id": "BS_2076",
       "sleeper_id": "8222",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0936",
-      "sleeper_id": "13368",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -297340,11 +298311,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0847",
-      "sleeper_id": "13131",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_05EE",
       "sleeper_id": "12458",
       "reason": "Sleeper player has no GSIS ID"
@@ -297357,11 +298323,6 @@
     {
       "internal_id": "BS_0B16",
       "sleeper_id": "13926",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_1AC9",
-      "sleeper_id": "654",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -297485,11 +298446,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_052A",
-      "sleeper_id": "12232",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_023B",
       "sleeper_id": "11388",
       "reason": "Sleeper player has no GSIS ID"
@@ -297592,11 +298548,6 @@
     {
       "internal_id": "BS_12AC",
       "sleeper_id": "3752",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0A9E",
-      "sleeper_id": "13793",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -297900,11 +298851,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_05A9",
-      "sleeper_id": "12380",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_229A",
       "sleeper_id": "8866",
       "reason": "Sleeper player has no GSIS ID"
@@ -297915,18 +298861,8 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_082F",
-      "sleeper_id": "13107",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_09F2",
       "sleeper_id": "13594",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0791",
-      "sleeper_id": "12920",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -298070,11 +299006,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_094E",
-      "sleeper_id": "13390",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_133C",
       "sleeper_id": "3958",
       "reason": "Sleeper player has no GSIS ID"
@@ -298157,16 +299088,6 @@
     {
       "internal_id": "BS_1087",
       "sleeper_id": "2927",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0AF0",
-      "sleeper_id": "13877",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0757",
-      "sleeper_id": "12856",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -298350,11 +299271,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0A4D",
-      "sleeper_id": "13694",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2DF2",
       "sleeper_id": "3947",
       "reason": "Sleeper player has no GSIS ID"
@@ -298377,11 +299293,6 @@
     {
       "internal_id": "BS_18E8",
       "sleeper_id": "5922",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09BA",
-      "sleeper_id": "13522",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -298495,11 +299406,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_047A",
-      "sleeper_id": "12035",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_122E",
       "sleeper_id": "3570",
       "reason": "Sleeper player has no GSIS ID"
@@ -298557,11 +299463,6 @@
     {
       "internal_id": "BS_1CA9",
       "sleeper_id": "7110",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_077E",
-      "sleeper_id": "12900",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -299150,11 +300051,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_0A33",
-      "sleeper_id": "13664",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_0882",
       "sleeper_id": "13191",
       "reason": "Sleeper player has no GSIS ID"
@@ -299720,11 +300616,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_09FA",
-      "sleeper_id": "13602",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2EEF",
       "sleeper_id": "2641",
       "reason": "Sleeper player has no GSIS ID"
@@ -299762,11 +300653,6 @@
     {
       "internal_id": "BS_1CE4",
       "sleeper_id": "7186",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_016C",
-      "sleeper_id": "11151",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -299832,11 +300718,6 @@
     {
       "internal_id": "BS_1032",
       "sleeper_id": "2834",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_09B0",
-      "sleeper_id": "13511",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -299910,11 +300791,6 @@
       "reason": "Sleeper player has no GSIS ID"
     },
     {
-      "internal_id": "BS_091A",
-      "sleeper_id": "13341",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
       "internal_id": "BS_2F0E",
       "sleeper_id": "5836",
       "reason": "Sleeper player has no GSIS ID"
@@ -299922,11 +300798,6 @@
     {
       "internal_id": "BS_027D",
       "sleeper_id": "11465",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_10BA",
-      "sleeper_id": "300",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -300212,11 +301083,6 @@
     {
       "internal_id": "BS_22A7",
       "sleeper_id": "8879",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0947",
-      "sleeper_id": "13384",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -300547,11 +301413,6 @@
     {
       "internal_id": "BS_2F6E",
       "sleeper_id": "6052",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_0650",
-      "sleeper_id": "12550",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
@@ -301087,6 +301948,26 @@
       "values": [
         "246105",
         "403193"
+      ]
+    },
+    {
+      "internal_id": "BS_2464",
+      "sleeper_id": "4423",
+      "id_type": "gsis_id",
+      "reason": "Conflicting values for external ID",
+      "values": [
+        "00-0025532",
+        "00-0033389"
+      ]
+    },
+    {
+      "internal_id": "BS_2464",
+      "sleeper_id": "4423",
+      "id_type": "pfr_id",
+      "reason": "Conflicting values for external ID",
+      "values": [
+        "JoneDa06",
+        "JoneDa99"
       ]
     },
     {
