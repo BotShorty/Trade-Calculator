@@ -2797,7 +2797,19 @@ Object.entries(value.byPosition).forEach(([group, groupValue]) => {
           });
         });
 
-        snapRankItemsByPosition.forEach((items, group) => {
+          snapRankItemsByPosition.forEach((items, group) => {
+          const scores = calculateRankScores(items, true);
+
+          items.forEach(item => {
+            const staged = stagedPlayers.get(item.id);
+            if (!staged) return;
+
+            staged.snapScoreByPosition[group] =
+              staged.snapDataStatus === "valid_zero"
+                ? 0
+                : (scores.get(item.id) ?? null);
+          });
+        });
           const scores = calculateRankScores(items, true);
 
           scores.forEach((score, id) => {
