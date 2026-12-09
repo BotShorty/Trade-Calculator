@@ -2537,6 +2537,7 @@ if (top15) {
         const mappedGsisIds = new Set();
         const mappedPfrIds = new Set();
         const appearanceBsIds = new Set();
+        const mappedBsIds = new Set();
         const accum = new Map();
 
         Object.entries(performanceDatabase.players).forEach(
@@ -2590,6 +2591,8 @@ if (
 
 if (dbGsisId) mappedGsisIds.add(dbGsisId);
 if (dbPfrId) mappedPfrIds.add(dbPfrId);
+    mappedBsIds.add(bsId);
+            
 
             
             years.forEach(year => {
