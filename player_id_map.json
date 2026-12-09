@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-09T12:15:40.638797+00:00",
+  "generated_at": "2026-12-09T12:20:22.492836+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 10024,
@@ -25235,8 +25235,8 @@
         "pfr_id": "ThomJa08",
         "rotowire_id": "19762",
         "stats_id": "42920",
-        "sleeper_id": "13618",
-        "otc_id": "13713"
+        "otc_id": "13713",
+        "sleeper_id": "13618"
       }
     },
     "BS_1787": {
@@ -28584,8 +28584,8 @@
         "pfr_id": "JohnDa11",
         "rotowire_id": "19576",
         "stats_id": "42788",
-        "sleeper_id": "13523",
-        "otc_id": "13294"
+        "otc_id": "13294",
+        "sleeper_id": "13523"
       }
     },
     "BS_1CC0": {
@@ -36129,8 +36129,8 @@
         "pfr_id": "GregEr00",
         "rotowire_id": "18709",
         "stats_id": "42053",
-        "sleeper_id": "12752",
-        "otc_id": "12714"
+        "otc_id": "12714",
+        "sleeper_id": "12752"
       }
     },
     "BS_2169": {
@@ -39022,8 +39022,8 @@
         "cfbref_id": "landon-robinson-1",
         "rotowire_id": "19619",
         "stats_id": "42848",
-        "sleeper_id": "13574",
-        "otc_id": "13370"
+        "otc_id": "13370",
+        "sleeper_id": "13574"
       }
     },
     "BS_074B": {
@@ -41330,8 +41330,8 @@
         "espn_id": "4427408",
         "pfr_id": "HarvJa00",
         "rotowire_id": "19113",
-        "sleeper_id": "13195",
-        "otc_id": "12720"
+        "otc_id": "12720",
+        "sleeper_id": "13195"
       }
     },
     "BS_0E1A": {
@@ -42234,8 +42234,8 @@
         "pfr_id": "KnowKe00",
         "rotowire_id": "19003",
         "stats_id": "42118",
-        "sleeper_id": "12819",
-        "otc_id": "12770"
+        "otc_id": "12770",
+        "sleeper_id": "12819"
       }
     },
     "BS_0354": {
@@ -44635,8 +44635,8 @@
         "pfr_id": "ValdSe00",
         "rotowire_id": "19178",
         "stats_id": "42383",
-        "sleeper_id": "13073",
-        "otc_id": "12877"
+        "otc_id": "12877",
+        "sleeper_id": "13073"
       }
     },
     "BS_12BA": {
@@ -45326,8 +45326,8 @@
         "rotowire_id": "19316",
         "ktc_id": "1966",
         "stats_id": "42819",
-        "sleeper_id": "13270",
-        "otc_id": "13341"
+        "otc_id": "13341",
+        "sleeper_id": "13270"
       }
     },
     "BS_21AA": {
@@ -56293,8 +56293,8 @@
         "rotoworld_id": "2299",
         "stats_id": "5388",
         "stats_global_id": "25507",
-        "sleeper_id": "256",
-        "otc_id": "249"
+        "otc_id": "249",
+        "sleeper_id": "256"
       }
     },
     "BS_1ED4": {
@@ -57782,8 +57782,8 @@
         "cfbref_id": "robert-spears-jennings-1",
         "rotowire_id": "19595",
         "stats_id": "42846",
-        "sleeper_id": "13576",
-        "otc_id": "13368"
+        "otc_id": "13368",
+        "sleeper_id": "13576"
       }
     },
     "BS_0E3D": {
@@ -58814,8 +58814,8 @@
         "cfbref_id": "caden-curry-1",
         "rotowire_id": "19499",
         "stats_id": "42836",
-        "sleeper_id": "13373",
-        "otc_id": "13358"
+        "otc_id": "13358",
+        "sleeper_id": "13373"
       }
     },
     "BS_004F": {
@@ -58890,8 +58890,8 @@
         "pfr_id": "WashTr00",
         "rotowire_id": "19084",
         "stats_id": "42135",
-        "sleeper_id": "12836",
-        "otc_id": "12884"
+        "otc_id": "12884",
+        "sleeper_id": "12836"
       }
     },
     "BS_155A": {
@@ -64615,8 +64615,8 @@
         "pfr_id": "HuzzAl00",
         "rotowire_id": "18610",
         "stats_id": "42361",
-        "sleeper_id": "13049",
-        "otc_id": "12742"
+        "otc_id": "12742",
+        "sleeper_id": "13049"
       }
     },
     "BS_216A": {
@@ -70869,8 +70869,8 @@
         "pfr_id": "KuwaJa00",
         "rotowire_id": "19752",
         "stats_id": "42849",
-        "sleeper_id": "13586",
-        "otc_id": "13371"
+        "otc_id": "13371",
+        "sleeper_id": "13586"
       }
     },
     "BS_229C": {
@@ -71953,8 +71953,8 @@
         "pfr_id": "MasoR01",
         "rotowire_id": "19416",
         "stats_id": "42662",
-        "sleeper_id": "13372",
-        "otc_id": "13184"
+        "otc_id": "13184",
+        "sleeper_id": "13372"
       }
     },
     "BS_0AA6": {
@@ -74582,8 +74582,8 @@
         "pfr_id": "RaveCJ00",
         "rotowire_id": "18224",
         "stats_id": "41582",
-        "sleeper_id": "12282",
-        "otc_id": "11933"
+        "otc_id": "11933",
+        "sleeper_id": "12282"
       }
     },
     "BS_00B6": {
@@ -80413,8 +80413,8 @@
         "pfr_id": "ScotMi00",
         "rotowire_id": "19760",
         "stats_id": "42868",
-        "sleeper_id": "13578",
-        "otc_id": "13390"
+        "otc_id": "13390",
+        "sleeper_id": "13578"
       }
     },
     "BS_1F0C": {
@@ -83837,8 +83837,8 @@
         "pfr_id": "PrunKa00",
         "rotowire_id": "19835",
         "stats_id": "42783",
-        "sleeper_id": "13510",
-        "otc_id": "13315"
+        "otc_id": "13315",
+        "sleeper_id": "13510"
       }
     },
     "BS_06FE": {
@@ -86636,8 +86636,8 @@
         "cfbref_id": "kamari-ramsey-1",
         "rotowire_id": "19589",
         "stats_id": "42765",
-        "sleeper_id": "13406",
-        "otc_id": "13285"
+        "otc_id": "13285",
+        "sleeper_id": "13406"
       }
     },
     "BS_0EF3": {
@@ -86923,8 +86923,8 @@
         "cfbref_id": "jalen-huskey-1",
         "rotowire_id": "19386",
         "stats_id": "42722",
-        "sleeper_id": "13474",
-        "otc_id": "13244"
+        "otc_id": "13244",
+        "sleeper_id": "13474"
       }
     },
     "BS_12F9": {
@@ -87940,8 +87940,8 @@
         "cfbref_id": "michael-taaffe-1",
         "rotowire_id": "19598",
         "stats_id": "42787",
-        "sleeper_id": "13517",
-        "otc_id": "13302"
+        "otc_id": "13302",
+        "sleeper_id": "13517"
       }
     },
     "BS_1F02": {
@@ -88599,8 +88599,8 @@
         "cfbref_id": "genesis-smith-1",
         "rotowire_id": "19594",
         "stats_id": "42753",
-        "sleeper_id": "13399",
-        "otc_id": "13275"
+        "otc_id": "13275",
+        "sleeper_id": "13399"
       }
     },
     "BS_0CE7": {
@@ -95239,8 +95239,8 @@
         "pfr_id": "NchaDu00",
         "rotowire_id": "17294",
         "stats_id": "40867",
-        "sleeper_id": "11552",
-        "otc_id": "11600"
+        "otc_id": "11600",
+        "sleeper_id": "11552"
       }
     },
     "BS_194B": {
@@ -95488,8 +95488,8 @@
         "pfr_id": "DaviEl00",
         "rotowire_id": "19169",
         "stats_id": "42346",
-        "sleeper_id": "13028",
-        "otc_id": "12680"
+        "otc_id": "12680",
+        "sleeper_id": "13028"
       }
     },
     "BS_0E19": {
@@ -95752,8 +95752,8 @@
         "pfr_id": "BernUa00",
         "rotowire_id": "19901",
         "stats_id": "42873",
-        "sleeper_id": "13560",
-        "otc_id": "13395"
+        "otc_id": "13395",
+        "sleeper_id": "13560"
       }
     },
     "BS_19BF": {
@@ -101372,8 +101372,8 @@
         "pfr_id": "GushKa00",
         "rotowire_id": "19759",
         "stats_id": "43163",
-        "sleeper_id": "13823",
-        "otc_id": "13659"
+        "otc_id": "13659",
+        "sleeper_id": "13823"
       }
     },
     "BS_17FD": {
@@ -103313,8 +103313,8 @@
         "pfr_id": "ColbJo00",
         "rotowire_id": "18252",
         "stats_id": "41691",
-        "sleeper_id": "12388",
-        "otc_id": "12065"
+        "otc_id": "12065",
+        "sleeper_id": "12388"
       }
     },
     "BS_19CC": {
@@ -110960,8 +110960,8 @@
         "cfbref_id": "emmanuel-mcneil-warren-1",
         "rotowire_id": "19407",
         "stats_id": "42680",
-        "sleeper_id": "13360",
-        "otc_id": "13202"
+        "otc_id": "13202",
+        "sleeper_id": "13360"
       }
     },
     "BS_01DA": {
@@ -112782,8 +112782,8 @@
         "pfr_id": "ClarJo00",
         "rotowire_id": "19075",
         "stats_id": "42227",
-        "sleeper_id": "12923",
-        "otc_id": "12941"
+        "otc_id": "12941",
+        "sleeper_id": "12923"
       }
     },
     "BS_0EF7": {
@@ -115204,8 +115204,8 @@
         "cfbref_id": "brandon-cisse-1",
         "rotowire_id": "19414",
         "stats_id": "42674",
-        "sleeper_id": "13369",
-        "otc_id": "13196"
+        "otc_id": "13196",
+        "sleeper_id": "13369"
       }
     },
     "BS_1342": {
@@ -116643,8 +116643,8 @@
         "pfr_id": "McGrRo00",
         "rotowire_id": "20052",
         "stats_id": "43341",
-        "sleeper_id": "13934",
-        "otc_id": "13439"
+        "otc_id": "13439",
+        "sleeper_id": "13934"
       }
     },
     "BS_0169": {
@@ -121637,8 +121637,8 @@
         "cfbref_id": "lee-hunter-1",
         "rotowire_id": "19374",
         "stats_id": "42671",
-        "sleeper_id": "13362",
-        "otc_id": "13193"
+        "otc_id": "13193",
+        "sleeper_id": "13362"
       }
     },
     "BS_2827": {
@@ -121867,8 +121867,8 @@
         "cfbref_id": "christen-miller-1",
         "rotowire_id": "19266",
         "stats_id": "42664",
-        "sleeper_id": "13387",
-        "otc_id": "13186"
+        "otc_id": "13186",
+        "sleeper_id": "13387"
       }
     },
     "BS_0DE1": {
@@ -122152,8 +122152,8 @@
         "pfr_id": "LuxxBr00",
         "rotowire_id": "19054",
         "stats_id": "42393",
-        "sleeper_id": "13083",
-        "otc_id": "13036"
+        "otc_id": "13036",
+        "sleeper_id": "13083"
       }
     },
     "BS_04ED": {
@@ -123212,8 +123212,8 @@
         "espn_id": "4431534",
         "pfr_id": "DownEt00",
         "rotowire_id": "18677",
-        "sleeper_id": "12902",
-        "otc_id": "12688"
+        "otc_id": "12688",
+        "sleeper_id": "12902"
       }
     },
     "BS_1791": {
@@ -125252,8 +125252,8 @@
         "cfbref_id": "caleb-downs-1",
         "rotowire_id": "19399",
         "stats_id": "42633",
-        "sleeper_id": "13376",
-        "otc_id": "13155"
+        "otc_id": "13155",
+        "sleeper_id": "13376"
       }
     },
     "BS_0306": {
@@ -125454,8 +125454,8 @@
         "rotoworld_id": "11736",
         "stats_id": "29582",
         "stats_global_id": "650973",
-        "sleeper_id": "3608",
-        "otc_id": "5067"
+        "otc_id": "5067",
+        "sleeper_id": "3608"
       }
     },
     "BS_1347": {
@@ -128890,8 +128890,8 @@
         "cfbref_id": "joshua-josephs-1",
         "rotowire_id": "19517",
         "stats_id": "42784",
-        "sleeper_id": "13366",
-        "otc_id": "13291"
+        "otc_id": "13291",
+        "sleeper_id": "13366"
       }
     },
     "BS_0745": {
@@ -129522,8 +129522,8 @@
         "pfr_id": "ReidMi01",
         "rotowire_id": "19022",
         "stats_id": "42265",
-        "sleeper_id": "12960",
-        "otc_id": "12834"
+        "otc_id": "12834",
+        "sleeper_id": "12960"
       }
     },
     "BS_2074": {
@@ -131700,8 +131700,8 @@
         "pfr_id": "MartCh02",
         "rotowire_id": "18993",
         "stats_id": "42470",
-        "sleeper_id": "13155",
-        "otc_id": "12790"
+        "otc_id": "12790",
+        "sleeper_id": "13155"
       }
     },
     "BS_1050": {
@@ -132482,8 +132482,8 @@
         "cfbref_id": "treydan-stukes-1",
         "rotowire_id": "19596",
         "stats_id": "42660",
-        "sleeper_id": "13398",
-        "otc_id": "13182"
+        "otc_id": "13182",
+        "sleeper_id": "13398"
       }
     },
     "BS_221A": {
@@ -142368,8 +142368,8 @@
         "pfr_id": "EdmoCh01",
         "rotowire_id": "18289",
         "stats_id": "41204",
-        "sleeper_id": "11916",
-        "otc_id": "11929"
+        "otc_id": "11929",
+        "sleeper_id": "11916"
       }
     },
     "BS_110F": {
@@ -144049,8 +144049,8 @@
         "cfbref_id": "colton-hood-1",
         "rotowire_id": "19404",
         "stats_id": "42659",
-        "sleeper_id": "13367",
-        "otc_id": "13181"
+        "otc_id": "13181",
+        "sleeper_id": "13367"
       }
     },
     "BS_292E": {
@@ -145574,8 +145574,8 @@
         "rotoworld_id": "1501",
         "stats_id": "4755",
         "stats_global_id": "24874",
-        "sleeper_id": "740",
-        "otc_id": "7"
+        "otc_id": "7",
+        "sleeper_id": "740"
       }
     },
     "BS_1C2B": {
@@ -149999,8 +149999,8 @@
         "pfr_id": "DansMi00",
         "rotowire_id": "19902",
         "stats_id": "42877",
-        "sleeper_id": "13564",
-        "otc_id": "13399"
+        "otc_id": "13399",
+        "sleeper_id": "13564"
       }
     },
     "BS_1405": {
@@ -152510,8 +152510,8 @@
         "pfr_id": "ThomTr04",
         "rotowire_id": "19023",
         "stats_id": "42263",
-        "sleeper_id": "12962",
-        "otc_id": "12919"
+        "otc_id": "12919",
+        "sleeper_id": "12962"
       }
     },
     "BS_0069": {
@@ -153842,8 +153842,8 @@
         "pfr_id": "JamiBo00",
         "rotowire_id": "19515",
         "stats_id": "42808",
-        "sleeper_id": "13532",
-        "otc_id": "13330"
+        "otc_id": "13330",
+        "sleeper_id": "13532"
       }
     },
     "BS_18C4": {
@@ -157814,8 +157814,8 @@
         "espn_id": "4361101",
         "pfr_id": "SirmJa00",
         "rotowire_id": "18058",
-        "sleeper_id": "12051",
-        "otc_id": "12021"
+        "otc_id": "12021",
+        "sleeper_id": "12051"
       }
     },
     "BS_117F": {
@@ -163866,8 +163866,8 @@
         "cfbref_id": "bud-clark-1",
         "rotowire_id": "19562",
         "stats_id": "42686",
-        "sleeper_id": "13452",
-        "otc_id": "13208"
+        "otc_id": "13208",
+        "sleeper_id": "13452"
       }
     },
     "BS_1202": {
@@ -163978,8 +163978,8 @@
         "cfbref_id": "malachi-lawrence-1",
         "rotowire_id": "19385",
         "stats_id": "42645",
-        "sleeper_id": "13359",
-        "otc_id": "13167"
+        "otc_id": "13167",
+        "sleeper_id": "13359"
       }
     },
     "BS_145B": {
@@ -165425,8 +165425,8 @@
         "pfr_id": "JackKe03",
         "rotowire_id": "18806",
         "stats_id": "42471",
-        "sleeper_id": "13156",
-        "otc_id": "12749"
+        "otc_id": "12749",
+        "sleeper_id": "13156"
       }
     },
     "BS_1D9B": {
@@ -165883,8 +165883,8 @@
         "pfr_id": "OlajDa00",
         "rotowire_id": "18367",
         "stats_id": "41526",
-        "sleeper_id": "12229",
-        "otc_id": "12257"
+        "otc_id": "12257",
+        "sleeper_id": "12229"
       }
     },
     "BS_1FC1": {
@@ -167276,8 +167276,8 @@
         "pfr_id": "SilmCa00",
         "rotowire_id": "19147",
         "stats_id": "42219",
-        "sleeper_id": "12912",
-        "otc_id": "12974"
+        "otc_id": "12974",
+        "sleeper_id": "12912"
       }
     },
     "BS_04DB": {
@@ -169775,8 +169775,8 @@
         "pfr_id": "vandJo00",
         "rotowire_id": "19745",
         "stats_id": "42835",
-        "sleeper_id": "13540",
-        "otc_id": "13357"
+        "otc_id": "13357",
+        "sleeper_id": "13540"
       }
     },
     "BS_1D64": {
@@ -173510,8 +173510,8 @@
         "pfr_id": "SimmEl00",
         "rotowire_id": "18701",
         "stats_id": "42225",
-        "sleeper_id": "12919",
-        "otc_id": "12855"
+        "otc_id": "12855",
+        "sleeper_id": "12919"
       }
     },
     "BS_0ACB": {
@@ -174336,8 +174336,8 @@
         "pfr_id": "RubiGa00",
         "rotowire_id": "19899",
         "stats_id": "42832",
-        "sleeper_id": "13548",
-        "otc_id": "13354"
+        "otc_id": "13354",
+        "sleeper_id": "13548"
       }
     },
     "BS_0E6F": {
@@ -179420,8 +179420,8 @@
         "pfr_id": "SlauDo00",
         "rotowire_id": "19148",
         "stats_id": "42208",
-        "sleeper_id": "12899",
-        "otc_id": "12858"
+        "otc_id": "12858",
+        "sleeper_id": "12899"
       }
     },
     "BS_2263": {
@@ -186583,8 +186583,8 @@
         "espn_id": "4428917",
         "pfr_id": "WisdRa00",
         "rotowire_id": "18402",
-        "sleeper_id": "11966",
-        "otc_id": "12162"
+        "otc_id": "12162",
+        "sleeper_id": "11966"
       }
     },
     "BS_150E": {
@@ -188135,8 +188135,8 @@
         "cfbref_id": "keionte-scott-1",
         "rotowire_id": "19591",
         "stats_id": "42738",
-        "sleeper_id": "13382",
-        "otc_id": "13260"
+        "otc_id": "13260",
+        "sleeper_id": "13382"
       }
     },
     "BS_05BC": {
@@ -190108,8 +190108,8 @@
         "espn_id": "4360475",
         "pfr_id": "AnusCh00",
         "rotowire_id": "18155",
-        "sleeper_id": "11938",
-        "otc_id": "11928"
+        "otc_id": "11928",
+        "sleeper_id": "11938"
       }
     },
     "BS_0977": {
@@ -193928,8 +193928,8 @@
         "cfbref_id": "kayden-mcdonald-1",
         "rotowire_id": "19274",
         "stats_id": "42658",
-        "sleeper_id": "13374",
-        "otc_id": "13180"
+        "otc_id": "13180",
+        "sleeper_id": "13374"
       }
     },
     "BS_13F3": {
@@ -196070,8 +196070,8 @@
         "espn_id": "4890885",
         "pfr_id": "GarnAy00",
         "rotowire_id": "19793",
-        "sleeper_id": "13959",
-        "otc_id": "13767"
+        "otc_id": "13767",
+        "sleeper_id": "13959"
       }
     },
     "BS_00D4": {
@@ -198543,8 +198543,8 @@
         "pfr_id": "McMiDo00",
         "rotowire_id": "19047",
         "stats_id": "42083",
-        "sleeper_id": "12783",
-        "otc_id": "12797"
+        "otc_id": "12797",
+        "sleeper_id": "12783"
       }
     },
     "BS_2248": {
@@ -206157,8 +206157,8 @@
         "cfbref_id": "dillon-thieneman-1",
         "rotowire_id": "19410",
         "stats_id": "42647",
-        "sleeper_id": "13371",
-        "otc_id": "13169"
+        "otc_id": "13169",
+        "sleeper_id": "13371"
       }
     },
     "BS_1B61": {
@@ -209068,8 +209068,8 @@
         "pfr_id": "DumaJa00",
         "rotowire_id": "18737",
         "stats_id": "42239",
-        "sleeper_id": "12607",
-        "otc_id": "12689"
+        "otc_id": "12689",
+        "sleeper_id": "12607"
       }
     },
     "BS_21CB": {
@@ -211417,8 +211417,8 @@
         "pfr_id": "StroJa03",
         "rotowire_id": "19636",
         "stats_id": "42967",
-        "sleeper_id": "13655",
-        "otc_id": "13812"
+        "otc_id": "13812",
+        "sleeper_id": "13655"
       }
     },
     "BS_0577": {
@@ -212945,8 +212945,8 @@
         "cfbref_id": "keldric-faulk-1",
         "rotowire_id": "19411",
         "stats_id": "42653",
-        "sleeper_id": "13395",
-        "otc_id": "13175"
+        "otc_id": "13175",
+        "sleeper_id": "13395"
       }
     },
     "BS_21A5": {
@@ -213540,8 +213540,8 @@
         "pfr_id": "SaulBe00",
         "rotowire_id": "18744",
         "stats_id": "42379",
-        "sleeper_id": "13066",
-        "otc_id": "12850"
+        "otc_id": "12850",
+        "sleeper_id": "13066"
       }
     },
     "BS_06E6": {
@@ -217656,8 +217656,8 @@
         "pfr_id": "LoweRe00",
         "rotowire_id": "18992",
         "stats_id": "42472",
-        "sleeper_id": "13157",
-        "otc_id": "13007"
+        "otc_id": "13007",
+        "sleeper_id": "13157"
       }
     },
     "BS_1F8C": {
@@ -221696,8 +221696,8 @@
         "pfr_id": "DabnDr00",
         "rotowire_id": "19137",
         "stats_id": "42523",
-        "sleeper_id": "13210",
-        "otc_id": "12991"
+        "otc_id": "12991",
+        "sleeper_id": "13210"
       }
     },
     "BS_1AAC": {
@@ -223418,8 +223418,8 @@
         "pfr_id": "EdwaTe01",
         "rotowire_id": "18843",
         "stats_id": "42102",
-        "sleeper_id": "12801",
-        "otc_id": "12692"
+        "otc_id": "12692",
+        "sleeper_id": "12801"
       }
     },
     "BS_1F93": {
@@ -226484,8 +226484,8 @@
         "espn_id": "4613050",
         "pfr_id": "SkinQu00",
         "rotowire_id": "18908",
-        "sleeper_id": "12907",
-        "otc_id": "12938"
+        "otc_id": "12938",
+        "sleeper_id": "12907"
       }
     },
     "BS_1AB3": {
@@ -228788,8 +228788,8 @@
         "cfbref_id": "cashius-howell-1",
         "rotowire_id": "19405",
         "stats_id": "42663",
-        "sleeper_id": "13364",
-        "otc_id": "13185"
+        "otc_id": "13185",
+        "sleeper_id": "13364"
       }
     },
     "BS_1FE9": {
@@ -229414,8 +229414,8 @@
         "cfbref_id": "jermod-mccoy-1",
         "rotowire_id": "19403",
         "stats_id": "42723",
-        "sleeper_id": "13368",
-        "otc_id": "13245"
+        "otc_id": "13245",
+        "sleeper_id": "13368"
       }
     },
     "BS_0490": {
@@ -231921,8 +231921,8 @@
         "pfr_id": "WaxtIs00",
         "rotowire_id": "18613",
         "stats_id": "42447",
-        "sleeper_id": "13131",
-        "otc_id": "12889"
+        "otc_id": "12889",
+        "sleeper_id": "13131"
       }
     },
     "BS_0CA5": {
@@ -232124,8 +232124,8 @@
         "rotoworld_id": "561",
         "stats_id": "5452",
         "stats_global_id": "25571",
-        "sleeper_id": "654",
-        "otc_id": "6386"
+        "otc_id": "6386",
+        "sleeper_id": "654"
       }
     },
     "BS_1DF4": {
@@ -233791,8 +233791,8 @@
         "rotoworld_id": "8161",
         "stats_id": "26441",
         "stats_global_id": "449770",
-        "sleeper_id": "12232",
-        "otc_id": "2885"
+        "otc_id": "2885",
+        "sleeper_id": "12232"
       }
     },
     "BS_023B": {
@@ -235414,8 +235414,8 @@
         "pfr_id": "NwanXa00",
         "rotowire_id": "19585",
         "stats_id": "43123",
-        "sleeper_id": "13793",
-        "otc_id": "13575"
+        "otc_id": "13575",
+        "sleeper_id": "13793"
       }
     },
     "BS_0A1F": {
@@ -239345,8 +239345,8 @@
         "pfr_id": "CoucTe00",
         "rotowire_id": "18312",
         "stats_id": "41681",
-        "sleeper_id": "12380",
-        "otc_id": "12202"
+        "otc_id": "12202",
+        "sleeper_id": "12380"
       }
     },
     "BS_229A": {
@@ -239435,8 +239435,8 @@
         "pfr_id": "EdwaJo00",
         "rotowire_id": "19078",
         "stats_id": "42425",
-        "sleeper_id": "13107",
-        "otc_id": "12693"
+        "otc_id": "12693",
+        "sleeper_id": "13107"
       }
     },
     "BS_1863": {
@@ -239662,8 +239662,8 @@
         "pfr_id": "ClarDe03",
         "rotowire_id": "19074",
         "stats_id": "42228",
-        "sleeper_id": "12920",
-        "otc_id": "12661"
+        "otc_id": "12661",
+        "sleeper_id": "12920"
       }
     },
     "BS_1100": {
@@ -242335,8 +242335,8 @@
         "cfbref_id": "peter-woods-1",
         "rotowire_id": "19415",
         "stats_id": "42651",
-        "sleeper_id": "13390",
-        "otc_id": "13173"
+        "otc_id": "13173",
+        "sleeper_id": "13390"
       }
     },
     "BS_1BA8": {
@@ -243940,8 +243940,8 @@
         "pfr_id": "PullMa00",
         "rotowire_id": "19606",
         "stats_id": "43211",
-        "sleeper_id": "13877",
-        "otc_id": "13663"
+        "otc_id": "13663",
+        "sleeper_id": "13877"
       }
     },
     "BS_05FB": {
@@ -244028,8 +244028,8 @@
         "pfr_id": "ChilZi00",
         "rotowire_id": "18807",
         "stats_id": "42155",
-        "sleeper_id": "12856",
-        "otc_id": "12658"
+        "otc_id": "12658",
+        "sleeper_id": "12856"
       }
     },
     "BS_2DCB": {
@@ -246839,8 +246839,8 @@
         "pfr_id": "WalkKa00",
         "rotowire_id": "19846",
         "stats_id": "43017",
-        "sleeper_id": "13694",
-        "otc_id": "13414"
+        "otc_id": "13414",
+        "sleeper_id": "13694"
       }
     },
     "BS_13BF": {
@@ -247103,8 +247103,8 @@
         "cfbref_id": "zakee-wheatley-1",
         "rotowire_id": "19600",
         "stats_id": "42785",
-        "sleeper_id": "13522",
-        "otc_id": "13295"
+        "otc_id": "13295",
+        "sleeper_id": "13522"
       }
     },
     "BS_0821": {
@@ -248644,8 +248644,8 @@
         "pfr_id": "KromJa00",
         "rotowire_id": "18256",
         "stats_id": "41321",
-        "sleeper_id": "12035",
-        "otc_id": "12037"
+        "otc_id": "12037",
+        "sleeper_id": "12035"
       }
     },
     "BS_122E": {
@@ -249445,8 +249445,8 @@
         "pfr_id": "StriDa01",
         "rotowire_id": "19146",
         "stats_id": "42203",
-        "sleeper_id": "12900",
-        "otc_id": "12863"
+        "otc_id": "12863",
+        "sleeper_id": "12900"
       }
     },
     "BS_2E0E": {
@@ -258501,8 +258501,8 @@
         "pfr_id": "EasoBr00",
         "rotowire_id": "19501",
         "stats_id": "42971",
-        "sleeper_id": "13664",
-        "otc_id": "13806"
+        "otc_id": "13806",
+        "sleeper_id": "13664"
       }
     },
     "BS_112F": {
@@ -268701,8 +268701,8 @@
         "pfr_id": "StraJa00",
         "rotowire_id": "19642",
         "ktc_id": "2065",
-        "sleeper_id": "13602",
-        "otc_id": "13739"
+        "otc_id": "13739",
+        "sleeper_id": "13602"
       }
     },
     "BS_2EEF": {
@@ -269082,8 +269082,8 @@
         "pfr_id": "InglTa00",
         "rotowire_id": "17474",
         "stats_id": "40389",
-        "sleeper_id": "11151",
-        "otc_id": "11162"
+        "otc_id": "11162",
+        "sleeper_id": "11151"
       }
     },
     "BS_10E7": {
@@ -270333,8 +270333,8 @@
         "cfbref_id": "jalon-kilgore-1",
         "rotowire_id": "19392",
         "stats_id": "42769",
-        "sleeper_id": "13511",
-        "otc_id": "13311"
+        "otc_id": "13311",
+        "sleeper_id": "13511"
       }
     },
     "BS_1BDB": {
@@ -271193,8 +271193,8 @@
         "cfbref_id": "akheem-mesidor-1",
         "rotowire_id": "19406",
         "stats_id": "42644",
-        "sleeper_id": "13341",
-        "otc_id": "13166"
+        "otc_id": "13166",
+        "sleeper_id": "13341"
       }
     },
     "BS_144E": {
@@ -271536,8 +271536,8 @@
         "rotoworld_id": "2265",
         "stats_id": "6359",
         "stats_global_id": "184525",
-        "sleeper_id": "300",
-        "otc_id": "48"
+        "otc_id": "48",
+        "sleeper_id": "300"
       }
     },
     "BS_2340": {
@@ -275160,8 +275160,8 @@
         "cfbref_id": "aj-haulcy-1",
         "rotowire_id": "19572",
         "stats_id": "42700",
-        "sleeper_id": "13384",
-        "otc_id": "13222"
+        "otc_id": "13222",
+        "sleeper_id": "13384"
       }
     },
     "BS_202B": {
@@ -279090,8 +279090,8 @@
         "pfr_id": "MaguTJ00",
         "rotowire_id": "18775",
         "stats_id": "41783",
-        "sleeper_id": "12550",
-        "otc_id": "12359"
+        "otc_id": "12359",
+        "sleeper_id": "12550"
       }
     },
     "BS_1CEF": {
