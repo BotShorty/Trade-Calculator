@@ -2733,7 +2733,7 @@ value.seasons.add(year);
                 snapScoreByPosition: {},
                 snapDataSeasons: 0,
                 snapUpdatedAt: null,
-                snapDataStatus: "unmapped",
+                snapDataStatus: mappedBsIds.has(bsId) ? "no_data" : "unmapped",
                 perfHasNflAppearance: appearanceBsIds.has(bsId)
               }
             ];
