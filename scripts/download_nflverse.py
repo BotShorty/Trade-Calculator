@@ -923,16 +923,23 @@ def build_player_id_map():
     crosswalk_path = ROOT / "data" / "db_playerids.csv"
     crosswalk_candidates = defaultdict(lambda: defaultdict(set))
     crosswalk_names = defaultdict(set)
+    crosswalk_by_name = defaultdict(list)
 
     with crosswalk_path.open(
         "r", encoding="utf-8-sig", newline=""
     ) as file:
         for row in csv.DictReader(file):
+            row = dict(row)
+
+            name = clean(row.get("name"))
+            if name:
+                normalized_name = " ".join(name.casefold().split())
+                crosswalk_by_name[normalized_name].append(row)
+
             sleeper_id = clean_crosswalk_id(row.get("sleeper_id"))
             if not sleeper_id:
                 continue
 
-            name = clean(row.get("name"))
             if name:
                 crosswalk_names[sleeper_id].add(
                     " ".join(name.casefold().split())
@@ -942,7 +949,7 @@ def build_player_id_map():
                 value = clean_crosswalk_id(row.get(field))
                 if value:
                     crosswalk_candidates[sleeper_id][field].add(value)
-
+    
     external_ids_by_bs = {}
 
     # Alle bisherigen und neu gefundenen IDs zusammenführen.
