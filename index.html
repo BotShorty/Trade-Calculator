@@ -5260,7 +5260,23 @@ if (!internalId) {
             ) ||
             {};
 
-          const draftMatch = playerIdCrosswalk.draftBySleeper.get(String(id));
+          const registryPlayer =
+  appState.bsIdResolver?.getPlayerByBsId(internalId);
+
+const draftMatch =
+  ["pfr_id", "gsis_id"]
+    .map(field => {
+      const externalId = String(registryPlayer?.[field] || "").trim();
+
+      if (!externalId || externalId.toUpperCase() === "NA") {
+        return null;
+      }
+
+      return playerIdCrosswalk.draftByExternalId.get(
+        `${field}:${externalId}`
+      ) || null;
+    })
+    .find(Boolean) || null;
           const draftMaxPick = draftMatch
             ? playerIdCrosswalk.draftMaxPickByYear.get(draftMatch.draftYear) || null
             : previousPlayer.draftMaxPick ?? null;
