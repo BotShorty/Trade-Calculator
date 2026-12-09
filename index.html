@@ -5168,30 +5168,46 @@ if (!hasNflTeam && !hasRecentRosterHistory) {
 }
 
 
-          const internalId = idBySleeper.get(String(id));
+                    const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
 
-          if (!internalId) {
-            throw new Error(`Keine eindeutige BS-ID für Sleeper-Spieler ${id} gefunden.`);
-          }
+          const jsonSleeperId =
+            String(mapData.players?.[internalId]?.sleeper_id || "").trim() || null;
 
-          
-          const crosswalkMatch = playerIdCrosswalk.resolve(p, id);
+          const csvSleeperId =
+            playerIdCrosswalk.resolveSleeperIdFromCsv({
+              gsis_id:
+                p.gsis_id ||
+                recentRosterGsisBySleeper.get(String(id)) ||
+                crosswalkMatch?.gsisId ||
+                null,
+              pfr_id:
+                p.pfr_id ||
+                crosswalkMatch?.pfrId ||
+                null
+            });
+
+          const sleeperIdUsed =
+            jsonSleeperId && csvSleeperId && jsonSleeperId !== csvSleeperId
+              ? null
+              : jsonSleeperId || csvSleeperId || null;
+
           const previousPlayer =
             getAppPlayerByBsId(internalId) ||
             Object.values(appState.inactivePlayers || {}).find(
               player => String(player?.internal_id || "").trim() === internalId
             ) ||
             {};
-          
+
           const draftMatch = playerIdCrosswalk.draftBySleeper.get(String(id));
           const draftMaxPick = draftMatch
-  ? playerIdCrosswalk.draftMaxPickByYear.get(draftMatch.draftYear) || null
-  : previousPlayer.draftMaxPick ?? null;
+            ? playerIdCrosswalk.draftMaxPickByYear.get(draftMatch.draftYear) || null
+            : previousPlayer.draftMaxPick ?? null;
 
-          
           refreshedPlayers[internalId] = {
             ...previousPlayer,
-            sleeper_id: String(id),
+            sleeper_id_json: jsonSleeperId,
+            sleeper_id_csv: csvSleeperId,
+            sleeper_id: sleeperIdUsed,
             internal_id: internalId,
             draftStatus: draftMatch?.draftStatus || previousPlayer.draftStatus || "unknown",
             draftYear: draftMatch?.draftYear ?? previousPlayer.draftYear ?? null,
