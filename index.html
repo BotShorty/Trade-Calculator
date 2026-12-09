@@ -5797,9 +5797,15 @@ const contractResult = await loadNflContractData();
               player.perfStatusReason =
                 "Kein NFL-Regular-Season-Einsatz im betrachteten Zeitraum – Leistungswert 0";
 
+                            const snapGroup = snapPositionGroup(player.pos);
+
               player.snapPct = 0;
               player.snapPctByGroup = { OFF: 0, DEF: 0 };
+              player.snapScoreByPosition = snapGroup
+                ? { [snapGroup]: 0 }
+                : {};
               player.snapDataSeasons = 0;
+              
             }
           });
         }
