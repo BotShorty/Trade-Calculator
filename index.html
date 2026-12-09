@@ -5616,6 +5616,31 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
 
         console.log("Draftstatus der Spieler:", draftStatusCounts);
 
+if (!appState.bsIdResolver) {
+  const mapRes = await fetch("./player_id_map.json", {
+    cache: "no-store"
+  });
+
+  if (!mapRes.ok) {
+    throw new Error(
+      `BS-ID-Zuordnung nicht abrufbar (HTTP ${mapRes.status}).`
+    );
+  }
+
+  const mapData = await mapRes.json();
+
+  if (
+    !mapData ||
+    !mapData.players ||
+    typeof mapData.players !== "object" ||
+    mapData.id_format !== "BS_0001-BS_FFFF"
+  ) {
+    throw new Error("BS-ID-Zuordnung hat ein ungültiges Format.");
+  }
+
+  appState.bsIdResolver = buildBsIdResolver(mapData);
+}
+        
 const nflPerfResult = await loadNflPerformanceData();
 const snapResult = await loadNflSnapData();
 const contractResult = await loadNflContractData();
