@@ -1499,13 +1499,6 @@ if (
     `BS-ID-/externe-ID-Zuordnung stimmt nicht überein: ${bsId}`
   );
 }
-            const appGsisId = String(appPlayer.gsis_id || "").trim();
-
-            if (!dbGsisId || dbGsisId !== appGsisId) {
-              throw new Error(
-                `BS-ID-/GSIS-Zuordnung stimmt nicht überein: ${bsId}`
-              );
-            }
 
             Object.entries(dbPlayer.seasons).forEach(
               ([season, seasonData]) => {
