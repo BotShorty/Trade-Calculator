@@ -2534,21 +2534,44 @@ if (top15) {
 
             if (!appEntry) return;
 
-            const player = appEntry;
-            const dbGsisId = String(dbPlayer.gsis_id || "").trim();
-            const appGsisId = String(player.gsis_id || "").trim();
+  
+const registryPlayer =
+  appState.bsIdResolver?.getPlayerByBsId(bsId);
 
-            if (!dbGsisId || dbGsisId !== appGsisId) {
-              throw new Error(
-                `BS-ID-/GSIS-Zuordnung stimmt nicht überein: ${bsId}`
-              );
-            }
+if (!registryPlayer) {
+  throw new Error(
+    `BS_ID fehlt in der zentralen SpielerDB: ${bsId}`
+  );
+}
 
-            mappedGsisIds.add(dbGsisId);
+const dbGsisId = String(dbPlayer.gsis_id || "").trim();
+const registryGsisId = String(
+  registryPlayer.external_ids?.gsis_id ||
+  registryPlayer.gsis_id ||
+  ""
+).trim();
 
-            const pfrId = String(dbPlayer.pfr_id || "").trim();
-            if (pfrId) mappedPfrIds.add(pfrId);
+const dbPfrId = String(dbPlayer.pfr_id || "").trim();
+const registryPfrId = String(
+  registryPlayer.external_ids?.pfr_id ||
+  registryPlayer.pfr_id ||
+  ""
+).trim();
 
+if (
+  dbGsisId !== registryGsisId ||
+  dbPfrId !== registryPfrId ||
+  (!dbGsisId && !dbPfrId)
+) {
+  throw new Error(
+    `BS-ID-/externe-ID-Zuordnung stimmt nicht überein: ${bsId}`
+  );
+}
+
+if (dbGsisId) mappedGsisIds.add(dbGsisId);
+if (dbPfrId) mappedPfrIds.add(dbPfrId);
+
+            
             years.forEach(year => {
               const seasonData = dbPlayer.seasons[String(year)];
               if (!seasonData) return;
