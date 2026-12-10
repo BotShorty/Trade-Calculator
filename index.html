@@ -6198,11 +6198,28 @@ ${renderPerformanceLed(p)}
     // --- SPIELERVERGLEICH: SPIELERSUCHE ---
     window.compareSelectedPlayers = [null, null, null, null];
 
+        function renderCompareSelectionState() {
+      const selectedCount = window.compareSelectedPlayers.filter(Boolean).length;
+
+      for (let slot = 1; slot <= 4; slot++) {
+        const deleteButton = document.getElementById(`compare-player-delete-${slot}`);
+        deleteButton.style.display =
+          window.compareSelectedPlayers[slot - 1] ? "inline-flex" : "none";
+      }
+
+      document.getElementById("compare-selection-count").textContent =
+        `${selectedCount} von 4 Spielern ausgewählt`;
+
+      document.getElementById("compare-start-button").disabled =
+        selectedCount < 2;
+    }
+
     function searchComparePlayers(slot, query) {
       const results = document.getElementById(`compare-player-results-${slot}`);
       const q = String(query || "").trim().toLowerCase();
 
       window.compareSelectedPlayers[slot - 1] = null;
+      renderCompareSelectionState();
 
       if (q.length < 2) {
         results.innerHTML = "";
@@ -6255,14 +6272,40 @@ ${renderPerformanceLed(p)}
 
       if (alreadySelected) return;
 
-            window.compareSelectedPlayers[slot - 1] = player;
+      window.compareSelectedPlayers[slot - 1] = player;
 
       document.getElementById(`compare-player-search-${slot}`).value =
         formatPlayerName(player);
 
       document.getElementById(`compare-player-results-${slot}`).innerHTML = "";
 
+      renderCompareSelectionState();
+    }
+
+    function deleteComparePlayer(slot) {
+      window.compareSelectedPlayers[slot - 1] = null;
+
+      document.getElementById(`compare-player-search-${slot}`).value = "";
+      document.getElementById(`compare-player-results-${slot}`).innerHTML = "";
+
+      renderCompareSelectionState();
+    }
+
+    function beginPlayerComparison() {
+      const selectedCount = window.compareSelectedPlayers.filter(Boolean).length;
+      if (selectedCount < 2) return;
+
+      document.getElementById("compare-player-selection").style.display = "none";
+      document.getElementById("compare-results-view").style.display = "block";
+
       renderCompareResults();
+    }
+
+    function discardPlayerComparison() {
+      document.getElementById("compare-results-view").style.display = "none";
+      document.getElementById("compare-player-selection").style.display = "block";
+
+      renderCompareSelectionState();
     }
 
         // --- SPIELERVERGLEICH: ERSTE VERGLEICHSTABELLE ---
