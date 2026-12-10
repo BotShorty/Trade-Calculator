@@ -6231,12 +6231,68 @@ ${renderPerformanceLed(p)}
 
       if (alreadySelected) return;
 
-      window.compareSelectedPlayers[slot - 1] = player;
+            window.compareSelectedPlayers[slot - 1] = player;
 
       document.getElementById(`compare-player-search-${slot}`).value =
         formatPlayerName(player);
 
       document.getElementById(`compare-player-results-${slot}`).innerHTML = "";
+
+      renderCompareResults();
+    }
+
+        // --- SPIELERVERGLEICH: ERSTE VERGLEICHSTABELLE ---
+    function renderCompareResults() {
+      const container = document.getElementById("compare-results");
+      const players = window.compareSelectedPlayers.filter(Boolean);
+
+      if (!players.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const evaluations = players.map(player => ({
+        player,
+        evaluation: getBestPlayerEvaluation(player, "balanced")
+      }));
+
+      container.innerHTML = `
+        <div style="margin-top:20px;overflow-x:auto;">
+          <h3 style="margin-bottom:12px;">Direkter Vergleich</h3>
+
+          <div style="
+            display:grid;
+            grid-template-columns:repeat(${players.length}, minmax(180px, 1fr));
+            gap:10px;
+            min-width:${players.length * 190}px;
+          ">
+            ${evaluations.map(({player, evaluation}) => `
+              <div class="card" style="margin:0;padding:12px;">
+                <div style="font-size:17px;font-weight:bold;margin-bottom:8px;">
+                  ${escapeHtml(formatPlayerName(player))}
+                </div>
+
+                <div class="muted" style="margin-bottom:12px;">
+                  ${escapeHtml(evaluation.pos)} ·
+                  ${escapeHtml(player.team || "Free Agent")}
+                </div>
+
+                <div class="muted">Gesamtbewertung</div>
+                <div style="font-size:25px;font-weight:bold;margin-bottom:12px;">
+                  ${evaluation.value.toLocaleString("de-DE")}
+                </div>
+
+                <div class="muted">Vertragsrestlaufzeit</div>
+                <div style="font-weight:bold;">
+                  ${player.contractYearsRemaining != null
+                    ? player.contractYearsRemaining + " Jahre"
+                    : "--"}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
     
     function renderSearchResults() {
