@@ -3361,11 +3361,10 @@ if (gsisId && isActive) {
   activeContractGsisIds.add(gsisId);
 }
           const yearSigned = Number(r.year_signed);
-          const years = Number(r.years);
+const years = Number(r.years);
 
-          if (!Number.isInteger(yearSigned) || !Number.isFinite(years) ||
-              years <= 0 || years > 20 || yearSigned < 1990 || yearSigned > currentYear) {
-            invalidContractRows++;
+if (!Number.isInteger(yearSigned) || !Number.isFinite(years) ||
+    years <= 0 || years > 20 || yearSigned < 1990 || yearSigned > currentYear) {
             return;
           }
 
