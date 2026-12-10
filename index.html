@@ -382,22 +382,26 @@
           Wähle bis zu vier Spieler für den direkten Vergleich aus.
         </p>
 
-        <div id="compare-player-selection">
+                <div id="compare-player-selection">
           <div class="compare-player-slot">
             <label class="muted">Spieler 1</label>
-            <input type="text" id="compare-player-search-1" placeholder="Spieler suchen..." />
+            <input type="text" id="compare-player-search-1" placeholder="Spieler suchen..." oninput="searchComparePlayers(1, this.value)" autocomplete="off" />
+            <div id="compare-player-results-1"></div>
           </div>
           <div class="compare-player-slot">
             <label class="muted">Spieler 2</label>
-            <input type="text" id="compare-player-search-2" placeholder="Spieler suchen..." />
+            <input type="text" id="compare-player-search-2" placeholder="Spieler suchen..." oninput="searchComparePlayers(2, this.value)" autocomplete="off" />
+            <div id="compare-player-results-2"></div>
           </div>
           <div class="compare-player-slot">
             <label class="muted">Spieler 3</label>
-            <input type="text" id="compare-player-search-3" placeholder="Spieler suchen..." />
+            <input type="text" id="compare-player-search-3" placeholder="Spieler suchen..." oninput="searchComparePlayers(3, this.value)" autocomplete="off" />
+            <div id="compare-player-results-3"></div>
           </div>
           <div class="compare-player-slot">
             <label class="muted">Spieler 4</label>
-            <input type="text" id="compare-player-search-4" placeholder="Spieler suchen..." />
+            <input type="text" id="compare-player-search-4" placeholder="Spieler suchen..." oninput="searchComparePlayers(4, this.value)" autocomplete="off" />
+            <div id="compare-player-results-4"></div>
           </div>
         </div>
 
