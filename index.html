@@ -838,15 +838,6 @@
       idp_tkl_ast: 0.5, idp_tkl_solo: 1.5, idp_pass_def: 3
     };
 
-    // 2. Gewichtungen: Spieler-Marktwert entfernt, die übrigen Faktoren
-    // werden proportional auf 100 % normiert (für Offense, IDP und K).
-    const PLAYER_WEIGHTS = {
-      perf: 0.30 / 0.95,
-      agePot: 0.30 / 0.95,
-      snap: 0.10 / 0.95,
-      draftCap: 0.10 / 0.95
-    };
-
     // 3. Historische Saisongewichtung & Strategie-Horizonte
     // Gewicht relativ zur jeweils aktuellen NFL-Saison:
     // aktuelle Saison = 100 %, letzte Saison = 100 %, danach 85/60/40/15/5/1 %.
