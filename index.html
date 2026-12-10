@@ -3271,7 +3271,6 @@ const headers = rows.length ? Object.keys(rows[0]) : [];
 if (!required.every(h => headers.includes(h))) {
   throw new Error("Vertrags-CSV-Format unerwartet.");
 }
-      }
 
         
         const currentYear = new Date().getFullYear();
