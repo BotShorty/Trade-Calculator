@@ -382,27 +382,35 @@ def download_contracts():
                     total_years = sum(
                         event["years"]
                         for event in contract_chain
-                    )
+        for source_row in source_rows:
+            is_active = str(
+                source_row.get("is_active") or ""
+            ).strip().lower() in {"true", "1"}
 
-                    contract_end = contract_start + total_years
+            if not is_active:
+                continue
 
-                    contract_years = [
-                        contract_start,
-                        contract_end
-                    ]
+            contract_start = None
+            contract_end = None
 
+            try:
+                year_signed = int(float(source_row.get("year_signed")))
+                years = int(float(source_row.get("years")))
+
+                if 1900 <= year_signed <= 2200 and years > 0:
+                    contract_start = year_signed
+                    contract_end = year_signed + years
+
+            except (TypeError, ValueError):
+                pass
 
             current_contract_rows.append({
                 "otc_id": source_row.get("otc_id"),
                 "player": source_row.get("player"),
                 "position": source_row.get("position"),
                 "team": source_row.get("team"),
-                "contract_start": (
-                    min(contract_years) if contract_years else None
-                ),
-                "contract_end": (
-                    max(contract_years) if contract_years else None
-                )
+                "contract_start": contract_start,
+                "contract_end": contract_end
             })
 
         current_contract_path = DATA / "current_contracts.csv"
