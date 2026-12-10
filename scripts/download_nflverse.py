@@ -274,7 +274,7 @@ def download_contracts():
 
         current_contract_rows = []
 
-            for source_row in source_rows:
+        for source_row in source_rows:
             is_active = str(
                 source_row.get("is_active") or ""
             ).strip().lower() in {"true", "1"}
