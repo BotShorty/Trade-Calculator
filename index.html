@@ -3368,12 +3368,15 @@ if (sleeperPlayer) {
 if (gsisId && isActive) {
   activeContractGsisIds.add(gsisId);
 }
-          const yearSigned = Number(r.year_signed);
-const years = Number(r.years);
 
-if (!Number.isInteger(yearSigned) || !Number.isFinite(years) ||
-    years <= 0 || years > 20 || yearSigned < 1990 || yearSigned > currentYear) {
-            return;
+  const yearSigned = Number(r.contract_start);
+const contractEnd = Number(r.contract_end);
+const years = contractEnd - yearSigned;
+
+if (!Number.isInteger(yearSigned) || !Number.isInteger(contractEnd) ||
+    !Number.isFinite(years) || years <= 0 || years > 20 ||
+    yearSigned < 1990 || yearSigned > currentYear) {
+             return;
           }
 
             const contract = {
