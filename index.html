@@ -375,40 +375,64 @@
     </section>
 
     <!-- 3. SPIELERVERGLEICH -->
-    <section id="view-compare" class="view">
-      <div class="card">
+        <section id="view-compare" class="view">
+      <div id="compare-player-selection" class="card">
         <h2>Spielervergleich</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Wähle bis zu vier Spieler für den direkten Vergleich aus.
+          Wähle zwei bis vier Spieler aus. Du kannst einzelne Spieler jederzeit wieder entfernen.
         </p>
 
-                <div id="compare-player-selection">
-          <div class="compare-player-slot">
-            <label class="muted">Spieler 1</label>
-            <input type="text" id="compare-player-search-1" placeholder="Spieler suchen..." oninput="searchComparePlayers(1, this.value)" autocomplete="off" />
-            <div id="compare-player-results-1"></div>
+        <div class="compare-player-slot" style="margin-bottom:12px;">
+          <label class="muted" for="compare-player-search-1">Spieler 1</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input style="flex:1;min-width:0;" type="text" id="compare-player-search-1" placeholder="Spieler suchen..." oninput="searchComparePlayers(1, this.value)" autocomplete="off" />
+            <button type="button" id="compare-player-delete-1" class="btn danger" style="display:none;" onclick="deleteComparePlayer(1)">Löschen</button>
           </div>
-          <div class="compare-player-slot">
-            <label class="muted">Spieler 2</label>
-            <input type="text" id="compare-player-search-2" placeholder="Spieler suchen..." oninput="searchComparePlayers(2, this.value)" autocomplete="off" />
-            <div id="compare-player-results-2"></div>
-          </div>
-          <div class="compare-player-slot">
-            <label class="muted">Spieler 3</label>
-            <input type="text" id="compare-player-search-3" placeholder="Spieler suchen..." oninput="searchComparePlayers(3, this.value)" autocomplete="off" />
-            <div id="compare-player-results-3"></div>
-          </div>
-          <div class="compare-player-slot">
-            <label class="muted">Spieler 4</label>
-            <input type="text" id="compare-player-search-4" placeholder="Spieler suchen..." oninput="searchComparePlayers(4, this.value)" autocomplete="off" />
-            <div id="compare-player-results-4"></div>
-          </div>
+          <div id="compare-player-results-1"></div>
         </div>
 
+        <div class="compare-player-slot" style="margin-bottom:12px;">
+          <label class="muted" for="compare-player-search-2">Spieler 2</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input style="flex:1;min-width:0;" type="text" id="compare-player-search-2" placeholder="Spieler suchen..." oninput="searchComparePlayers(2, this.value)" autocomplete="off" />
+            <button type="button" id="compare-player-delete-2" class="btn danger" style="display:none;" onclick="deleteComparePlayer(2)">Löschen</button>
+          </div>
+          <div id="compare-player-results-2"></div>
+        </div>
+
+        <div class="compare-player-slot" style="margin-bottom:12px;">
+          <label class="muted" for="compare-player-search-3">Spieler 3</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input style="flex:1;min-width:0;" type="text" id="compare-player-search-3" placeholder="Spieler suchen..." oninput="searchComparePlayers(3, this.value)" autocomplete="off" />
+            <button type="button" id="compare-player-delete-3" class="btn danger" style="display:none;" onclick="deleteComparePlayer(3)">Löschen</button>
+          </div>
+          <div id="compare-player-results-3"></div>
+        </div>
+
+        <div class="compare-player-slot" style="margin-bottom:16px;">
+          <label class="muted" for="compare-player-search-4">Spieler 4</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input style="flex:1;min-width:0;" type="text" id="compare-player-search-4" placeholder="Spieler suchen..." oninput="searchComparePlayers(4, this.value)" autocomplete="off" />
+            <button type="button" id="compare-player-delete-4" class="btn danger" style="display:none;" onclick="deleteComparePlayer(4)">Löschen</button>
+          </div>
+          <div id="compare-player-results-4"></div>
+        </div>
+
+        <div class="btn-row" style="align-items:center;">
+          <button type="button" id="compare-start-button" class="btn" onclick="beginPlayerComparison()" disabled>Vergleichen</button>
+          <span id="compare-selection-count" class="muted">0 von 4 Spielern ausgewählt</span>
+        </div>
+      </div>
+
+      <div id="compare-results-view" style="display:none;width:100%;">
+        <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="margin:0;">Spielervergleich</h2>
+          <button type="button" class="btn secondary" onclick="discardPlayerComparison()">Verwerfen</button>
+        </div>
         <div id="compare-results"></div>
       </div>
     </section>
-        <!-- 4. SPIELER OHNE GSIS-ID -->
+    
         <!-- 4. SPIELER OHNE GSIS-ID -->
     <section id="view-missing-gsis" class="view">
       <div class="card">
