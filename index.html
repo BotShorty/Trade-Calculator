@@ -6213,7 +6213,7 @@ ${renderPerformanceLed(p)}
           <button type="button"
             class="compare-search-result"
             style="display:block;width:100%;text-align:left;padding:9px 10px;margin-top:4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;"
-            onclick="selectComparePlayer(${slot}, ${JSON.stringify(sleeperId)})">
+            onclick="selectComparePlayer(${slot}, '${sleeperId}')">
             <strong>${escapeHtml(formatPlayerName(p))}</strong>
             <span class="muted"> · ${escapeHtml(getPositionGroup(p.pos))} · ${escapeHtml(p.team || "Free Agent")}</span>
           </button>`;
