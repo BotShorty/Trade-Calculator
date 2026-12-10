@@ -199,28 +199,22 @@ def download_contracts():
             f"({len(history_rows)} Vertragsereignisse)"
         )
 
-                # Diagnoseexport: Mehrfach-Active-Einträge prüfen
+                     # Diagnose: Mehrere aktive Snapshot-Datensätze je OTC-ID
         source_rows = table.to_pylist()
-        active_history_counts = defaultdict(int)
         active_snapshot_counts = defaultdict(int)
 
         for source_row in source_rows:
             otc_id = str(source_row.get("otc_id") or "").strip()
-            if not otc_id:
-                continue
+            is_active = str(
+                source_row.get("is_active") or ""
+            ).strip().lower() in {"true", "1"}
 
-            for contract in source_row.get("contract_history") or []:
-                if str(contract.get("status") or "").strip().lower() == "active":
-                    active_history_counts[otc_id] += 1
-
-            if str(source_row.get("is_active")).strip().lower() in {"true", "1"}:
+            if otc_id and is_active:
                 active_snapshot_counts[otc_id] += 1
 
         review_otc_ids = {
-            otc_id for otc_id, count in active_history_counts.items()
-            if count > 1
-        } | {
-            otc_id for otc_id, count in active_snapshot_counts.items()
+            otc_id
+            for otc_id, count in active_snapshot_counts.items()
             if count > 1
         }
 
@@ -229,30 +223,20 @@ def download_contracts():
             "contract_type", "status", "year_signed",
             "is_active", "position", "years", "value"
         ]
+
         audit_rows = []
 
         for source_row in source_rows:
             otc_id = str(source_row.get("otc_id") or "").strip()
-            if otc_id not in review_otc_ids:
+            is_active = str(
+                source_row.get("is_active") or ""
+            ).strip().lower() in {"true", "1"}
+
+            if otc_id not in review_otc_ids or not is_active:
                 continue
 
-            for contract in source_row.get("contract_history") or []:
-                audit_rows.append({
-                    "record_source": "contract_history",
-                    "otc_id": otc_id,
-                    "player": source_row.get("player"),
-                    "team": contract.get("team"),
-                    "contract_type": contract.get("contract_type"),
-                    "status": contract.get("status"),
-                    "year_signed": contract.get("year_signed"),
-                    "is_active": "",
-                    "position": source_row.get("position"),
-                    "years": contract.get("yrs"),
-                    "value": ""
-                })
-
             audit_rows.append({
-                "record_source": "historical_contracts",
+                "record_source": "active_snapshot",
                 "otc_id": otc_id,
                 "player": source_row.get("player"),
                 "team": source_row.get("team"),
@@ -266,6 +250,7 @@ def download_contracts():
             })
 
         audit_target = DATA / "contract_active_audit.csv"
+
         with audit_target.open("w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=audit_fields)
             writer.writeheader()
@@ -273,9 +258,9 @@ def download_contracts():
 
         print(
             f"OK: {audit_target.name} "
-            f"({len(review_otc_ids)} Spieler, {len(audit_rows)} Zeilen)"
+            f"({len(review_otc_ids)} Spieler, {len(audit_rows)} aktive Datensätze)"
         )
-
+        
         
         # Aktuelle Verträge separat und ohne Vertragshistorie exportieren.
         current_contract_fields = [
