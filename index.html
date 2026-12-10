@@ -6565,14 +6565,6 @@ function selectTradeManager(userId) {
       recalculateTrade();
     }
 
-    function confirmTradeReset() {
-      if (confirm("Möchtest du wirklich alle ausgewählten Spieler und Picks im Trade Calculator zurücksetzen?")) {
-        appState.tradeLeft = [];
-        appState.tradeRight = [];
-        recalculateTrade();
-      }
-    }
-
     function recalculateTrade() {
       const stratLeft = document.getElementById("strategy-left").value;
       const stratRight = document.getElementById("strategy-right").value;
