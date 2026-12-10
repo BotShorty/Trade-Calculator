@@ -2585,7 +2585,7 @@ if (top15) {
 
     // Snap Counts: ausschließlich Offense-/Defense-Snaps; Special Teams werden ignoriert.
     const NFLVERSE_PLAYERS_URL = "./data/players.csv";
-    const NFLVERSE_CONTRACTS_URL = "./data/historical_contracts.csv";
+    const NFLVERSE_CONTRACTS_URL = "./data/current_contracts.csv";
     const NFLVERSE_WEEKLY_ROSTER_URL = year => `./data/roster_weekly_${year}.csv`;
     const NFLVERSE_SCHEDULES_URL = "./data/games.csv";
 
@@ -3258,12 +3258,20 @@ addPlayersToNameMap(lookupPlayersByNameIgnoringPeriods, lookupPlayers, true);
         if (!res.ok) throw new Error(`Vertrags-CSV HTTP ${res.status}`);
 
         const rows = parseCsv(await res.text());
-        const required = ["player","position","team","is_active","year_signed","years","value","otc_id"];
-        const headers = rows.length ? Object.keys(rows[0]) : [];
+        const required = [
+  "player",
+  "position",
+  "team",
+  "otc_id",
+  "contract_start",
+  "contract_end"
+];
+const headers = rows.length ? Object.keys(rows[0]) : [];
 
-        if (!required.every(h => headers.includes(h))) {
-          throw new Error("Vertrags-CSV-Format unerwartet (erwartet player/position/is_active/year_signed/years/otc_id)");
-        }
+if (!required.every(h => headers.includes(h))) {
+  throw new Error("Vertrags-CSV-Format unerwartet.");
+}
+      }
 
         
         const currentYear = new Date().getFullYear();
