@@ -255,7 +255,7 @@
     <div class="drawer-title">Dynasty Calculator</div>
     <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
     <button class="nav-item" data-view="trade" onclick="switchView('trade')">Trade Calculator</button>
-    <button class="nav-item" data-view="search" onclick="switchView('search')">Spielersuche</button>
+    <button class="nav-item" data-view="compare" onclick="switchView('compare')">Spielervergleich</button>
     <button class="nav-item" data-view="missing-gsis" onclick="switchView('missing-gsis')">Spieler ohne GSIS-ID</button>
     <button class="nav-item" data-view="valuation" onclick="switchView('valuation')">Bewertungsmodell</button>
     <button class="nav-item" data-view="settings" onclick="switchView('settings')">Einstellungen</button>
@@ -374,19 +374,34 @@
       </div>
     </section>
 
-    <!-- 3. SPIELERSUCHE -->
-    <section id="view-search" class="view">
+    <!-- 3. SPIELERVERGLEICH -->
+    <section id="view-compare" class="view">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2>Spielersuche &amp; Bewertungen</h2>
-          <select id="search-strategy" style="width:auto;" onchange="renderSearchResults()">
-            <option value="balanced">Ausgewogen</option>
-            <option value="winnow">Win-Now</option>
-            <option value="rebuild">Rebuild</option>
-          </select>
+        <h2>Spielervergleich</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Wähle bis zu vier Spieler für den direkten Vergleich aus.
+        </p>
+
+        <div id="compare-player-selection">
+          <div class="compare-player-slot">
+            <label class="muted">Spieler 1</label>
+            <input type="text" id="compare-player-search-1" placeholder="Spieler suchen..." />
+          </div>
+          <div class="compare-player-slot">
+            <label class="muted">Spieler 2</label>
+            <input type="text" id="compare-player-search-2" placeholder="Spieler suchen..." />
+          </div>
+          <div class="compare-player-slot">
+            <label class="muted">Spieler 3</label>
+            <input type="text" id="compare-player-search-3" placeholder="Spieler suchen..." />
+          </div>
+          <div class="compare-player-slot">
+            <label class="muted">Spieler 4</label>
+            <input type="text" id="compare-player-search-4" placeholder="Spieler suchen..." />
+          </div>
         </div>
-        <p class="muted" style="margin-bottom:8px;">Sortierung: QB, RB, WR, TE, K, DL, LB, DB (alphabetisch nach Nachnamen)</p>
-        <div id="search-results-list"></div>
+
+        <div id="compare-results"></div>
       </div>
     </section>
         <!-- 4. SPIELER OHNE GSIS-ID -->
