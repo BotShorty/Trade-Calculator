@@ -3846,6 +3846,7 @@ const matches = diagnosisPlayers.filter(player =>
       const content = document.getElementById("data-quality-content");
       const badge = document.getElementById("quality-last-run");
       if (!content || !badge) return;
+      loadContractAuditReport();
       if (!report) { content.innerHTML = '<p class="muted">Noch kein Prüfbericht vorhanden. Bitte synchronisieren.</p>'; return; }
             report.excludedPlayers = [
         ...excludedPlayerRecords.values(),
