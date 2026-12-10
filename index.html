@@ -6324,14 +6324,15 @@ ${renderPerformanceLed(p)}
       }));
 
       container.innerHTML = `
-        <div style="margin-top:20px;overflow-x:auto;">
+                <div style="margin-top:20px;width:100%;box-sizing:border-box;">
           <h3 style="margin-bottom:12px;">Direkter Vergleich</h3>
 
           <div style="
             display:grid;
-            grid-template-columns:repeat(${players.length}, minmax(180px, 1fr));
+            grid-template-columns:repeat(${players.length}, minmax(0, 1fr));
             gap:10px;
-            min-width:${players.length * 190}px;
+            width:100%;
+            box-sizing:border-box;
           ">
             ${evaluations.map(({player, evaluation}) => `
               <div class="card" style="margin:0;padding:12px;">
