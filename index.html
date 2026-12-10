@@ -879,6 +879,96 @@
       return rows.filter(r => r.length === headers.length).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i]])));
     }
 
+        let contractAuditRows = null;
+    let contractAuditLoadPromise = null;
+
+    async function loadContractAuditReport() {
+      const target = document.getElementById("contract-audit-content");
+      if (!target) return;
+
+      if (contractAuditRows === null) {
+        if (!contractAuditLoadPromise) {
+          contractAuditLoadPromise = fetch("./contract_active_audit.csv", { cache: "no-store" })
+            .then(response => {
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              return response.text();
+            })
+            .then(csv => {
+              contractAuditRows = parseCsv(csv);
+              return contractAuditRows;
+            })
+            .catch(error => {
+              contractAuditLoadPromise = null;
+              throw error;
+            });
+        }
+
+        target.innerHTML = '<p class="muted">Lade Vertragsdiagnose …</p>';
+
+        try {
+          await contractAuditLoadPromise;
+        } catch (error) {
+          target.innerHTML = `
+            <p class="muted">Vertragsdiagnose konnte nicht geladen werden: ${escapeHtml(error.message)}</p>
+          `;
+          return;
+        }
+      }
+
+      const rows = contractAuditRows || [];
+
+      if (!rows.length) {
+        target.innerHTML = `
+          <div style="border-top:1px solid var(--border);padding-top:10px;">
+            <strong>Vertragsdiagnose: Mehrfach-Einträge</strong>
+            <p class="muted">Die Quelldatei enthält derzeit keine auffälligen Mehrfach-Einträge.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sortedRows = [...rows].sort((a, b) =>
+        String(a.player || "").localeCompare(String(b.player || ""), "de")
+      );
+
+      target.innerHTML = `
+        <div style="border-top:1px solid var(--border);padding-top:10px;">
+          <strong>Vertragsdiagnose: Mehrfach-Einträge</strong>
+          <p class="muted">${rows.length} auffällige Quelldatensätze. Die Einträge werden unverändert aus der Diagnose-CSV angezeigt.</p>
+          <div style="overflow-x:auto;margin-top:8px;">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+              <thead>
+                <tr>
+                  <th>Spieler</th>
+                  <th>Quelle</th>
+                  <th>Team</th>
+                  <th>Status</th>
+                  <th>Jahr</th>
+                  <th>Typ</th>
+                  <th>Jahre</th>
+                  <th>Wert</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sortedRows.map(row => `
+                  <tr>
+                    <td>${escapeHtml(row.player || "—")}</td>
+                    <td>${escapeHtml(row.record_source || "—")}</td>
+                    <td>${escapeHtml(row.team || "—")}</td>
+                    <td>${escapeHtml(row.status || "—")}</td>
+                    <td>${escapeHtml(row.year_signed || "—")}</td>
+                    <td>${escapeHtml(row.contract_type || "—")}</td>
+                    <td>${escapeHtml(row.years || "—")}</td>
+                    <td>${escapeHtml(row.value || "—")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function buildSleeperCsvIdResolver(rows) {
   const byGsis = new Map();
   const byPfr = new Map();
