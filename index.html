@@ -644,6 +644,21 @@
       </div>
     </section>
 
+        <section id="view-search" class="view">
+      <div class="card">
+        <h2>Spielersuche</h2>
+
+        <label class="muted" for="search-strategy">Bewertungsstrategie</label>
+        <select id="search-strategy" onchange="renderSearchResults()" style="width:100%;padding:10px;margin:6px 0 12px;">
+          <option value="balanced">Ausgewogen</option>
+          <option value="winnow">Win-Now</option>
+          <option value="rebuild">Rebuild</option>
+        </select>
+
+        <div id="search-results-list"></div>
+      </div>
+    </section>
+
     <p class="muted" style="text-align:center;font-size:11px;padding:10px 14px;">NFL-Leistungsdaten: nflverse / OverTheCap (CC BY 4.0), saisonale Regular-Season-Statistiken; Zuordnung über GSIS-Spieler-ID. Unabhängiges Fanprojekt, nicht mit der NFL verbunden.</p>
   </main>
 
