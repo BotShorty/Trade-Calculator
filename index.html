@@ -6171,6 +6171,74 @@ ${renderPerformanceLed(p)}
       document.getElementById("dashboard-team-value").textContent = totalVal.toLocaleString("de-DE");
     }
 
+    // --- SPIELERVERGLEICH: SPIELERSUCHE ---
+    window.compareSelectedPlayers = [null, null, null, null];
+
+    function searchComparePlayers(slot, query) {
+      const results = document.getElementById(`compare-player-results-${slot}`);
+      const q = String(query || "").trim().toLowerCase();
+
+      window.compareSelectedPlayers[slot - 1] = null;
+
+      if (q.length < 2) {
+        results.innerHTML = "";
+        return;
+      }
+
+      const all = Object.values(appState.players || {}).filter(p =>
+        POS_SORT_ORDER[getPositionGroup(p.pos)] != null &&
+        String(p.sleeper_id || p.id || "").trim()
+      );
+
+      const selectedIds = window.compareSelectedPlayers
+        .filter(Boolean)
+        .map(p => String(p.sleeper_id || p.id));
+
+      const matches = sortPlayersStrict(
+        all.filter(p => {
+          const name = `${p.name || ""} ${p.firstName || ""} ${p.lastName || ""}`.toLowerCase();
+          return name.includes(q) &&
+            !selectedIds.includes(String(p.sleeper_id || p.id));
+        })
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        results.innerHTML = `<p class="muted">Keine passenden Spieler gefunden.</p>`;
+        return;
+      }
+
+      results.innerHTML = matches.map(p => {
+        const sleeperId = String(p.sleeper_id || p.id);
+        return `
+          <button type="button"
+            class="compare-search-result"
+            style="display:block;width:100%;text-align:left;padding:9px 10px;margin-top:4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;"
+            onclick="selectComparePlayer(${slot}, ${JSON.stringify(sleeperId)})">
+            <strong>${escapeHtml(formatPlayerName(p))}</strong>
+            <span class="muted"> · ${escapeHtml(getPositionGroup(p.pos))} · ${escapeHtml(p.team || "Free Agent")}</span>
+          </button>`;
+      }).join("");
+    }
+
+    function selectComparePlayer(slot, sleeperId) {
+      const player = getAppPlayerBySleeperId(sleeperId);
+      if (!player) return;
+
+      const alreadySelected = window.compareSelectedPlayers.some(
+        (p, index) => index !== slot - 1 &&
+          p && String(p.sleeper_id || p.id) === String(sleeperId)
+      );
+
+      if (alreadySelected) return;
+
+      window.compareSelectedPlayers[slot - 1] = player;
+
+      document.getElementById(`compare-player-search-${slot}`).value =
+        formatPlayerName(player);
+
+      document.getElementById(`compare-player-results-${slot}`).innerHTML = "";
+    }
+    
     function renderSearchResults() {
       const q = document.getElementById("global-search-input").value.trim().toLowerCase();
       const strat = document.getElementById("search-strategy").value;
