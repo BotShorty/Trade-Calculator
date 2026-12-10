@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-10T10:54:57.723352+00:00",
+  "generated_at": "2026-12-10T13:38:20.214323+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 10024,
@@ -24467,7 +24467,7 @@
     "BS_2FC4",
     "BS_2FC5"
   ],
-  "unresolved_count": 3347,
+  "unresolved_count": 3348,
   "players": {
     "BS_1A99": {
       "internal_id": "BS_1A99",
@@ -43388,7 +43388,7 @@
       "sleeper_id": "2202",
       "gsis_id": "00-0030805",
       "otc_id": "3478",
-      "pfr_id": null,
+      "pfr_id": "HammJe01",
       "name": "Je'Ron Hamm",
       "position": "TE",
       "team": null,
@@ -43411,6 +43411,7 @@
         "stats_global_id": "544242",
         "fantasy_data_id": "16574",
         "otc_id": "3478",
+        "pfr_id": "HammJe01",
         "sleeper_id": "2202"
       }
     },
@@ -89413,7 +89414,7 @@
       "sleeper_id": "5741",
       "gsis_id": "00-0034736",
       "otc_id": "7660",
-      "pfr_id": null,
+      "pfr_id": "ParkSt00",
       "name": "Steven Parker",
       "position": "DB",
       "team": null,
@@ -89437,6 +89438,7 @@
         "fantasy_data_id": "20316",
         "swish_id": "820730",
         "otc_id": "7660",
+        "pfr_id": "ParkSt00",
         "sleeper_id": "5741"
       }
     },
@@ -155826,7 +155828,7 @@
       "sleeper_id": "6354",
       "gsis_id": "00-0035108",
       "otc_id": "8194",
-      "pfr_id": null,
+      "pfr_id": "MeadNa00",
       "name": "Nathan Meadors",
       "position": "DB",
       "team": null,
@@ -155848,6 +155850,7 @@
         "fantasy_data_id": "21333",
         "swish_id": "868875",
         "otc_id": "8194",
+        "pfr_id": "MeadNa00",
         "sleeper_id": "6354"
       }
     },
@@ -181181,7 +181184,7 @@
       "sleeper_id": "5591",
       "gsis_id": "00-0034326",
       "otc_id": "7309",
-      "pfr_id": null,
+      "pfr_id": "McCrRo00",
       "name": "Robert McCray",
       "position": "DE",
       "team": null,
@@ -181203,6 +181206,7 @@
         "stats_global_id": "838208",
         "fantasy_data_id": "20592",
         "otc_id": "7309",
+        "pfr_id": "McCrRo00",
         "sleeper_id": "5591"
       }
     },
@@ -283688,7 +283692,7 @@
       "sleeper_id": "6231",
       "gsis_id": "00-0035161",
       "otc_id": "8233",
-      "pfr_id": null,
+      "pfr_id": "LoveJo02",
       "name": "John Lovett",
       "position": "QB",
       "team": null,
@@ -283711,6 +283715,7 @@
         "fantasy_data_id": "21156",
         "swish_id": "832213",
         "otc_id": "8233",
+        "pfr_id": "LoveJo02",
         "sleeper_id": "6231"
       }
     },
@@ -302249,6 +302254,13 @@
         "BS_1225",
         "BS_17D6"
       ]
+    },
+    {
+      "internal_id": "BS_2BCE",
+      "id_type": "otc_id",
+      "reason": "PFR mapping conflicts with existing OTC ID",
+      "existing_value": "4199",
+      "mapped_value": "3405"
     },
     {
       "internal_id": "BS_1195",
