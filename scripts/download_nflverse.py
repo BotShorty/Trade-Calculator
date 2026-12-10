@@ -129,77 +129,8 @@ def download_contracts():
         parquet_file.write_bytes(request_bytes(url))
 
         table = pq.read_table(parquet_file)
-        
-        if "contract_history" not in table.column_names:
-            raise RuntimeError(
-                "Contract Parquet missing column: contract_history"
-            )
 
-        if "season_history" not in table.column_names:
-            raise RuntimeError(
-                "Contract Parquet missing column: season_history"
-            )
-
-        history_fields = [
-            "otc_id",
-            "player",
-            "team",
-            "contract_type",
-            "status",
-            "year_signed",
-            "yrs",
-            "total",
-            "apy",
-            "guarantees",
-            "amount_earned",
-            "percent_earned",
-            "effective_apy"
-        ]
-
-        history_rows = []
-        seen_history = set()
-
-        for row in table.to_pylist():
-            for contract in row.get("contract_history") or []:
-                if not contract:
-                    continue
-
-                record = {
-                    "otc_id": row.get("otc_id"),
-                    "player": row.get("player"),
-                    **{
-                        field: contract.get(field)
-                        for field in history_fields[2:]
-                    }
-                }
-
-                key = tuple(
-                    None if record[field] is None
-                    else str(record[field])
-                    for field in history_fields
-                )
-
-                if key not in seen_history:
-                    seen_history.add(key)
-                    history_rows.append(record)
-
-        history_target = DATA / "contract_history.csv"
-
-        with history_target.open(
-            "w", encoding="utf-8", newline=""
-        ) as file:
-            writer = csv.DictWriter(
-                file, fieldnames=history_fields
-            )
-            writer.writeheader()
-            writer.writerows(history_rows)
-
-        print(
-            f"OK: {history_target.name} "
-            f"({len(history_rows)} Vertragsereignisse)"
-        )
-
-                     # Diagnose: Mehrere aktive Snapshot-Datensätze je OTC-ID
+        # Diagnose: Mehrere aktive Snapshot-Datensätze je OTC-ID
         source_rows = table.to_pylist()
         active_snapshot_counts = defaultdict(int)
 
