@@ -4252,7 +4252,6 @@ const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
     function evaluatePlayerForPosition(player, pos, strategyKey) {
       const posGroup = getPositionGroup(pos);
       const normalizedPos = normalizePosition(pos);
-      const baseWeights = PLAYER_WEIGHTS;
       
       const perfScoreByPosition = player.perfScoresByPosition?.[posGroup];
       const perfScore = Number.isFinite(perfScoreByPosition)
