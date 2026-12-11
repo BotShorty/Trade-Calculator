@@ -95,6 +95,25 @@ SUPPORTED_POSITIONS = {
     "DB", "S", "FS", "SS", "Safety", "CB", "Cornerback"
      }
 
+def has_supported_sleeper_position(player):
+    fantasy_positions = player.get("fantasy_positions")
+
+    if not isinstance(fantasy_positions, list):
+        fantasy_positions = []
+
+    sleeper_positions = {
+        str(pos).strip().upper()
+        for pos in [player.get("position"), *fantasy_positions]
+        if pos
+    }
+
+    supported_positions = {
+        str(pos).strip().upper()
+        for pos in SUPPORTED_POSITIONS
+    }
+
+    return bool(sleeper_positions.intersection(supported_positions))
+
 
 def request_bytes(url):
     request = Request(
