@@ -629,6 +629,8 @@ def build_player_id_map():
         if not has_supported_sleeper_position(player):
             continue
 
+        gsis = clean(player.get("gsis_id"))
+
         old_record = old_by_sleeper.get(sleeper_id)
 
         if old_record:
