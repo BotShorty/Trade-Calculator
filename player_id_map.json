@@ -1,6 +1,7 @@
 {
+  "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-11T12:54:05.986597+00:00",
+  "generated_at": "2026-12-11T12:55:33.212042+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 9832,
