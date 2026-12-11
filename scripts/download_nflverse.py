@@ -456,7 +456,14 @@ def build_player_id_map():
             if is_eligible_sleeper_player(sleeper_id, player)
         }
 
-        old_count = len(old_records)
+                old_count = len(old_records)
+
+        removed_old_records = [
+            record
+            for record in old_records
+            if str(record.get("sleeper_id") or "").strip()
+            not in eligible_sleeper_ids
+        ]
 
         old_records = [
             record
@@ -465,7 +472,7 @@ def build_player_id_map():
             in eligible_sleeper_ids
         ]
 
-        removed_count = old_count - len(old_records)
+        removed_count = len(removed_old_records)
 
         print(
             f"Einmalige Altspieler-Bereinigung: "
