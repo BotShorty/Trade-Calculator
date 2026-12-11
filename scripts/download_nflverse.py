@@ -114,6 +114,30 @@ def has_supported_sleeper_position(player):
 
     return bool(sleeper_positions.intersection(supported_positions))
 
+def is_eligible_sleeper_player(sleeper_id, player):
+    sleeper_id = str(sleeper_id)
+
+    # Explizit ausgeschlossene Spieler ignorieren.
+    if sleeper_id in {"2110", "6618"}:
+        return False
+
+    # Ungültige Datensätze ignorieren.
+    if not isinstance(player, dict):
+        return False
+
+    if clean(player.get("full_name")) == "Duplicate Player":
+        return False
+
+    # Nur aktive Sleeper-Spieler zulassen.
+    if player.get("active") is not True:
+        return False
+
+    # Nur unterstützte Fantasy-Positionen zulassen.
+    if not has_supported_sleeper_position(player):
+        return False
+
+    return True
+
 
 def request_bytes(url):
     request = Request(
