@@ -4123,6 +4123,14 @@ const AGE_CURVES = {
   "6618": "Aktualitätsfilter – seit fünf Jahren kein NFL-Spiel; keine aktuelle Grundlage für die Spielerbewertung"
 };
 
+    const SUPPORTED_SLEEPER_POSITIONS = new Set([
+  "QB", "RB", "WR", "TE", "K",
+  "DL", "EDGE", "DT", "NT", "DE",
+  "LB", "ILB", "OLB", "MLB",
+  "DB", "S", "FS", "SS", "SAFETY",
+  "CB", "CORNERBACK"
+]);
+
     const EXCLUDED_PERFORMANCE_PLAYERS = [
       {
         name: "Travis Hunter",
