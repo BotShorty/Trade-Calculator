@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-11T13:00:53.049009+00:00",
+  "generated_at": "2026-12-11T13:20:52.750234+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7628,
@@ -105490,8 +105490,8 @@
         "stats_id": "29326",
         "stats_global_id": "653767",
         "fantasy_data_id": "15561",
-        "sleeper_id": "1696",
-        "otc_id": "4805"
+        "otc_id": "4805",
+        "sleeper_id": "1696"
       }
     },
     "BS_13A3": {
