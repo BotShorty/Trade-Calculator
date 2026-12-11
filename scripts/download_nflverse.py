@@ -1041,6 +1041,7 @@ def build_player_id_map():
         raise RuntimeError("Doppelte interne BS-IDs erkannt.")
 
     result = {
+        "legacy_player_cleanup_version": 1,
         "version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "Sleeper NFL player database",
