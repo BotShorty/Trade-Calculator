@@ -1190,33 +1190,60 @@ def build_contract_database():
                 "raw_record": raw_record
             })
 
-    contract_players = {}
+    
+        contract_players = {}
 
     for bs_id, candidates in candidates_by_bs.items():
-        if len(candidates) != 1:
-            for candidate in candidates:
-                unmatched_records.append({
-                    "source_row": candidate["source_row"],
-                    "player": candidate["raw_record"].get("player"),
-                    "otc_id": candidate["otc_id"],
-                    "bs_id": bs_id,
-                    "reason": (
-                        "Multiple active contract records "
-                        "for the same BS-ID"
-                    ),
-                    "raw_record": candidate["raw_record"]
-                })
-            continue
+        # Neuester Vertragsbeginn (= year_signed) gewinnt.
+        latest_start = max(
+            candidate["contract_start"]
+            for candidate in candidates
+        )
 
-        candidate = candidates[0]
+        latest_candidates = [
+            candidate
+            for candidate in candidates
+            if candidate["contract_start"] == latest_start
+        ]
+
+        # Bei gleichem Vertragsbeginn gewinnt das späteste Vertragsende.
+        latest_end = max(
+            candidate["contract_end"]
+            for candidate in latest_candidates
+        )
+
+        selected_candidates = [
+            candidate
+            for candidate in latest_candidates
+            if candidate["contract_end"] == latest_end
+        ]
+
+        # Bei identischem Beginn und Ende sind die Datensätze gleichwertig.
+        selected = selected_candidates[0]
 
         contract_players[bs_id] = {
-            "contract_start": candidate["contract_start"],
-            "contract_end": candidate["contract_end"]
+            "contract_start": selected["contract_start"],
+            "contract_end": selected["contract_end"]
         }
 
-    matched_count = len(contract_players)
-    unmatched_count = len(unmatched_records)
+        # Nicht ausgewählte Quelldatensätze bleiben nachvollziehbar.
+        selected_rows = {
+            candidate["source_row"]
+            for candidate in selected_candidates
+        }
+
+        for candidate in candidates:
+            if candidate["source_row"] in selected_rows:
+                continue
+
+            unmatched_records.append({
+                "source_row": candidate["source_row"],
+                "player": candidate["raw_record"].get("player"),
+                "otc_id": candidate["otc_id"],
+                "bs_id": bs_id,
+                "reason": "Older active contract record; newer record selected",
+                "raw_record": candidate["raw_record"]
+            })
 
     if source_record_count != matched_count + unmatched_count:
         raise RuntimeError(
