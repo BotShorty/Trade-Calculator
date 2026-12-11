@@ -456,7 +456,7 @@ def build_player_id_map():
             if is_eligible_sleeper_player(sleeper_id, player)
         }
 
-                old_count = len(old_records)
+        old_count = len(old_records)
 
         removed_old_records = [
             record
