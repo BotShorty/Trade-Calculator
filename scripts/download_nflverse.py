@@ -601,7 +601,7 @@ def build_player_id_map():
         if clean(player.get("full_name")) == "Duplicate Player":
             continue
 
-                if not has_supported_sleeper_position(player):
+        if not has_supported_sleeper_position(player):
             continue
 
         gsis = clean(player.get("gsis_id"))
