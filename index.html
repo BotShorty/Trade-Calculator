@@ -5353,6 +5353,7 @@ if (!sleeperPositions.some(pos =>
   return;
 }
 
+if (p.active !== true) return;
 const hasNflTeam = Boolean(String(p.team || "").trim());
 
 const hasRecentRosterHistory =
