@@ -446,6 +446,29 @@ def build_player_id_map():
         record = dict(old_record)
         record["internal_id"] = record.get("internal_id") or old_key
         old_records.append(record)
+
+        # Einmalige Bereinigung unzulässiger Altspieler.
+    eligible_sleeper_ids = {
+        str(sleeper_id)
+        for sleeper_id, player in raw_players.items()
+        if is_eligible_sleeper_player(sleeper_id, player)
+    }
+
+    old_count = len(old_records)
+
+    old_records = [
+        record
+        for record in old_records
+        if str(record.get("sleeper_id") or "").strip()
+        in eligible_sleeper_ids
+    ]
+
+    removed_count = old_count - len(old_records)
+
+    print(
+        f"Einmalige Altspieler-Bereinigung: "
+        f"{removed_count} unzulässige Datensätze entfernt."
+    )
     
     # BS-ID-Format auf BS_ + vierstellige Hex-ID umstellen.
     new_id_format = "BS_0001-BS_FFFF"
