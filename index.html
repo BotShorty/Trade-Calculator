@@ -3482,54 +3482,24 @@ if (!Number.isInteger(yearSigned) || !Number.isInteger(contractEnd) ||
             return;
           }
 
-          // Bei mehreren aktiven Verträgen den mit dem spätesten Vertragsende wählen.
-          c = activeContracts.reduce((longest, candidate) =>
-            candidate.yearSigned + candidate.years >
-            longest.yearSigned + longest.years
-              ? candidate
-              : longest
-          );
+         
 
-          const player = players[0];
-          
+// Priorität: neuestes Unterschriftsjahr,
+// bei gleichem Jahr das späteste Vertragsende.
+c = activeContracts.reduce((best, candidate) => {
+  const bestEnd = best.yearSigned + best.years;
+  const candidateEnd = candidate.yearSigned + candidate.years;
 
-const contractEndYear = c.yearSigned + c.years;
-player.contractStatus = c.isActive ? "active" :
-  (currentYear - contractEndYear < 2 ? "inactive" : "reserve");
-          // Vertragsende = Abschlussjahr + Laufzeit.
-          const remaining = Math.max(0, (c.yearSigned + c.years) - currentYear);
+  if (candidate.yearSigned !== best.yearSigned) {
+    return candidate.yearSigned > best.yearSigned
+      ? candidate
+      : best;
+  }
 
-          player.contractYearsRemaining = remaining;
-          player.contractUpdatedAt = Date.now();
-
-          matched++;
-        });
-
-
-          contractsBySleeperId.forEach((all, sleeperId) => {         
-          const player = stagedPlayers[sleeperId];
-          if (!player) {
-            unmatchedEligible++;
-            return;
-          }
-
-                                const activeContracts = all.filter(c => c.isActive);
-          let c;
-
-          if (activeContracts.length === 0) {
-            player.contractStatus = "FA";
-            delete player.contractYearsRemaining;
-            delete player.contractUpdatedAt;
-            return;
-          }
-
-          // Bei mehreren aktiven Verträgen den mit dem spätesten Vertragsende wählen.
-          c = activeContracts.reduce((longest, candidate) =>
-            candidate.yearSigned + candidate.years >
-            longest.yearSigned + longest.years
-              ? candidate
-              : longest
-          );
+  return candidateEnd > bestEnd
+    ? candidate
+    : best;
+});
 
           const contractEndYear = c.yearSigned + c.years;
           player.contractStatus = "active";
