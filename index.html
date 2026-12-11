@@ -5335,6 +5335,12 @@ rosterResult.players.forEach(player => {
 if (sleeperPositions.some(pos => EXCLUDED_OFFENSIVE_LINE_POSITIONS.has(pos))) {
   return;
 }
+
+if (!sleeperPositions.some(pos =>
+  SUPPORTED_SLEEPER_POSITIONS.has(pos)
+)) {
+  return;
+}
           
   if (EXCLUDED_SLEEPER_IDS.has(String(id))) {
   rememberExcludedPlayer(id, p);
