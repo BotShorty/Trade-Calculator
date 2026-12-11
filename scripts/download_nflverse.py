@@ -1191,7 +1191,7 @@ def build_contract_database():
             })
 
     
-        contract_players = {}
+    contract_players = {}
 
     for bs_id, candidates in candidates_by_bs.items():
         # Neuester Vertragsbeginn (= year_signed) gewinnt.
@@ -1245,6 +1245,9 @@ def build_contract_database():
                 "raw_record": candidate["raw_record"]
             })
 
+    
+    matched_count = len(contract_players)
+    unmatched_count = len(unmatched_records)
     if source_record_count != matched_count + unmatched_count:
         raise RuntimeError(
             "VertragsDB: Datensatzanzahl stimmt nicht. "
