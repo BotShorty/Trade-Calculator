@@ -1214,22 +1214,27 @@ def build_contract_database():
             "contract_end": selected["contract_end"]
         }
 
-        # Nicht ausgewählte Quelldatensätze bleiben nachvollziehbar.
-        selected_rows = {
-            candidate["source_row"]
-            for candidate in selected_candidates
-        }
+        # Genau ein Quelldatensatz wird als aktueller Vertrag übernommen.
+        selected_rows = {selected["source_row"]}
 
         for candidate in candidates:
             if candidate["source_row"] in selected_rows:
                 continue
+
+            if (
+                candidate["contract_start"] == selected["contract_start"]
+                and candidate["contract_end"] == selected["contract_end"]
+            ):
+                reason = "Duplicate active contract record; equivalent record selected"
+            else:
+                reason = "Older active contract record; newer record selected"
 
             unmatched_records.append({
                 "source_row": candidate["source_row"],
                 "player": candidate["raw_record"].get("player"),
                 "otc_id": candidate["otc_id"],
                 "bs_id": bs_id,
-                "reason": "Older active contract record; newer record selected",
+                "reason": reason,
                 "raw_record": candidate["raw_record"]
             })
 
