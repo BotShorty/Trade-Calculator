@@ -3471,6 +3471,7 @@ if (!Number.isInteger(yearSigned) || !Number.isInteger(contractEnd) ||
           }
 
           const activeContracts = all.filter(c => c.isActive);
+          const player = players[0];
           let c;
 
           if (activeContracts.length === 0) {
