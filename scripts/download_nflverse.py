@@ -448,7 +448,7 @@ def build_player_id_map():
         old_records.append(record)
 
 
-        # Einmalige Bereinigung unzulässiger Altspieler.
+    # Einmalige Bereinigung unzulässiger Altspieler.
     if previous.get("legacy_player_cleanup_version", 0) < 1:
         eligible_sleeper_ids = {
             str(sleeper_id)
