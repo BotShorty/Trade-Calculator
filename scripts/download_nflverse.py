@@ -646,13 +646,7 @@ def build_player_id_map():
     for sleeper_id, player in raw_players.items():
         sleeper_id = str(sleeper_id)
 
-        if sleeper_id in {"2110", "6618"}:
-            continue
-
-        if clean(player.get("full_name")) == "Duplicate Player":
-            continue
-
-        if not has_supported_sleeper_position(player):
+        if not is_eligible_sleeper_player(sleeper_id, player):
             continue
 
         gsis = clean(player.get("gsis_id"))
