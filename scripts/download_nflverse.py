@@ -88,11 +88,12 @@ def load_sleeper_players():
     print(f"Sleeper-Daten erfolgreich gespeichert: {len(fresh_players)} Spieler.")
 
     return fresh_players
-SUPPORTED_POSITIONS = {
+    SUPPORTED_POSITIONS = {
     "QB", "RB", "WR", "TE", "K",
     "DL", "EDGE", "DT", "NT", "DE",
-    "LB", "DB", "S", "Safety", "CB", "Cornerback"
-}
+    "LB", "ILB", "OLB", "MLB",
+    "DB", "S", "FS", "SS", "Safety", "CB", "Cornerback"
+     }
 
 
 def request_bytes(url):
