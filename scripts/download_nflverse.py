@@ -601,22 +601,7 @@ def build_player_id_map():
         if clean(player.get("full_name")) == "Duplicate Player":
             continue
 
-        fantasy_positions = player.get("fantasy_positions")
-        if not isinstance(fantasy_positions, list):
-            fantasy_positions = []
-
-        sleeper_positions = {
-            str(pos).strip().upper()
-            for pos in [player.get("position"), *fantasy_positions]
-            if pos
-        }
-
-        excluded_positions = {
-            "OL", "C", "G", "T", "OT", "OG",
-            "LS", "P", "DEF", "D/ST", "DST"
-        }
-
-        if sleeper_positions.intersection(excluded_positions):
+                if not has_supported_sleeper_position(player):
             continue
 
         gsis = clean(player.get("gsis_id"))
