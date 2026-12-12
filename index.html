@@ -3191,6 +3191,45 @@ if (code) {
       };
     }
 
+    function buildContractDatabaseDiagnostics(database) {
+  const ids = Object.keys(database?.players || {});
+
+  const result = {
+    total: ids.length,
+    matched: 0,
+    invalidBsIds: 0,
+    missingAppPlayers: 0,
+    invalidContracts: 0,
+    details: []
+  };
+
+  ids.forEach(bsId => {
+    if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+      result.invalidBsIds++;
+      result.details.push({ bsId, reason: "Ungültige BS_ID" });
+      return;
+    }
+
+    const player = getAppPlayerByBsId(bsId);
+
+    if (!player) {
+      result.missingAppPlayers++;
+      result.details.push({ bsId, reason: "Kein eindeutiger App-Spieler" });
+      return;
+    }
+
+    if (!getContractRecordByBsId(database, bsId)) {
+      result.invalidContracts++;
+      result.details.push({ bsId, reason: "Ungültige Vertragsdaten" });
+      return;
+    }
+
+    result.matched++;
+  });
+
+  return result;
+}
+
     async function loadNflContractData() {
       const errors = [];
       
