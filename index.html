@@ -6143,17 +6143,11 @@ ${renderPerformanceLed(p)}
                   ${escapeHtml(player.team || "Free Agent")}
                 </div>
 
-                <div class="muted">Gesamtbewertung</div>
-                <div style="font-size:25px;font-weight:bold;margin-bottom:12px;">
-                  ${evaluation.value.toLocaleString("de-DE")}
-                </div>
-
-                <div class="muted">Vertragsrestlaufzeit</div>
-                <div style="font-weight:bold;">
-                  ${player.contractYearsRemaining != null
-                    ? player.contractYearsRemaining + " Jahre"
-                    : "--"}
-                </div>
+                ${renderPlayerEvaluationDetails(
+  player,
+  "balanced",
+  evaluation.pos
+)}
               </div>
             `).join("")}
           </div>
