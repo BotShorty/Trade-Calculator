@@ -5946,6 +5946,13 @@ function renderMissingGsisPlayers() {
 
     
     function renderDashboard() {
+        const lastSyncEl = document.getElementById("dashboard-last-sync");
+        if (lastSyncEl) {
+            lastSyncEl.textContent = "Letzte erfolgreiche Aktualisierung: " +
+           (appState.lastSyncTimestamp
+        ? new Date(appState.lastSyncTimestamp).toLocaleString("de-DE")
+        : "Noch nicht synchronisiert");
+  }
       const strat = document.getElementById("dashboard-strategy").value;
       renderDashboardTop10(strat);
       const listEl = document.getElementById("dashboard-roster-list");
