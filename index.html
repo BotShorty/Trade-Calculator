@@ -4219,7 +4219,10 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       : null;
 
   
-  const category = (title, score, weight, points, content) => `
+  <details
+  ontoggle="if (this.closest('#compare-results')) syncCompareDropdowns(this)"
+  style="border-top:1px solid var(--border);padding:9px 0;"
+>
     <details style="border-top:1px solid var(--border);padding:9px 0;">
       <summary style="font-weight:700;cursor:pointer;">
         ${title}
