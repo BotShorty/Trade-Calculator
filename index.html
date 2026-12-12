@@ -3252,6 +3252,23 @@ async function loadContractDataFromDatabase(database) {
     player.contractUpdatedAt = Date.now();
 
     matched++;
+
+      });
+
+  return {
+    matched,
+    totalContracts: matched,
+    ambiguous: 0,
+    activeContractRows: Object.keys(database.players || {}).length,
+    invalidContractRows: 0,
+    unsupportedPositionRows: 0,
+    missingGsisRows: 0,
+    missingGsisDetails: [],
+    unmatchedEligible: 0,
+    contractAmbiguityDetails: [],
+    errors
+  };
+}
   });
     async function loadNflContractData() {
       const errors = [];
