@@ -3230,6 +3230,29 @@ if (code) {
   return result;
 }
 
+    
+async function loadContractDataFromDatabase(database) {
+  const errors = [];
+  const currentYear = new Date().getFullYear();
+  let matched = 0;
+
+  Object.values(appState.players || {}).forEach(player => {
+    const bsId = String(player.internal_id || player.bs_id || "").trim();
+    const contract = getContractRecordByBsId(database, bsId);
+
+    if (!contract) {
+      return;
+    }
+
+    player.contractStatus = "active";
+    player.contractYearsRemaining = Math.max(
+      0,
+      contract.contract_end - currentYear
+    );
+    player.contractUpdatedAt = Date.now();
+
+    matched++;
+  });
     async function loadNflContractData() {
       const errors = [];
       
