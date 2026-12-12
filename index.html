@@ -3143,6 +3143,29 @@ if (code) {
       return CONTRACT_TEAM_MAP[value] || value.toUpperCase();
     }
 
+        async function loadContractDatabase() {
+      const response = await fetch(CONTRACT_DATABASE_URL, {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) {
+        throw new Error(`ContractDB HTTP ${response.status}`);
+      }
+
+      const database = await response.json();
+
+      if (
+        !database ||
+        !database.players ||
+        typeof database.players !== "object" ||
+        Array.isArray(database.players)
+      ) {
+        throw new Error("ContractDB-Format unerwartet.");
+      }
+
+      return database;
+    }
+
     async function loadNflContractData() {
       const errors = [];
       
