@@ -5893,7 +5893,15 @@ if (!appState.bsIdResolver) {
 const nflPerfResult = await loadNflPerformanceData();
 const snapResult = await loadNflSnapData();
 const contractResult = await loadNflContractData();
-        const snapSourceComplete =
+let contractDatabase = null;
+let contractDatabaseError = null;
+
+try {
+  contractDatabase = await loadContractDatabase();
+} catch (error) {
+  contractDatabaseError = error.message;
+}
+const snapSourceComplete =
   snapResult.totalSeasons > 0 &&    
   snapResult.loadedSeasons === snapResult.totalSeasons &&
   snapResult.errors.length === 0;
