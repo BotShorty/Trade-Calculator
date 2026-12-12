@@ -6107,6 +6107,27 @@ ${renderPerformanceLed(p)}
     }
 
         // --- SPIELERVERGLEICH: ERSTE VERGLEICHSTABELLE ---
+    function syncCompareDropdowns(source) {
+  const sourceCard = source.closest(".card");
+  if (!sourceCard) return;
+
+  const details = Array.from(
+    sourceCard.querySelectorAll(":scope > details")
+  );
+
+  const index = details.indexOf(source);
+  if (index < 0) return;
+
+  const isOpen = source.open;
+
+  document.querySelectorAll("#compare-results .card").forEach(card => {
+    const target = card.querySelectorAll(":scope > details")[index];
+
+    if (target && target.open !== isOpen) {
+      target.open = isOpen;
+    }
+  });
+}
     function renderCompareResults() {
       const container = document.getElementById("compare-results");
       const players = window.compareSelectedPlayers.filter(Boolean);
