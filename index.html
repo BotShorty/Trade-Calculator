@@ -6108,11 +6108,13 @@ ${renderPerformanceLed(p)}
 
         // --- SPIELERVERGLEICH: ERSTE VERGLEICHSTABELLE ---
     function syncCompareDropdowns(source) {
+  if (!source.closest("#compare-results")) return;
+
   const sourceCard = source.closest(".card");
   if (!sourceCard) return;
 
   const details = Array.from(
-    sourceCard.querySelectorAll(":scope > details")
+    sourceCard.querySelectorAll("details")
   );
 
   const index = details.indexOf(source);
@@ -6121,11 +6123,13 @@ ${renderPerformanceLed(p)}
   const isOpen = source.open;
 
   document.querySelectorAll("#compare-results .card").forEach(card => {
-    const target = card.querySelectorAll(":scope > details")[index];
+    const target = card.querySelectorAll("details")[index];
 
     if (target && target.open !== isOpen) {
       target.open = isOpen;
     }
+  });
+}
   });
 }
     function renderCompareResults() {
