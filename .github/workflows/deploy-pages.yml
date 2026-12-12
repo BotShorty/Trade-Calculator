@@ -58,6 +58,8 @@ jobs:
             echo "Player ID map unchanged."
           else
             git commit -m "Update Sleeper player ID map"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 
