@@ -6012,7 +6012,14 @@ const snapSourceComplete =
         }
           
 
-        appState.dataQuality = buildDataQualityReport(nflPerfResult, snapResult, contractResult);
+  appState.dataQuality = buildDataQualityReport(
+  nflPerfResult,
+  snapResult,
+  contractResult,
+  contractDatabase
+    ? buildContractDatabaseDiagnostics(contractDatabase)
+    : { error: contractDatabaseError || "ContractDB nicht verfügbar" }
+);
         renderDataQualityReport(appState.dataQuality);
 
         appState.pickMarket = {};
