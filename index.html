@@ -6012,6 +6012,22 @@ try {
 } catch (error) {
   contractDatabaseError = error.message;
 }
+
+        const contractResult = contractDatabase
+  ? await loadContractDataFromDatabase(contractDatabase)
+  : {
+      matched: 0,
+      totalContracts: 0,
+      ambiguous: 0,
+      activeContractRows: 0,
+      invalidContractRows: 0,
+      unsupportedPositionRows: 0,
+      missingGsisRows: 0,
+      missingGsisDetails: [],
+      unmatchedEligible: 0,
+      contractAmbiguityDetails: [],
+      errors: [contractDatabaseError || "ContractDB nicht verfügbar"]
+    };
 const snapSourceComplete =
   snapResult.totalSeasons > 0 &&    
   snapResult.loadedSeasons === snapResult.totalSeasons &&
