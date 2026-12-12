@@ -6107,31 +6107,30 @@ ${renderPerformanceLed(p)}
     }
 
         // --- SPIELERVERGLEICH: ERSTE VERGLEICHSTABELLE ---
-    function syncCompareDropdowns(source) {
-  if (!source.closest("#compare-results")) return;
+        function syncCompareDropdowns(source) {
+      const sourceCard = source.closest(".card");
+      if (!sourceCard) return;
 
-  const sourceCard = sourceCard.querySelectorAll("details")
-  if (!sourceCard) return;
+      const sourceDetails = Array.from(
+        sourceCard.querySelectorAll("details")
+      );
 
-  const details = Array.from(
-    sourceCard.querySelectorAll("details")
-  );
+      const index = sourceDetails.indexOf(source);
+      if (index < 0) return;
 
-  const index = details.indexOf(source);
-  if (index < 0) return;
+      const isOpen = source.open;
 
-  const isOpen = source.open;
+      document.querySelectorAll("#compare-results .card").forEach(card => {
+        if (card === sourceCard) return;
 
-  document.querySelectorAll("#compare-results .card").forEach(card => {
-    const target = card.querySelectorAll("details")
+        const targetDetails = card.querySelectorAll("details");
+        const target = targetDetails[index];
 
-    if (target && target.open !== isOpen) {
-      target.open = isOpen;
+        if (target && target.open !== isOpen) {
+          target.open = isOpen;
+        }
+      });
     }
-  });
-}
-  });
-}
     function renderCompareResults() {
       const container = document.getElementById("compare-results");
       const players = window.compareSelectedPlayers.filter(Boolean);
