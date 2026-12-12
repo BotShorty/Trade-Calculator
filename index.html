@@ -3090,14 +3090,6 @@ if (code) {
       if (["DB","CB","S","FS","SS","SAF"].includes(p)) return "DB";
       return null;
     }
-  
-    function normalizeContractTeam(team) {
-      const value = String(team || "").trim().toLowerCase();
-
-      if (!value || value.includes("/")) return null;
-
-      return CONTRACT_TEAM_MAP[value] || value.toUpperCase();
-    }
 
         async function loadContractDatabase() {
       const response = await fetch(CONTRACT_DATABASE_URL, {
