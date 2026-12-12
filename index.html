@@ -3166,6 +3166,31 @@ if (code) {
       return database;
     }
 
+        function getContractRecordByBsId(database, bsId) {
+      const id = String(bsId || "").trim();
+
+      if (!/^BS_[0-9A-F]{4}$/.test(id)) return null;
+
+      const record = database?.players?.[id];
+      if (!record) return null;
+
+      const contractStart = Number(record.contract_start);
+      const contractEnd = Number(record.contract_end);
+
+      if (
+        !Number.isInteger(contractStart) ||
+        !Number.isInteger(contractEnd) ||
+        contractEnd < contractStart
+      ) {
+        return null;
+      }
+
+      return {
+        contract_start: contractStart,
+        contract_end: contractEnd
+      };
+    }
+
     async function loadNflContractData() {
       const errors = [];
       
