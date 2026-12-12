@@ -3640,7 +3640,7 @@ c = activeContracts.reduce((best, candidate) => {
 
     // Automatische Datenqualitätskontrolle. Fehlerhafte/mehrdeutige Zuordnungen
     // werden nicht bewertet; fehlende Daten bleiben sichtbar statt als Null zu gelten.
-function buildDataQualityReport(perf, snaps, contracts) {
+  function buildDataQualityReport(perf, snaps, contracts, contractDatabaseDiagnostics) {
   const players = Object.values(appState.players || {});
 
   const missingGsisPlayers = players
