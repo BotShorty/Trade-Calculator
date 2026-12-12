@@ -3932,6 +3932,39 @@ const matches = diagnosisPlayers.filter(player =>
           <div class="quality-stat"><span class="muted">Doppelte GSIS-IDs</span><strong>${report.duplicateGsis}</strong><span class="muted">mehrdeutige IDs</span></div>
         </div>
 
+            ${report.contractDatabaseDiagnostics?.error ? `
+          <div style="margin-top:12px;padding:10px;border:1px solid #fed7aa;border-radius:10px;">
+            <strong>ContractDB nicht verfügbar</strong>
+            <div class="muted">${escapeHtml(report.contractDatabaseDiagnostics.error)}</div>
+          </div>
+        ` : report.contractDatabaseDiagnostics ? `
+          <div style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:10px;">
+            <strong style="font-size:13px;">ContractDB · BS_ID-Zuordnung</strong>
+            <div class="quality-grid" style="margin-top:8px;">
+              <div class="quality-stat">
+                <span class="muted">Einträge gesamt</span>
+                <strong>${report.contractDatabaseDiagnostics.total}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Eindeutig zugeordnet</span>
+                <strong>${report.contractDatabaseDiagnostics.matched}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Kein App-Spieler</span>
+                <strong>${report.contractDatabaseDiagnostics.missingAppPlayers}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Ungültige BS_ID</span>
+                <strong>${report.contractDatabaseDiagnostics.invalidBsIds}</strong>
+              </div>
+              <div class="quality-stat">
+                <span class="muted">Ungültige Vertragsdaten</span>
+                <strong>${report.contractDatabaseDiagnostics.invalidContracts}</strong>
+              </div>
+            </div>
+          </div>
+        ` : ""}
+
         
                 ${report.gameLevelDiagnostics ? `
           <div style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:10px;">
