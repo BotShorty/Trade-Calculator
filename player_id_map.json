@@ -1,11 +1,11 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-12T18:33:57.264358+00:00",
+  "generated_at": "2026-12-13T15:30:02.023955+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
-  "player_count": 7628,
-  "registry_count": 7628,
+  "player_count": 7627,
+  "registry_count": 7627,
   "reserved_sleeper_ids": {
     "6462": "BS_1A99",
     "11255": "BS_236E",
@@ -24468,7 +24468,7 @@
     "BS_2FC4",
     "BS_2FC5"
   ],
-  "unresolved_count": 2644,
+  "unresolved_count": 2643,
   "players": {
     "BS_1A99": {
       "internal_id": "BS_1A99",
@@ -55410,7 +55410,7 @@
       "pfr_id": null,
       "name": "Cam Horsley",
       "position": "DT",
-      "team": "TEN",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0807",
@@ -78789,7 +78789,7 @@
       "pfr_id": "HumpLi01",
       "name": "Lil'Jordan Humphrey",
       "position": "WR",
-      "team": null,
+      "team": "DEN",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_18F6",
@@ -192173,22 +192173,6 @@
         "sleeper_id": "13094"
       }
     },
-    "BS_1530": {
-      "internal_id": "BS_1530",
-      "sleeper_id": "4683",
-      "gsis_id": null,
-      "otc_id": null,
-      "pfr_id": null,
-      "name": "Aaron Bailey",
-      "position": "QB",
-      "team": "BAL",
-      "active": true,
-      "in_sleeper": true,
-      "bs_id": "BS_1530",
-      "external_ids": {
-        "sleeper_id": "4683"
-      }
-    },
     "BS_0D8B": {
       "internal_id": "BS_0D8B",
       "sleeper_id": "2027",
@@ -193345,7 +193329,7 @@
       "pfr_id": "CodrBr00",
       "name": "Brandon Codrington",
       "position": "DB",
-      "team": null,
+      "team": "SF",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0549",
@@ -212169,7 +212153,7 @@
       "pfr_id": null,
       "name": "Jordan Miller",
       "position": "DT",
-      "team": "DEN",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_04B9",
@@ -214888,7 +214872,7 @@
       "pfr_id": "MitcCa01",
       "name": "Cameron Mitchell",
       "position": "DB",
-      "team": "IND",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_00DA",
@@ -230542,11 +230526,6 @@
     {
       "internal_id": "BS_07ED",
       "sleeper_id": "13022",
-      "reason": "Sleeper player has no GSIS ID"
-    },
-    {
-      "internal_id": "BS_1530",
-      "sleeper_id": "4683",
       "reason": "Sleeper player has no GSIS ID"
     },
     {
