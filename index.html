@@ -6896,6 +6896,26 @@ function persistLocalState() {
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
 
+            // Gespeicherten Depth Chart beim App-Start laden
+      try {
+        const savedDepthChart = await readDepthChartFromIndexedDB();
+
+        if (
+          savedDepthChart?.data?.players &&
+          typeof savedDepthChart.data.players === "object"
+        ) {
+          depthChartDatabase = savedDepthChart.data;
+
+          console.log(
+            "Gespeicherter Depth Chart geladen:",
+            Object.keys(depthChartDatabase.players).length,
+            "Spieler"
+          );
+        }
+      } catch (error) {
+        console.warn("Gespeicherter Depth Chart konnte nicht geladen werden:", error);
+      }
+
       let savedState = null;
       let loadedFromLegacyStorage = false;
       let indexedDBReadError = null;
