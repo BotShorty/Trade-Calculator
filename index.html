@@ -789,6 +789,39 @@
       });
     }
 
+    async function readDepthChartFromIndexedDB() {
+  const db = await openAppStorageDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(APP_DB_STORE, "readonly");
+    const request = transaction.objectStore(APP_DB_STORE).get("depthChart");
+
+    request.onsuccess = () => {
+      resolve(request.result || null);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function writeDepthChartToIndexedDB(data) {
+  const db = await openAppStorageDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(APP_DB_STORE, "readwrite");
+
+    transaction.objectStore(APP_DB_STORE).put({
+      id: "depthChart",
+      data: data,
+      updatedAt: Date.now()
+    });
+
+    transaction.oncomplete = () => resolve(true);
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
     
     async function testIndexedDBStorage() {
       const db = await openAppStorageDatabase();
