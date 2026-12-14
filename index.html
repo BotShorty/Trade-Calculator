@@ -4317,11 +4317,11 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
           type="button"
           onclick="setTravisHunterDetailPosition('${player.sleeper_id}', '${strategyKey}', '${p}', this)"
           style="padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:${detailPos === p ? "var(--primary)" : "var(--surface)"};color:${detailPos === p ? "#fff" : "var(--text)"};font-weight:700;">
-          ${p}
+          ${p} ${getDepthChartRank(player, p) ?? "-"}
         </button>
       `).join("")}
     </div>
-  ` : `<strong>${detailPos}</strong>`}
+  ` : `<strong>${detailPos} ${getDepthChartRank(player, detailPos) ?? "-"}</strong>`}
 </div>
 
       <div style="font-size:20px;font-weight:800;color:var(--primary);margin:8px 0;">
