@@ -4140,6 +4140,41 @@ const adjustedScore =
       return best;
     }
 
+    function getDepthChartRank(player, fantasyPosition) {
+  if (!player || !depthChartDatabase?.players) return null;
+
+  // Free Agents und Spieler ohne NFL-Team ausschließen
+  if (player.contractStatus === "FA" || !player.team) return null;
+
+  // Practice Squad ausschließen
+  if (getNflRosterStatusLabel(player.nflRosterStatus) === "P") {
+    return null;
+  }
+
+  const bsId = String(
+    player.internal_id || player.bsId || player.bs_id || ""
+  ).trim();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(bsId)) return null;
+
+  const depthPlayer = depthChartDatabase.players[bsId];
+  if (!depthPlayer || !Array.isArray(depthPlayer.snapshots)) return null;
+
+  const currentSeason = Number(appState.settings?.currentSeason || 2026);
+
+  const entries = depthPlayer.snapshots
+    .filter(entry =>
+      Number(entry.season) === currentSeason &&
+      entry.fantasy_position === fantasyPosition &&
+      Number.isFinite(Number(entry.pos_rank))
+    )
+    .sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
+
+  if (!entries.length) return null;
+
+  return Number(entries[0].pos_rank);
+}
+
     
 function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
