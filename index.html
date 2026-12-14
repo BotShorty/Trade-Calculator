@@ -7200,6 +7200,11 @@ if (savedSyncStatus) {
       renderDataQualityReport(appState.dataQuality || null);
       if (shouldAutoSync()) await manualSync();
     });
+          try {
+        await checkAutomaticDepthChartUpdate();
+      } catch (error) {
+        console.warn("Depth-Chart-Prüfung beim App-Start fehlgeschlagen:", error);
+      }
   </script>
 </body>
 </html>
