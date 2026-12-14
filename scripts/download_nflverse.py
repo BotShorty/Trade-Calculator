@@ -1462,6 +1462,13 @@ def build_depth_chart_database():
 
             bs_id = resolution["bs_id"]
 
+            
+            fantasy_position = depth_position_map.get(
+                clean(row.get("pos_abb"))
+            )
+
+            if not fantasy_position:
+                continue
             player = depth_players.setdefault(
                 bs_id,
                 {
