@@ -4901,6 +4901,27 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
         }
 
         appState.bsIdResolver = buildBsIdResolver(mapData);
+                try {
+          const depthChartRes = await fetch("./depth_chart_database.json", {
+            cache: "no-store"
+          });
+
+          if (!depthChartRes.ok) {
+            throw new Error(`Depth-Chart-Datei nicht abrufbar (HTTP ${depthChartRes.status}).`);
+          }
+
+          const depthChartData = await depthChartRes.json();
+
+          if (!depthChartData || !depthChartData.players || typeof depthChartData.players !== "object") {
+            throw new Error("Depth-Chart-Datei hat ein ungültiges Format.");
+          }
+
+          depthChartDatabase = depthChartData;
+          console.log("Depth-Chart-Daten geladen:", Object.keys(depthChartData.players).length);
+        } catch (depthChartError) {
+          depthChartDatabase = null;
+          console.warn("Depth-Chart-Daten konnten nicht geladen werden:", depthChartError);
+        }
 
         const idBySleeper = new Map();
         const usedInternalIds = new Set();
