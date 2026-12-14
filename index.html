@@ -895,6 +895,45 @@ async function writeDepthChartAutoDownloadDate(date) {
 
   return true;
 }
+
+        async function checkAutomaticDepthChartUpdate() {
+      const now = new Date();
+
+      // Erst ab 16:00 Uhr deutscher Ortszeit
+      if (now.getHours() < 16) return;
+
+      // Nur bei ausdrücklich erkannter WLAN-Verbindung
+      const connection =
+        navigator.connection ||
+        navigator.mozConnection ||
+        navigator.webkitConnection;
+
+      if (!connection || connection.type !== "wifi") {
+        console.log("Depth-Chart-Auto-Update: Kein eindeutig erkanntes WLAN.");
+        return;
+      }
+
+      // Lokales Datum ermitteln
+      const today =
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+
+      // Prüfen, ob heute bereits erfolgreich geladen wurde
+      const lastDownloadDate = await readDepthChartAutoDownloadDate();
+
+      if (lastDownloadDate === today) {
+        console.log("Depth-Chart wurde heute bereits aktualisiert.");
+        return;
+      }
+
+      try {
+        await downloadAndSaveDepthChart();
+        console.log("Automatisches Depth-Chart-Update erfolgreich.");
+      } catch (error) {
+        console.warn("Automatisches Depth-Chart-Update fehlgeschlagen:", error);
+      }
+    }
     
     async function testIndexedDBStorage() {
       const db = await openAppStorageDatabase();
