@@ -1375,6 +1375,34 @@ def build_depth_chart_database():
         "pos_name", "pos_abb", "pos_slot", "pos_rank"
     }
 
+        depth_position_map = {
+        "QB": "QB",
+        "RB": "RB",
+        "FB": "RB",
+        "WR": "WR",
+        "TE": "TE",
+        "K": "K",
+        "PK": "K",
+
+        "LDE": "DL",
+        "RDE": "DL",
+        "LDT": "DL",
+        "RDT": "DL",
+        "NT": "DL",
+
+        "LILB": "LB",
+        "RILB": "LB",
+        "MLB": "LB",
+        "SLB": "LB",
+        "WLB": "LB",
+
+        "LCB": "DB",
+        "RCB": "DB",
+        "FS": "DB",
+        "SS": "DB",
+        "NB": "DB",
+    }
+
     depth_players = {}
     unmatched_summary = defaultdict(int)
     unmatched_examples = []
