@@ -1482,7 +1482,8 @@ def build_depth_chart_database():
                 "pos_name": clean(row.get("pos_name")),
                 "pos_abb": clean(row.get("pos_abb")),
                 "pos_slot": row.get("pos_slot"),
-                "pos_rank": row.get("pos_rank")
+                "pos_rank": row.get("pos_rank"),
+                "fantasy_position": depth_position_map.get(clean(row.get("pos_abb"))),
             })
 
             matched_record_count += 1
