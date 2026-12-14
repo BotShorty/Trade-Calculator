@@ -1350,24 +1350,176 @@ def build_contract_database():
         f"Unmatched active contracts: {unmatched_count}"
     )
 
-        
-    
+def build_depth_chart_database():
+    import pyarrow.parquet as pq
 
-    
-                    
+    player_db_path = ROOT / "_site" / "player_database.json"
+    output_path = ROOT / "_site" / "depth_chart_database.json"
+    unmatched_path = ROOT / "_site" / "unmatched_depth_chart_records.json"
 
-        
-       
+    player_db = json.loads(
+        player_db_path.read_text(encoding="utf-8")
+    )
 
-    
+    players = player_db.get("players", {})
 
-    
+    if not players:
+        raise RuntimeError("SpielerDB enthält keine Spieler.")
 
-    
+    # Ausschließlich den zentralen BS-ID-Resolver verwenden.
+    resolve_external_id = build_external_id_resolver(players)
 
-    
+    required_fields = {
+        "dt", "team", "player_name", "gsis_id",
+        "pos_grp_id", "pos_grp", "pos_id",
+        "pos_name", "pos_abb", "pos_slot", "pos_rank"
+    }
 
-    
+    depth_players = {}
+    unmatched_summary = defaultdict(int)
+    unmatched_examples = []
+    source_record_count = 0
+    matched_record_count = 0
+
+    for year in range(2025, CURRENT_YEAR + 1):
+        source_path = DATA / f"depth_charts_{year}.parquet"
+
+        if not source_path.exists():
+            raise RuntimeError(
+                f"Depth Chart Quelldatei fehlt: {source_path.name}"
+            )
+
+        table = pq.read_table(source_path)
+
+        missing_fields = required_fields - set(table.column_names)
+
+        if missing_fields:
+            raise RuntimeError(
+                f"{source_path.name}: Spalten fehlen: "
+                f"{sorted(missing_fields)}"
+            )
+
+        rows = table.to_pylist()
+
+        if not rows:
+            raise RuntimeError(
+                f"Depth Chart Quelldatei ist leer: {source_path.name}"
+            )
+
+        for row in rows:
+            source_record_count += 1
+
+            gsis_id = normalize_external_id(row.get("gsis_id"))
+
+            resolution = (
+                resolve_external_id("gsis_id", gsis_id)
+                if gsis_id
+                else {"status": "missing", "bs_id": None}
+            )
+
+            if resolution["status"] != "matched":
+                status = resolution["status"]
+                unmatched_summary[status] += 1
+
+                if len(unmatched_examples) < 100:
+                    unmatched_examples.append({
+                        "season": year,
+                        "gsis_id": gsis_id,
+                        "player_name": clean(row.get("player_name")),
+                        "team": clean(row.get("team")),
+                        "reason": status
+                    })
+
+                continue
+
+            bs_id = resolution["bs_id"]
+
+            player = depth_players.setdefault(
+                bs_id,
+                {
+                    "bs_id": bs_id,
+                    "name": players[bs_id].get("name"),
+                    "gsis_id": gsis_id,
+                    "snapshots": []
+                }
+            )
+
+            player["snapshots"].append({
+                "season": year,
+                "dt": clean(row.get("dt")),
+                "team": clean(row.get("team")),
+                "pos_grp_id": clean(row.get("pos_grp_id")),
+                "pos_grp": clean(row.get("pos_grp")),
+                "pos_id": clean(row.get("pos_id")),
+                "pos_name": clean(row.get("pos_name")),
+                "pos_abb": clean(row.get("pos_abb")),
+                "pos_slot": row.get("pos_slot"),
+                "pos_rank": row.get("pos_rank")
+            })
+
+            matched_record_count += 1
+
+    if not depth_players:
+        raise RuntimeError(
+            "Depth Chart Datenbank: Kein einziger Spieler "
+            "konnte eindeutig einer BS-ID zugeordnet werden."
+        )
+
+    generated_at = datetime.now(timezone.utc).isoformat()
+
+    result = {
+        "version": 1,
+        "generated_at": generated_at,
+        "source": "nflverse daily depth charts",
+        "id_format": "BS_0001-BS_FFFF",
+        "source_years": list(range(2025, CURRENT_YEAR + 1)),
+        "source_record_count": source_record_count,
+        "matched_record_count": matched_record_count,
+        "unmatched_record_count": (
+            source_record_count - matched_record_count
+        ),
+        "player_count": len(depth_players),
+        "players": depth_players
+    }
+
+    unmatched_result = {
+        "version": 1,
+        "generated_at": generated_at,
+        "record_count": source_record_count - matched_record_count,
+        "summary": dict(unmatched_summary),
+        "examples": unmatched_examples
+    }
+
+    # Beide Dateien zunächst vollständig temporär schreiben.
+    for path, data in (
+        (output_path, result),
+        (unmatched_path, unmatched_result)
+    ):
+        temporary_path = path.with_suffix(".tmp")
+
+        temporary_path.write_text(
+            json.dumps(
+                data,
+                ensure_ascii=False,
+                separators=(",", ":")
+            ) + "\n",
+            encoding="utf-8"
+        )
+
+    # Erst nach erfolgreicher Erstellung die bisherigen Dateien ersetzen.
+    output_path.with_suffix(".tmp").replace(output_path)
+    unmatched_path.with_suffix(".tmp").replace(unmatched_path)
+
+    print(
+        f"Depth Chart Datenbank erstellt: "
+        f"{len(depth_players)} Spieler, "
+        f"{matched_record_count} zugeordnete Einträge"
+    )
+
+    print(
+        f"Nicht zugeordnete Depth Chart Einträge: "
+        f"{source_record_count - matched_record_count}"
+    )
 
 def build_performance_database():
     player_db_path = ROOT / "_site" / "player_database.json"
