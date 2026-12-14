@@ -1375,7 +1375,7 @@ def build_depth_chart_database():
         "pos_name", "pos_abb", "pos_slot", "pos_rank"
     }
 
-        depth_position_map = {
+    depth_position_map = {
         "QB": "QB",
         "RB": "RB",
         "FB": "RB",
