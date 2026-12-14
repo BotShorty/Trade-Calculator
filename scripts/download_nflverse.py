@@ -1572,6 +1572,9 @@ for year in range(CURRENT_YEAR - ROSTER_YEARS_BACK, CURRENT_YEAR + 1):
         optional=True
     )
 
+for year in range(2025, CURRENT_YEAR + 1):
+    download_depth_chart(year)
+
 for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
     download(
         f"{BASE}/stats_player/stats_player_reg_{year}.csv",
