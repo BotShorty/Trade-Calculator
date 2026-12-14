@@ -854,6 +854,47 @@ async function writeDepthChartAutoDownloadDate(date) {
     transaction.onabort = () => reject(transaction.error);
   });
 }
+
+    async function downloadAndSaveDepthChart() {
+  const response = await fetch("./depth_chart_database.json", {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(`Depth-Chart-Datei nicht abrufbar (HTTP ${response.status}).`);
+  }
+
+  const data = await response.json();
+
+  if (
+    !data ||
+    !data.players ||
+    typeof data.players !== "object" ||
+    Array.isArray(data.players)
+  ) {
+    throw new Error("Depth-Chart-Datei hat ein ungültiges Format.");
+  }
+
+  await writeDepthChartToIndexedDB(data);
+
+  depthChartDatabase = data;
+
+  const now = new Date();
+  const today =
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  await writeDepthChartAutoDownloadDate(today);
+
+  console.log(
+    "Depth-Chart-Daten erfolgreich gespeichert:",
+    Object.keys(data.players).length,
+    "Spieler"
+  );
+
+  return true;
+}
     
     async function testIndexedDBStorage() {
       const db = await openAppStorageDatabase();
