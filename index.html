@@ -2084,6 +2084,27 @@ if (
           });
         });
 
+                // Qualifizierte QB-Spiele je Spieler zusammenfassen.
+        const qbStatsByBsId = new Map();
+
+        qbQualifiedGames.forEach(game => {
+          if (!qbStatsByBsId.has(game.bsId)) {
+            qbStatsByBsId.set(game.bsId, {
+              qualifiedGames: 0,
+              passAttempts: 0,
+              qbCarries: 0,
+              teammateCarries: 0
+            });
+          }
+
+          const stats = qbStatsByBsId.get(game.bsId);
+
+          stats.qualifiedGames++;
+          stats.passAttempts += game.attempts;
+          stats.qbCarries += game.carries;
+          stats.teammateCarries += game.teammateCarries;
+        });
+
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
