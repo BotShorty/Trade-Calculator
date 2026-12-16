@@ -1573,9 +1573,6 @@ def get_nfl_week_for_date(week_lookup, season, date_value):
 
     return weeks[-1][0] if weeks else None
 
-  return gamesPerYear;
-}
-
 def build_depth_chart_database():
     import pyarrow.parquet as pq
 
