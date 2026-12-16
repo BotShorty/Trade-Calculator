@@ -1499,6 +1499,83 @@ def build_qb_availability_database():
         f"{result['record_count']} Spieler-Wochen"
     )
 
+def build_nfl_week_lookup():
+    games_path = DATA / "games.csv"
+
+    if not games_path.exists():
+        raise RuntimeError("games.csv fehlt.")
+
+    week_end_dates = defaultdict(dict)
+
+    with games_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.DictReader(file)
+
+        required = {"season", "game_type", "week", "gameday"}
+
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise RuntimeError("games.csv: Benötigte Spalten fehlen.")
+
+        for row in reader:
+            if clean(row.get("game_type")) != "REG":
+                continue
+
+            season = clean(row.get("season"))
+            week = clean(row.get("week"))
+            gameday = clean(row.get("gameday"))
+
+            if not season or not week or not gameday:
+                continue
+
+            game_date = datetime.strptime(
+                gameday[:10], "%Y-%m-%d"
+            ).date()
+
+            season = int(season)
+            week = int(week)
+
+            current = week_end_dates[season].get(week)
+
+            if current is None or game_date > current:
+                week_end_dates[season][week] = game_date
+
+    lookup = {}
+
+    for season, weeks in week_end_dates.items():
+        lookup[season] = sorted(
+            weeks.items(),
+            key=lambda item: item[0]
+        )
+
+    if not lookup:
+        raise RuntimeError("Keine NFL-Regular-Season-Wochen gefunden.")
+
+    return lookup
+
+
+def get_nfl_week_for_date(week_lookup, season, date_value):
+    if not date_value:
+        return None
+
+    try:
+        snapshot_date = datetime.strptime(
+            str(date_value)[:10], "%Y-%m-%d"
+        ).date()
+    except ValueError:
+        return None
+
+    weeks = week_lookup.get(int(season), [])
+
+    for week, week_end_date in weeks:
+        if snapshot_date <= week_end_date:
+            return week
+
+    return weeks[-1][0] if weeks else None
+
+  return gamesPerYear;
+}
+
 def build_depth_chart_database():
     import pyarrow.parquet as pq
 
