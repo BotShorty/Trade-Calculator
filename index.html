@@ -7119,7 +7119,16 @@ function persistLocalState() {
     // --- APP-START ---
     window.addEventListener("DOMContentLoaded", async () => {
 
-            // Gespeicherten Depth Chart beim App-Start laden
+      // Gespeicherten Depth Chart beim App-Start laden
+            // QB-Verfügbarkeitsdatenbank laden
+      try {
+        await loadQbAvailabilityDatabase();
+      } catch (error) {
+        console.warn(
+          "QB-Verfügbarkeitsdatenbank konnte nicht geladen werden:",
+          error
+        );
+      }
       try {
         const savedDepthChart = await readDepthChartFromIndexedDB();
 
