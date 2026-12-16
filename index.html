@@ -4455,7 +4455,13 @@ const adjustedScore =
     }
 
     function getBestPlayerEvaluation(player, strategyKey) {
-      player.qb1Classification = getQb1Classification(player);
+    const isQb = String(player.pos || "").toUpperCase() === "QB" ||
+  (Array.isArray(player.positions) &&
+   player.positions.some(pos => String(pos).toUpperCase() === "QB"));
+
+player.qb1Classification = isQb
+  ? getQb1Classification(player)
+  : null;
       player.contractDurationScore = getContractDurationScore(player);
       const contractWeight = Number(appState.valuationWeights?.contract ?? 15);
       player.contractDurationContribution = player.contractDurationScore != null
