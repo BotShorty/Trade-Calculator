@@ -4067,9 +4067,46 @@ const AGE_CURVES = {
       7: [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
     };
 
-    // Globaler App-Zustand
-    let depthChartDatabase = null;
-    let appState = {
+// Globaler App-Zustand
+let depthChartDatabase = null;
+let qbAvailabilityDatabase = null;
+async function loadQbAvailabilityDatabase() {
+  const response = await fetch("./qb_availability_database.json", {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `QB-Verfügbarkeitsdatenbank HTTP ${response.status}`
+    );
+  }
+
+  const data = await response.json();
+
+  if (
+    !data ||
+    data.version !== 1 ||
+    !Array.isArray(data.players)
+  ) {
+    throw new Error(
+      "QB-Verfügbarkeitsdatenbank hat ein ungültiges Format."
+    );
+  }
+
+  qbAvailabilityDatabase = data;
+
+  console.log(
+    "QB-Verfügbarkeitsdatenbank geladen:",
+    data.player_count,
+    "Spieler und",
+    data.record_count,
+    "Spieler-Wochen"
+  );
+
+  return true;
+}
+
+let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
       lastSyncStatusText: null,
