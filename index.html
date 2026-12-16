@@ -4504,6 +4504,86 @@ const adjustedScore =
   return Number(entries[0].pos_rank);
 }
 
+    function getQbAvailability(bsId, team, week = null) {
+  if (!qbAvailabilityDatabase?.players) {
+    return {
+      available: null,
+      known: false,
+      reason: "Verfügbarkeitsdatenbank nicht geladen"
+    };
+  }
+
+  const id = String(bsId || "").trim();
+  const teamCode = String(team || "").trim().toUpperCase();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(id) || !teamCode) {
+    return {
+      available: null,
+      known: false,
+      reason: "Ungültige Spieler- oder Team-ID"
+    };
+  }
+
+  const records = qbAvailabilityDatabase.players
+    .filter(record =>
+      record.bs_id === id &&
+      String(record.team || "").toUpperCase() === teamCode
+    )
+    .sort((a, b) => Number(b.week) - Number(a.week));
+
+  const record = week !== null
+    ? records.find(entry => Number(entry.week) === Number(week))
+    : records[0];
+
+  if (!record) {
+    return {
+      available: null,
+      known: false,
+      reason: "Keine Verfügbarkeitsdaten für diese Woche"
+    };
+  }
+
+  const rosterStatus = record.roster?.[0]?.status || null;
+
+  const injuryOut = (record.injury_reports || []).some(report =>
+    String(report.report_status || "").toLowerCase() === "out"
+  );
+
+  if (injuryOut) {
+    return {
+      available: false,
+      known: true,
+      reason: "Injury Report: Out",
+      week: Number(record.week)
+    };
+  }
+
+  if (!rosterStatus) {
+    return {
+      available: null,
+      known: false,
+      reason: "Roster-Status fehlt",
+      week: Number(record.week)
+    };
+  }
+
+  if (rosterStatus === "ACT") {
+    return {
+      available: true,
+      known: true,
+      reason: "Aktiver Roster-Status",
+      week: Number(record.week)
+    };
+  }
+
+  return {
+    available: false,
+    known: true,
+    reason: "Roster-Status: " + rosterStatus,
+    week: Number(record.week)
+  };
+}
+
     
 function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
