@@ -1938,6 +1938,9 @@ for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
 # Build the central player database after players.csv is available.
 build_player_id_map()
 
+# Build the QB availability database using permanent BS-IDs.
+build_qb_availability_database()
+
 # Build the raw NFL depth chart database using permanent BS-IDs.
 build_depth_chart_database()
 
