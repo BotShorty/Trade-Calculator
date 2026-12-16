@@ -1350,6 +1350,153 @@ def build_contract_database():
         f"Unmatched active contracts: {unmatched_count}"
     )
 
+def build_qb_availability_database():
+    player_db_path = ROOT / "_site" / "player_database.json"
+    output_path = ROOT / "_site" / "qb_availability_database.json"
+    unmatched_path = ROOT / "_site" / "unmatched_qb_availability_records.json"
+
+    player_db = json.loads(
+        player_db_path.read_text(encoding="utf-8")
+    )
+
+    players = player_db.get("players", {})
+    resolve_external_id = build_external_id_resolver(players)
+
+    roster_path = DATA / f"roster_weekly_{CURRENT_YEAR}.csv"
+    injury_path = DATA / f"injuries_{CURRENT_YEAR}.csv"
+
+    if not roster_path.exists():
+        raise RuntimeError("Aktuelle Roster-Datei fehlt.")
+
+    if not injury_path.exists():
+        raise RuntimeError("Aktueller Injury Report fehlt.")
+
+    qb_records = {}
+    unmatched_records = []
+
+    def get_record(gsis_id, team, week):
+        resolution = resolve_external_id("gsis_id", gsis_id)
+
+        if resolution["status"] != "matched":
+            unmatched_records.append({
+                "gsis_id": gsis_id,
+                "team": team,
+                "week": week,
+                "reason": resolution["status"]
+            })
+            return None
+
+        bs_id = resolution["bs_id"]
+        key = f"{bs_id}|{team}|{week}"
+
+        return qb_records.setdefault(
+            key,
+            {
+                "bs_id": bs_id,
+                "name": players[bs_id].get("name"),
+                "team": team,
+                "week": week,
+                "roster": [],
+                "injury_reports": []
+            }
+        )
+
+    with roster_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.DictReader(file)
+
+        required = {
+            "gsis_id", "team", "week", "position",
+            "status", "status_description_abbr"
+        }
+
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise RuntimeError("Roster-Datei: Benötigte Spalten fehlen.")
+
+        for row in reader:
+            if clean(row.get("position")) != "QB":
+                continue
+
+            record = get_record(
+                clean(row.get("gsis_id")),
+                clean(row.get("team")),
+                clean(row.get("week"))
+            )
+
+            if record:
+                record["roster"].append({
+                    "status": clean(row.get("status")),
+                    "status_description_abbr": clean(
+                        row.get("status_description_abbr")
+                    )
+                })
+
+    with injury_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.DictReader(file)
+
+        required = {
+            "gsis_id", "team", "week", "position",
+            "report_status", "practice_status", "date_modified"
+        }
+
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise RuntimeError("Injury-Datei: Benötigte Spalten fehlen.")
+
+        for row in reader:
+            if clean(row.get("position")) != "QB":
+                continue
+
+            record = get_record(
+                clean(row.get("gsis_id")),
+                clean(row.get("team")),
+                clean(row.get("week"))
+            )
+
+            if record:
+                record["injury_reports"].append({
+                    "report_status": clean(row.get("report_status")),
+                    "practice_status": clean(row.get("practice_status")),
+                    "date_modified": clean(row.get("date_modified"))
+                })
+
+    result = {
+        "version": 1,
+        "season": CURRENT_YEAR,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "nflverse rosters and injury reports",
+        "player_count": len({
+            record["bs_id"] for record in qb_records.values()
+        }),
+        "record_count": len(qb_records),
+        "players": list(qb_records.values())
+    }
+
+    unmatched_result = {
+        "version": 1,
+        "record_count": len(unmatched_records),
+        "records": unmatched_records
+    }
+
+    for path, data in (
+        (output_path, result),
+        (unmatched_path, unmatched_result)
+    ):
+        temporary_path = path.with_suffix(".tmp")
+        temporary_path.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8"
+        )
+        temporary_path.replace(path)
+
+    print(
+        f"QB-Verfügbarkeitsdatenbank erstellt: "
+        f"{result['player_count']} Spieler, "
+        f"{result['record_count']} Spieler-Wochen"
+    )
+
 def build_depth_chart_database():
     import pyarrow.parquet as pq
 
