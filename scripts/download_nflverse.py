@@ -1760,6 +1760,12 @@ for year in range(CURRENT_YEAR - ROSTER_YEARS_BACK, CURRENT_YEAR + 1):
         optional=True
     )
 
+    download(
+        f"{BASE}/injuries/injuries_{CURRENT_YEAR}.csv",
+        DATA / f"injuries_{CURRENT_YEAR}.csv",
+        optional=True
+    )
+
 for year in range(2025, CURRENT_YEAR + 1):
     download_depth_chart(year)
 
