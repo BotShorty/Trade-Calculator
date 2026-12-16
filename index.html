@@ -4616,7 +4616,37 @@ player.qb1Classification = isQb
     appState.settings?.currentSeason || 2026
   );
 
-  // Aktuellen Depth-Chart-Eintrag jedes QB ermitteln
+  // Aktuellen Eintrag des gesuchten Spielers ermitteln
+  const targetPlayer = depthChartDatabase.players[bsId];
+
+  if (!targetPlayer?.snapshots) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Kein Depth-Chart-Eintrag"
+    };
+  }
+
+  const targetEntries = targetPlayer.snapshots
+    .filter(entry =>
+      Number(entry.season) === currentSeason &&
+      entry.fantasy_position === "QB" &&
+      entry.team &&
+      entry.pos_rank != null
+    )
+    .sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
+
+  if (!targetEntries.length) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Kein aktueller QB-Eintrag"
+    };
+  }
+
+  const targetTeam = String(targetEntries[0].team).toUpperCase();
+
+  // Historie aller QBs dieses Teams sammeln
   const teamQbs = [];
 
   Object.entries(depthChartDatabase.players).forEach(
@@ -4627,92 +4657,120 @@ player.qb1Classification = isQb
         .filter(entry =>
           Number(entry.season) === currentSeason &&
           entry.fantasy_position === "QB" &&
-          Number.isFinite(Number(entry.pos_rank)) &&
-          entry.team
+          String(entry.team || "").toUpperCase() === targetTeam &&
+          entry.pos_rank != null
         )
-        .sort((a, b) =>
-          String(b.dt).localeCompare(String(a.dt))
-        );
+        .sort((a, b) => String(a.dt).localeCompare(String(b.dt)));
 
       if (!entries.length) return;
 
-      const latest = entries[0];
-
       teamQbs.push({
         bsId: id,
-        team: String(latest.team).toUpperCase(),
-        rank: Number(latest.pos_rank)
+        entries,
+        latest: entries[entries.length - 1]
       });
     }
   );
 
-  // Team des gesuchten Spielers ermitteln
-  const target = teamQbs.find(qb => qb.bsId === bsId);
+  // Es muss genau einen aktuellen Rang-1-Spieler geben
+  const currentQb1s = teamQbs.filter(
+    qb => Number(qb.latest.pos_rank) === 1
+  );
 
-  if (!target) {
+  if (currentQb1s.length !== 1) {
     return {
       isQb1: false,
       role: "unknown",
-      reason: "Kein aktueller QB-Depth-Chart-Eintrag"
+      reason: "Kein eindeutiger aktueller QB1"
     };
   }
 
-  // Alle QBs dieses Teams nach Rang sortieren
-  const teamPlayers = teamQbs
-    .filter(qb => qb.team === target.team)
-    .sort((a, b) => a.rank - b.rank);
+  const currentQb1 = currentQb1s[0];
 
-  if (!teamPlayers.length || teamPlayers[0].rank !== 1) {
-    return {
-      isQb1: false,
-      role: "unknown",
-      reason: "Kein eindeutiger offizieller QB1"
-    };
+  // Beginn der aktuellen Rang-1-Phase ermitteln
+  let currentRunStart = currentQb1.entries.length - 1;
+
+  while (
+    currentRunStart > 0 &&
+    Number(currentQb1.entries[currentRunStart - 1].pos_rank) === 1
+  ) {
+    currentRunStart--;
   }
 
-  const officialQb1 = teamPlayers[0];
+  const currentRunStartDate =
+    String(currentQb1.entries[currentRunStart].dt);
 
-  // Offizieller QB1 bleibt immer QB1
-  if (bsId === officialQb1.bsId) {
+  // Prüfen, ob ein früherer QB1 seinen Platz wegen eines
+  // nachweislichen Ausfalls verloren hat
+  const formerQb1Candidates = teamQbs
+    .filter(qb => qb.bsId !== currentQb1.bsId)
+    .map(qb => {
+      const previousRank1Entries = qb.entries.filter(entry =>
+        Number(entry.pos_rank) === 1 &&
+        String(entry.dt) < currentRunStartDate
+      );
+
+      if (!previousRank1Entries.length) return null;
+
+      const lastRank1Entry =
+        previousRank1Entries[previousRank1Entries.length - 1];
+
+      return {
+        ...qb,
+        lastRank1Date: String(lastRank1Entry.dt)
+      };
+    })
+    .filter(Boolean)
+    .filter(qb => Number(qb.latest.pos_rank) > 1)
+    .sort((a, b) =>
+      b.lastRank1Date.localeCompare(a.lastRank1Date)
+    );
+
+  const formerQb1 = formerQb1Candidates.find(qb => {
+    const availability = getQbAvailability(
+      qb.bsId,
+      targetTeam
+    );
+
+    return availability.available === false;
+  });
+
+  // Ehemaliger offizieller QB1 bleibt QB1
+  if (formerQb1 && bsId === formerQb1.bsId) {
     return {
       isQb1: true,
       role: "official",
-      reason: "Offizieller QB1"
+      reason: "Ehemaliger QB1, aktuell nachweislich ausgefallen"
     };
   }
 
-  // Verfügbarkeit des offiziellen QB1 prüfen
-  const officialAvailability = getQbAvailability(
-    officialQb1.bsId,
-    officialQb1.team
-  );
-
-  // Bei verfügbar oder unbekanntem Status keinen Ersatz bestimmen
-  if (officialAvailability.available !== false) {
-    return {
-      isQb1: false,
-      role: "none",
-      reason: "Offizieller QB1 fällt nicht nachweislich aus"
-    };
-  }
-
-  // Ersten nachweislich verfügbaren QB hinter QB1 suchen
-  const replacement = teamPlayers
-    .filter(qb => qb.rank > 1)
-    .find(qb => {
+  // Aktueller Rang 1 ist Ersatz, wenn der frühere QB1 ausfällt
+  if (bsId === currentQb1.bsId) {
+    if (formerQb1) {
       const availability = getQbAvailability(
-        qb.bsId,
-        qb.team
+        currentQb1.bsId,
+        targetTeam
       );
 
-      return availability.available === true;
-    });
+      if (availability.available === true) {
+        return {
+          isQb1: true,
+          role: "replacement",
+          reason: "Erster verfügbarer Ersatz für den offiziellen QB1"
+        };
+      }
 
-  if (replacement && bsId === replacement.bsId) {
+      return {
+        isQb1: false,
+        role: "none",
+        reason: "Aktueller Rang 1 ist nicht verfügbar"
+      };
+    }
+
     return {
       isQb1: true,
-      role: "replacement",
-      reason: "Erster verfügbarer Ersatz für den offiziellen QB1"
+      role: "official",
+      reason: "Aktueller offizieller QB1"
     };
   }
 
@@ -4722,7 +4780,6 @@ player.qb1Classification = isQb
     reason: "Kein QB1"
   };
 }
-
     
 function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
