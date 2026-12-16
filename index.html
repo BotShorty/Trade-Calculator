@@ -4584,6 +4584,138 @@ const adjustedScore =
   };
 }
 
+    function getQb1Classification(player) {
+  if (!player || !depthChartDatabase?.players) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Depth Chart nicht verfügbar"
+    };
+  }
+
+  const bsId = String(
+    player.internal_id || player.bsId || player.bs_id || ""
+  ).trim();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Ungültige BS_ID"
+    };
+  }
+
+  const currentSeason = Number(
+    appState.settings?.currentSeason || 2026
+  );
+
+  // Aktuellen Depth-Chart-Eintrag jedes QB ermitteln
+  const teamQbs = [];
+
+  Object.entries(depthChartDatabase.players).forEach(
+    ([id, depthPlayer]) => {
+      if (!Array.isArray(depthPlayer.snapshots)) return;
+
+      const entries = depthPlayer.snapshots
+        .filter(entry =>
+          Number(entry.season) === currentSeason &&
+          entry.fantasy_position === "QB" &&
+          Number.isFinite(Number(entry.pos_rank)) &&
+          entry.team
+        )
+        .sort((a, b) =>
+          String(b.dt).localeCompare(String(a.dt))
+        );
+
+      if (!entries.length) return;
+
+      const latest = entries[0];
+
+      teamQbs.push({
+        bsId: id,
+        team: String(latest.team).toUpperCase(),
+        rank: Number(latest.pos_rank)
+      });
+    }
+  );
+
+  // Team des gesuchten Spielers ermitteln
+  const target = teamQbs.find(qb => qb.bsId === bsId);
+
+  if (!target) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Kein aktueller QB-Depth-Chart-Eintrag"
+    };
+  }
+
+  // Alle QBs dieses Teams nach Rang sortieren
+  const teamPlayers = teamQbs
+    .filter(qb => qb.team === target.team)
+    .sort((a, b) => a.rank - b.rank);
+
+  if (!teamPlayers.length || teamPlayers[0].rank !== 1) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Kein eindeutiger offizieller QB1"
+    };
+  }
+
+  const officialQb1 = teamPlayers[0];
+
+  // Offizieller QB1 bleibt immer QB1
+  if (bsId === officialQb1.bsId) {
+    return {
+      isQb1: true,
+      role: "official",
+      reason: "Offizieller QB1"
+    };
+  }
+
+  // Verfügbarkeit des offiziellen QB1 prüfen
+  const officialAvailability = getQbAvailability(
+    officialQb1.bsId,
+    officialQb1.team
+  );
+
+  // Bei verfügbar oder unbekanntem Status keinen Ersatz bestimmen
+  if (officialAvailability.available !== false) {
+    return {
+      isQb1: false,
+      role: "none",
+      reason: "Offizieller QB1 fällt nicht nachweislich aus"
+    };
+  }
+
+  // Ersten nachweislich verfügbaren QB hinter QB1 suchen
+  const replacement = teamPlayers
+    .filter(qb => qb.rank > 1)
+    .find(qb => {
+      const availability = getQbAvailability(
+        qb.bsId,
+        qb.team
+      );
+
+      return availability.available === true;
+    });
+
+  if (replacement && bsId === replacement.bsId) {
+    return {
+      isQb1: true,
+      role: "replacement",
+      reason: "Erster verfügbarer Ersatz für den offiziellen QB1"
+    };
+  }
+
+  return {
+    isQb1: false,
+    role: "none",
+    reason: "Kein QB1"
+  };
+}
+
     
 function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   const rawPos = Array.isArray(pos) ? pos.join("/") : String(pos || "");
