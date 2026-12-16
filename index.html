@@ -2012,6 +2012,78 @@ if (
           });
         });
 
+                // QB-Datengrundlage: aktuelle Saison und mindestens 85 % Offense-Snaps.
+        const qbTeammateCarriesByGame = new Map();
+
+        gameLevelData.forEach(game => {
+          if (game.season !== currentSeason) return;
+          if (game.weeklyRows.length !== 1) return;
+
+          const player = appPlayersByBsId.get(game.bsId);
+          if (!player) return;
+
+          const gsisId = String(player.gsis_id || "").trim();
+          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+
+          if (positions.includes("QB")) return;
+
+          const weeklyRow = game.weeklyRows[0];
+          const team = String(weeklyRow.team || "").trim();
+
+          if (!team) return;
+
+          const key = `${game.gameId}|${team}`;
+
+          qbTeammateCarriesByGame.set(
+            key,
+            (qbTeammateCarriesByGame.get(key) || 0) +
+              statNum(weeklyRow, "carries")
+          );
+        });
+
+        const qbQualifiedGames = [];
+
+        gameLevelData.forEach(game => {
+          if (game.season !== currentSeason) return;
+          if (game.snapRows.length !== 1) return;
+          if (game.weeklyRows.length !== 1) return;
+
+          const player = appPlayersByBsId.get(game.bsId);
+          if (!player) return;
+
+          const gsisId = String(player.gsis_id || "").trim();
+          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+
+          if (!positions.includes("QB")) return;
+
+          const snapRow = game.snapRows[0];
+          const weeklyRow = game.weeklyRows[0];
+
+          let offensePct = statNum(snapRow, "offense_pct");
+
+          if (offensePct >= 0 && offensePct <= 1) {
+            offensePct *= 100;
+          }
+
+          if (offensePct < 85) return;
+
+          const team = String(weeklyRow.team || "").trim();
+          if (!team) return;
+
+          const teamGameKey = `${game.gameId}|${team}`;
+
+          qbQualifiedGames.push({
+            bsId: game.bsId,
+            gameId: game.gameId,
+            team,
+            offensePct,
+            attempts: statNum(weeklyRow, "attempts"),
+            carries: statNum(weeklyRow, "carries"),
+            teammateCarries:
+              qbTeammateCarriesByGame.get(teamGameKey) || 0
+          });
+        });
+
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
