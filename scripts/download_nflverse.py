@@ -1443,8 +1443,11 @@ def build_qb_availability_database():
         }
 
         if not reader.fieldnames or not required.issubset(reader.fieldnames):
-            raise RuntimeError("Injury-Datei: Benötigte Spalten fehlen.")
 
+        raise RuntimeError(
+    f"Injury-Datei: Spalten fehlen. Vorhanden: {reader.fieldnames}"
+)
+            
         for row in reader:
             if clean(row.get("position")) != "QB":
                 continue
