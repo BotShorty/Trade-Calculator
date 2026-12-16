@@ -1442,8 +1442,10 @@ def build_qb_availability_database():
             "report_status", "practice_status", "date_modified"
         }
 
-        if not reader.fieldnames or not required.issubset(reader.fieldnames):
-
+                if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise RuntimeError(
+                f"Injury-Datei: Spalten fehlen. Vorhanden: {reader.fieldnames}"
+            )
         raise RuntimeError(
     f"Injury-Datei: Spalten fehlen. Vorhanden: {reader.fieldnames}"
 )
