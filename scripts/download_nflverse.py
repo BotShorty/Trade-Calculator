@@ -1437,7 +1437,7 @@ def build_qb_availability_database():
     ) as file:
         reader = csv.DictReader(file)
 
-            required = {
+        required = {
             "gsis_id", "team", "week", "position",
             "report_status", "practice_status"
         }
