@@ -1660,6 +1660,7 @@ Object.values(appState.players).forEach(player => {
       let snapDownloads = [];
       let gameLevelData = new Map();
       let gameLevelDiagnostics = null;
+      let qbEvaluationByBsId = new Map();
 
       const appPlayersByBsId = new Map();
       try {
@@ -2103,6 +2104,56 @@ if (
           stats.passAttempts += game.attempts;
           stats.qbCarries += game.carries;
           stats.teammateCarries += game.teammateCarries;
+        });
+
+                // Gesamtwerte aller qualifizierten Quarterbacks.
+        const totalQbPassAttempts = [...qbStatsByBsId.values()]
+          .reduce((sum, stats) => sum + stats.passAttempts, 0);
+
+        const totalQbCarries = [...qbStatsByBsId.values()]
+          .reduce((sum, stats) => sum + stats.qbCarries, 0);
+
+        const qbMetricRows = [...qbStatsByBsId.entries()].map(([bsId, stats]) => ({
+          id: bsId,
+          passShare: totalQbPassAttempts > 0
+            ? stats.passAttempts / totalQbPassAttempts
+            : null,
+          rushShare: totalQbCarries > 0
+            ? stats.qbCarries / totalQbCarries
+            : null,
+          teamComparison: stats.teammateCarries > 0
+            ? (stats.passAttempts + stats.qbCarries) / stats.teammateCarries
+            : null
+        }));
+
+        const qbPassScores = calculateRankScores(
+          qbMetricRows
+            .filter(item => item.passShare !== null)
+            .map(item => ({ id: item.id, value: item.passShare }))
+        );
+
+        const qbRushScores = calculateRankScores(
+          qbMetricRows
+            .filter(item => item.rushShare !== null)
+            .map(item => ({ id: item.id, value: item.rushShare }))
+        );
+
+        const qbTeamScores = calculateRankScores(
+          qbMetricRows
+            .filter(item => item.teamComparison !== null)
+            .map(item => ({ id: item.id, value: item.teamComparison }))
+        );
+
+        qbMetricRows.forEach(item => {
+          qbEvaluationByBsId.set(item.id, {
+            qualifiedGames: qbStatsByBsId.get(item.id).qualifiedGames,
+            passShare: item.passShare,
+            rushShare: item.rushShare,
+            teamComparison: item.teamComparison,
+            passScore: qbPassScores.get(item.id) ?? null,
+            rushScore: qbRushScores.get(item.id) ?? null,
+            teamScore: qbTeamScores.get(item.id) ?? null
+          });
         });
 
         if (
