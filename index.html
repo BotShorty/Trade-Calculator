@@ -1500,6 +1500,9 @@ async function loadRegularSeasonGamesPerYear(currentSeason) {
     );
   });
 
+    return gamesPerYear;
+}
+
     function nflPositionGroup(position) {
       const p = String(position || "").toUpperCase();
       if (["QB", "RB", "WR", "TE", "K"].includes(p)) return p;
