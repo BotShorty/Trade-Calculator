@@ -1437,9 +1437,9 @@ def build_qb_availability_database():
     ) as file:
         reader = csv.DictReader(file)
 
-        required = {
+                required = {
             "gsis_id", "team", "week", "position",
-            "report_status", "practice_status", "date_modified"
+            "report_status", "practice_status"
         }
 
         if not reader.fieldnames or not required.issubset(reader.fieldnames):
