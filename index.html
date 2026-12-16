@@ -2807,7 +2807,9 @@ if (top15) {
       });
 
       stagedPlayers.forEach(({ data: player }) => {
-        const gsisId = String(player.gsis_id || "").trim();
+        
+        const gsisId =  const bsId = String(player.internal_id || "").trim();
+        player.qbEvaluation = qbEvaluationByBsId.get(bsId) || null; String(player.gsis_id || "").trim();
         if (!gsisId) return;
 
         Object.keys(player.careerPpgByPosition || {}).forEach(posGroup => {
