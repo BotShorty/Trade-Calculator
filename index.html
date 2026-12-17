@@ -5112,9 +5112,9 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
             <input
               type="checkbox"
               data-bs-id="${player.internal_id || player.bsId || player.bs_id || ""}"
-              ${player.qb1UnknownOverride === true ? "checked" : ""}
-              onchange="setQbUnknownOverride(this.dataset.bsId, this.checked, this)">
-              data-strategy="${strategyKey}"
+data-strategy="${strategyKey}"
+${player.qb1UnknownOverride === true ? "checked" : ""}
+onchange="setQbUnknownOverride(this.dataset.bsId, this.checked, this)">
             Manuell mit Faktor ×1,0 bewerten
           </label>
           <div class="muted" style="font-size:11px;margin-top:5px;">
