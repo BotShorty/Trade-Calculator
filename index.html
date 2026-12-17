@@ -4831,8 +4831,6 @@ player.qb1Classification = isQb
   const currentWeek =
     latestDateEntries.find(entry => entry.week != null)?.week ?? null;
 
-  const currentWeek = currentDepthChart[0].week;
-
   // Verfügbarkeit des offiziellen QB1 prüfen.
   const officialAvailability = getQbAvailability(
     officialQb1.bsId,
