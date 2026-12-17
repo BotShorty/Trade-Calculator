@@ -1571,7 +1571,7 @@ def get_nfl_week_for_date(week_lookup, season, date_value):
         if snapshot_date <= week_end_date:
             return week
 
-    return weeks[-1][0] if weeks else None
+    return None
 
 def build_depth_chart_database():
     import pyarrow.parquet as pq
@@ -1591,6 +1591,9 @@ def build_depth_chart_database():
 
     # Ausschließlich den zentralen BS-ID-Resolver verwenden.
     resolve_external_id = build_external_id_resolver(players)
+    
+    # NFL-Wochen für die zeitliche Zuordnung der Daily Depth Charts.
+    week_lookup = build_nfl_week_lookup()
 
     required_fields = {
         "dt", "team", "player_name", "gsis_id",
@@ -1704,6 +1707,9 @@ def build_depth_chart_database():
 
             player["snapshots"].append({
                 "season": year,
+                "week": get_nfl_week_for_date(
+                    week_lookup, year, row.get("dt")
+                ),
                 "dt": clean(row.get("dt")),
                 "team": clean(row.get("team")),
                 "pos_grp_id": clean(row.get("pos_grp_id")),
