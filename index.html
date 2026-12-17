@@ -4549,44 +4549,93 @@ player.qb1Classification = isQb
     };
   }
 
-  const rosterStatus = record.roster?.[0]?.status || null;
+  // Alle vorhandenen Roster-Status und Statusbeschreibungen prüfen.
+  const rosterEntries = Array.isArray(record.roster)
+    ? record.roster
+    : [];
 
-  const injuryOut = (record.injury_reports || []).some(report =>
-    String(report.report_status || "").toLowerCase() === "out"
-  );
+  const rosterStatuses = rosterEntries.flatMap(entry => [
+    String(entry.status || "").trim().toUpperCase(),
+    String(entry.status_description_abbr || "").trim().toUpperCase()
+  ]).filter(Boolean);
 
-  if (injuryOut) {
+  const injuryReports = Array.isArray(record.injury_reports)
+    ? record.injury_reports
+    : [];
+
+  const injuryStatuses = injuryReports.map(report =>
+    String(report.report_status || "").trim().toLowerCase()
+  ).filter(Boolean);
+
+  const resultWeek = Number(record.week);
+
+  // Ein offizieller Out-Status bedeutet immer nicht verfügbar.
+  if (injuryStatuses.includes("out")) {
     return {
       available: false,
       known: true,
       reason: "Injury Report: Out",
-      week: Number(record.week)
+      week: resultWeek
     };
   }
 
-  if (!rosterStatus) {
+  // Eindeutig nicht verfügbare Roster-Status.
+  const unavailableStatuses = [
+    "INA",
+    "RES",
+    "CUT",
+    "IR",
+    "PUP",
+    "NFI",
+    "RSN",
+    "R01"
+  ];
+
+  const unavailableStatus = rosterStatuses.find(status =>
+    unavailableStatuses.includes(status)
+  );
+
+  if (unavailableStatus) {
     return {
-      available: null,
-      known: false,
-      reason: "Roster-Status fehlt",
-      week: Number(record.week)
+      available: false,
+      known: true,
+      reason: "Roster-Status: " + unavailableStatus,
+      week: resultWeek
     };
   }
 
-  if (rosterStatus === "ACT") {
+  // ACT bedeutet verfügbar.
+  if (rosterStatuses.includes("ACT")) {
     return {
       available: true,
       known: true,
       reason: "Aktiver Roster-Status",
-      week: Number(record.week)
+      week: resultWeek
     };
   }
 
+  // Questionable und Doubtful gelten nach unserer QB-Regel als verfügbar.
+  const questionableOrDoubtful = injuryStatuses.find(status =>
+    status === "questionable" || status === "doubtful"
+  );
+
+  if (questionableOrDoubtful) {
+    return {
+      available: true,
+      known: true,
+      reason: "Injury Report: " + questionableOrDoubtful,
+      week: resultWeek
+    };
+  }
+
+  // Fehlende oder unbekannte Status niemals automatisch als Ausfall werten.
   return {
-    available: false,
-    known: true,
-    reason: "Roster-Status: " + rosterStatus,
-    week: Number(record.week)
+    available: null,
+    known: false,
+    reason: rosterStatuses.length
+      ? "Unbekannter Roster-Status: " + rosterStatuses.join(", ")
+      : "Kein eindeutiger Verfügbarkeitsstatus",
+    week: resultWeek
   };
 }
 
