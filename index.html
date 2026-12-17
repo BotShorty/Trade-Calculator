@@ -4800,10 +4800,23 @@ player.qb1Classification = isQb
   }
 
   // Letzten gemeinsamen Depth-Chart-Datenstand verwenden.
+    // Letzten Datenstichtag bestimmen.
   const latestDate = dates[dates.length - 1];
 
-  const currentDepthChart = snapshotsByDate
-    .get(latestDate)
+  // Für jeden QB den letzten bekannten Eintrag bis zu
+  // diesem Stichtag übernehmen.
+  const latestByPlayer = new Map();
+
+  dates.forEach(date => {
+    snapshotsByDate.get(date).forEach(qb => {
+      latestByPlayer.set(qb.bsId, {
+        ...qb,
+        date
+      });
+    });
+  });
+
+  const currentDepthChart = [...latestByPlayer.values()]
     .sort((a, b) => a.rank - b.rank);
 
   if (!currentDepthChart.length) {
@@ -4813,6 +4826,10 @@ player.qb1Classification = isQb
       reason: "Aktuelle Depth Chart leer"
     };
   }
+
+  const latestDateEntries = snapshotsByDate.get(latestDate) || [];
+  const currentWeek =
+    latestDateEntries.find(entry => entry.week != null)?.week ?? null;
 
   const currentWeek = currentDepthChart[0].week;
 
