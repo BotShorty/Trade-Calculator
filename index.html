@@ -4530,16 +4530,23 @@ player.qb1Classification = isQb
     };
   }
 
+    if (week === null || week === undefined || !Number.isFinite(Number(week))) {
+    return {
+      available: null,
+      known: false,
+      reason: "NFL-Woche für die Verfügbarkeitsprüfung fehlt"
+    };
+  }
+
   const records = qbAvailabilityDatabase.players
     .filter(record =>
       record.bs_id === id &&
       String(record.team || "").toUpperCase() === teamCode
-    )
-    .sort((a, b) => Number(b.week) - Number(a.week));
+    );
 
-  const record = week !== null
-    ? records.find(entry => Number(entry.week) === Number(week))
-    : records[0];
+  const record = records.find(
+    entry => Number(entry.week) === Number(week)
+  );
 
   if (!record) {
     return {
