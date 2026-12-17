@@ -4733,7 +4733,8 @@ player.qb1Classification = isQb
     };
   }
 
-  // Historische Rang-1-Wechsel ermitteln.
+        // Historische Rang-1-Wechsel ermitteln.
+  // Wiederholte tägliche Einträge desselben QB werden zusammengefasst.
   const timeline = [];
 
   dates.forEach(date => {
@@ -4745,12 +4746,15 @@ player.qb1Classification = isQb
 
     if (uniqueIds.length === 1) {
       const entry = rank1.find(item => item.bsId === uniqueIds[0]);
+      const previous = timeline[timeline.length - 1];
 
-      timeline.push({
-        date,
-        bsId: entry.bsId,
-        week: entry.week
-      });
+      if (!previous || previous.bsId !== entry.bsId) {
+        timeline.push({
+          date,
+          bsId: entry.bsId,
+          week: entry.week
+        });
+      }
     }
   });
 
@@ -4765,7 +4769,7 @@ player.qb1Classification = isQb
   // Ersten offiziellen QB1 bestimmen.
   let officialQb1 = timeline[0];
 
-  // Spätere Rang-1-Wechsel anhand der Verfügbarkeit prüfen.
+  // Echte Rang-1-Wechsel anhand der Verfügbarkeit prüfen.
   for (let i = 1; i < timeline.length; i++) {
     const snapshot = timeline[i];
 
@@ -4773,22 +4777,55 @@ player.qb1Classification = isQb
       continue;
     }
 
-    const availability = getQbAvailability(
+    const currentAvailability = getQbAvailability(
       officialQb1.bsId,
       team,
       snapshot.week
     );
 
-    if (availability.available === false) {
-      // Der offizielle QB1 ist ausgefallen.
-      // Seine offizielle Rolle bleibt bestehen.
+    // Ein entlassener QB kann seine offizielle Rolle
+    // nicht mehr behalten.
+    if (
+      currentAvailability.available === false &&
+      currentAvailability.reason === "Roster-Status: CUT"
+    ) {
+      officialQb1 = snapshot;
       continue;
     }
 
-    if (availability.available === true) {
-      // Der bisherige QB1 war verfügbar.
-      // Der neue Rang-1-Spieler übernimmt offiziell.
+    // Die Verfügbarkeit für die folgende NFL-Woche prüfen.
+    const nextWeek = snapshot.week == null
+      ? null
+      : Number(snapshot.week) + 1;
+
+    const nextAvailability = getQbAvailability(
+      officialQb1.bsId,
+      team,
+      nextWeek
+    );
+
+    // Der bisherige offizielle QB1 fällt auch nächste Woche aus.
+    // Seine offizielle Rolle bleibt bestehen.
+    if (nextAvailability.available === false) {
+      continue;
+    }
+
+    // Der bisherige QB1 ist nächste Woche verfügbar:
+    // Der neue Rang-1-Spieler übernimmt offiziell.
+    if (nextAvailability.available === true) {
       officialQb1 = snapshot;
+      continue;
+    }
+
+    // Wenn die Folgewoche unbekannt ist, aber die aktuelle
+    // Woche eindeutig verfügbar war, gilt der Wechsel.
+    if (currentAvailability.available === true) {
+      officialQb1 = snapshot;
+      continue;
+    }
+
+    // Bei fehlenden Informationen keine Entscheidung erzwingen.
+    if (currentAvailability.available === false) {
       continue;
     }
 
@@ -4799,24 +4836,14 @@ player.qb1Classification = isQb
     };
   }
 
-  // Letzten gemeinsamen Depth-Chart-Datenstand verwenden.
-    // Letzten Datenstichtag bestimmen.
+  // Aktuellen gemeinsamen Datenstand verwenden.
   const latestDate = dates[dates.length - 1];
 
-  // Für jeden QB den letzten bekannten Eintrag bis zu
-  // diesem Stichtag übernehmen.
-  const latestByPlayer = new Map();
+  const latestDateEntries = snapshotsByDate.get(latestDate) || [];
 
-  dates.forEach(date => {
-    snapshotsByDate.get(date).forEach(qb => {
-      latestByPlayer.set(qb.bsId, {
-        ...qb,
-        date
-      });
-    });
-  });
-
-  const currentDepthChart = [...latestByPlayer.values()]
+  // Nur Spieler des letzten Datenstands berücksichtigen.
+  // Alte Einträge aus früheren Wochen dürfen nicht mitlaufen.
+  const currentDepthChart = [...latestDateEntries]
     .sort((a, b) => a.rank - b.rank);
 
   if (!currentDepthChart.length) {
@@ -4827,7 +4854,6 @@ player.qb1Classification = isQb
     };
   }
 
-  const latestDateEntries = snapshotsByDate.get(latestDate) || [];
   const currentWeek =
     latestDateEntries.find(entry => entry.week != null)?.week ?? null;
 
