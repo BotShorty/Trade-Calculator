@@ -4647,125 +4647,6 @@ player.qb1Classification = isQb
   };
 }
 
-    function getOfficialQb1(team, season) {
-  if (!depthChartDatabase?.players) {
-    return {
-      bsId: null,
-      known: false,
-      reason: "Depth Chart nicht geladen"
-    };
-  }
-
-  const teamCode = String(team || "").toUpperCase();
-  const snapshotsByDate = new Map();
-
-  // Alle QB-Depth-Chart-Einträge des Teams sammeln.
-  Object.entries(depthChartDatabase.players).forEach(
-    ([bsId, depthPlayer]) => {
-      if (!Array.isArray(depthPlayer.snapshots)) return;
-
-      depthPlayer.snapshots.forEach(entry => {
-        if (
-          Number(entry.season) !== Number(season) ||
-          entry.fantasy_position !== "QB" ||
-          String(entry.team || "").toUpperCase() !== teamCode ||
-          !entry.dt ||
-          entry.pos_rank == null
-        ) {
-          return;
-        }
-
-        const date = String(entry.dt);
-
-        if (!snapshotsByDate.has(date)) {
-          snapshotsByDate.set(date, []);
-        }
-
-        snapshotsByDate.get(date).push({
-          bsId,
-          rank: Number(entry.pos_rank),
-          week: entry.week
-        });
-      });
-    }
-  );
-
-  if (!snapshotsByDate.size) {
-    return {
-      bsId: null,
-      known: false,
-      reason: "Keine QB-Historie für dieses Team"
-    };
-  }
-
-  const dates = [...snapshotsByDate.keys()].sort();
-
-  const timeline = [];
-
-  dates.forEach(date => {
-    const rank1Players = snapshotsByDate
-      .get(date)
-      .filter(entry => entry.rank === 1);
-
-    const uniqueQbs = [
-      ...new Set(rank1Players.map(entry => entry.bsId))
-    ];
-
-    if (uniqueQbs.length === 1) {
-      const entry = rank1Players.find(
-        item => item.bsId === uniqueQbs[0]
-      );
-
-      timeline.push({
-        date,
-        bsId: entry.bsId,
-        week: entry.week
-      });
-    }
-  });
-
-  if (!timeline.length) {
-    return {
-      bsId: null,
-      known: false,
-      reason: "Kein eindeutiger historischer QB1"
-    };
-  }
-
-  // Der erste eindeutige Rang-1-Spieler ist zunächst
-  // der offizielle QB1.
-  let officialQb1 = timeline[0];
-
-  // Jede spätere Veränderung von Rang 1 chronologisch prüfen.
-  for (let i = 1; i < timeline.length; i++) {
-    const snapshot = timeline[i];
-
-    if (snapshot.bsId === officialQb1.bsId) {
-      continue;
-    }
-
-    const availability = getQbAvailability(
-      officialQb1.bsId,
-      teamCode,
-      snapshot.week
-    );
-
-    // Nur ein nachweislicher Ausfall erhält den bisherigen
-    // offiziellen QB1 in seiner Rolle.
-    if (availability.available !== false) {
-      officialQb1 = snapshot;
-    }
-  }
-
-  return {
-    bsId: officialQb1.bsId,
-    known: true,
-    date: officialQb1.date,
-    week: officialQb1.week,
-    reason: "Aus der historischen Depth Chart ermittelt"
-  };
-}
-
     function getQb1Classification(player) {
   if (!player || !depthChartDatabase?.players) {
     return {
@@ -4787,27 +4668,19 @@ player.qb1Classification = isQb
     };
   }
 
-  const currentSeason = Number(
+  const season = Number(
     appState.settings?.currentSeason || 2026
   );
 
-  // Aktuellen Eintrag des gesuchten Spielers ermitteln
-  const targetPlayer = depthChartDatabase.players[bsId];
+  const allPlayers = depthChartDatabase.players;
 
-  if (!targetPlayer?.snapshots) {
-    return {
-      isQb1: false,
-      role: "unknown",
-      reason: "Kein Depth-Chart-Eintrag"
-    };
-  }
-
-  const targetEntries = targetPlayer.snapshots
+  // Letzten bekannten Team-Eintrag des gesuchten Spielers finden.
+  const targetEntries = (allPlayers[bsId]?.snapshots || [])
     .filter(entry =>
-      Number(entry.season) === currentSeason &&
+      Number(entry.season) === season &&
       entry.fantasy_position === "QB" &&
       entry.team &&
-      entry.pos_rank != null
+      entry.dt
     )
     .sort((a, b) => String(b.dt).localeCompare(String(a.dt)));
 
@@ -4819,142 +4692,209 @@ player.qb1Classification = isQb
     };
   }
 
-  const targetTeam = String(targetEntries[0].team).toUpperCase();
+  const team = String(targetEntries[0].team).toUpperCase();
 
-  // Historie aller QBs dieses Teams sammeln
-  const teamQbs = [];
+  // Alle QB-Snapshots dieses Teams chronologisch sammeln.
+  const snapshotsByDate = new Map();
 
-  Object.entries(depthChartDatabase.players).forEach(
-    ([id, depthPlayer]) => {
-      if (!Array.isArray(depthPlayer.snapshots)) return;
+  Object.entries(allPlayers).forEach(([id, depthPlayer]) => {
+    (depthPlayer.snapshots || []).forEach(entry => {
+      if (
+        Number(entry.season) !== season ||
+        entry.fantasy_position !== "QB" ||
+        String(entry.team || "").toUpperCase() !== team ||
+        !entry.dt ||
+        entry.pos_rank == null
+      ) {
+        return;
+      }
 
-      const entries = depthPlayer.snapshots
-        .filter(entry =>
-          Number(entry.season) === currentSeason &&
-          entry.fantasy_position === "QB" &&
-          String(entry.team || "").toUpperCase() === targetTeam &&
-          entry.pos_rank != null
-        )
-        .sort((a, b) => String(a.dt).localeCompare(String(b.dt)));
+      const date = String(entry.dt);
 
-      if (!entries.length) return;
+      if (!snapshotsByDate.has(date)) {
+        snapshotsByDate.set(date, []);
+      }
 
-      teamQbs.push({
+      snapshotsByDate.get(date).push({
         bsId: id,
-        entries,
-        latest: entries[entries.length - 1]
+        rank: Number(entry.pos_rank),
+        week: entry.week
       });
-    }
-  );
+    });
+  });
 
-  // Es muss genau einen aktuellen Rang-1-Spieler geben
-  const currentQb1s = teamQbs.filter(
-    qb => Number(qb.latest.pos_rank) === 1
-  );
+  const dates = [...snapshotsByDate.keys()].sort();
 
-  if (currentQb1s.length !== 1) {
+  if (!dates.length) {
     return {
       isQb1: false,
       role: "unknown",
-      reason: "Kein eindeutiger aktueller QB1"
+      reason: "Keine Teamhistorie vorhanden"
     };
   }
 
-  const currentQb1 = currentQb1s[0];
+  // Historische Rang-1-Wechsel ermitteln.
+  const timeline = [];
 
-  // Beginn der aktuellen Rang-1-Phase ermitteln
-  let currentRunStart = currentQb1.entries.length - 1;
+  dates.forEach(date => {
+    const rank1 = snapshotsByDate
+      .get(date)
+      .filter(entry => entry.rank === 1);
 
-  while (
-    currentRunStart > 0 &&
-    Number(currentQb1.entries[currentRunStart - 1].pos_rank) === 1
-  ) {
-    currentRunStart--;
-  }
+    const uniqueIds = [...new Set(rank1.map(entry => entry.bsId))];
 
-  const currentRunStartDate =
-    String(currentQb1.entries[currentRunStart].dt);
+    if (uniqueIds.length === 1) {
+      const entry = rank1.find(item => item.bsId === uniqueIds[0]);
 
-  // Prüfen, ob ein früherer QB1 seinen Platz wegen eines
-  // nachweislichen Ausfalls verloren hat
-  const formerQb1Candidates = teamQbs
-    .filter(qb => qb.bsId !== currentQb1.bsId)
-    .map(qb => {
-      const previousRank1Entries = qb.entries.filter(entry =>
-        Number(entry.pos_rank) === 1 &&
-        String(entry.dt) < currentRunStartDate
-      );
-
-      if (!previousRank1Entries.length) return null;
-
-      const lastRank1Entry =
-        previousRank1Entries[previousRank1Entries.length - 1];
-
-      return {
-        ...qb,
-        lastRank1Date: String(lastRank1Entry.dt)
-      };
-    })
-    .filter(Boolean)
-    .filter(qb => Number(qb.latest.pos_rank) > 1)
-    .sort((a, b) =>
-      b.lastRank1Date.localeCompare(a.lastRank1Date)
-    );
-
-  const formerQb1 = formerQb1Candidates.find(qb => {
-  const availability = getQbAvailability(
-  qb.bsId,
-  targetTeam,
-  currentQb1.latest.week
-);
-
-    return availability.available === false;
+      timeline.push({
+        date,
+        bsId: entry.bsId,
+        week: entry.week
+      });
+    }
   });
 
-  // Ehemaliger offizieller QB1 bleibt QB1
-  if (formerQb1 && bsId === formerQb1.bsId) {
+  if (!timeline.length) {
     return {
-      isQb1: true,
-      role: "official",
-      reason: "Ehemaliger QB1, aktuell nachweislich ausgefallen"
+      isQb1: false,
+      role: "unknown",
+      reason: "Kein eindeutiger historischer QB1"
     };
   }
 
-  // Aktueller Rang 1 ist Ersatz, wenn der frühere QB1 ausfällt
-  if (bsId === currentQb1.bsId) {
-    if (formerQb1) {
+  // Ersten offiziellen QB1 bestimmen.
+  let officialQb1 = timeline[0];
+
+  // Spätere Rang-1-Wechsel anhand der Verfügbarkeit prüfen.
+  for (let i = 1; i < timeline.length; i++) {
+    const snapshot = timeline[i];
+
+    if (snapshot.bsId === officialQb1.bsId) {
+      continue;
+    }
+
     const availability = getQbAvailability(
-  currentQb1.bsId,
-  targetTeam,
-  currentQb1.latest.week
-);
+      officialQb1.bsId,
+      team,
+      snapshot.week
+    );
 
-      if (availability.available === true) {
-        return {
-          isQb1: true,
-          role: "replacement",
-          reason: "Erster verfügbarer Ersatz für den offiziellen QB1"
-        };
-      }
+    if (availability.available === false) {
+      // Der offizielle QB1 ist ausgefallen.
+      // Seine offizielle Rolle bleibt bestehen.
+      continue;
+    }
 
-      return {
-        isQb1: false,
-        role: "none",
-        reason: "Aktueller Rang 1 ist nicht verfügbar"
-      };
+    if (availability.available === true) {
+      // Der bisherige QB1 war verfügbar.
+      // Der neue Rang-1-Spieler übernimmt offiziell.
+      officialQb1 = snapshot;
+      continue;
     }
 
     return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Historischer Verfügbarkeitsstatus unbekannt"
+    };
+  }
+
+  // Letzten gemeinsamen Depth-Chart-Datenstand verwenden.
+  const latestDate = dates[dates.length - 1];
+
+  const currentDepthChart = snapshotsByDate
+    .get(latestDate)
+    .sort((a, b) => a.rank - b.rank);
+
+  if (!currentDepthChart.length) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Aktuelle Depth Chart leer"
+    };
+  }
+
+  const currentWeek = currentDepthChart[0].week;
+
+  // Verfügbarkeit des offiziellen QB1 prüfen.
+  const officialAvailability = getQbAvailability(
+    officialQb1.bsId,
+    team,
+    currentWeek
+  );
+
+  if (officialAvailability.available === null) {
+    return {
+      isQb1: false,
+      role: "unknown",
+      reason: "Verfügbarkeit des offiziellen QB1 unbekannt"
+    };
+  }
+
+  // Offizieller QB1 ist verfügbar: kein Ersatz notwendig.
+  if (officialAvailability.available === true) {
+    return {
+      isQb1: bsId === officialQb1.bsId,
+      role: bsId === officialQb1.bsId ? "official" : "none",
+      reason: bsId === officialQb1.bsId
+        ? "Offizieller QB1 ist verfügbar"
+        : "Kein QB1"
+    };
+  }
+
+  // Offizieller QB1 fällt aus:
+  // Depth Chart von Rang 1 abwärts durchsuchen.
+  let replacement = null;
+
+  for (const qb of currentDepthChart) {
+    if (qb.bsId === officialQb1.bsId) {
+      continue;
+    }
+
+    const availability = getQbAvailability(
+      qb.bsId,
+      team,
+      currentWeek
+    );
+
+    if (availability.available === false) {
+      continue;
+    }
+
+    if (availability.available === null) {
+      return {
+        isQb1: false,
+        role: "unknown",
+        reason: "Verfügbarkeit eines höher platzierten Ersatz-QB unbekannt"
+      };
+    }
+
+    replacement = qb;
+    break;
+  }
+
+  // Offizieller QB1 bleibt offiziell – auch bei Ausfall.
+  if (bsId === officialQb1.bsId) {
+    return {
       isQb1: true,
       role: "official",
-      reason: "Aktueller offizieller QB1"
+      reason: "Offizieller QB1, aktuell nicht verfügbar"
+    };
+  }
+
+  // Genau ein verfügbarer Ersatz-QB.
+  if (replacement && bsId === replacement.bsId) {
+    return {
+      isQb1: true,
+      role: "replacement",
+      reason: "Erster verfügbarer QB laut aktueller Depth Chart"
     };
   }
 
   return {
     isQb1: false,
     role: "none",
-    reason: "Kein QB1"
+    reason: "Kein offizieller oder aktueller Ersatz-QB"
   };
 }
     
