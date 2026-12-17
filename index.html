@@ -5105,23 +5105,17 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         ${format(evaluation.value)} Punkte
       </div>
 
-      ${detailPos === "QB" && getQb1Classification(player).role === "unknown" ? `
-        <div style="border:1px solid var(--border);border-radius:8px;padding:10px;margin:10px 0;">
-          <strong>QB1-Status: Unknown</strong>
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px;">
-            <input
-              type="checkbox"
-              data-bs-id="${player.internal_id || player.bsId || player.bs_id || ""}"
-data-strategy="${strategyKey}"
-${player.qb1UnknownOverride === true ? "checked" : ""}
-onchange="setQbUnknownOverride(this.dataset.bsId, this.checked, this)">
-            Manuell mit Faktor ×1,0 bewerten
-          </label>
-          <div class="muted" style="font-size:11px;margin-top:5px;">
-            Ohne Häkchen: Faktor ×0,1.
-          </div>
-        </div>
-      ` : ""}
+${detailPos === "QB" && getQb1Classification(player).role === "unknown" ? `
+  <div style="margin:10px 0;">
+    <input
+      type="checkbox"
+      aria-label="QB1 manuell mit Faktor 1,0 bewerten"
+      data-bs-id="${player.internal_id || player.bsId || player.bs_id || ""}"
+      data-strategy="${strategyKey}"
+      ${player.qb1UnknownOverride === true ? "checked" : ""}
+      onchange="setQbUnknownOverride(this.dataset.bsId, this.checked, this)">
+  </div>
+` : ""}
 
       ${category(
         "Performance",
