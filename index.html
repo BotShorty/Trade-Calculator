@@ -4775,10 +4775,11 @@ player.qb1Classification = isQb
     );
 
   const formerQb1 = formerQb1Candidates.find(qb => {
-    const availability = getQbAvailability(
-      qb.bsId,
-      targetTeam
-    );
+  const availability = getQbAvailability(
+  qb.bsId,
+  targetTeam,
+  currentQb1.latest.week
+);
 
     return availability.available === false;
   });
@@ -4795,10 +4796,11 @@ player.qb1Classification = isQb
   // Aktueller Rang 1 ist Ersatz, wenn der frühere QB1 ausfällt
   if (bsId === currentQb1.bsId) {
     if (formerQb1) {
-      const availability = getQbAvailability(
-        currentQb1.bsId,
-        targetTeam
-      );
+    const availability = getQbAvailability(
+  currentQb1.bsId,
+  targetTeam,
+  currentQb1.latest.week
+);
 
       if (availability.available === true) {
         return {
