@@ -5113,7 +5113,8 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
               type="checkbox"
               data-bs-id="${player.internal_id || player.bsId || player.bs_id || ""}"
               ${player.qb1UnknownOverride === true ? "checked" : ""}
-              onchange="setQbUnknownOverride(this.dataset.bsId, this.checked)">
+              onchange="setQbUnknownOverride(this.dataset.bsId, this.checked, this)">
+              data-strategy="${strategyKey}"
             Manuell mit Faktor ×1,0 bewerten
           </label>
           <div class="muted" style="font-size:11px;margin-top:5px;">
@@ -5218,7 +5219,30 @@ function getAppPlayerBySleeperId(sleeperId) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+function setQbUnknownOverride(bsId, checked, trigger) {
+  const player = getAppPlayerByBsId(bsId);
+  if (!player) return;
 
+  const classification = getQb1Classification(player);
+
+  if (classification.role !== "unknown") return;
+
+  player.qb1UnknownOverride = checked === true;
+
+  // Spielerzustand dauerhaft speichern
+  persistLocalState();
+
+  // Bewertungsdetails sofort neu berechnen
+  const container = trigger.closest(".player-evaluation-details");
+
+  if (container) {
+    container.innerHTML = renderPlayerEvaluationDetails(
+      player,
+      trigger.dataset.strategy,
+      "QB"
+    );
+  }
+}
 
     
 function setTravisHunterDetailPosition(playerId, strategyKey, pos, trigger) {
