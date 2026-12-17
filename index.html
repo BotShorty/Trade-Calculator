@@ -4434,10 +4434,24 @@ const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
 const currentSeasonTop15Multiplier =
   Number(currentSeasonTop15?.multiplier) || 1;
 
+// QB-Bewertung nach QB1-Rolle
+const qbRole = normalizedPos === "QB"
+  ? getQb1Classification(player).role
+  : null;
+
+const qbMultiplier = normalizedPos !== "QB"
+  ? 1
+  : (qbRole === "official" || qbRole === "replacement")
+    ? 1
+    : (qbRole === "unknown" && player.qb1UnknownOverride === true)
+      ? 1
+      : 0.1;
+
 const adjustedScore =
   totalScore *
   (positionMultiplier / 100) *
-  currentSeasonTop15Multiplier;
+  currentSeasonTop15Multiplier *
+  qbMultiplier;
       
             return {
         value: Math.round(adjustedScore),
