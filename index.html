@@ -4647,6 +4647,125 @@ player.qb1Classification = isQb
   };
 }
 
+    function getOfficialQb1(team, season) {
+  if (!depthChartDatabase?.players) {
+    return {
+      bsId: null,
+      known: false,
+      reason: "Depth Chart nicht geladen"
+    };
+  }
+
+  const teamCode = String(team || "").toUpperCase();
+  const snapshotsByDate = new Map();
+
+  // Alle QB-Depth-Chart-Einträge des Teams sammeln.
+  Object.entries(depthChartDatabase.players).forEach(
+    ([bsId, depthPlayer]) => {
+      if (!Array.isArray(depthPlayer.snapshots)) return;
+
+      depthPlayer.snapshots.forEach(entry => {
+        if (
+          Number(entry.season) !== Number(season) ||
+          entry.fantasy_position !== "QB" ||
+          String(entry.team || "").toUpperCase() !== teamCode ||
+          !entry.dt ||
+          entry.pos_rank == null
+        ) {
+          return;
+        }
+
+        const date = String(entry.dt);
+
+        if (!snapshotsByDate.has(date)) {
+          snapshotsByDate.set(date, []);
+        }
+
+        snapshotsByDate.get(date).push({
+          bsId,
+          rank: Number(entry.pos_rank),
+          week: entry.week
+        });
+      });
+    }
+  );
+
+  if (!snapshotsByDate.size) {
+    return {
+      bsId: null,
+      known: false,
+      reason: "Keine QB-Historie für dieses Team"
+    };
+  }
+
+  const dates = [...snapshotsByDate.keys()].sort();
+
+  const timeline = [];
+
+  dates.forEach(date => {
+    const rank1Players = snapshotsByDate
+      .get(date)
+      .filter(entry => entry.rank === 1);
+
+    const uniqueQbs = [
+      ...new Set(rank1Players.map(entry => entry.bsId))
+    ];
+
+    if (uniqueQbs.length === 1) {
+      const entry = rank1Players.find(
+        item => item.bsId === uniqueQbs[0]
+      );
+
+      timeline.push({
+        date,
+        bsId: entry.bsId,
+        week: entry.week
+      });
+    }
+  });
+
+  if (!timeline.length) {
+    return {
+      bsId: null,
+      known: false,
+      reason: "Kein eindeutiger historischer QB1"
+    };
+  }
+
+  // Der erste eindeutige Rang-1-Spieler ist zunächst
+  // der offizielle QB1.
+  let officialQb1 = timeline[0];
+
+  // Jede spätere Veränderung von Rang 1 chronologisch prüfen.
+  for (let i = 1; i < timeline.length; i++) {
+    const snapshot = timeline[i];
+
+    if (snapshot.bsId === officialQb1.bsId) {
+      continue;
+    }
+
+    const availability = getQbAvailability(
+      officialQb1.bsId,
+      teamCode,
+      snapshot.week
+    );
+
+    // Nur ein nachweislicher Ausfall erhält den bisherigen
+    // offiziellen QB1 in seiner Rolle.
+    if (availability.available !== false) {
+      officialQb1 = snapshot;
+    }
+  }
+
+  return {
+    bsId: officialQb1.bsId,
+    known: true,
+    date: officialQb1.date,
+    week: officialQb1.week,
+    reason: "Aus der historischen Depth Chart ermittelt"
+  };
+}
+
     function getQb1Classification(player) {
   if (!player || !depthChartDatabase?.players) {
     return {
