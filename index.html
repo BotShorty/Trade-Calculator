@@ -2093,22 +2093,55 @@ qbStatsByBsId.forEach((stats, bsId) => {
 
     passingYardsPerAttempt: stats.attempts > 0
       ? stats.passingYards / stats.attempts
-      : null,
+      : 0,
 
     rushingYardsPerCarry: stats.carries > 0
       ? stats.rushingYards / stats.carries
-      : null,
+      : 0,
 
     offensiveInvolvement: stats.offenseSnaps > 0
       ? (stats.attempts + stats.carries) / stats.offenseSnaps
-      : null,
+      : 0,
 
     tdIntRatio:
       stats.passingTds / Math.max(stats.interceptions, 1),
 
-    // Rohwerte zur späteren Kontrolle.
     rawStats: { ...stats }
   });
+});
+
+// Vier getrennte Ranglisten für die QB-Kennzahlen.
+const qbMetricDefinitions = [
+  { key: "passingYardsPerAttempt", scoreKey: "passingScore", weight: 0.20 },
+  { key: "rushingYardsPerCarry", scoreKey: "rushingScore", weight: 0.35 },
+  { key: "offensiveInvolvement", scoreKey: "involvementScore", weight: 0.30 },
+  { key: "tdIntRatio", scoreKey: "tdIntScore", weight: 0.15 }
+];
+
+qbMetricDefinitions.forEach(metric => {
+  const items = [];
+
+  qbEvaluationByBsId.forEach((evaluation, bsId) => {
+    items.push({
+      id: bsId,
+      value: evaluation[metric.key]
+    });
+  });
+
+  const scores = calculateRankScores(items, true);
+
+  qbEvaluationByBsId.forEach((evaluation, bsId) => {
+    evaluation[metric.scoreKey] = scores.get(bsId) ?? 0;
+  });
+});
+
+// Gewichtete QB-Gesamtpunktzahl aus den vier Ranglisten.
+qbEvaluationByBsId.forEach(evaluation => {
+  evaluation.weightedScore =
+    evaluation.passingScore * 0.20 +
+    evaluation.rushingScore * 0.35 +
+    evaluation.involvementScore * 0.30 +
+    evaluation.tdIntScore * 0.15;
 });
         
         if (
