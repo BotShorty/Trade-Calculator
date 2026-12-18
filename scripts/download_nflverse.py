@@ -1886,6 +1886,33 @@ def build_performance_database():
 
         return count
 
+        def add_team_weekly_rows(path, year):
+        if not path.exists():
+            print(f"Team weekly source missing: {path.name}")
+            return []
+
+        team_rows = []
+
+        with path.open("r", encoding="utf-8-sig", newline="") as file:
+            for row in csv.DictReader(file):
+                team_rows.append({
+                    "season": row.get("season"),
+                    "week": row.get("week"),
+                    "season_type": row.get("season_type"),
+                    "game_id": row.get("game_id"),
+                    "team": row.get("team"),
+                    "attempts": row.get("attempts"),
+                    "sacks_suffered": row.get("sacks_suffered"),
+                    "carries": row.get("carries")
+                })
+
+        print(
+            f"Team weekly records loaded for {year}: "
+            f"{len(team_rows)}"
+        )
+
+        return team_rows
+
     source_counts = defaultdict(int)
 
     for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
