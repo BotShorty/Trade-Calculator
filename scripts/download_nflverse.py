@@ -2017,6 +2017,12 @@ for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
         optional=True
     )
 
+    download(
+        f"{BASE}/stats_team/stats_team_week_{year}.csv",
+        DATA / f"stats_team_week_{year}.csv",
+        optional=True
+    )
+    
 # Build the central player database after players.csv is available.
 build_player_id_map()
 
