@@ -1873,6 +1873,50 @@ if (
   rows: snapRowsByYear.get(year)
 }));
 
+                teamOffensiveSnapsByGame = new Map();
+
+        const teamSnapCandidatesByGame = new Map();
+
+        snapDownloads.forEach(({ year, rows }) => {
+          rows.forEach(row => {
+            if (String(row.game_type || "").toUpperCase() !== "REG") return;
+
+            const gameId = String(row.game_id || "").trim();
+            const team = String(row.team || "").trim();
+            const offenseSnaps = Number(row.offense_snaps) || 0;
+
+            let offensePct = Number(row.offense_pct) || 0;
+
+            if (offensePct > 0 && offensePct <= 1) {
+              offensePct *= 100;
+            }
+
+            if (!gameId || !team || offenseSnaps <= 0 || offensePct <= 0) {
+              return;
+            }
+
+            const key = `${year}|${gameId}|${team}`;
+            const existing = teamSnapCandidatesByGame.get(key);
+
+            if (!existing || offensePct > existing.offensePct) {
+              teamSnapCandidatesByGame.set(key, {
+                offenseSnaps,
+                offensePct
+              });
+            }
+          });
+        });
+
+        teamSnapCandidatesByGame.forEach((candidate, key) => {
+          const teamSnaps = Math.round(
+            candidate.offenseSnaps / (candidate.offensePct / 100)
+          );
+
+          if (teamSnaps > 0) {
+            teamOffensiveSnapsByGame.set(key, teamSnaps);
+          }
+        });
+
         // Gemeinsame Spielstruktur: BS-ID + Saison + Game-ID.
         // Rohdatensätze bleiben unverändert und werden nur referenziert.
         gameLevelData = new Map();
