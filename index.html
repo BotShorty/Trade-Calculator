@@ -4598,13 +4598,19 @@ const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
 
       // QBs verwenden die neue Football-Bewertung.
       // Alle anderen Positionen behalten ihre normale Snap-Bewertung.
+      const isRbWrTe = ["RB", "WR", "TE"].includes(normalizedPos);
+
       const snapScore = isQb
-        ? (Number.isFinite(player.qbEvaluation?.weightedScore)
-            ? player.qbEvaluation.weightedScore
-            : null)
-        : snapGroup
-          ? (player.snapScoreByPosition?.[snapGroup] ?? null)
-          : null;
+  ? (Number.isFinite(player.qbEvaluation?.weightedScore)
+      ? player.qbEvaluation.weightedScore
+      : null)
+  : isRbWrTe
+    ? (Number.isFinite(player.rbWrTeEvaluation?.weightedScore)
+        ? player.rbWrTeEvaluation.weightedScore
+        : null)
+    : snapGroup
+      ? (player.snapScoreByPosition?.[snapGroup] ?? null)
+      : null;
 
       const snapWeight = Number(appState.valuationWeights?.snaps ?? 10);
 
