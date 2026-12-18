@@ -1660,7 +1660,8 @@ Object.values(appState.players).forEach(player => {
       let gameLevelData = new Map();
       let gameLevelDiagnostics = null;
       let qbEvaluationByBsId = new Map();
-      let teamWeeklyRows = []; 
+      let teamWeeklyRows = [];
+      let teamOffensivePlaysByGame = new Map();
 
       const appPlayersByBsId = new Map();
       try {
@@ -1687,6 +1688,28 @@ Object.values(appState.players).forEach(player => {
         teamWeeklyRows = Array.isArray(performanceDatabase.team_weekly)
           ? performanceDatabase.team_weekly
           : [];
+        teamOffensivePlaysByGame = new Map();
+
+teamWeeklyRows.forEach(row => {
+  if (String(row.season_type || "").toUpperCase() !== "REG") return;
+
+  const season = Number(row.season);
+  const gameId = String(row.game_id || "").trim();
+  const team = String(row.team || "").trim();
+
+  if (!season || !gameId || !team) return;
+
+  const attempts = Number(row.attempts) || 0;
+  const sacks = Number(row.sacks_suffered) || 0;
+  const carries = Number(row.carries) || 0;
+
+  const key = `${season}|${gameId}|${team}`;
+
+  teamOffensivePlaysByGame.set(
+    key,
+    attempts + sacks + carries
+  );
+});
         
         // App-Spieler anhand ihrer dauerhaften BS-ID zuordnen.
 
