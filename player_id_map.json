@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-18T07:13:12.358295+00:00",
+  "generated_at": "2026-12-18T07:23:12.792951+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7627,
@@ -80743,8 +80743,8 @@
         "rotowire_id": "17939",
         "stats_id": "41522",
         "swish_id": "1399812",
-        "sleeper_id": "12224",
-        "otc_id": "11957"
+        "otc_id": "11957",
+        "sleeper_id": "12224"
       }
     },
     "BS_09F1": {
