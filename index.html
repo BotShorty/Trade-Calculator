@@ -690,6 +690,7 @@
 
     let appStorageDbPromise = null;
     let appStateWriteQueue = Promise.resolve();
+    let qbDiagnosticGames = [];
 
     function openAppStorageDatabase() {
       if (!window.indexedDB) {
