@@ -2012,149 +2012,105 @@ if (
           });
         });
 
-                // QB-Datengrundlage: aktuelle Saison und mindestens 85 % Offense-Snaps.
-        const qbTeammateCarriesByGame = new Map();
+        
+// QB-Datengrundlage: aktuelle Saison und mindestens 85 % Offense-Snaps je Spiel.
+const qbQualifiedGames = [];
 
-        gameLevelData.forEach(game => {
-          if (game.season !== currentSeason) return;
-          if (game.weeklyRows.length !== 1) return;
+gameLevelData.forEach(game => {
+  if (game.season !== currentSeason) return;
+  if (game.snapRows.length !== 1) return;
+  if (game.weeklyRows.length !== 1) return;
 
-          const player = appPlayersByBsId.get(game.bsId);
-          if (!player) return;
+  const player = appPlayersByBsId.get(game.bsId);
+  if (!player) return;
 
-          const gsisId = String(player.gsis_id || "").trim();
-          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+  const gsisId = String(player.gsis_id || "").trim();
+  const positions = sleeperPositionsByGsis.get(gsisId) || [];
 
-          if (positions.includes("QB")) return;
+  if (!positions.includes("QB")) return;
 
-          const weeklyRow = game.weeklyRows[0];
-          const team = String(weeklyRow.team || "").trim();
+  const snapRow = game.snapRows[0];
+  const weeklyRow = game.weeklyRows[0];
 
-          if (!team) return;
+  let offensePct = statNum(snapRow, "offense_pct");
 
-          const key = `${game.gameId}|${team}`;
+  if (offensePct >= 0 && offensePct <= 1) {
+    offensePct *= 100;
+  }
 
-          qbTeammateCarriesByGame.set(
-            key,
-            (qbTeammateCarriesByGame.get(key) || 0) +
-              statNum(weeklyRow, "carries")
-          );
-        });
+  // Die 85-%-Hürde gilt für jedes einzelne Spiel.
+  if (offensePct < 85) return;
 
-        const qbQualifiedGames = [];
+  qbQualifiedGames.push({
+    bsId: game.bsId,
+    attempts: statNum(weeklyRow, "attempts"),
+    passingYards: statNum(weeklyRow, "passing_yards"),
+    passingTds: statNum(weeklyRow, "passing_tds"),
+    interceptions: statNum(
+      weeklyRow,
+      "passing_interceptions",
+      "interceptions"
+    ),
+    carries: statNum(weeklyRow, "carries"),
+    rushingYards: statNum(weeklyRow, "rushing_yards"),
+    offenseSnaps: statNum(snapRow, "offense_snaps")
+  });
+});
 
-        gameLevelData.forEach(game => {
-          if (game.season !== currentSeason) return;
-          if (game.snapRows.length !== 1) return;
-          if (game.weeklyRows.length !== 1) return;
+// Qualifizierte QB-Spiele je Spieler aufsummieren.
+const qbStatsByBsId = new Map();
 
-          const player = appPlayersByBsId.get(game.bsId);
-          if (!player) return;
+qbQualifiedGames.forEach(game => {
+  if (!qbStatsByBsId.has(game.bsId)) {
+    qbStatsByBsId.set(game.bsId, {
+      qualifiedGames: 0,
+      attempts: 0,
+      passingYards: 0,
+      passingTds: 0,
+      interceptions: 0,
+      carries: 0,
+      rushingYards: 0,
+      offenseSnaps: 0
+    });
+  }
 
-          const gsisId = String(player.gsis_id || "").trim();
-          const positions = sleeperPositionsByGsis.get(gsisId) || [];
+  const stats = qbStatsByBsId.get(game.bsId);
 
-          if (!positions.includes("QB")) return;
+  stats.qualifiedGames++;
+  stats.attempts += game.attempts;
+  stats.passingYards += game.passingYards;
+  stats.passingTds += game.passingTds;
+  stats.interceptions += game.interceptions;
+  stats.carries += game.carries;
+  stats.rushingYards += game.rushingYards;
+  stats.offenseSnaps += game.offenseSnaps;
+});
 
-          const snapRow = game.snapRows[0];
-          const weeklyRow = game.weeklyRows[0];
+// Die vier QB-Kennzahlen aus den Saison-Gesamtwerten berechnen.
+qbStatsByBsId.forEach((stats, bsId) => {
+  qbEvaluationByBsId.set(bsId, {
+    qualifiedGames: stats.qualifiedGames,
 
-          let offensePct = statNum(snapRow, "offense_pct");
+    passingYardsPerAttempt: stats.attempts > 0
+      ? stats.passingYards / stats.attempts
+      : null,
 
-          if (offensePct >= 0 && offensePct <= 1) {
-            offensePct *= 100;
-          }
+    rushingYardsPerCarry: stats.carries > 0
+      ? stats.rushingYards / stats.carries
+      : null,
 
-          if (offensePct < 85) return;
+    offensiveInvolvement: stats.offenseSnaps > 0
+      ? (stats.attempts + stats.carries) / stats.offenseSnaps
+      : null,
 
-          const team = String(weeklyRow.team || "").trim();
-          if (!team) return;
+    tdIntRatio:
+      stats.passingTds / Math.max(stats.interceptions, 1),
 
-          const teamGameKey = `${game.gameId}|${team}`;
-
-          qbQualifiedGames.push({
-            bsId: game.bsId,
-            gameId: game.gameId,
-            team,
-            offensePct,
-            attempts: statNum(weeklyRow, "attempts"),
-            carries: statNum(weeklyRow, "carries"),
-            teammateCarries:
-              qbTeammateCarriesByGame.get(teamGameKey) || 0
-          });
-        });
-
-                // Qualifizierte QB-Spiele je Spieler zusammenfassen.
-        const qbStatsByBsId = new Map();
-
-        qbQualifiedGames.forEach(game => {
-          if (!qbStatsByBsId.has(game.bsId)) {
-            qbStatsByBsId.set(game.bsId, {
-              qualifiedGames: 0,
-              passAttempts: 0,
-              qbCarries: 0,
-              teammateCarries: 0
-            });
-          }
-
-          const stats = qbStatsByBsId.get(game.bsId);
-
-          stats.qualifiedGames++;
-          stats.passAttempts += game.attempts;
-          stats.qbCarries += game.carries;
-          stats.teammateCarries += game.teammateCarries;
-        });
-
-                // Gesamtwerte aller qualifizierten Quarterbacks.
-        const totalQbPassAttempts = [...qbStatsByBsId.values()]
-          .reduce((sum, stats) => sum + stats.passAttempts, 0);
-
-        const totalQbCarries = [...qbStatsByBsId.values()]
-          .reduce((sum, stats) => sum + stats.qbCarries, 0);
-
-        const qbMetricRows = [...qbStatsByBsId.entries()].map(([bsId, stats]) => ({
-          id: bsId,
-          passShare: totalQbPassAttempts > 0
-            ? stats.passAttempts / totalQbPassAttempts
-            : null,
-          rushShare: totalQbCarries > 0
-            ? stats.qbCarries / totalQbCarries
-            : null,
-          teamComparison: stats.teammateCarries > 0
-            ? (stats.passAttempts + stats.qbCarries) / stats.teammateCarries
-            : null
-        }));
-
-        const qbPassScores = calculateRankScores(
-          qbMetricRows
-            .filter(item => item.passShare !== null)
-            .map(item => ({ id: item.id, value: item.passShare }))
-        );
-
-        const qbRushScores = calculateRankScores(
-          qbMetricRows
-            .filter(item => item.rushShare !== null)
-            .map(item => ({ id: item.id, value: item.rushShare }))
-        );
-
-        const qbTeamScores = calculateRankScores(
-          qbMetricRows
-            .filter(item => item.teamComparison !== null)
-            .map(item => ({ id: item.id, value: item.teamComparison }))
-        );
-
-        qbMetricRows.forEach(item => {
-          qbEvaluationByBsId.set(item.id, {
-            qualifiedGames: qbStatsByBsId.get(item.id).qualifiedGames,
-            passShare: item.passShare,
-            rushShare: item.rushShare,
-            teamComparison: item.teamComparison,
-            passScore: qbPassScores.get(item.id) ?? null,
-            rushScore: qbRushScores.get(item.id) ?? null,
-            teamScore: qbTeamScores.get(item.id) ?? null
-          });
-        });
-
+    // Rohwerte zur späteren Kontrolle.
+    rawStats: { ...stats }
+  });
+});
+        
         if (
           !downloads.some(item => item.rows.length > 0) ||
           !weeklyDownloads.some(item => item.rows.length > 0)
