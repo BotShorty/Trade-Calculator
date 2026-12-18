@@ -1988,6 +1988,8 @@ def build_performance_database():
         "id_format": "BS_0001-BS_FFFF",
         "player_count": len(performance_players),
         "source_record_counts": dict(source_counts),
+        "team_weekly_record_count": len(team_weekly_rows),
+        "team_weekly": team_weekly_rows,
         "players": performance_players
     }
 
