@@ -4378,10 +4378,18 @@ const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
         ? (projectedAgePot / 100) * (ageWeight / 100) * 9999
         : null;
       
-            const snapGroup = snapPositionGroup(pos);
-      const snapScore = snapGroup
-        ? (player.snapScoreByPosition?.[snapGroup] ?? null)
-        : null;
+      const snapGroup = snapPositionGroup(pos);
+      const isQb = normalizedPos === "QB";
+
+      // QBs verwenden die neue Football-Bewertung.
+      // Alle anderen Positionen behalten ihre normale Snap-Bewertung.
+      const snapScore = isQb
+        ? (Number.isFinite(player.qbEvaluation?.weightedScore)
+            ? player.qbEvaluation.weightedScore
+            : null)
+        : snapGroup
+          ? (player.snapScoreByPosition?.[snapGroup] ?? null)
+          : null;
 
       const snapWeight = Number(appState.valuationWeights?.snaps ?? 10);
 
@@ -4401,7 +4409,10 @@ const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
 
       if (perfScore == null) missingFields.push("NFL-Leistung");
       if (projectedAgePot == null) missingFields.push("Alter/Projektion");
-      if (snapGroup && snapScore == null) missingFields.push("Snaps");
+
+      if (snapScore == null) {
+        missingFields.push(isQb ? "QB-Kennzahlen" : "Snaps");
+      }
 
       const contributions = [
         player.performanceContributionByPosition[posGroup],
