@@ -1933,7 +1933,7 @@ def build_performance_database():
             gsis_to_bs,
             year
         )
-                team_weekly_rows.extend(
+        team_weekly_rows.extend(
             add_team_weekly_rows(
                 DATA / f"stats_team_week_{year}.csv",
                 year
