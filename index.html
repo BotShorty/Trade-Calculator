@@ -2217,6 +2217,104 @@ qbEvaluationByBsId.forEach(evaluation => {
     evaluation.involvementScore * 0.30 +
     evaluation.tdIntScore * 0.15;
 });
+
+        // RB-, WR- und TE-Datengrundlage: aktuelle Saison, alle gültigen Spiele.
+const rbWrTeRawStatsByBsId = new Map();
+
+gameLevelData.forEach(game => {
+  if (game.season !== currentSeason) return;
+  if (game.snapRows.length !== 1) return;
+  if (game.weeklyRows.length !== 1) return;
+
+  const player = appPlayersByBsId.get(game.bsId);
+  if (!player) return;
+
+  const gsisId = String(player.gsis_id || "").trim();
+  if (!gsisId) return;
+
+  const positions = sleeperPositionsByGsis.get(gsisId) || [];
+  const position = positions
+    .map(pos => snapPositionGroup(pos))
+    .find(pos => ["RB", "WR", "TE"].includes(pos));
+
+  if (!position) return;
+
+  const snapRow = game.snapRows[0];
+  const weeklyRow = game.weeklyRows[0];
+
+  const team = String(snapRow.team || "").trim();
+  if (!team) return;
+
+  const teamKey = `${game.season}|${game.gameId}|${team}`;
+
+  const teamSnaps = teamOffensiveSnapsByGame.get(teamKey) || 0;
+  const teamPlays = teamOffensivePlaysByGame.get(teamKey) || 0;
+
+  if (teamSnaps <= 0 || teamPlays <= 0) return;
+
+  if (!rbWrTeRawStatsByBsId.has(game.bsId)) {
+    rbWrTeRawStatsByBsId.set(game.bsId, {
+      position,
+      games: 0,
+      playerSnaps: 0,
+      teamSnaps: 0,
+      targets: 0,
+      carries: 0,
+      teamPlays: 0,
+      rushingYards: 0,
+      receptions: 0,
+      receivingYards: 0,
+      rushingTds: 0,
+      receivingTds: 0
+    });
+  }
+
+  const stats = rbWrTeRawStatsByBsId.get(game.bsId);
+
+  stats.games++;
+  stats.playerSnaps += statNum(snapRow, "offense_snaps");
+  stats.teamSnaps += teamSnaps;
+  stats.targets += statNum(weeklyRow, "targets");
+  stats.carries += statNum(weeklyRow, "carries");
+  stats.teamPlays += teamPlays;
+  stats.rushingYards += statNum(weeklyRow, "rushing_yards");
+  stats.receptions += statNum(weeklyRow, "receptions");
+  stats.receivingYards += statNum(weeklyRow, "receiving_yards");
+  stats.rushingTds += statNum(weeklyRow, "rushing_tds");
+  stats.receivingTds += statNum(weeklyRow, "receiving_tds");
+});
+
+// Saisonkennzahlen je Spieler berechnen.
+rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
+  const snapShare = stats.teamSnaps > 0
+    ? (stats.playerSnaps / stats.teamSnaps) * 100
+    : 0;
+
+  const usageRate = stats.teamPlays > 0
+    ? ((stats.targets + stats.carries) / stats.teamPlays) * 100
+    : 0;
+
+  const yardsPerCarry = stats.carries > 0
+    ? stats.rushingYards / stats.carries
+    : 0;
+
+  const yardsPerCatch = stats.receptions > 0
+    ? stats.receivingYards / stats.receptions
+    : 0;
+
+  const totalTds = stats.rushingTds + stats.receivingTds;
+
+  rbWrTeEvaluationByBsId.set(bsId, {
+    position: stats.position,
+    snapShare,
+    usageRate,
+    yardsPerCarry,
+    yardsPerCatch,
+    totalTds,
+    tdValue: totalTds * snapShare,
+    rawStats: { ...stats }
+  });
+});
         
         if (
           !downloads.some(item => item.rows.length > 0) ||
