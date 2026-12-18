@@ -2315,6 +2315,48 @@ rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
     rawStats: { ...stats }
   });
 });
+
+        // RB, WR und TE jeweils separat bewerten.
+const rbWrTeMetricDefinitions = [
+  { key: "snapShare", scoreKey: "snapShareScore" },
+  { key: "usageRate", scoreKey: "usageRateScore" },
+  { key: "yardsPerCarry", scoreKey: "yardsPerCarryScore" },
+  { key: "yardsPerCatch", scoreKey: "yardsPerCatchScore" },
+  { key: "tdValue", scoreKey: "tdValueScore" }
+];
+
+["RB", "WR", "TE"].forEach(position => {
+  rbWrTeMetricDefinitions.forEach(metric => {
+    const items = [];
+
+    rbWrTeEvaluationByBsId.forEach((evaluation, bsId) => {
+      if (evaluation.position !== position) return;
+
+      items.push({
+        id: bsId,
+        value: evaluation[metric.key]
+      });
+    });
+
+    const scores = calculateRankScores(items, true);
+
+    rbWrTeEvaluationByBsId.forEach((evaluation, bsId) => {
+      if (evaluation.position !== position) return;
+
+      evaluation[metric.scoreKey] = scores.get(bsId) ?? 0;
+    });
+  });
+});
+
+// Gewichtete Gesamtpunktzahl berechnen.
+rbWrTeEvaluationByBsId.forEach(evaluation => {
+  evaluation.weightedScore =
+    evaluation.snapShareScore * 0.14 +
+    evaluation.usageRateScore * 0.26 +
+    evaluation.yardsPerCarryScore * 0.14 +
+    evaluation.yardsPerCatchScore * 0.26 +
+    evaluation.tdValueScore * 0.20;
+});
         
         if (
           !downloads.some(item => item.rows.length > 0) ||
