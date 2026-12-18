@@ -1886,7 +1886,7 @@ def build_performance_database():
 
         return count
 
-        def add_team_weekly_rows(path, year):
+    def add_team_weekly_rows(path, year):
         if not path.exists():
             print(f"Team weekly source missing: {path.name}")
             return []
