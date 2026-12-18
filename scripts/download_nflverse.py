@@ -1914,6 +1914,8 @@ def build_performance_database():
         return team_rows
 
     source_counts = defaultdict(int)
+    
+    team_weekly_rows = []
 
     for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
         source_counts["regular_season"] += add_rows(
