@@ -1683,7 +1683,11 @@ Object.values(appState.players).forEach(player => {
         ) {
           throw new Error("PerformanceDB hat ein ungültiges Format.");
         }
-
+  
+        teamWeeklyRows = Array.isArray(performanceDatabase.team_weekly)
+          ? performanceDatabase.team_weekly
+          : [];
+        
         // App-Spieler anhand ihrer dauerhaften BS-ID zuordnen.
 
         Object.values(appState.players).forEach(player => {
