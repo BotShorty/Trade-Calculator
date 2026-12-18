@@ -5079,7 +5079,45 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     )
   ].join("");
 
+  
+  const snapWeight = Number(weights.snaps ?? 10);
 
+  const snapSubContribution = (score, subWeight) =>
+    Number.isFinite(score)
+      ? (score / 100) *
+        (subWeight / 100) *
+        (snapWeight / 100) *
+        9999
+      : null;
+
+  const qb = detailPos === "QB" ? player.qbEvaluation : null;
+
+  const snapContent = qb ? [
+    subScoreBar(
+      qb.passingScore,
+      "Passing Yards / Attempt",
+      snapSubContribution(qb.passingScore, 20),
+      20
+    ),
+    subScoreBar(
+      qb.rushingScore,
+      "Rushing Yards / Carry",
+      snapSubContribution(qb.rushingScore, 35),
+      35
+    ),
+    subScoreBar(
+      qb.involvementScore,
+      "Offensive Beteiligung",
+      snapSubContribution(qb.involvementScore, 30),
+      30
+    ),
+    subScoreBar(
+      qb.tdIntScore,
+      "TD / INT-Verhältnis",
+      snapSubContribution(qb.tdIntScore, 15),
+      15
+    )
+  ].join("") : "";
   const contractScore = getContractDurationScore(player);
 
   return `
