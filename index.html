@@ -672,6 +672,29 @@
   </div>
 
   <script>
+
+        function toggleDrawer(open) {
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+
+      if (!drawer || !backdrop) return;
+
+      drawer.classList.toggle("open", open);
+      backdrop.style.display = open ? "block" : "none";
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(view => {
+        view.classList.toggle("active", view.id === `view-${viewName}`);
+      });
+
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", item.dataset.view === viewName);
+      });
+
+      toggleDrawer(false);
+    }
+    
     const APP_STORAGE_KEY = "dynasty_calc_state_v2"; 
     const APP_DB_NAME = "DynastyTradeCalculator";
     const APP_DB_VERSION = 1;
