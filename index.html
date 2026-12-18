@@ -3011,6 +3011,7 @@ if (top15) {
         stagedPlayers.forEach(({ data: player }) => {
         const bsId = String(player.internal_id || "").trim();
         player.qbEvaluation = qbEvaluationByBsId.get(bsId) || null;
+        player.rbWrTeEvaluation = rbWrTeEvaluationByBsId.get(bsId) || null;
 
         const gsisId = String(player.gsis_id || "").trim();
         if (!gsisId) return;
