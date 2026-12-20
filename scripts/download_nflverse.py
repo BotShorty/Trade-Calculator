@@ -2557,4 +2557,6 @@ build_contract_database()
 # Build the raw NFL performance database using permanent BS-IDs.
 build_performance_database()
 
+# Build the historical player database using permanent BS-IDs.
+build_history_database()
 
