@@ -18,7 +18,7 @@ DATA.mkdir(parents=True, exist_ok=True)
 
 CURRENT_YEAR = datetime.now().year
 YEARS_BACK = 7
-ROSTER_YEARS_BACK = 3
+ROSTER_YEARS_BACK = 7
 
 BASE = "https://github.com/nflverse/nflverse-data/releases/download"
 SLEEPER_URL = "https://api.sleeper.app/v1/players/nfl"
