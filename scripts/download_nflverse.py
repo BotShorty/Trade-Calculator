@@ -1525,6 +1525,61 @@ def build_history_database():
             snap_counts_by_season[
                 (bs_id, int(season))
             ] = snap_rows
+
+    # Team-Offense-Snaps je Spiel rekonstruieren
+    team_offensive_snaps_by_game = {}
+
+    team_snap_candidates = {}
+
+    for (bs_id, season), snap_rows in snap_counts_by_season.items():
+        for row in snap_rows:
+            if clean(row.get("game_type")).upper() != "REG":
+                continue
+
+            game_id = clean(row.get("game_id"))
+            team = clean(row.get("team"))
+
+            try:
+                offense_snaps = float(
+                    row.get("offense_snaps") or 0
+                )
+                offense_pct = float(
+                    row.get("offense_pct") or 0
+                )
+            except (ValueError, TypeError):
+                continue
+
+            if 0 < offense_pct <= 1:
+                offense_pct *= 100
+
+            if (
+                not game_id
+                or not team
+                or offense_snaps <= 0
+                or offense_pct <= 0
+            ):
+                continue
+
+            key = (season, game_id, team)
+            existing = team_snap_candidates.get(key)
+
+            if (
+                existing is None
+                or offense_pct > existing["offense_pct"]
+            ):
+                team_snap_candidates[key] = {
+                    "offense_snaps": offense_snaps,
+                    "offense_pct": offense_pct
+                }
+
+    for key, candidate in team_snap_candidates.items():
+        team_snaps = round(
+            candidate["offense_snaps"]
+            / (candidate["offense_pct"] / 100)
+        )
+
+        if team_snaps > 0:
+            team_offensive_snaps_by_game[key] = team_snaps
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
