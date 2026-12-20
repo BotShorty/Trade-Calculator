@@ -1365,6 +1365,29 @@ def build_history_database():
 
     players = player_db.get("players", {})
     resolve_external_id = build_external_id_resolver(players)
+
+        # Historische Stammdaten über die zentrale SpielerDB zuordnen
+    player_info_by_bs_id = {}
+
+    for row in load_nflverse_players():
+        gsis_id = clean(row.get("gsis_id"))
+
+        if not gsis_id:
+            continue
+
+        resolution = resolve_external_id("gsis_id", gsis_id)
+
+        if resolution["status"] != "matched":
+            continue
+
+        bs_id = resolution["bs_id"]
+
+        player_info_by_bs_id[bs_id] = {
+            "birth_date": clean(row.get("birth_date")),
+            "draft_year": clean(row.get("draft_year")),
+            "draft_number": clean(row.get("draft_number"))
+        }
+
     
     # Regular-Season-Spiele je Team und Woche erfassen
     team_week_games = defaultdict(set)
