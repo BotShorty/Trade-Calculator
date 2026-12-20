@@ -1406,7 +1406,7 @@ def build_history_database():
                     ].add(game_id)
 
     # Historische Verfügbarkeit anhand der Roster-Daten erfassen
-    availability_games = defaultdict(set)
+    availability_games = defaultdict(dict)
 
     for season in range(2019, CURRENT_YEAR + 1):
         roster_path = DATA / f"roster_weekly_{season}.csv"
@@ -1453,9 +1453,7 @@ def build_history_database():
                 for game_id in team_week_games.get(
                     (season, team, week), set()
                 ):
-                    availability_games[(bs_id, season)].add(
-                        game_id
-                    )
+                    availability_games[(bs_id, season)][game_id] = team
     # Fantasy-Punkte und Spiele je Spieler und Saison aggregieren
     fantasy_points_by_season = {}
 
