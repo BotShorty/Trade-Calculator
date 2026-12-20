@@ -1675,8 +1675,6 @@ def build_history_database():
             )
 
 
-
-            
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
@@ -1701,7 +1699,7 @@ def build_qb_availability_database():
     qb_records = {}
     unmatched_records = []
 
-    def get_record(gsis_id, team, week):
+def get_record(gsis_id, team, week):
         resolution = resolve_external_id("gsis_id", gsis_id)
 
         if resolution["status"] != "matched":
