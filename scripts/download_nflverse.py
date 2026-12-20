@@ -1450,9 +1450,12 @@ def build_history_database():
 
                 bs_id = resolution["bs_id"]
 
-                availability_games[(bs_id, season)].add(
-                    (team, week)
-                )
+                for game_id in team_week_games.get(
+                    (season, team, week), set()
+                ):
+                    availability_games[(bs_id, season)].add(
+                        game_id
+                    )
 
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
