@@ -1399,6 +1399,55 @@ def build_history_database():
                 if team and game_id:
                     team_games[(season, team)].add(game_id)
 
+    # Historische Verfügbarkeit anhand der Roster-Daten erfassen
+    availability_games = defaultdict(set)
+
+    for season in range(2019, CURRENT_YEAR + 1):
+        roster_path = DATA / f"roster_weekly_{season}.csv"
+
+        if not roster_path.exists():
+            raise RuntimeError(
+                f"HistoryDB: Roster-Datei {roster_path.name} fehlt."
+            )
+
+        with roster_path.open(
+            "r", encoding="utf-8-sig", newline=""
+        ) as file:
+            reader = csv.DictReader(file)
+
+            required = {
+                "gsis_id", "team", "week", "status"
+            }
+
+            if not required.issubset(reader.fieldnames or []):
+                raise RuntimeError(
+                    f"HistoryDB: Spalten in {roster_path.name} fehlen."
+                )
+
+            for row in reader:
+                if clean(row.get("status")) != "ACT":
+                    continue
+
+                gsis_id = clean(row.get("gsis_id"))
+                team = clean(row.get("team"))
+                week = clean(row.get("week"))
+
+                if not gsis_id or not team or not week:
+                    continue
+
+                resolution = resolve_external_id(
+                    "gsis_id", gsis_id
+                )
+
+                if resolution["status"] != "matched":
+                    continue
+
+                bs_id = resolution["bs_id"]
+
+                availability_games[(bs_id, season)].add(
+                    (team, week)
+                )
+
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
