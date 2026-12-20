@@ -1350,6 +1350,22 @@ def build_contract_database():
         f"Unmatched active contracts: {unmatched_count}"
     )
 
+def build_history_database():
+    player_db_path = ROOT / "_site" / "player_database.json"
+    performance_path = ROOT / "_site" / "performance_database.json"
+    output_path = ROOT / "_site" / "history_database.json"
+
+    player_db = json.loads(
+        player_db_path.read_text(encoding="utf-8")
+    )
+
+    performance_db = json.loads(
+        performance_path.read_text(encoding="utf-8")
+    )
+
+    players = player_db.get("players", {})
+    resolve_external_id = build_external_id_resolver(players)
+
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
