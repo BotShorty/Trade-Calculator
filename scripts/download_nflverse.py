@@ -1365,6 +1365,39 @@ def build_history_database():
 
     players = player_db.get("players", {})
     resolve_external_id = build_external_id_resolver(players)
+    
+    # Regular-Season-Spiele je Team erfassen
+    team_games = defaultdict(set)
+
+    games_path = DATA / "games.csv"
+
+    with games_path.open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.DictReader(file)
+
+        required = {
+            "season", "game_type", "game_id",
+            "home_team", "away_team"
+        }
+
+        if not required.issubset(reader.fieldnames or []):
+            raise RuntimeError(
+                "HistoryDB: Benötigte Spalten in games.csv fehlen."
+            )
+
+        for row in reader:
+            if clean(row.get("game_type")) != "REG":
+                continue
+
+            season = int(row["season"])
+            game_id = clean(row.get("game_id"))
+
+            for team_field in ("home_team", "away_team"):
+                team = clean(row.get(team_field))
+
+                if team and game_id:
+                    team_games[(season, team)].add(game_id)
 
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
