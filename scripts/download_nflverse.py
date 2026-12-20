@@ -1697,6 +1697,83 @@ def build_history_database():
                 active_game_count / total_team_games * 100
             )
 
+    # Vollständige Spieler-Saison-Datensätze zusammenführen
+    history_players = {}
+
+    all_player_seasons = (
+        set(fantasy_points_by_season)
+        | set(snap_share_by_season)
+        | set(availability_by_season)
+    )
+
+    for bs_id, season in sorted(all_player_seasons):
+        player_info = player_info_by_bs_id.get(bs_id, {})
+
+        # Geburtsdatum und Alter am 1. Januar berechnen
+        birth_date = None
+        birth_date_raw = player_info.get("birth_date")
+
+        if birth_date_raw:
+            try:
+                birth_date = datetime.strptime(
+                    birth_date_raw[:10], "%Y-%m-%d"
+                ).date()
+            except (ValueError, TypeError):
+                pass
+
+        age = None
+
+        if birth_date:
+            age = season - birth_date.year
+
+            if (birth_date.month, birth_date.day) > (1, 1):
+                age -= 1
+
+        # Draftjahr und Draftposition übernehmen
+        draft_year = None
+        draft_pick = None
+
+        try:
+            draft_year = int(player_info["draft_year"])
+        except (ValueError, TypeError, KeyError):
+            pass
+
+        try:
+            draft_pick = int(player_info["draft_pick"])
+        except (ValueError, TypeError, KeyError):
+            pass
+
+        # Karrierejahr: Draftjahr ist immer die Rookie-Saison
+        career_year = None
+
+        if draft_year is not None and season >= draft_year:
+            career_year = season - draft_year + 1
+
+        fantasy_data = fantasy_points_by_season.get(
+            (bs_id, season), {}
+        )
+
+        history_record = {
+            "bs_id": bs_id,
+            "season": season,
+            "age": age,
+            "draft_year": draft_year,
+            "draft_pick": draft_pick,
+            "career_year": career_year,
+            "total_points": fantasy_data.get("total_points"),
+            "games_played": fantasy_data.get("games_played"),
+            "ppg": fantasy_data.get("ppg"),
+            "snap_share": snap_share_by_season.get(
+                (bs_id, season)
+            ),
+            "availability": availability_by_season.get(
+                (bs_id, season)
+            )
+        }
+
+        history_players.setdefault(
+            bs_id, {"seasons": {}}
+        )["seasons"][str(season)] = history_record
 
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
