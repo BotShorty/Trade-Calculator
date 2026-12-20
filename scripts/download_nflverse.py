@@ -1366,7 +1366,7 @@ def build_history_database():
     players = player_db.get("players", {})
     resolve_external_id = build_external_id_resolver(players)
 
-        # Historische Stammdaten über die zentrale SpielerDB zuordnen
+    # Historische Stammdaten über die zentrale SpielerDB zuordnen
     player_info_by_bs_id = {}
 
     for row in load_nflverse_players():
