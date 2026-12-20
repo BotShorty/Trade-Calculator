@@ -1366,8 +1366,8 @@ def build_history_database():
     players = player_db.get("players", {})
     resolve_external_id = build_external_id_resolver(players)
     
-    # Regular-Season-Spiele je Team erfassen
-    team_games = defaultdict(set)
+    # Regular-Season-Spiele je Team und Woche erfassen
+    team_week_games = defaultdict(set)
 
     games_path = DATA / "games.csv"
 
@@ -1377,7 +1377,7 @@ def build_history_database():
         reader = csv.DictReader(file)
 
         required = {
-            "season", "game_type", "game_id",
+            "season", "week", "game_type", "game_id",
             "home_team", "away_team"
         }
 
@@ -1391,13 +1391,19 @@ def build_history_database():
                 continue
 
             season = int(row["season"])
+            week = clean(row.get("week"))
             game_id = clean(row.get("game_id"))
+
+            if not week or not game_id:
+                continue
 
             for team_field in ("home_team", "away_team"):
                 team = clean(row.get(team_field))
 
-                if team and game_id:
-                    team_games[(season, team)].add(game_id)
+                if team:
+                    team_week_games[
+                        (season, team, week)
+                    ].add(game_id)
 
     # Historische Verfügbarkeit anhand der Roster-Daten erfassen
     availability_games = defaultdict(set)
