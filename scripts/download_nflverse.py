@@ -1648,6 +1648,28 @@ def build_history_database():
             total_player_snaps += player_game["snaps"]
             total_team_snaps += team_snaps
 
+            # Verfügbarkeit je Spieler und Saison berechnen
+    availability_by_season = {}
+
+    for (bs_id, season), active_games in availability_games.items():
+        active_game_count = len(active_games)
+
+        team_game_counts = [
+            len(team_regular_games[(season, team)])
+            for team in set(active_games.values())
+        ]
+
+        if not team_game_counts:
+            continue
+
+        total_team_games = max(team_game_counts)
+
+        if total_team_games > 0:
+            availability_by_season[(bs_id, season)] = (
+                active_game_count / total_team_games * 100
+            )
+
+
         if complete_data and total_team_snaps > 0:
             snap_share_by_season[(bs_id, season)] = (
                 total_player_snaps / total_team_snaps * 100
