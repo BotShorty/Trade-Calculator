@@ -1815,6 +1815,23 @@ def build_history_database():
         for season, record in player_data["seasons"].items():
             existing_seasons[season] = record
 
+    # HistoryDB dauerhaft speichern
+    existing_history_db["players"] = existing_history_players
+
+    output_path.write_text(
+        json.dumps(
+            existing_history_db,
+            ensure_ascii=False,
+            indent=2
+        ) + "\n",
+        encoding="utf-8"
+    )
+
+    print(
+        f"HistoryDB gespeichert: "
+        f"{len(existing_history_players)} Spieler"
+    )
+
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
