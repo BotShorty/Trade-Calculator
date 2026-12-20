@@ -1856,11 +1856,11 @@ def build_qb_availability_database():
     qb_records = {}
     unmatched_records = []
 
-def get_record(gsis_id, team, week):
+    def get_record(gsis_id, team, week):
         resolution = resolve_external_id("gsis_id", gsis_id)
 
         if resolution["status"] != "matched":
-    def get_record(gsis_id, team, week):
+            unmatched_records.append({
                 "gsis_id": gsis_id,
                 "team": team,
                 "week": week,
