@@ -1860,7 +1860,7 @@ def get_record(gsis_id, team, week):
         resolution = resolve_external_id("gsis_id", gsis_id)
 
         if resolution["status"] != "matched":
-            unmatched_records.append({
+    def get_record(gsis_id, team, week):
                 "gsis_id": gsis_id,
                 "team": team,
                 "week": week,
