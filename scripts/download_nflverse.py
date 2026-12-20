@@ -1405,6 +1405,13 @@ def build_history_database():
                         (season, team, week)
                     ].add(game_id)
 
+    # Anzahl der Regular-Season-Spiele je Team und Saison
+    team_regular_games = defaultdict(set)
+
+    for (season, team, week), game_ids in team_week_games.items():
+        team_regular_games[(season, team)].update(game_ids)
+
+    
     # Historische Verfügbarkeit anhand der Roster-Daten erfassen
     availability_games = defaultdict(dict)
 
