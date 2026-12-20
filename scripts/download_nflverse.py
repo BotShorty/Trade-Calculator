@@ -1591,13 +1591,10 @@ def build_history_database():
                 continue
 
             game_id = clean(row.get("game_id"))
-
-            if not game_id:
-                continue
-
+            team = clean(row.get("team"))
             raw_snaps = clean(row.get("offense_snaps"))
 
-            if raw_snaps == "":
+            if not game_id or not team or raw_snaps == "":
                 continue
 
             try:
@@ -1610,7 +1607,11 @@ def build_history_database():
 
             key = (bs_id, season, game_id)
 
-            player_offensive_snaps_by_game[key] = player_snaps
+            player_offensive_snaps_by_game[key] = {
+                "snaps": player_snaps,
+                "team": team
+            }
+
             
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
