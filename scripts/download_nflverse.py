@@ -1618,19 +1618,20 @@ def build_history_database():
         total_team_snaps = 0
         complete_data = True
 
-        for game_id in active_games:
+        for game_id, roster_team in active_games.items():
             player_game = player_offensive_snaps_by_game.get(
                 (bs_id, season, game_id)
             )
 
-            if player_game is None:
+            if (
+                player_game is None
+                or player_game["team"] != roster_team
+            ):
                 complete_data = False
                 break
 
-            team = player_game["team"]
-
             team_snaps = team_offensive_snaps_by_game.get(
-                (season, game_id, team)
+                (season, game_id, roster_team)
             )
 
             if team_snaps is None or team_snaps <= 0:
