@@ -1578,6 +1578,36 @@ def build_history_database():
             / (candidate["offense_pct"] / 100)
         )
 
+            # Spieler-Offense-Snaps je Spiel erfassen
+    player_offensive_snaps_by_game = {}
+
+    for (bs_id, season), snap_rows in snap_counts_by_season.items():
+        for row in snap_rows:
+            if clean(row.get("game_type")).upper() != "REG":
+                continue
+
+            game_id = clean(row.get("game_id"))
+
+            if not game_id:
+                continue
+
+            raw_snaps = clean(row.get("offense_snaps"))
+
+            if raw_snaps == "":
+                continue
+
+            try:
+                player_snaps = float(raw_snaps)
+            except (ValueError, TypeError):
+                continue
+
+            if player_snaps < 0:
+                continue
+
+            key = (bs_id, season, game_id)
+
+            player_offensive_snaps_by_game[key] = player_snaps
+
         if team_snaps > 0:
             team_offensive_snaps_by_game[key] = team_snaps
 def build_qb_availability_database():
