@@ -1456,6 +1456,52 @@ def build_history_database():
                     availability_games[(bs_id, season)].add(
                         game_id
                     )
+    # Fantasy-Punkte und Spiele je Spieler und Saison aggregieren
+    fantasy_points_by_season = {}
+
+    for bs_id, player_data in performance_db.get(
+        "players", {}
+    ).items():
+
+        for season, season_data in player_data.get(
+            "seasons", {}
+        ).items():
+
+            regular_rows = season_data.get(
+                "regular_season", []
+            )
+
+            if not regular_rows:
+                continue
+
+            # Die Regular-Season-Daten enthalten eine Saisonzeile.
+            row = regular_rows[0]
+
+            raw_points = clean(
+                row.get("fantasy_points_ppr")
+            )
+            raw_games = clean(row.get("games"))
+
+            # Fehlende Werte bleiben fehlend und werden nicht zu 0.
+            if not raw_points or not raw_games:
+                continue
+
+            try:
+                total_points = float(raw_points)
+                games_played = int(float(raw_games))
+            except (ValueError, TypeError):
+                continue
+
+            if games_played <= 0:
+                continue
+
+            fantasy_points_by_season[
+                (bs_id, int(season))
+            ] = {
+                "total_points": total_points,
+                "games_played": games_played,
+                "ppg": total_points / games_played
+            }
 
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
