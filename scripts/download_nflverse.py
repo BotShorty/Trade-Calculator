@@ -1572,8 +1572,6 @@ def build_history_database():
                     "offense_pct": offense_pct
                 }
 
-    for key, candidate in team_snap_candidates.items():
-
     # Team-Offense-Snaps je Spiel speichern
     for key, candidate in team_snap_candidates.items():
         team_snaps = round(
@@ -1613,9 +1611,7 @@ def build_history_database():
             key = (bs_id, season, game_id)
 
             player_offensive_snaps_by_game[key] = player_snaps
-        
-        if team_snaps > 0:
-            team_offensive_snaps_by_game[key] = team_snaps
+            
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
