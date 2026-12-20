@@ -1355,6 +1355,23 @@ def build_history_database():
     performance_path = ROOT / "_site" / "performance_database.json"
     output_path = ROOT / "_site" / "history_database.json"
 
+    # Vorhandene HistoryDB laden oder leere Datenbank vorbereiten
+    if output_path.exists():
+        existing_history_db = json.loads(
+            output_path.read_text(encoding="utf-8")
+        )
+    else:
+        existing_history_db = {"players": {}}
+
+    existing_history_players = existing_history_db.get(
+        "players", {}
+    )
+
+    if not isinstance(existing_history_players, dict):
+        raise RuntimeError(
+            "HistoryDB: Ungültige Datenstruktur in players."
+        )
+
     player_db = json.loads(
         player_db_path.read_text(encoding="utf-8")
     )
