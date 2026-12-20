@@ -1792,6 +1792,29 @@ def build_history_database():
             bs_id, {"seasons": {}}
         )["seasons"][str(season)] = history_record
 
+    # Neue Spielerdaten mit der vorhandenen HistoryDB zusammenführen
+    for bs_id, player_data in history_players.items():
+        existing_player = existing_history_players.setdefault(
+            bs_id, {"seasons": {}}
+        )
+
+        if not isinstance(existing_player, dict):
+            raise RuntimeError(
+                f"HistoryDB: Ungültiger Spielerdatensatz für {bs_id}."
+            )
+
+        existing_seasons = existing_player.setdefault(
+            "seasons", {}
+        )
+
+        if not isinstance(existing_seasons, dict):
+            raise RuntimeError(
+                f"HistoryDB: Ungültige Saisondaten für {bs_id}."
+            )
+
+        for season, record in player_data["seasons"].items():
+            existing_seasons[season] = record
+
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
