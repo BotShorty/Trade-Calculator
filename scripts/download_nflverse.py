@@ -1658,10 +1658,6 @@ def build_history_database():
 
     for (bs_id, season), active_games in availability_games.items():
         active_game_count = len(active_games)
-
-        team_game_counts = [
-            len(team_regular_games[(season, team)])
-            for team in set(active_games.values())
         ]
 
         if not team_game_counts:
