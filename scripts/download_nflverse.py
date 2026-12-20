@@ -1503,6 +1503,28 @@ def build_history_database():
                 "ppg": total_points / games_played
             }
 
+
+    # Snap-Datensätze je Spieler und Saison sammeln
+    snap_counts_by_season = {}
+
+    for bs_id, player_data in performance_db.get(
+        "players", {}
+    ).items():
+
+        for season, season_data in player_data.get(
+            "seasons", {}
+        ).items():
+
+            snap_rows = season_data.get(
+                "snap_counts", []
+            )
+
+            if not snap_rows:
+                continue
+
+            snap_counts_by_season[
+                (bs_id, int(season))
+            ] = snap_rows
 def build_qb_availability_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     output_path = ROOT / "_site" / "qb_availability_database.json"
