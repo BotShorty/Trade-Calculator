@@ -1949,6 +1949,15 @@ def build_history_database():
             elif draft_year is not None:
                 draft_pick = 399
 
+            
+        # Höchste Draftposition des jeweiligen Draftjahres
+        draft_max_pick = None
+
+        if draft_year is not None:
+            draft_max_pick = draft_max_pick_by_year.get(
+                draft_year
+            )
+
         # Karrierejahr: Draftjahr ist immer die Rookie-Saison
         career_year = None
 
@@ -1964,7 +1973,9 @@ def build_history_database():
             "season": season,
             "age": age,
             "draft_year": draft_year,
+            "draft_round": draft_round,
             "draft_pick": draft_pick,
+            "draft_max_pick": draft_max_pick,
             "career_year": career_year,
             "total_points": fantasy_data.get("total_points"),
             "games_played": fantasy_data.get("games_played"),
