@@ -789,7 +789,7 @@ def build_player_id_map():
                 if pfr_id and pfr_to_gsis[pfr_id] == {gsis}:
                     record["pfr_id"] = pfr_id
 
-                            profile_matches = nflverse_profile_by_gsis.get(
+                profile_matches = nflverse_profile_by_gsis.get(
                     gsis, set()
                 )
 
