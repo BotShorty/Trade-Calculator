@@ -1730,22 +1730,16 @@ def build_history_database():
     player_info_by_bs_id = {}
 
     for row in load_nflverse_players():
-        gsis_id = clean(row.get("gsis_id"))
 
-        if not gsis_id:
+    for bs_id, player in players.items():
+        if not isinstance(player, dict):
             continue
-
-        resolution = resolve_external_id("gsis_id", gsis_id)
-
-        if resolution["status"] != "matched":
-            continue
-
-        bs_id = resolution["bs_id"]
 
         player_info_by_bs_id[bs_id] = {
-        "birth_date": clean(row.get("birth_date"))
+            "birth_date": clean(player.get("birth_date")),
+            "height_inches": clean(player.get("height_inches")),
+            "weight_lbs": clean(player.get("weight_lbs"))
         }
-
     
     # Regular-Season-Spiele je Team und Woche erfassen
     team_week_games = defaultdict(set)
