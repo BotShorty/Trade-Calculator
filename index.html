@@ -7744,6 +7744,14 @@ if (appState.lastSyncTimestamp) {
         }
       }
       buildLeaguePicksFromStandings();
+      try {
+  await loadPlayerDatabase(true);
+} catch (error) {
+  console.error(
+    "SpielerDB konnte beim App-Start nicht geladen werden:",
+    error
+  );
+}
       await persistLocalState();
       renderDashboard();
       const savedSyncStatus = document.getElementById("sync-status-text");
