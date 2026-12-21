@@ -2049,6 +2049,11 @@ rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
     ? stats.receivingYards / stats.receptions
     : 0;
 
+  const offensiveValue =
+    stats.receptions +
+    (stats.receivingYards * 0.1) +
+    (stats.rushingYards * 0.1);
+
   const totalTds = stats.rushingTds + stats.receivingTds;
 
   rbWrTeEvaluationByBsId.set(bsId, {
