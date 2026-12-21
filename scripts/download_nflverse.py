@@ -369,6 +369,33 @@ def load_nflverse_players():
     path = DATA / "players.csv"
     with path.open("r", encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
+
+def load_nflverse_draft_picks():
+    path = DATA / "draft_picks.csv"
+
+    with path.open("r", encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+
+        required = {
+            "season",
+            "round",
+            "pick",
+            "gsis_id"
+        }
+
+        if not required.issubset(reader.fieldnames or []):
+            raise RuntimeError(
+                "Draft-Picks-CSV: Benötigte Spalten fehlen."
+            )
+
+        rows = list(reader)
+
+    if not rows:
+        raise RuntimeError(
+            "Draft-Picks-CSV enthält keine Datensätze."
+        )
+
+    return rows
                     
 
 
