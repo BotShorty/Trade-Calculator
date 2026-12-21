@@ -1729,8 +1729,6 @@ def build_history_database():
     # Historische Stammdaten über die zentrale SpielerDB zuordnen
     player_info_by_bs_id = {}
 
-    for row in load_nflverse_players():
-
     for bs_id, player in players.items():
         if not isinstance(player, dict):
             continue
