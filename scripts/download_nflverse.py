@@ -2537,6 +2537,11 @@ download(
     DATA / "players.csv"
 )
 
+download(
+    f"{BASE}/draft_picks/draft_picks.csv",
+    DATA / "draft_picks.csv"
+)
+
 download_contracts()
 
 download(
