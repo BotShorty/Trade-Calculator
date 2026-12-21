@@ -2103,12 +2103,12 @@ const rbWrTeMetricDefinitions = [
 });
 
 // Gewichtete Gesamtpunktzahl berechnen.
+// Gewichtete Gesamtpunktzahl berechnen.
 rbWrTeEvaluationByBsId.forEach(evaluation => {
-  evaluation.weightedScore =
+evaluation.weightedScore =
     evaluation.snapShareScore * 0.14 +
     evaluation.usageRateScore * 0.26 +
-    evaluation.yardsPerCarryScore * 0.14 +
-    evaluation.yardsPerCatchScore * 0.26 +
+    evaluation.offensiveValueScore * 0.40 +
     evaluation.tdValueScore * 0.20;
 });
         
