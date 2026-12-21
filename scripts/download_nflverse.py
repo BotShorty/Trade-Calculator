@@ -1688,64 +1688,8 @@ def build_history_database():
         bs_id = resolution["bs_id"]
 
         player_info_by_bs_id[bs_id] = {
-            "birth_date": clean(row.get("birth_date")),
-            "draft_year": clean(row.get("draft_year")),
-            "draft_round": clean(row.get("draft_round")),
-            "draft_pick": clean(row.get("draft_pick"))
+        "birth_date": clean(row.get("birth_date"))
         }
-
-    # Draft-Picks als zweite Quelle über die zentrale SpielerDB zuordnen
-    draft_pick_info_by_bs_id = {}
-    draft_pick_conflicts = set()
-    draft_max_pick_by_year = {}
-
-    for row in load_nflverse_draft_picks():
-        try:
-            draft_year = int(row.get("season"))
-            draft_round = int(row.get("round"))
-            draft_pick = int(row.get("pick"))
-        except (ValueError, TypeError):
-            continue
-
-        if draft_year < 1936 or draft_pick < 1:
-            continue
-
-        draft_max_pick_by_year[draft_year] = max(
-            draft_max_pick_by_year.get(draft_year, 0),
-            draft_pick
-        )
-
-        resolution = resolve_external_id(
-            "gsis_id",
-            row.get("gsis_id")
-        )
-
-        if resolution["status"] != "matched":
-            resolution = resolve_external_id(
-                "pfr_id",
-                row.get("pfr_player_id")
-            )
-
-        if resolution["status"] != "matched":
-            continue
-
-        bs_id = resolution["bs_id"]
-
-        pick_info = {
-            "draft_year": draft_year,
-            "draft_round": draft_round,
-            "draft_pick": draft_pick
-        }
-
-        existing = draft_pick_info_by_bs_id.get(bs_id)
-
-        if existing and existing != pick_info:
-            draft_pick_conflicts.add(bs_id)
-        else:
-            draft_pick_info_by_bs_id[bs_id] = pick_info
-
-    for bs_id in draft_pick_conflicts:
-        draft_pick_info_by_bs_id.pop(bs_id, None)
 
     
     # Regular-Season-Spiele je Team und Woche erfassen
