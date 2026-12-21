@@ -2060,13 +2060,14 @@ rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
     position: stats.position,
     snapShare,
     usageRate,
+    offensiveValue,
     yardsPerCarry,
     yardsPerCatch,
     totalTds,
     tdValue: totalTds * snapShare,
     rawStats: { ...stats }
   });
-});
+  });
 
         // RB, WR und TE jeweils separat bewerten.
 const rbWrTeMetricDefinitions = [
