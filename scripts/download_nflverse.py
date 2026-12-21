@@ -1377,6 +1377,267 @@ def build_contract_database():
         f"Unmatched active contracts: {unmatched_count}"
     )
 
+def build_player_draft_data():
+    player_db_path = ROOT / "_site" / "player_database.json"
+    performance_path = ROOT / "_site" / "performance_database.json"
+
+    player_db = json.loads(
+        player_db_path.read_text(encoding="utf-8")
+    )
+    performance_db = json.loads(
+        performance_path.read_text(encoding="utf-8")
+    )
+
+    players = player_db.get("players", {})
+    resolve_external_id = build_external_id_resolver(players)
+
+    def to_int(value):
+        value = clean(value)
+
+        if value is None:
+            return None
+
+        try:
+            return int(float(value))
+        except (ValueError, TypeError):
+            return None
+
+    # Draft-Maximalpositionen je Jahr erfassen.
+    draft_max_pick_by_year = {}
+
+    # Sekundärquelle: Draft-Picks.
+    secondary_by_bs_id = {}
+    secondary_conflicts = set()
+
+    for row in load_nflverse_draft_picks():
+        draft_year = to_int(row.get("season"))
+        draft_round = to_int(row.get("round"))
+        draft_pick = to_int(row.get("pick"))
+
+        if (
+            draft_year is None
+            or draft_year < 1936
+            or draft_pick is None
+            or draft_pick < 1
+        ):
+            continue
+
+        draft_max_pick_by_year[draft_year] = max(
+            draft_max_pick_by_year.get(draft_year, 0),
+            draft_pick
+        )
+
+        resolution = resolve_external_id(
+            "gsis_id",
+            row.get("gsis_id")
+        )
+
+        if resolution["status"] != "matched":
+            resolution = resolve_external_id(
+                "pfr_id",
+                row.get("pfr_player_id")
+            )
+
+        if resolution["status"] != "matched":
+            continue
+
+        bs_id = resolution["bs_id"]
+
+        pick_info = {
+            "draft_year": draft_year,
+            "draft_round": draft_round,
+            "draft_pick": draft_pick
+        }
+
+        existing = secondary_by_bs_id.get(bs_id)
+
+        if existing and existing != pick_info:
+            secondary_conflicts.add(bs_id)
+        else:
+            secondary_by_bs_id[bs_id] = pick_info
+
+    for bs_id in secondary_conflicts:
+        secondary_by_bs_id.pop(bs_id, None)
+
+    # Primärquelle: players.csv.
+    primary_by_bs_id = {}
+    primary_conflicts = set()
+
+    for row in load_nflverse_players():
+        resolution = resolve_external_id(
+            "gsis_id",
+            row.get("gsis_id")
+        )
+
+        if resolution["status"] != "matched":
+            continue
+
+        bs_id = resolution["bs_id"]
+
+        draft_year = to_int(row.get("draft_year"))
+
+        if draft_year is None or draft_year < 1936:
+            continue
+
+        draft_info = {
+            "draft_year": draft_year,
+            "draft_round": to_int(row.get("draft_round")),
+            "draft_pick": to_int(row.get("draft_ovr"))
+        }
+
+        existing = primary_by_bs_id.get(bs_id)
+
+        if existing and existing != draft_info:
+            primary_conflicts.add(bs_id)
+        else:
+            primary_by_bs_id[bs_id] = draft_info
+
+    for bs_id in primary_conflicts:
+        primary_by_bs_id.pop(bs_id, None)
+
+    # Erste nachweisbare Snap-Saison je Spieler ermitteln.
+    first_snap_year_by_bs_id = {}
+    invalid_snap_year_by_bs_id = {}
+
+    for bs_id, player_data in performance_db.get(
+        "players", {}
+    ).items():
+
+        for season, season_data in player_data.get(
+            "seasons", {}
+        ).items():
+
+            try:
+                season_year = int(season)
+            except (ValueError, TypeError):
+                continue
+
+            for row in season_data.get("snap_counts", []):
+                if clean(row.get("game_type")).upper() != "REG":
+                    continue
+
+                snap_values = [
+                    row.get("offense_snaps"),
+                    row.get("defense_snaps"),
+                    row.get("st_snaps")
+                ]
+
+                valid_values = []
+                invalid_data = False
+
+                for raw_value in snap_values:
+                    value = clean(raw_value)
+
+                    if value is None:
+                        continue
+
+                    try:
+                        number = float(value)
+
+                        if number < 0:
+                            invalid_data = True
+                        else:
+                            valid_values.append(number)
+
+                    except (ValueError, TypeError):
+                        invalid_data = True
+
+                if invalid_data:
+                    invalid_snap_year_by_bs_id[bs_id] = min(
+                        season_year,
+                        invalid_snap_year_by_bs_id.get(
+                            bs_id, season_year
+                        )
+                    )
+
+                if any(value > 0 for value in valid_values):
+                    first_snap_year_by_bs_id[bs_id] = min(
+                        season_year,
+                        first_snap_year_by_bs_id.get(
+                            bs_id, season_year
+                        )
+                    )
+
+    # Draftdaten für jeden Spieler der SpielerDB festlegen.
+    for bs_id, player in players.items():
+        draft_year = None
+        draft_round = None
+        draft_pick = None
+
+        primary = primary_by_bs_id.get(bs_id)
+        secondary = secondary_by_bs_id.get(bs_id)
+
+        # 1. Primärquelle hat Vorrang.
+        if primary:
+            draft_year = primary["draft_year"]
+            draft_round = primary["draft_round"]
+            draft_pick = primary["draft_pick"]
+
+            # Sekundärquelle nur bei identischem Draftjahr verwenden.
+            if secondary and secondary["draft_year"] == draft_year:
+                if draft_round is None:
+                    draft_round = secondary["draft_round"]
+
+                if draft_pick is None:
+                    draft_pick = secondary["draft_pick"]
+
+        # 2. Sekundärquelle nur, wenn Primärquelle kein Draftjahr liefert.
+        elif secondary:
+            draft_year = secondary["draft_year"]
+            draft_round = secondary["draft_round"]
+            draft_pick = secondary["draft_pick"]
+
+        # 3. Draftjahr nur bei fehlendem echten Draftjahr ableiten.
+        inferred_draft_year = False
+
+        if draft_year is None:
+            invalid_year = invalid_snap_year_by_bs_id.get(bs_id)
+            first_year = first_snap_year_by_bs_id.get(bs_id)
+
+            if invalid_year is not None:
+                draft_year = invalid_year
+                inferred_draft_year = True
+
+            elif first_year is not None:
+                draft_year = first_year
+                inferred_draft_year = True
+
+        # 4. Fehlende Draftposition kennzeichnen.
+        if draft_pick is None:
+            if inferred_draft_year:
+                draft_pick = 499
+
+            elif draft_year is not None:
+                draft_pick = 399
+
+        draft_max_pick = None
+
+        if draft_year is not None:
+            draft_max_pick = draft_max_pick_by_year.get(
+                draft_year
+            )
+
+        player["draft_year"] = draft_year
+        player["draft_round"] = draft_round
+        player["draft_pick"] = draft_pick
+        player["draft_max_pick"] = draft_max_pick
+
+    # SpielerDB sicher und vollständig speichern.
+    output = json.dumps(
+        player_db,
+        indent=2,
+        ensure_ascii=False
+    ) + "\n"
+
+    temp_path = player_db_path.with_suffix(".tmp")
+    temp_path.write_text(output, encoding="utf-8")
+    temp_path.replace(player_db_path)
+
+    print(
+        f"Draftdaten in SpielerDB aktualisiert: "
+        f"{len(players)} Spieler"
+    )
+
 def build_history_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     performance_path = ROOT / "_site" / "performance_database.json"
