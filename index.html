@@ -2041,14 +2041,6 @@ rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
     ? ((stats.targets + stats.carries) / stats.teamPlays) * 100
     : 0;
 
-  const yardsPerCarry = stats.carries > 0
-    ? stats.rushingYards / stats.carries
-    : 0;
-
-  const yardsPerCatch = stats.receptions > 0
-    ? stats.receivingYards / stats.receptions
-    : 0;
-
   const offensiveValue =
     stats.receptions +
     (stats.receivingYards * 0.1) +
@@ -2061,8 +2053,6 @@ rbWrTeRawStatsByBsId.forEach((stats, bsId) => {
     snapShare,
     usageRate,
     offensiveValue,
-    yardsPerCarry,
-    yardsPerCatch,
     totalTds,
     tdValue: totalTds * snapShare,
     rawStats: { ...stats }
