@@ -5853,13 +5853,9 @@ return {
 };
     }
 
-    async function loadPlayerDatabaseDraftData(mapData) {
-  if (
-    !mapData ||
-    !mapData.players ||
-    typeof mapData.players !== "object"
-  ) {
-    throw new Error("Ungültige BS-ID-Registry für Draftdaten.");
+async function loadPlayerDatabase(forceReload = false) {
+  if (appState.playerDatabase && !forceReload) {
+    return appState.playerDatabase;
   }
 
   const response = await fetch("./player_database.json", {
@@ -5868,7 +5864,7 @@ return {
 
   if (!response.ok) {
     throw new Error(
-      `SpielerDB für Draftdaten nicht abrufbar (HTTP ${response.status}).`
+      `SpielerDB nicht abrufbar (HTTP ${response.status}).`
     );
   }
 
@@ -5883,38 +5879,15 @@ return {
     throw new Error("SpielerDB hat ein ungültiges Format.");
   }
 
-  let matchedCount = 0;
+  appState.playerDatabase = playerDatabase;
 
-  Object.entries(mapData.players).forEach(([bsId, registryPlayer]) => {
-    const player = playerDatabase.players[bsId];
+  console.log(
+    "SpielerDB geladen:",
+    Object.keys(playerDatabase.players).length,
+    "Spieler"
+  );
 
-    if (!player) {
-      throw new Error(
-        `SpielerDB enthält keine Draftdaten für ${bsId}.`
-      );
-    }
-
-    if (
-      player.internal_id &&
-      player.internal_id !== bsId
-    ) {
-      throw new Error(
-        `Widersprüchliche BS-ID in der SpielerDB: ${bsId}.`
-      );
-    }
-
-    registryPlayer.draft_year = player.draft_year ?? null;
-    registryPlayer.draft_round = player.draft_round ?? null;
-    registryPlayer.draft_pick = player.draft_pick ?? null;
-    registryPlayer.draft_max_pick = player.draft_max_pick ?? null;
-
-    matchedCount++;
-  });
-
-  return {
-    matched: matchedCount,
-    total: Object.keys(mapData.players).length
-  };
+  return playerDatabase;
 }
 
 function buildBsIdResolver(mapData) {
