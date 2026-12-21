@@ -1857,49 +1857,6 @@ def build_history_database():
                 (bs_id, int(season))
             ] = snap_rows
 
-        # Erste nachweisbare Einsatzsaison je Spieler ermitteln
-    first_snap_year_by_bs_id = {}
-    invalid_snap_year_by_bs_id = {}
-
-    for (bs_id, season), snap_rows in snap_counts_by_season.items():
-        for row in snap_rows:
-            if clean(row.get("game_type")).upper() != "REG":
-                continue
-
-            snap_values = [
-                clean(row.get("offense_snaps")),
-                clean(row.get("defense_snaps")),
-                clean(row.get("st_snaps"))
-            ]
-
-            valid_values = []
-            invalid_data = False
-
-            for value in snap_values:
-                if value is None:
-                    continue
-
-                try:
-                    number = float(value)
-                    if number < 0:
-                        invalid_data = True
-                    else:
-                        valid_values.append(number)
-                except (ValueError, TypeError):
-                    invalid_data = True
-
-            if invalid_data:
-                invalid_snap_year_by_bs_id[bs_id] = min(
-                    season,
-                    invalid_snap_year_by_bs_id.get(bs_id, season)
-                )
-
-            if any(value > 0 for value in valid_values):
-                first_snap_year_by_bs_id[bs_id] = min(
-                    season,
-                    first_snap_year_by_bs_id.get(bs_id, season)
-                )
-
     # Team-Offense-Snaps je Spiel rekonstruieren
     team_offensive_snaps_by_game = {}
 
