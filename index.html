@@ -5218,6 +5218,15 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   );
   const group = getPositionGroup(detailPos);
 
+    const playerBsId = String(
+    player?.internal_id || player?.bs_id || player?.bsId || ""
+  ).trim();
+
+  const draftPlayer =
+    /^BS_[0-9A-F]{4}$/.test(playerBsId)
+      ? appState.playerDatabase?.players?.[playerBsId]
+      : null;
+
   const weights = appState.valuationWeights || {};
   const performanceWeight = Number(weights.performance ?? 30);
 
@@ -5286,12 +5295,12 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         <span style="float:right;">${format(points)} P.</span>
       </summary>
       <div style="padding:8px 4px 2px;">
-                ${title === "Draftkapital" ? `
+        ${title === "Draftkapital" ? `
           <div class="muted" style="display:flex;justify-content:space-between;gap:6px;font-size:11px;margin-bottom:8px;flex-wrap:wrap;">
-            <span>Jahr: <strong>${player.draftYear ?? "–"}</strong></span>
-            <span>Runde: <strong>${player.draftRound ?? "–"}</strong></span>
-            <span>Pick: <strong>${player.draftPick ?? "–"}</strong></span>
-            <span>Overall: <strong>${player.draftPick ?? "–"}</strong></span>
+            <span>Jahr: <strong>${draftPlayer?.draft_year ?? "–"}</strong></span>
+            <span>Runde: <strong>${draftPlayer?.draft_round ?? "–"}</strong></span>
+            <span>Pick: <strong>${draftPlayer?.draft_pick ?? "–"}</strong></span>
+            <span>Overall: <strong>${draftPlayer?.draft_pick ?? "–"}</strong></span>
           </div>
         ` : ""}
         ${scoreBar(score, "Bewertung", points, weight)}
