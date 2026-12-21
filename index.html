@@ -5454,7 +5454,8 @@ function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
 
   const byExternalId = new Map();
   const ambiguousIds = new Set();
-
+      
+    rows.forEach(row => {
     const pfrId = String(row.pfr_id || "").trim();
     const gsisId = String(row.gsis_id || "").trim();
 
@@ -5507,17 +5508,10 @@ function togglePlayerEvaluationDetails(playerId, strategyKey, pos, trigger) {
       : null;
   }
 
-    ambiguousDraftExternalIds.forEach(key => {
-  draftByExternalId.delete(key);
-});
-
 return {
   resolve,
   resolveSleeperIdFromCsv: buildSleeperCsvIdResolver(rows),
   ambiguousCount: ambiguousIds.size,
-  draftBySleeper: bySleeper,
-  draftByExternalId,
-  draftMaxPickByYear,
   ambiguousDraftCount: ambiguousDraftExternalIds.size
 };
     }
