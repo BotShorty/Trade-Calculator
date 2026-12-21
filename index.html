@@ -6316,11 +6316,6 @@ if (!internalId) {
             sleeper_id_csv: csvSleeperId,
             sleeper_id: sleeperIdUsed,
             internal_id: internalId,
-            draftStatus: draftMatch?.draftStatus || previousPlayer.draftStatus || "unknown",
-            draftYear: draftMatch?.draftYear ?? previousPlayer.draftYear ?? null,
-            draftRound: draftMatch?.draftRound ?? previousPlayer.draftRound ?? null,
-            draftPick: draftMatch?.draftPick ?? previousPlayer.draftPick ?? null,
-            draftMaxPick,
 
             pfr_id: String(p.pfr_id || "").trim() ||
               crosswalkMatch?.pfrId ||
