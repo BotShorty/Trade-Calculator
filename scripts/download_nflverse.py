@@ -2144,6 +2144,18 @@ def build_history_database():
                 f"HistoryDB: Ungültige Saisondaten für {bs_id}."
             )
 
+        # Stammdaten aus der SpielerDB übernehmen
+        for field in (
+            "birth_date",
+            "height_inches",
+            "weight_lbs",
+            "draft_year",
+            "draft_pick"
+        ):
+            if field in player_data:
+                existing_player[field] = player_data[field]
+
+        # Historische Saisondaten übernehmen
         for season, record in player_data["seasons"].items():
             existing_seasons[season] = record
 
