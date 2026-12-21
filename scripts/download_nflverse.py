@@ -1660,6 +1660,35 @@ def build_history_database():
             "HistoryDB: Ungültige Datenstruktur in players."
         )
 
+        # Alte Draftfelder aus allen vorhandenen HistoryDB-Einträgen entfernen.
+    for existing_bs_id, existing_player in existing_history_players.items():
+        if not isinstance(existing_player, dict):
+            raise RuntimeError(
+                f"HistoryDB: Ungültiger Spielerdatensatz für {existing_bs_id}."
+            )
+
+        existing_seasons = existing_player.get("seasons", {})
+
+        if not isinstance(existing_seasons, dict):
+            raise RuntimeError(
+                f"HistoryDB: Ungültige Saisondaten für {existing_bs_id}."
+            )
+
+        for existing_season, existing_record in existing_seasons.items():
+            if not isinstance(existing_record, dict):
+                raise RuntimeError(
+                    f"HistoryDB: Ungültiger Saisondatensatz "
+                    f"für {existing_bs_id}, {existing_season}."
+                )
+
+            for field in (
+                "draft_year",
+                "draft_round",
+                "draft_pick",
+                "draft_max_pick"
+            ):
+                existing_record.pop(field, None)
+
     player_db = json.loads(
         player_db_path.read_text(encoding="utf-8")
     )
@@ -2032,94 +2061,6 @@ def build_history_database():
             if (birth_date.month, birth_date.day) > (1, 1):
                 age -= 1
 
-        # Draftdaten: Hauptquelle hat immer Vorrang
-        draft_year = None
-        draft_round = None
-        draft_pick = None
-
-        secondary_draft_info = draft_pick_info_by_bs_id.get(
-            bs_id, {}
-        )
-
-        # 1. Draftjahr aus players.csv
-        try:
-            draft_year = int(player_info["draft_year"])
-        except (ValueError, TypeError, KeyError):
-            pass
-
-        # 2. Draftjahr aus draft_picks.csv, falls es fehlt
-        if draft_year is None:
-            try:
-                draft_year = int(
-                    secondary_draft_info["draft_year"]
-                )
-            except (ValueError, TypeError, KeyError):
-                pass
-
-        # 3. Draft-Runde aus der Hauptquelle, sonst Zweitquelle
-        try:
-            draft_round = int(player_info["draft_round"])
-        except (ValueError, TypeError, KeyError):
-            pass
-
-        if draft_round is None:
-            try:
-                draft_round = int(
-                    secondary_draft_info["draft_round"]
-                )
-            except (ValueError, TypeError, KeyError):
-                pass
-
-        # 4. Draftposition aus der Hauptquelle, sonst Zweitquelle
-        try:
-            draft_pick = int(player_info["draft_pick"])
-        except (ValueError, TypeError, KeyError):
-            pass
-
-        if draft_pick is None:
-            try:
-                draft_pick = int(
-                    secondary_draft_info["draft_pick"]
-                )
-            except (ValueError, TypeError, KeyError):
-                pass
-
-        # 5. Nur wenn das echte Draftjahr fehlt:
-        #    Snap-Daten als Hilfsquelle verwenden
-        inferred_draft_year = False
-
-        if draft_year is None:
-            invalid_snap_year = invalid_snap_year_by_bs_id.get(
-                bs_id
-            )
-
-            first_snap_year = first_snap_year_by_bs_id.get(
-                bs_id
-            )
-
-            if invalid_snap_year is not None:
-                draft_year = invalid_snap_year
-                inferred_draft_year = True
-            elif first_snap_year is not None:
-                draft_year = first_snap_year
-                inferred_draft_year = True
-
-        # 6. Hilfswerte für fehlende Draftposition
-        if draft_pick is None:
-            if inferred_draft_year:
-                draft_pick = 499
-            elif draft_year is not None:
-                draft_pick = 399
-
-            
-        # Höchste Draftposition des jeweiligen Draftjahres
-        draft_max_pick = None
-
-        if draft_year is not None:
-            draft_max_pick = draft_max_pick_by_year.get(
-                draft_year
-            )
-
         # Karrierejahr ausschließlich anhand des Draftjahres
         # aus der zentralen SpielerDB berechnen.
         player_draft_year = players.get(
@@ -2139,10 +2080,6 @@ def build_history_database():
             "bs_id": bs_id,
             "season": season,
             "age": age,
-            "draft_year": draft_year,
-            "draft_round": draft_round,
-            "draft_pick": draft_pick,
-            "draft_max_pick": draft_max_pick,
             "career_year": career_year,
             "total_points": fantasy_data.get("total_points"),
             "games_played": fantasy_data.get("games_played"),
