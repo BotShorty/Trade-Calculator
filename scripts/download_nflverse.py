@@ -2219,11 +2219,16 @@ def build_history_database():
                 draft_year
             )
 
-        # Karrierejahr: Draftjahr ist immer die Rookie-Saison
+        # Karrierejahr ausschließlich anhand des Draftjahres
+        # aus der zentralen SpielerDB berechnen.
+        player_draft_year = players.get(
+            bs_id, {}
+        ).get("draft_year")
+
         career_year = None
 
-        if draft_year is not None and season >= draft_year:
-            career_year = season - draft_year + 1
+        if player_draft_year is not None and season >= player_draft_year:
+            career_year = season - player_draft_year + 1
 
         fantasy_data = fantasy_points_by_season.get(
             (bs_id, season), {}
