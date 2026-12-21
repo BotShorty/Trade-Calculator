@@ -4503,66 +4503,69 @@ let appState = {
 }
 
     
-    function getDraftCapitalScore(player) {
-      if (player.draftStatus === "undrafted") {
-        return 0;
-      }
+function getDraftCapitalScore(player) {
+  const bsId = String(
+    player?.internal_id || player?.bs_id || ""
+  ).trim();
 
-      if (player.draftStatus === "unknown") {
-        return null;
-      }
+  if (!/^BS_[0-9A-F]{4}$/.test(bsId)) {
+    return null;
+  }
 
-      const round = Number(player.draftRound);
-      const overallPick = Number(player.draftPick);
-      const draftYear = Number(player.draftYear);
+  const draftPlayer =
+    appState.playerDatabase?.players?.[bsId];
 
-      if (
-        !Number.isInteger(round) ||
-        round < 1 ||
-        round > 7 ||
-        !Number.isInteger(overallPick) ||
-        overallPick < 1
-      ) {
-        return null;
-      }
+  if (!draftPlayer) {
+    return null;
+  }
 
-      if (!Number.isInteger(draftYear) || draftYear < 1936) {
-        return null;
-      }
+  const overallPick = Number(draftPlayer.draft_pick);
+  const round = Number(draftPlayer.draft_round);
+  const draftYear = Number(draftPlayer.draft_year);
+  const maxPick = Number(draftPlayer.draft_max_pick);
 
-      const storedMaxPick = Number(player.draftMaxPick);
-const maxPick = Number.isInteger(storedMaxPick) && storedMaxPick >= 2
-  ? storedMaxPick
-  : nflverseDraftMaxPickByYear.get(draftYear);
+  // 499 = künstlicher Wert für undrafted Spieler.
+  if (overallPick === 499) {
+    return 0;
+  }
 
-      if (
-        !Number.isInteger(maxPick) ||
-        maxPick < 2 ||
-        overallPick > maxPick
-      ) {
-        return null;
-      }
+  // 399 = Draftjahr bekannt, aber keine Draftposition.
+  if (overallPick === 399) {
+    return null;
+  }
 
-      const baseScore = Math.ceil(
-        100 - ((overallPick - 1) * 99) / (maxPick - 1)
-      );
+  if (
+    !Number.isInteger(round) ||
+    round < 1 ||
+    round > 7 ||
+    !Number.isInteger(overallPick) ||
+    overallPick < 1 ||
+    !Number.isInteger(draftYear) ||
+    draftYear < 1936 ||
+    !Number.isInteger(maxPick) ||
+    maxPick < 2 ||
+    overallPick > maxPick
+  ) {
+    return null;
+  }
 
-      const yearFactors = {
-        2026: 1.00,
-        2025: 0.90,
-        2024: 0.75,
-        2023: 0.55,
-        2022: 0.30,
-        2021: 0.01
-      };
+  const baseScore = Math.ceil(
+    100 - ((overallPick - 1) * 99) / (maxPick - 1)
+  );
 
-      const factor = yearFactors[draftYear] ?? 0;
+  const yearFactors = {
+    2026: 1.00,
+    2025: 0.90,
+    2024: 0.75,
+    2023: 0.55,
+    2022: 0.30,
+    2021: 0.01
+  };
 
-      return Math.ceil(baseScore * factor);
-    }
+  const factor = yearFactors[draftYear] ?? 0;
 
-  
-    
+  return Math.ceil(baseScore * factor);
+}
 
     function getContractDurationScore(player) {
       if (player.contractStatus === "FA") return 0;
