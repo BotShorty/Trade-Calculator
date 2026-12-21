@@ -1870,19 +1870,84 @@ def build_history_database():
             if (birth_date.month, birth_date.day) > (1, 1):
                 age -= 1
 
-        # Draftjahr und Draftposition übernehmen
+        # Draftdaten: Hauptquelle hat immer Vorrang
         draft_year = None
+        draft_round = None
         draft_pick = None
 
+        secondary_draft_info = draft_pick_info_by_bs_id.get(
+            bs_id, {}
+        )
+
+        # 1. Draftjahr aus players.csv
         try:
             draft_year = int(player_info["draft_year"])
         except (ValueError, TypeError, KeyError):
             pass
 
+        # 2. Draftjahr aus draft_picks.csv, falls es fehlt
+        if draft_year is None:
+            try:
+                draft_year = int(
+                    secondary_draft_info["draft_year"]
+                )
+            except (ValueError, TypeError, KeyError):
+                pass
+
+        # 3. Draft-Runde aus der Hauptquelle, sonst Zweitquelle
+        try:
+            draft_round = int(player_info["draft_round"])
+        except (ValueError, TypeError, KeyError):
+            pass
+
+        if draft_round is None:
+            try:
+                draft_round = int(
+                    secondary_draft_info["draft_round"]
+                )
+            except (ValueError, TypeError, KeyError):
+                pass
+
+        # 4. Draftposition aus der Hauptquelle, sonst Zweitquelle
         try:
             draft_pick = int(player_info["draft_pick"])
         except (ValueError, TypeError, KeyError):
             pass
+
+        if draft_pick is None:
+            try:
+                draft_pick = int(
+                    secondary_draft_info["draft_pick"]
+                )
+            except (ValueError, TypeError, KeyError):
+                pass
+
+        # 5. Nur wenn das echte Draftjahr fehlt:
+        #    Snap-Daten als Hilfsquelle verwenden
+        inferred_draft_year = False
+
+        if draft_year is None:
+            invalid_snap_year = invalid_snap_year_by_bs_id.get(
+                bs_id
+            )
+
+            first_snap_year = first_snap_year_by_bs_id.get(
+                bs_id
+            )
+
+            if invalid_snap_year is not None:
+                draft_year = invalid_snap_year
+                inferred_draft_year = True
+            elif first_snap_year is not None:
+                draft_year = first_snap_year
+                inferred_draft_year = True
+
+        # 6. Hilfswerte für fehlende Draftposition
+        if draft_pick is None:
+            if inferred_draft_year:
+                draft_pick = 499
+            elif draft_year is not None:
+                draft_pick = 399
 
         # Karrierejahr: Draftjahr ist immer die Rookie-Saison
         career_year = None
