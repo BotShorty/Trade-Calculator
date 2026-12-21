@@ -1429,6 +1429,7 @@ def build_history_database():
         player_info_by_bs_id[bs_id] = {
             "birth_date": clean(row.get("birth_date")),
             "draft_year": clean(row.get("draft_year")),
+            "draft_round": clean(row.get("draft_round")),
             "draft_pick": clean(row.get("draft_pick"))
         }
 
