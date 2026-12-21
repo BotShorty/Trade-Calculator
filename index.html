@@ -6078,6 +6078,7 @@ lightEl.title = "Spielerdatenbank wird abgerufen";
           throw new Error("BS-ID-Zuordnung hat ein ungültiges Format.");
         }
 
+        await loadPlayerDatabase(true);
         appState.bsIdResolver = buildBsIdResolver(mapData);
                         try {
           await downloadAndSaveDepthChart();
