@@ -6628,7 +6628,8 @@ if (Object.keys(appState.draftSlotByRosterId).length !== rostersData.length) {
         appState.rosters = rostersData;
         appState.users = {};
         usersData.forEach(u => { appState.users[u.user_id] = u; });
-        
+
+        await loadPlayerDatabase();
         let draftResult = null;
         let draftPlayerResult = null;
 
