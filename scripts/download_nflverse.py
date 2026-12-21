@@ -2110,9 +2110,19 @@ def build_history_database():
             )
         }
 
-        history_players.setdefault(
+        history_player = history_players.setdefault(
             bs_id, {"seasons": {}}
-        )["seasons"][str(season)] = history_record
+        )
+
+        history_player["birth_date"] = player_info.get("birth_date")
+        history_player["height_inches"] = player_info.get("height_inches")
+        history_player["weight_lbs"] = player_info.get("weight_lbs")
+
+        player_data = players.get(bs_id, {})
+        history_player["draft_year"] = player_data.get("draft_year")
+        history_player["draft_pick"] = player_data.get("draft_pick")
+
+        history_player["seasons"][str(season)] = history_record
 
     # Neue Spielerdaten mit der vorhandenen HistoryDB zusammenführen
     for bs_id, player_data in history_players.items():
