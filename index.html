@@ -4188,6 +4188,46 @@ function getHistoryPlayerSimilarities(playerA, playerB) {
   };
 }
 
+function getHistoryOverallSimilarity(similarities) {
+  if (!similarities || !similarities.factors) {
+    return null;
+  }
+
+  const weights = {
+    draftAge: 20,
+    draftYear: 15,
+    draftPick: 15,
+    height: 30,
+    weight: 20
+  };
+
+  const available = Object.entries(similarities.factors)
+    .filter(([key, value]) =>
+      weights[key] > 0 && value !== null
+    );
+
+  if (available.length === 0) {
+    return null;
+  }
+
+  const totalWeight = available.reduce(
+    (sum, [key]) => sum + weights[key],
+    0
+  );
+
+  if (available.some(([, value]) => value === 0)) {
+    return 0;
+  }
+
+  const weightedLogSum = available.reduce(
+    (sum, [key, value]) =>
+      sum + (weights[key] / totalWeight) * Math.log(value),
+    0
+  );
+
+  return Math.exp(weightedLogSum);
+}    
+
     
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
