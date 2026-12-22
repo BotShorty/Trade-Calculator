@@ -2267,7 +2267,7 @@ def build_history_database():
             )
 
         # Stammdaten aus der SpielerDB übernehmen
-            for field in (
+        for field in (
             "position",
             "birth_date",
             "height_inches",
