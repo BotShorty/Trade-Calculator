@@ -1143,6 +1143,40 @@ def build_player_id_map():
         f"{fallback_birth_dates_added} ergänzt, "
         f"{fallback_birth_dates_ambiguous} widersprüchlich."
     )
+
+        # Dritte Rückfalloption: Geburtsdaten aus der Sleeper-Datenbank
+    fallback_sleeper_birth_dates_added = 0
+
+    for bs_id, record in players.items():
+        # Vorhandene Geburtsdaten niemals überschreiben.
+        if clean(record.get("birth_date")):
+            continue
+
+        sleeper_id = clean(record.get("sleeper_id"))
+
+        if not sleeper_id:
+            continue
+
+        sleeper_record = raw_players.get(sleeper_id, {})
+        birth_date = clean(sleeper_record.get("birth_date"))
+
+        if not birth_date:
+            continue
+
+        try:
+            birth_date = datetime.strptime(
+                birth_date[:10], "%Y-%m-%d"
+            ).date().isoformat()
+        except ValueError:
+            continue
+
+        record["birth_date"] = birth_date
+        fallback_sleeper_birth_dates_added += 1
+
+    print(
+        "Dritte Geburtsdaten-Rückfalloption (Sleeper): "
+        f"{fallback_sleeper_birth_dates_added} ergänzt."
+    )
     # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
     # nicht länger als ungelöst führen.
     unresolved = [
