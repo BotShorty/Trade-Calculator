@@ -4090,6 +4090,29 @@ async function loadHistoryDatabase(forceReload = false) {
   return historyDatabase;
 }
 
+    function getHistoryDraftAge(birthDate, draftYear) {
+  if (!birthDate || !Number.isFinite(Number(draftYear))) {
+    return null;
+  }
+
+  const birth = new Date(`${birthDate}T00:00:00Z`);
+
+  if (Number.isNaN(birth.getTime())) {
+    return null;
+  }
+
+  let age = Number(draftYear) - birth.getUTCFullYear();
+
+  if (
+    birth.getUTCMonth() > 0 ||
+    (birth.getUTCMonth() === 0 && birth.getUTCDate() > 1)
+  ) {
+    age--;
+  }
+
+  return age >= 0 ? age : null;
+}
+
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
