@@ -2238,6 +2238,7 @@ def build_history_database():
         set(fantasy_points_by_season)
         | set(snap_share_by_season)
         | set(availability_by_season)
+        | set(weekly_stats_by_season)
     )
 
     for bs_id, season in sorted(all_player_seasons):
