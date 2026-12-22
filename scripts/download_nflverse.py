@@ -1084,6 +1084,65 @@ def build_player_id_map():
         # Bestehende Felder für die App kompatibel halten.
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
+
+        # Zweite Rückfalloption: Geburtsdaten aus den wöchentlichen NFL-Rosters
+    roster_birth_dates = defaultdict(set)
+
+    for roster_path in DATA.glob("roster_weekly_*.csv"):
+        with roster_path.open(
+            "r", encoding="utf-8-sig", newline=""
+        ) as file:
+            reader = csv.DictReader(file)
+
+            if not {"gsis_id", "birth_date"}.issubset(
+                reader.fieldnames or []
+            ):
+                continue
+
+            for row in reader:
+                gsis_id = clean(row.get("gsis_id"))
+                birth_date = clean(row.get("birth_date"))
+
+                if not gsis_id or not birth_date:
+                    continue
+
+                try:
+                    birth_date = datetime.strptime(
+                        birth_date[:10], "%Y-%m-%d"
+                    ).date().isoformat()
+                except ValueError:
+                    continue
+
+                roster_birth_dates[gsis_id].add(birth_date)
+
+    fallback_birth_dates_added = 0
+    fallback_birth_dates_ambiguous = 0
+
+    for bs_id, record in players.items():
+        # Stufe 1 hat Vorrang: vorhandene Geburtsdaten niemals überschreiben.
+        if clean(record.get("birth_date")):
+            continue
+
+        gsis_id = clean(record.get("gsis_id"))
+
+        if not gsis_id:
+            continue
+
+        candidates = roster_birth_dates.get(gsis_id, set())
+
+        # Nur genau ein eindeutiges Geburtsdatum übernehmen.
+        if len(candidates) == 1:
+            record["birth_date"] = next(iter(candidates))
+            fallback_birth_dates_added += 1
+
+        elif len(candidates) > 1:
+            fallback_birth_dates_ambiguous += 1
+
+    print(
+        "Zweite Geburtsdaten-Rückfalloption: "
+        f"{fallback_birth_dates_added} ergänzt, "
+        f"{fallback_birth_dates_ambiguous} widersprüchlich."
+    )
     # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
     # nicht länger als ungelöst führen.
     unresolved = [
