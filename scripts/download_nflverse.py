@@ -1741,6 +1741,35 @@ def build_player_draft_data():
         player["draft_pick"] = draft_pick
         player["draft_max_pick"] = draft_max_pick
 
+        # Aktuelles Vergleichsalter berechnen
+        birth_date_raw = clean(player.get("birth_date"))
+        current_age = None
+
+        if birth_date_raw:
+            try:
+                birth_date = datetime.strptime(
+                    birth_date_raw[:10], "%Y-%m-%d"
+                ).date()
+
+                today = datetime.now(LOCAL_TIMEZONE).date()
+
+                current_age = (
+                    today.year
+                    - birth_date.year
+                    - (
+                        (today.month, today.day)
+                        < (birth_date.month, birth_date.day)
+                    )
+                )
+            except (ValueError, TypeError):
+                current_age = None
+
+        # Ersatzalter nur ohne gültiges Geburtsdatum
+        if current_age is None and draft_year is not None:
+            current_age = CURRENT_YEAR - draft_year + 22
+
+        player["current_age"] = current_age
+
     # SpielerDB sicher und vollständig speichern.
     output = json.dumps(
         player_db,
