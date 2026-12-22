@@ -1085,7 +1085,7 @@ def build_player_id_map():
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
 
-        # Zweite Rückfalloption: Geburtsdaten aus den wöchentlichen NFL-Rosters
+    # Zweite Rückfalloption: Geburtsdaten aus den wöchentlichen NFL-Rosters
     roster_birth_dates = defaultdict(set)
 
     for roster_path in DATA.glob("roster_weekly_*.csv"):
