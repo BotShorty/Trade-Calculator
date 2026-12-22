@@ -4113,6 +4113,25 @@ async function loadHistoryDatabase(forceReload = false) {
   return age >= 0 ? age : null;
 }
 
+function getHistoryFactorSimilarity(a, b, tolerance, penalty) {
+  const valueA = Number(a);
+  const valueB = Number(b);
+
+  if (
+    a === null || a === undefined || a === "" ||
+    b === null || b === undefined || b === "" ||
+    !Number.isFinite(valueA) ||
+    !Number.isFinite(valueB)
+  ) {
+    return null;
+  }
+
+  const difference = Math.abs(valueA - valueB);
+  const penaltySteps = Math.max(0, difference - tolerance);
+
+  return Math.max(0, 1 - penaltySteps * penalty);
+}    
+
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
