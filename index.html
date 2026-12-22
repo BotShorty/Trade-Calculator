@@ -7791,6 +7791,16 @@ if (appState.lastSyncTimestamp) {
     error
   );
 }
+
+            try {
+        await loadHistoryDatabase(true);
+      } catch (error) {
+        console.error(
+          "HistoryDB konnte beim App-Start nicht geladen werden:",
+          error
+        );
+      }
+      
       await persistLocalState();
       renderDashboard();
       const savedSyncStatus = document.getElementById("sync-status-text");
