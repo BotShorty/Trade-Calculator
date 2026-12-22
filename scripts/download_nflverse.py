@@ -1855,7 +1855,8 @@ def build_history_database():
         if not isinstance(player, dict):
             continue
 
-        player_info_by_bs_id[bs_id] = {
+         player_info_by_bs_id[bs_id] = {
+            "position": clean(player.get("position")),
             "birth_date": clean(player.get("birth_date")),
             "height_inches": clean(player.get("height_inches")),
             "weight_lbs": clean(player.get("weight_lbs"))
