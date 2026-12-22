@@ -2004,6 +2004,67 @@ def build_history_database():
                 "ppg": total_points / games_played
             }
 
+       # Offensive Statistiken je Spieler und Saison aggregieren
+    weekly_stats_by_season = {}
+
+    weekly_fields = (
+        "targets",
+        "receptions",
+        "carries",
+        "receiving_yards",
+        "rushing_yards",
+        "receiving_tds",
+        "rushing_tds"
+    )
+
+    for bs_id, player_data in performance_db.get(
+        "players", {}
+    ).items():
+
+        for season, season_data in player_data.get(
+            "seasons", {}
+        ).items():
+
+            weekly_rows = season_data.get("weekly", [])
+            totals = {
+                field: 0.0 for field in weekly_fields
+            }
+            counts = {
+                field: 0 for field in weekly_fields
+            }
+
+            for row in weekly_rows:
+                if clean(row.get("season_type")).upper() != "REG":
+                    continue
+
+                for field in weekly_fields:
+                    raw_value = clean(row.get(field))
+
+                    if raw_value == "":
+                        continue
+
+                    try:
+                        value = float(raw_value)
+                    except (ValueError, TypeError):
+                        continue
+
+                    if value != value or abs(value) == float("inf"):
+                        continue
+
+                    totals[field] += value
+                    counts[field] += 1
+
+            weekly_stats_by_season[
+                (bs_id, int(season))
+            ] = {
+                field: (
+                    totals[field]
+                    if counts[field] > 0
+                    else None
+                )
+                for field in weekly_fields
+            } 
+
 
     # Snap-Datensätze je Spieler und Saison sammeln
     snap_counts_by_season = {}
