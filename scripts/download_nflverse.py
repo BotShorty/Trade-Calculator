@@ -789,24 +789,6 @@ def build_player_id_map():
                 if pfr_id and pfr_to_gsis[pfr_id] == {gsis}:
                     record["pfr_id"] = pfr_id
 
-                profile_matches = nflverse_profile_by_gsis.get(
-                    gsis, set()
-                )
-
-                if len(profile_matches) == 1:
-                    birth_date, height, weight = next(
-                        iter(profile_matches)
-                    )
-
-                    if birth_date:
-                        record["birth_date"] = birth_date
-
-                    if height:
-                        record["height_inches"] = height
-
-                    if weight:
-                        record["weight_lbs"] = weight
-
             elif len(nflverse_matches) > 1:
                 unresolved.append({
                     "internal_id": internal_id,
