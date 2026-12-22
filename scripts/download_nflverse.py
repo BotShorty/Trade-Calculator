@@ -2279,6 +2279,10 @@ def build_history_database():
             (bs_id, season), {}
         )
 
+        weekly_data = weekly_stats_by_season.get(
+            (bs_id, season), {}
+            )
+
         history_record = {
             "bs_id": bs_id,
             "season": season,
@@ -2287,6 +2291,13 @@ def build_history_database():
             "total_points": fantasy_data.get("total_points"),
             "games_played": fantasy_data.get("games_played"),
             "ppg": fantasy_data.get("ppg"),
+            "targets": weekly_data.get("targets"),
+            "receptions": weekly_data.get("receptions"),
+            "carries": weekly_data.get("carries"),
+            "receiving_yards": weekly_data.get("receiving_yards"),
+            "rushing_yards": weekly_data.get("rushing_yards"),
+            "receiving_tds": weekly_data.get("receiving_tds"),
+            "rushing_tds": weekly_data.get("rushing_tds"),
             "snap_share": snap_share_by_season.get(
                 (bs_id, season)
             ),
