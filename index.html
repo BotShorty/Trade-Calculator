@@ -4131,7 +4131,64 @@ function getHistoryFactorSimilarity(a, b, tolerance, penalty) {
 
   return Math.max(0, 1 - penaltySteps * penalty);
 }    
+  
+function getHistoryPlayerSimilarities(playerA, playerB) {
+  if (
+    !playerA ||
+    !playerB ||
+    !playerA.position ||
+    playerA.position !== playerB.position
+  ) {
+    return null;
+  }
 
+  const ageA = getHistoryDraftAge(
+    playerA.birth_date,
+    playerA.draft_year
+  );
+
+  const ageB = getHistoryDraftAge(
+    playerB.birth_date,
+    playerB.draft_year
+  );
+
+  const factors = {
+    draftAge: getHistoryFactorSimilarity(ageA, ageB, 1, 0.10),
+    draftYear: getHistoryFactorSimilarity(
+      playerA.draft_year,
+      playerB.draft_year,
+      0,
+      0.15
+    ),
+    draftPick: getHistoryFactorSimilarity(
+      playerA.draft_pick,
+      playerB.draft_pick,
+      5,
+      0.005
+    ),
+    height: getHistoryFactorSimilarity(
+      playerA.height_inches,
+      playerB.height_inches,
+      1,
+      0.15
+    ),
+    weight: getHistoryFactorSimilarity(
+      playerA.weight_lbs,
+      playerB.weight_lbs,
+      2,
+      0.01
+    )
+  };
+
+  return {
+    factors,
+    availableFactors: Object.values(factors).filter(
+      value => value !== null
+    ).length
+  };
+}
+
+    
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
