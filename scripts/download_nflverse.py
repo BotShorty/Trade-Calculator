@@ -1067,23 +1067,22 @@ def build_player_id_map():
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
 
-         profile_matches = nflverse_profile_by_gsis.get(
-                    gsis, set()
-                )
+        gsis = clean(record.get("gsis_id"))
 
-                if len(profile_matches) == 1:
-                    birth_date, height, weight = next(
-                        iter(profile_matches)
-                    )
+        if gsis and len(external_id_owners.get(("gsis_id", gsis), set())) == 1:
+            profile_matches = nflverse_profile_by_gsis.get(gsis, set())
 
-                    if birth_date:
-                        record["birth_date"] = birth_date
+            if len(profile_matches) == 1:
+                birth_date, height, weight = next(iter(profile_matches))
 
-                    if height:
-                        record["height_inches"] = height
+                if birth_date and not clean(record.get("birth_date")):
+                    record["birth_date"] = birth_date
 
-                    if weight:
-                        record["weight_lbs"] = weight
+                if height and not clean(record.get("height_inches")):
+                    record["height_inches"] = height
+
+                if weight and not clean(record.get("weight_lbs")):
+                    record["weight_lbs"] = weight
 
     # Zweite Rückfalloption: Geburtsdaten aus den wöchentlichen NFL-Rosters
     roster_birth_dates = defaultdict(set)
