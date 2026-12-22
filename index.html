@@ -4051,6 +4051,45 @@ async function loadQbAvailabilityDatabase() {
   return true;
 }
 
+let historyDatabase = null;
+
+async function loadHistoryDatabase(forceReload = false) {
+  if (historyDatabase && !forceReload) {
+    return historyDatabase;
+  }
+
+  const response = await fetch("./history_database.json", {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `HistoryDB nicht abrufbar (HTTP ${response.status}).`
+    );
+  }
+
+  const data = await response.json();
+
+  if (
+    !data ||
+    !data.players ||
+    typeof data.players !== "object" ||
+    Array.isArray(data.players)
+  ) {
+    throw new Error("HistoryDB hat ein ungültiges Format.");
+  }
+
+  historyDatabase = data;
+
+  console.log(
+    "HistoryDB geladen:",
+    Object.keys(data.players).length,
+    "Spieler"
+  );
+
+  return historyDatabase;
+}
+
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
       lastSyncTimestamp: null,
