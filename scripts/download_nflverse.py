@@ -364,6 +364,49 @@ def clean(value):
     value = str(value or "").strip()
     return value if value and value.lower() not in {"nan", "none", "null"} else None
 
+def validate_profile_value(field, value):
+    value = clean(value)
+
+    if not value or value.lower() in {"na", "n/a", "0"}:
+        return None
+
+    if field == "birth_date":
+        try:
+            return datetime.strptime(
+                value[:10], "%Y-%m-%d"
+            ).date().isoformat()
+        except ValueError:
+            return None
+
+    if field == "height":
+        try:
+            if "-" in value:
+                feet, inches = value.split("-", 1)
+                number = int(feet) * 12 + int(inches)
+            else:
+                number = float(value)
+
+            if not 1 <= number <= 100:
+                return None
+
+            return int(number) if number.is_integer() else None
+
+        except (ValueError, TypeError):
+            return None
+
+    if field == "weight":
+        try:
+            number = float(value)
+
+            if not 1 <= number <= 1000:
+                return None
+
+            return int(number) if number.is_integer() else None
+
+        except (ValueError, TypeError):
+            return None
+
+    return None
 
 def load_nflverse_players():
     path = DATA / "players.csv"
