@@ -1119,7 +1119,7 @@ def build_player_id_map():
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
 
-                gsis = clean(record.get("gsis_id"))
+        gsis = clean(record.get("gsis_id"))
         sleeper_id = clean(record.get("sleeper_id"))
 
         profile_fields = {
