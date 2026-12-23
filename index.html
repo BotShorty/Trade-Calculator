@@ -4619,6 +4619,28 @@ function buildHistoryForecastsForAppPlayers() {
   }
 
   historyForecastsByBsId = forecasts;
+  
+  let sufficient = 0;
+  let total = 0;
+
+  for (const forecast of Object.values(forecasts)) {
+    for (const year of Object.values(forecast.years || {})) {
+      for (const metric of Object.values(year || {})) {
+        total++;
+        if (metric.sufficient) sufficient++;
+      }
+    }
+  }
+
+  const statusElement = document.getElementById(
+    "history-forecast-status"
+  );
+
+  if (statusElement) {
+    statusElement.textContent =
+      `Historische Prognosen: ${Object.keys(forecasts).length} Spieler berechnet · ` +
+      `${sufficient}/${total} Messwert-Jahre ausreichend (mind. 30 Vergleiche).`;
+  }
 
   console.log(
     "Historische Prognosen berechnet:",
