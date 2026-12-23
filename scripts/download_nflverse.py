@@ -883,8 +883,9 @@ def build_player_id_map():
             if not sleeper_id:
                 continue
                 
-            for field in ("birthdate", "height", "weight"):
-                value = clean(row.get(field))
+            for field in ("birth_date", "height", "weight"):
+                crosswalk_field = "birthdate" if field == "birth_date" else field
+                value = clean(row.get(crosswalk_field))
 
                 if value and value.lower() not in {"na", "n/a", "0"}:
                     crosswalk_profile_candidates[sleeper_id][field].add(value)
