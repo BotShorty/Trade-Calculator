@@ -883,7 +883,7 @@ def build_player_id_map():
             if not sleeper_id:
                 continue
                 
-            for field in ("birth_date", "height", "weight"):
+            for field in ("birthdate", "height", "weight"):
                 value = clean(row.get(field))
 
                 if value and value.lower() not in {"na", "n/a", "0"}:
