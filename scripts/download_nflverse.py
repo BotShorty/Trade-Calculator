@@ -823,7 +823,8 @@ def build_player_id_map():
     crosswalk_candidates = defaultdict(lambda: defaultdict(set))
     crosswalk_names = defaultdict(set)
     crosswalk_by_name = defaultdict(list)
-
+    crosswalk_profile_candidates = defaultdict(lambda: defaultdict(set))
+    
     with crosswalk_path.open(
         "r", encoding="utf-8-sig", newline=""
     ) as file:
@@ -838,6 +839,12 @@ def build_player_id_map():
             sleeper_id = clean_crosswalk_id(row.get("sleeper_id"))
             if not sleeper_id:
                 continue
+                
+            for field in ("birth_date", "height", "weight"):
+                value = clean(row.get(field))
+
+                if value and value.lower() not in {"na", "n/a", "0"}:
+                    crosswalk_profile_candidates[sleeper_id][field].add(value)
 
             if name:
                 crosswalk_names[sleeper_id].add(
