@@ -661,7 +661,7 @@ def build_player_id_map():
     
     # NFLverse-Verknüpfungen vorbereiten.
     nflverse_by_gsis = defaultdict(set)
-    nflverse_profile_by_gsis = defaultdict(set)
+    nflverse_profile_by_gsis = defaultdict(lambda: defaultdict(set))
     otc_to_gsis = defaultdict(set)
     pfr_to_gsis = defaultdict(set)
 
@@ -674,11 +674,13 @@ def build_player_id_map():
         pfr_id = clean(row.get("pfr_id"))
 
         if gsis:
-            nflverse_profile_by_gsis[gsis].add((
-                clean(row.get("birth_date")),
-                clean(row.get("height")),
-                clean(row.get("weight"))
-            ))
+            profile = nflverse_profile_by_gsis[gsis]
+
+            for field in ("birth_date", "height", "weight"):
+                value = clean(row.get(field))
+
+                if value and value.lower() not in {"na", "n/a", "0"}:
+                    profile[field].add(value)
 
         # PFR und OTC unabhängig von GSIS erfassen.
         if pfr_id and otc_id:
