@@ -4358,6 +4358,12 @@ function getHistoryForecastSamples(eligiblePlayers) {
       const samples = [];
 
       for (const candidate of eligiblePlayers || []) {
+                if (
+          !Number.isFinite(candidate.similarity) ||
+          candidate.similarity <= 0
+        ) {
+          continue;
+        }
         const seasonRecord = candidate.seasons?.[yearIndex];
 
         if (!seasonRecord) {
@@ -4389,6 +4395,100 @@ function getHistoryForecastSamples(eligiblePlayers) {
         count: samples.length,
         sufficient: samples.length >= minimumSampleSize
       };
+    }
+  }
+
+  return result;
+}
+
+    function getHistoryWeightedMetricSummary(
+  samples,
+  minimumSampleSize = 30
+) {
+  const validSamples = (samples || []).filter(
+    sample =>
+      Number.isFinite(sample.value) &&
+      Number.isFinite(sample.similarity) &&
+      sample.similarity > 0
+  );
+
+  const count = validSamples.length;
+
+  if (count < minimumSampleSize) {
+    return {
+      count,
+      sufficient: false,
+      weightedMean: null,
+      weightedMedian: null,
+      value: null
+    };
+  }
+
+  const totalWeight = validSamples.reduce(
+    (sum, sample) => sum + sample.similarity,
+    0
+  );
+
+  if (totalWeight <= 0) {
+    return {
+      count,
+      sufficient: false,
+      weightedMean: null,
+      weightedMedian: null,
+      value: null
+    };
+  }
+
+  const weightedMean = validSamples.reduce(
+    (sum, sample) =>
+      sum + sample.value * sample.similarity,
+    0
+  ) / totalWeight;
+
+  const sortedSamples = [...validSamples].sort(
+    (a, b) => a.value - b.value
+  );
+
+  let cumulativeWeight = 0;
+  let weightedMedian = null;
+
+  for (const sample of sortedSamples) {
+    cumulativeWeight += sample.similarity;
+
+    if (cumulativeWeight >= totalWeight / 2) {
+      weightedMedian = sample.value;
+      break;
+    }
+  }
+
+  const value = (weightedMean + weightedMedian) / 2;
+
+  return {
+    count,
+    sufficient: true,
+    weightedMean,
+    weightedMedian,
+    value
+  };
+}
+
+
+function getHistoryForecastSummaries(forecastSamples) {
+  const result = {};
+
+  for (const [year, metrics] of Object.entries(
+    forecastSamples || {}
+  )) {
+    result[year] = {};
+
+    for (const [metricName, metricData] of Object.entries(
+      metrics || {}
+    )) {
+      result[year][metricName] =
+        getHistoryWeightedMetricSummary(
+          metricData.samples,
+          30
+        );
     }
   }
 
