@@ -4559,6 +4559,49 @@ function getHistoryForecastSummaries(forecastSamples) {
 
   return result;
 }
+
+  function buildHistoryForecastForPlayer(bsId) {
+  const normalizedBsId = String(bsId || "").trim();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(normalizedBsId)) {
+    return null;
+  }
+
+  const databasePlayer =
+    appState.playerDatabase?.players?.[normalizedBsId];
+
+  if (!databasePlayer) {
+    return null;
+  }
+
+  const targetPlayer = {
+    ...databasePlayer,
+    position: String(databasePlayer.position || "").trim(),
+    bs_id: normalizedBsId
+  };
+
+  if (!targetPlayer.position) {
+    return null;
+  }
+
+  const eligiblePlayers =
+    getHistoryEligibleComparisonPlayers(
+      targetPlayer,
+      normalizedBsId
+    );
+
+  const forecastSamples =
+    getHistoryForecastSamples(eligiblePlayers);
+
+  const forecastSummaries =
+    getHistoryForecastSummaries(forecastSamples);
+
+  return {
+    bs_id: normalizedBsId,
+    comparisonPlayerCount: eligiblePlayers.length,
+    years: forecastSummaries
+  };
+}
     
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
