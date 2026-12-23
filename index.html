@@ -4473,6 +4473,44 @@ function getHistoryForecastSamples(eligiblePlayers) {
 }
 
 
+function getHistoryWeightedPercentile(samples, percentile) {
+  const validSamples = (samples || [])
+    .filter(
+      sample =>
+        Number.isFinite(sample.value) &&
+        Number.isFinite(sample.similarity) &&
+        sample.similarity > 0
+    )
+    .sort((a, b) => a.value - b.value);
+
+  if (validSamples.length === 0) {
+    return null;
+  }
+
+  const totalWeight = validSamples.reduce(
+    (sum, sample) => sum + sample.similarity,
+    0
+  );
+
+  if (totalWeight <= 0) {
+    return null;
+  }
+
+  const targetWeight = totalWeight * percentile;
+  let cumulativeWeight = 0;
+
+  for (const sample of validSamples) {
+    cumulativeWeight += sample.similarity;
+
+    if (cumulativeWeight >= targetWeight) {
+      return sample.value;
+    }
+  }
+
+  return validSamples[validSamples.length - 1].value;
+}
+
+
 function getHistoryForecastSummaries(forecastSamples) {
   const result = {};
 
@@ -4484,11 +4522,38 @@ function getHistoryForecastSummaries(forecastSamples) {
     for (const [metricName, metricData] of Object.entries(
       metrics || {}
     )) {
-      result[year][metricName] =
-        getHistoryWeightedMetricSummary(
-          metricData.samples,
-          30
-        );
+      const samples = metricData.samples || [];
+
+      const middle = getHistoryWeightedMetricSummary(
+        samples,
+        30
+      );
+
+      if (!middle.sufficient) {
+        result[year][metricName] = {
+          count: middle.count,
+          sufficient: false,
+          worstCase: null,
+          middleCase: null,
+          bestCase: null
+        };
+
+        continue;
+      }
+
+      result[year][metricName] = {
+        count: middle.count,
+        sufficient: true,
+        worstCase: getHistoryWeightedPercentile(
+          samples,
+          0.10
+        ),
+        middleCase: middle.value,
+        bestCase: getHistoryWeightedPercentile(
+          samples,
+          0.90
+        )
+      };
     }
   }
 
