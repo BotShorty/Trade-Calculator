@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-23T08:19:59.964414+00:00",
+  "generated_at": "2026-12-23T08:21:18.363764+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7627,
@@ -35709,7 +35709,8 @@
         "sleeper_id": "13906"
       },
       "weight_lbs": 200,
-      "height_inches": 70
+      "height_inches": 70,
+      "birth_date": "2002-09-18"
     },
     "BS_0FFA": {
       "internal_id": "BS_0FFA",
@@ -40807,7 +40808,7 @@
         "fantasy_data_id": "17398",
         "sleeper_id": "2929"
       },
-      "birth_date": "1991-08-14",
+      "birth_date": "1992-08-14",
       "height_inches": 73,
       "weight_lbs": 209
     },
@@ -52079,7 +52080,7 @@
         "fantasy_data_id": "17371",
         "sleeper_id": "2903"
       },
-      "birth_date": "1991-11-06",
+      "birth_date": "1991-11-11",
       "height_inches": 74,
       "weight_lbs": 218
     },
@@ -54208,7 +54209,7 @@
         "rotowire_id": "2828",
         "sleeper_id": "11553"
       },
-      "birth_date": "1971-08-08",
+      "birth_date": "1971-08-13",
       "height_inches": 73,
       "weight_lbs": 198
     },
@@ -69466,7 +69467,8 @@
         "sleeper_id": "8650"
       },
       "height_inches": 75,
-      "weight_lbs": 195
+      "weight_lbs": 195,
+      "birth_date": "1999-04-01"
     },
     "BS_0727": {
       "internal_id": "BS_0727",
@@ -73676,7 +73678,7 @@
         "stats_id": "42061",
         "sleeper_id": "12755"
       },
-      "birth_date": "2000-02-05",
+      "birth_date": "2000-02-02",
       "height_inches": 73,
       "weight_lbs": 200
     },
@@ -77564,7 +77566,8 @@
         "sleeper_id": "8260"
       },
       "height_inches": 75,
-      "weight_lbs": 201
+      "weight_lbs": 201,
+      "birth_date": "2000-02-16"
     },
     "BS_21A2": {
       "internal_id": "BS_21A2",
@@ -82467,7 +82470,8 @@
         "sleeper_id": "8169"
       },
       "height_inches": 74,
-      "weight_lbs": 190
+      "weight_lbs": 190,
+      "birth_date": "2000-04-21"
     },
     "BS_0447": {
       "internal_id": "BS_0447",
@@ -84221,7 +84225,8 @@
         "sleeper_id": "8186"
       },
       "height_inches": 77,
-      "weight_lbs": 207
+      "weight_lbs": 207,
+      "birth_date": "2000-07-06"
     },
     "BS_1400": {
       "internal_id": "BS_1400",
@@ -90466,7 +90471,7 @@
         "pfr_id": "WileCh21",
         "sleeper_id": "11541"
       },
-      "birth_date": "1975-03-06",
+      "birth_date": "1975-07-16",
       "height_inches": 77,
       "weight_lbs": 275
     },
@@ -90604,7 +90609,8 @@
         "sleeper_id": "8812"
       },
       "height_inches": 73,
-      "weight_lbs": 215
+      "weight_lbs": 215,
+      "birth_date": "1999-12-31"
     },
     "BS_168C": {
       "internal_id": "BS_168C",
@@ -95722,7 +95728,7 @@
       },
       "height_inches": 76,
       "weight_lbs": 221,
-      "birth_date": "1994-09-14"
+      "birth_date": "1994-09-15"
     },
     "BS_279E": {
       "internal_id": "BS_279E",
@@ -101253,7 +101259,8 @@
         "sleeper_id": "8824"
       },
       "height_inches": 75,
-      "weight_lbs": 206
+      "weight_lbs": 206,
+      "birth_date": "1998-01-20"
     },
     "BS_1657": {
       "internal_id": "BS_1657",
@@ -102714,7 +102721,8 @@
         "sleeper_id": "12488"
       },
       "height_inches": 72,
-      "weight_lbs": 193
+      "weight_lbs": 193,
+      "birth_date": "2001-09-11"
     },
     "BS_21E6": {
       "internal_id": "BS_21E6",
@@ -106909,7 +106917,8 @@
         "sleeper_id": "2925"
       },
       "height_inches": 71,
-      "weight_lbs": 212
+      "weight_lbs": 212,
+      "birth_date": "1990-03-14"
     },
     "BS_284C": {
       "internal_id": "BS_284C",
@@ -107242,7 +107251,8 @@
         "sleeper_id": "7584"
       },
       "height_inches": 76,
-      "weight_lbs": 229
+      "weight_lbs": 229,
+      "birth_date": "1998-10-24"
     },
     "BS_07FC": {
       "internal_id": "BS_07FC",
@@ -122335,7 +122345,7 @@
         "swish_id": "919297",
         "sleeper_id": "7735"
       },
-      "birth_date": "1997-09-07",
+      "birth_date": "1997-09-08",
       "height_inches": 78,
       "weight_lbs": 250
     },
@@ -126409,7 +126419,7 @@
         "fantasy_data_id": "21822",
         "sleeper_id": "6954"
       },
-      "birth_date": "1998-05-21",
+      "birth_date": "1998-05-20",
       "height_inches": 76,
       "weight_lbs": 220
     },
@@ -129418,7 +129428,8 @@
         "sleeper_id": "13139"
       },
       "height_inches": 71,
-      "weight_lbs": 185
+      "weight_lbs": 185,
+      "birth_date": "2001-01-03"
     },
     "BS_0D29": {
       "internal_id": "BS_0D29",
@@ -136960,7 +136971,7 @@
       },
       "height_inches": 67,
       "weight_lbs": 170,
-      "birth_date": "1996-04-27"
+      "birth_date": "1995-04-27"
     },
     "BS_1C5B": {
       "internal_id": "BS_1C5B",
@@ -138842,7 +138853,7 @@
       },
       "height_inches": 76,
       "weight_lbs": 257,
-      "birth_date": "1996-01-13"
+      "birth_date": "1993-09-07"
     },
     "BS_17D8": {
       "internal_id": "BS_17D8",
@@ -139050,7 +139061,7 @@
         "fantasy_data_id": "18171",
         "sleeper_id": "3410"
       },
-      "birth_date": "1992-09-22",
+      "birth_date": "1992-08-04",
       "height_inches": 77,
       "weight_lbs": 232
     },
@@ -139624,7 +139635,8 @@
         "sleeper_id": "7899"
       },
       "height_inches": 75,
-      "weight_lbs": 182
+      "weight_lbs": 182,
+      "birth_date": "2000-01-23"
     },
     "BS_142C": {
       "internal_id": "BS_142C",
@@ -143502,7 +143514,8 @@
         "sleeper_id": "12815"
       },
       "height_inches": 76,
-      "weight_lbs": 260
+      "weight_lbs": 260,
+      "birth_date": "2001-12-28"
     },
     "BS_142E": {
       "internal_id": "BS_142E",
@@ -147232,7 +147245,8 @@
         "sleeper_id": "13810"
       },
       "weight_lbs": 238,
-      "height_inches": 74
+      "height_inches": 74,
+      "birth_date": "2005-01-01"
     },
     "BS_2A81": {
       "internal_id": "BS_2A81",
@@ -160195,7 +160209,8 @@
         "sleeper_id": "13844"
       },
       "height_inches": 71,
-      "weight_lbs": 185
+      "weight_lbs": 185,
+      "birth_date": "2002-10-03"
     },
     "BS_1BCE": {
       "internal_id": "BS_1BCE",
@@ -165876,7 +165891,8 @@
         "sleeper_id": "13291"
       },
       "height_inches": 71,
-      "weight_lbs": 210
+      "weight_lbs": 210,
+      "birth_date": "2002-07-17"
     },
     "BS_0914": {
       "internal_id": "BS_0914",
@@ -188435,7 +188451,8 @@
         "sleeper_id": "7618"
       },
       "height_inches": 73,
-      "weight_lbs": 195
+      "weight_lbs": 195,
+      "birth_date": "1997-05-28"
     },
     "BS_031B": {
       "internal_id": "BS_031B",
@@ -192092,7 +192109,7 @@
         "fantasy_data_id": "19181",
         "sleeper_id": "4328"
       },
-      "birth_date": "1995-03-09",
+      "birth_date": "1996-03-09",
       "height_inches": 75,
       "weight_lbs": 225
     },
@@ -193896,7 +193913,8 @@
         "sleeper_id": "13943"
       },
       "height_inches": 69,
-      "weight_lbs": 177
+      "weight_lbs": 177,
+      "birth_date": "2004-05-05"
     },
     "BS_203E": {
       "internal_id": "BS_203E",
@@ -195943,7 +195961,7 @@
         "fantasy_data_id": "17094",
         "sleeper_id": "2626"
       },
-      "birth_date": "1992-06-25",
+      "birth_date": "1992-07-15",
       "height_inches": 70,
       "weight_lbs": 174
     },
@@ -204761,7 +204779,7 @@
         "swish_id": "1066350",
         "sleeper_id": "8345"
       },
-      "birth_date": "2000-05-29",
+      "birth_date": "1999-05-28",
       "height_inches": 74,
       "weight_lbs": 209
     },
@@ -205119,7 +205137,8 @@
         "sleeper_id": "7532"
       },
       "height_inches": 72,
-      "weight_lbs": 206
+      "weight_lbs": 206,
+      "birth_date": "1998-02-18"
     },
     "BS_1557": {
       "internal_id": "BS_1557",
@@ -211171,7 +211190,8 @@
         "sleeper_id": "13022"
       },
       "height_inches": 71,
-      "weight_lbs": 235
+      "weight_lbs": 235,
+      "birth_date": "2001-10-05"
     },
     "BS_037B": {
       "internal_id": "BS_037B",
@@ -230895,7 +230915,8 @@
         "sleeper_id": "7985"
       },
       "height_inches": 76,
-      "weight_lbs": 250
+      "weight_lbs": 250,
+      "birth_date": "1998-07-20"
     },
     "BS_1C1C": {
       "internal_id": "BS_1C1C",
