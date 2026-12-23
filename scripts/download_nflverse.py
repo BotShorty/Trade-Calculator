@@ -389,7 +389,7 @@ def validate_profile_value(field, value):
             if not 1 <= number <= 100:
                 return None
 
-            return int(number) if number.is_integer() else None
+            return int(number) if float(number).is_integer() else None
 
         except (ValueError, TypeError):
             return None
