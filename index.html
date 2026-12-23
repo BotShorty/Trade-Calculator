@@ -4602,6 +4602,32 @@ function getHistoryForecastSummaries(forecastSamples) {
     years: forecastSummaries
   };
 }
+
+    let historyForecastsByBsId = {};
+
+function buildHistoryForecastsForAppPlayers() {
+  const forecasts = {};
+
+  for (const bsId of Object.keys(appState.players || {})) {
+    const forecast = buildHistoryForecastForPlayer(bsId);
+
+    if (!forecast) {
+      continue;
+    }
+
+    forecasts[bsId] = forecast;
+  }
+
+  historyForecastsByBsId = forecasts;
+
+  console.log(
+    "Historische Prognosen berechnet:",
+    Object.keys(forecasts).length,
+    "Spieler"
+  );
+
+  return forecasts;
+}
     
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
@@ -8312,6 +8338,13 @@ if (appState.lastSyncTimestamp) {
           "HistoryDB konnte beim App-Start nicht geladen werden:",
           error
         );
+      }
+
+        if (
+        appState.playerDatabase?.players &&
+        historyDatabase?.players
+      ) {
+        buildHistoryForecastsForAppPlayers();
       }
       
       await persistLocalState();
