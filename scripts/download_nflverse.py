@@ -1119,27 +1119,57 @@ def build_player_id_map():
         for field in ("gsis_id", "pfr_id", "otc_id"):
             record[field] = external_ids.get(field)
 
-        gsis = clean(record.get("gsis_id"))
+                gsis = clean(record.get("gsis_id"))
+        sleeper_id = clean(record.get("sleeper_id"))
 
-        if gsis and len(external_id_owners.get(("gsis_id", gsis), set())) == 1:
-            profile_matches = nflverse_profile_by_gsis.get(gsis, set())
+        profile_fields = {
+            "birth_date": "birth_date",
+            "height": "height_inches",
+            "weight": "weight_lbs"
+        }
 
-            if len(profile_matches) == 1:
-                birth_date, height, weight = next(iter(profile_matches))
+        for source_field, target_field in profile_fields.items():
+            value = None
 
-                if birth_date and not clean(record.get("birth_date")):
-                    record["birth_date"] = birth_date
+            # Quelle 1: NFLverse – nur bei eindeutiger GSIS-Zuordnung
+            if (
+                gsis
+                and len(external_id_owners.get(("gsis_id", gsis), set())) == 1
+            ):
+                candidates = nflverse_profile_by_gsis.get(
+                    gsis, {}
+                ).get(source_field, set())
 
-                if height and not clean(record.get("height_inches")):
-                    record["height_inches"] = height
+                if len(candidates) == 1:
+                    value = validate_profile_value(
+                        source_field, next(iter(candidates))
+                    )
 
-                if weight and not clean(record.get("weight_lbs")):
-                    record["weight_lbs"] = weight
+            # Quelle 2: Crosswalk – nur bei eindeutiger Angabe
+            if value is None and sleeper_id:
+                candidates = crosswalk_profile_candidates.get(
+                    sleeper_id, {}
+                ).get(source_field, set())
 
-    # Zweite Rückfalloption: Geburtsdaten aus den wöchentlichen NFL-Rosters
-    roster_birth_dates = defaultdict(set)
+                if len(candidates) == 1:
+                    value = validate_profile_value(
+                        source_field, next(iter(candidates))
+                    )
 
-    for roster_path in DATA.glob("roster_weekly_*.csv"):
+            # Quelle 3: Sleeper
+            if value is None and sleeper_id:
+                sleeper_record = raw_players.get(sleeper_id, {})
+                value = validate_profile_value(
+                    source_field,
+                    sleeper_record.get(source_field)
+                )
+
+            # Nur gültige Werte übernehmen.
+            # Ohne gültige Quelle bleibt der bisherige DB-Wert erhalten.
+            if value is not None:
+                record[target_field] = value
+
+        
         with roster_path.open(
             "r", encoding="utf-8-sig", newline=""
         ) as file:
