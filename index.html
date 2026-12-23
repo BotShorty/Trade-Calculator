@@ -4228,6 +4228,115 @@ function getHistoryOverallSimilarity(similarities) {
   return Math.exp(weightedLogSum);
 }    
 
+function getHistoryEligibleComparisonPlayers(
+  targetPlayer,
+  targetBsId = null
+) {
+  if (
+    !targetPlayer ||
+    !targetPlayer.position ||
+    !historyDatabase?.players
+  ) {
+    return [];
+  }
+
+  const currentSeason = Number(
+    appState.settings?.currentSeason ?? 2026
+  );
+
+  if (!Number.isFinite(currentSeason)) {
+    return [];
+  }
+
+  const firstHistorySeason = 2019;
+  const latestCompletedSeason = currentSeason - 1;
+
+  const firstEligibleDraftYear = firstHistorySeason - 1;
+  const lastEligibleDraftYear = latestCompletedSeason - 5;
+
+  if (lastEligibleDraftYear < firstEligibleDraftYear) {
+    return [];
+  }
+
+  const excludedBsId =
+    targetBsId ||
+    targetPlayer.bs_id ||
+    targetPlayer.BS_ID ||
+    null;
+
+  const eligiblePlayers = [];
+
+  for (const [bsId, candidate] of Object.entries(
+    historyDatabase.players
+  )) {
+    if (
+      !candidate ||
+      candidate.position !== targetPlayer.position ||
+      bsId === excludedBsId
+    ) {
+      continue;
+    }
+
+    const draftYear = Number(candidate.draft_year);
+
+    if (
+      !Number.isInteger(draftYear) ||
+      draftYear < firstEligibleDraftYear ||
+      draftYear > lastEligibleDraftYear
+    ) {
+      continue;
+    }
+
+    const requiredSeasons = [];
+
+    let hasAllFiveSeasons = true;
+
+    for (let offset = 1; offset <= 5; offset++) {
+      const season = draftYear + offset;
+      const seasonRecord = candidate.seasons?.[String(season)];
+
+      if (
+        !seasonRecord ||
+        typeof seasonRecord !== "object"
+      ) {
+        hasAllFiveSeasons = false;
+        break;
+      }
+
+      requiredSeasons.push(seasonRecord);
+    }
+
+    if (!hasAllFiveSeasons) {
+      continue;
+    }
+
+    const similarities = getHistoryPlayerSimilarities(
+      targetPlayer,
+      candidate
+    );
+
+    const similarity = getHistoryOverallSimilarity(
+      similarities
+    );
+
+    if (!Number.isFinite(similarity)) {
+      continue;
+    }
+
+    eligiblePlayers.push({
+      bsId,
+      player: candidate,
+      similarity,
+      seasons: requiredSeasons
+    });
+  }
+
+  eligiblePlayers.sort(
+    (a, b) => b.similarity - a.similarity
+  );
+
+  return eligiblePlayers;
+}
     
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
