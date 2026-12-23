@@ -4337,6 +4337,63 @@ function getHistoryEligibleComparisonPlayers(
 
   return eligiblePlayers;
 }
+
+function getHistoryForecastSamples(eligiblePlayers) {
+  const minimumSampleSize = 30;
+
+  const metrics = {
+    ppg: "ppg",
+    totalPoints: "total_points",
+    snapShare: "snap_share",
+    availability: "availability"
+  };
+
+  const result = {};
+
+  for (let yearIndex = 0; yearIndex < 5; yearIndex++) {
+    const projectionYear = yearIndex + 1;
+    result[projectionYear] = {};
+
+    for (const [metricName, fieldName] of Object.entries(metrics)) {
+      const samples = [];
+
+      for (const candidate of eligiblePlayers || []) {
+        const seasonRecord = candidate.seasons?.[yearIndex];
+
+        if (!seasonRecord) {
+          continue;
+        }
+
+        const value = seasonRecord[fieldName];
+
+        if (
+          typeof value !== "number" ||
+          !Number.isFinite(value)
+        ) {
+          continue;
+        }
+
+        samples.push({
+          bsId: candidate.bsId,
+          value,
+          similarity: candidate.similarity
+        });
+
+        if (samples.length >= minimumSampleSize) {
+          break;
+        }
+      }
+
+      result[projectionYear][metricName] = {
+        samples,
+        count: samples.length,
+        sufficient: samples.length >= minimumSampleSize
+      };
+    }
+  }
+
+  return result;
+}
     
 let appState = {
       settings: { username: "", leagueId: "", currentWeek: 1, currentSeason: 2026 },
