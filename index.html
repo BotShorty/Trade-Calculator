@@ -4116,7 +4116,7 @@ async function loadHistoryDatabase(forceReload = false) {
   return age >= 0 ? age : null;
 }
 
-function getHistoryFactorSimilarity(a, b, tolerance, penalty) {
+function getHistoryFactorSimilarity(a, b, tolerance, expansionStep) {
   const valueA = Number(a);
   const valueB = Number(b);
 
@@ -4130,10 +4130,13 @@ function getHistoryFactorSimilarity(a, b, tolerance, penalty) {
   }
 
   const difference = Math.abs(valueA - valueB);
-  const penaltySteps = Math.max(0, difference - tolerance);
+  const expansionStages = Math.max(
+    0,
+    Math.ceil((difference - tolerance) / expansionStep)
+  );
 
-  return Math.max(0, 1 - penaltySteps * penalty);
-}    
+  return Math.max(0, 1 - expansionStages * 0.03);
+}
   
 function getHistoryPlayerSimilarities(playerA, playerB) {
   if (
@@ -4156,25 +4159,29 @@ function getHistoryPlayerSimilarities(playerA, playerB) {
   );
 
   const factors = {
-    draftAge: getHistoryFactorSimilarity(ageA, ageB, 0, 0.10),
-    draftPick: getHistoryFactorSimilarity(
-      playerA.draft_pick,
-      playerB.draft_pick,
-      5,
-      0.005
-    ),
-    height: getHistoryFactorSimilarity(
-      playerA.height_inches,
-      playerB.height_inches,
-      Number(playerA.height_inches) * 0.025,
-      0.15
-    ),
-    weight: getHistoryFactorSimilarity(
-      playerA.weight_lbs,
-      playerB.weight_lbs,
-      Number(playerA.weight_lbs) * 0.025,
-      0.01
-    )
+  draftAge: getHistoryFactorSimilarity(ageA, ageB, 0, 1),
+
+  draftPick: getHistoryFactorSimilarity(
+  playerA.draft_pick,
+  playerB.draft_pick,
+  5,
+  15
+),
+    
+height: getHistoryFactorSimilarity(
+  playerA.height_inches,
+  playerB.height_inches,
+  Number(playerA.height_inches) * 0.025,
+  Number(playerA.height_inches) * 0.025
+),
+
+weight: getHistoryFactorSimilarity(
+  playerA.weight_lbs,
+  playerB.weight_lbs,
+  Number(playerA.weight_lbs) * 0.025,
+  Number(playerA.weight_lbs) * 0.025
+)
+  
   };
 
   return {
