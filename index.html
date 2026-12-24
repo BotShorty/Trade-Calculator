@@ -4172,7 +4172,7 @@ function getHistoryPlayerSimilarities(playerA, playerB) {
     weight: getHistoryFactorSimilarity(
       playerA.weight_lbs,
       playerB.weight_lbs,
-      2,
+      Number(playerA.weight_lbs) * 0.025,
       0.01
     )
   };
