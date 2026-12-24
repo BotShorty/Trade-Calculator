@@ -4598,6 +4598,62 @@ function getHistoryForecastSummaries(forecastSamples) {
   return result;
 }
 
+  function getHistoryRelativeComparisonPlayers(targetPlayer, targetBsId) {
+  if (
+    !targetPlayer ||
+    !targetPlayer.position ||
+    !targetPlayer.birth_date ||
+    !appState.playerDatabase?.players
+  ) {
+    return [];
+  }
+
+  const targetBirthYear = new Date(
+    `${String(targetPlayer.birth_date).slice(0, 10)}T00:00:00Z`
+  ).getUTCFullYear();
+
+  if (!Number.isInteger(targetBirthYear)) {
+    return [];
+  }
+
+  const excludedBsId = targetBsId || targetPlayer.bs_id;
+
+  return Object.entries(appState.playerDatabase.players)
+    .filter(([bsId, candidate]) => {
+      if (
+        !candidate ||
+        bsId === excludedBsId ||
+        candidate.position !== targetPlayer.position ||
+        !candidate.birth_date
+      ) {
+        return false;
+      }
+
+      const birthDate = String(candidate.birth_date).slice(0, 10);
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+        return false;
+      }
+
+      const date = new Date(`${birthDate}T00:00:00Z`);
+
+      if (
+        Number.isNaN(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== birthDate
+      ) {
+        return false;
+      }
+
+      const birthYear = date.getUTCFullYear();
+
+      return Math.abs(birthYear - targetBirthYear) <= 1;
+    })
+    .map(([bsId, player]) => ({
+      ...player,
+      bs_id: bsId
+    }));
+}
+
   function buildHistoryForecastForPlayer(bsId) {
   const normalizedBsId = String(bsId || "").trim();
 
