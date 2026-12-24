@@ -4166,7 +4166,7 @@ function getHistoryPlayerSimilarities(playerA, playerB) {
     height: getHistoryFactorSimilarity(
       playerA.height_inches,
       playerB.height_inches,
-      1,
+      Number(playerA.height_inches) * 0.025,
       0.15
     ),
     weight: getHistoryFactorSimilarity(
