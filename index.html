@@ -4694,7 +4694,8 @@ function buildHistoryForecastsForAppPlayers() {
   if (statusElement) {
     statusElement.textContent =
       `Historische Prognosen: ${Object.keys(forecasts).length} Spieler berechnet · ` +
-      `${sufficient}/${total} Messwert-Jahre ausreichend (mind. 30 Vergleiche).`;
+      `${sufficient}/${total} Messwert-Jahre ausreichend (mind. 30 Vergleiche) · ` +
+      `Geburtsdaten: ${playersWithBirthDate}/${databasePlayers.length} (${databasePlayers.length ? Math.round(playersWithBirthDate / databasePlayers.length * 100) : 0}%).`;
   }
 
   console.log(
