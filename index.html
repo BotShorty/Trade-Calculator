@@ -4197,39 +4197,18 @@ function getHistoryOverallSimilarity(similarities) {
     return null;
   }
 
-  const weights = {
-    draftAge: 25,
-    draftPick: 15,
-    height: 30,
-    weight: 20
-  };
-
-  const available = Object.entries(similarities.factors)
-    .filter(([key, value]) =>
-      weights[key] > 0 && value !== null
-    );
+  const available = Object.values(similarities.factors)
+    .filter(value => value !== null);
 
   if (available.length === 0) {
     return null;
   }
 
-  const totalWeight = available.reduce(
-    (sum, [key]) => sum + weights[key],
-    0
+  return available.reduce(
+    (product, value) => product * value,
+    1
   );
-
-  if (available.some(([, value]) => value === 0)) {
-    return 0;
-  }
-
-  const weightedLogSum = available.reduce(
-    (sum, [key, value]) =>
-      sum + (weights[key] / totalWeight) * Math.log(value),
-    0
-  );
-
-  return Math.exp(weightedLogSum);
-}    
+}
 
 function getHistoryEligibleComparisonPlayers(
   targetPlayer,
