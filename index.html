@@ -4319,8 +4319,14 @@ eligiblePlayers.push({
 });
   }
 
-  eligiblePlayers.sort(
-  function getHistoryForecastSamples(eligiblePlayers) {
+    eligiblePlayers.sort(
+    (a, b) => b.similarity - a.similarity
+  );
+
+  return eligiblePlayers;
+}
+
+function getHistoryForecastSamples(eligiblePlayers) {
   const minimumSampleSize = 30;
 
   const metrics = {
@@ -4408,10 +4414,8 @@ eligiblePlayers.push({
         }
       }
 
-      // Zuerst ausschließlich die Basisvergleichsgruppe.
       addCurrentlyEligibleCandidates();
 
-      // Danach vollständige Erweiterungsrunden.
       for (
         let round = 1;
         samples.length < minimumSampleSize &&
