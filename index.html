@@ -4305,12 +4305,18 @@ function getHistoryEligibleComparisonPlayers(
       continue;
     }
 
-    eligiblePlayers.push({
-      bsId,
-      player: candidate,
-      similarity,
-      seasons: requiredSeasons
-    });
+eligiblePlayers.push({
+  bsId,
+  player: candidate,
+  similarity,
+  expansionStages: Object.fromEntries(
+    Object.entries(similarities.factors).map(([key, value]) => [
+      key,
+      value === null ? null : Math.round((1 - value) / 0.03)
+    ])
+  ),
+  seasons: requiredSeasons
+});
   }
 
   eligiblePlayers.sort(
