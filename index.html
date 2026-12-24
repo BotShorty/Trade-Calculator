@@ -4157,12 +4157,6 @@ function getHistoryPlayerSimilarities(playerA, playerB) {
 
   const factors = {
     draftAge: getHistoryFactorSimilarity(ageA, ageB, 1, 0.10),
-    draftYear: getHistoryFactorSimilarity(
-      playerA.draft_year,
-      playerB.draft_year,
-      0,
-      0.03
-    ),
     draftPick: getHistoryFactorSimilarity(
       playerA.draft_pick,
       playerB.draft_pick,
