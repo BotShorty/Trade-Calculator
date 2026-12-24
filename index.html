@@ -4320,13 +4320,7 @@ eligiblePlayers.push({
   }
 
   eligiblePlayers.sort(
-    (a, b) => b.similarity - a.similarity
-  );
-
-  return eligiblePlayers;
-}
-
-function getHistoryForecastSamples(eligiblePlayers) {
+  function getHistoryForecastSamples(eligiblePlayers) {
   const minimumSampleSize = 30;
 
   const metrics = {
@@ -4336,6 +4330,13 @@ function getHistoryForecastSamples(eligiblePlayers) {
     availability: "availability"
   };
 
+  const expansionOrder = [
+    "weight",
+    "height",
+    "draftPick",
+    "draftAge"
+  ];
+
   const result = {};
 
   for (let yearIndex = 0; yearIndex < 5; yearIndex++) {
@@ -4343,38 +4344,83 @@ function getHistoryForecastSamples(eligiblePlayers) {
     result[projectionYear] = {};
 
     for (const [metricName, fieldName] of Object.entries(metrics)) {
-      const samples = [];
-
-      for (const candidate of eligiblePlayers || []) {
-                if (
+      const validCandidates = (eligiblePlayers || []).filter(candidate => {
+        if (
           !Number.isFinite(candidate.similarity) ||
           candidate.similarity <= 0
         ) {
-          continue;
-        }
-        const seasonRecord = candidate.seasons?.[yearIndex];
-
-        if (!seasonRecord) {
-          continue;
+          return false;
         }
 
-        const value = seasonRecord[fieldName];
+        const value = candidate.seasons?.[yearIndex]?.[fieldName];
 
-        if (
-          typeof value !== "number" ||
-          !Number.isFinite(value)
-        ) {
-          continue;
+        return typeof value === "number" &&
+          Number.isFinite(value);
+      });
+
+      const maxExpansionStage = Math.max(
+        0,
+        ...validCandidates.flatMap(candidate =>
+          Object.values(candidate.expansionStages || {})
+            .filter(Number.isInteger)
+        )
+      );
+
+      const currentStages = {
+        weight: 0,
+        height: 0,
+        draftPick: 0,
+        draftAge: 0
+      };
+
+      const samples = [];
+      const includedIds = new Set();
+
+      function addCurrentlyEligibleCandidates() {
+        for (const candidate of validCandidates) {
+          if (includedIds.has(candidate.bsId)) {
+            continue;
+          }
+
+          const stages = candidate.expansionStages || {};
+
+          const matches = expansionOrder.every(key => {
+            const requiredStage = stages[key];
+
+            return requiredStage === null ||
+              (
+                Number.isInteger(requiredStage) &&
+                requiredStage <= currentStages[key]
+              );
+          });
+
+          if (!matches) {
+            continue;
+          }
+
+          includedIds.add(candidate.bsId);
+
+          samples.push({
+            bsId: candidate.bsId,
+            value: candidate.seasons[yearIndex][fieldName],
+            similarity: candidate.similarity
+          });
         }
+      }
 
-        samples.push({
-          bsId: candidate.bsId,
-          value,
-          similarity: candidate.similarity
-        });
+      // Zuerst ausschließlich die Basisvergleichsgruppe.
+      addCurrentlyEligibleCandidates();
 
-        if (samples.length >= minimumSampleSize) {
-          break;
+      // Danach vollständige Erweiterungsrunden.
+      for (
+        let round = 1;
+        samples.length < minimumSampleSize &&
+        round <= maxExpansionStage;
+        round++
+      ) {
+        for (const key of expansionOrder) {
+          currentStages[key]++;
+          addCurrentlyEligibleCandidates();
         }
       }
 
@@ -4385,6 +4431,9 @@ function getHistoryForecastSamples(eligiblePlayers) {
       };
     }
   }
+
+  return result;
+}
 
   return result;
 }
