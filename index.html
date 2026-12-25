@@ -4781,6 +4781,55 @@ function getHistoryForecastSummaries(forecastSamples) {
     : null;
 }
 
+  function getHistoryRelativeCompositeForecast(
+  targetForecast,
+  comparisonForecasts
+) {
+  if (!targetForecast) return null;
+
+  const metricWeights = {
+    ppg: 0.30,
+    totalPoints: 0.30,
+    snapShare: 0.20,
+    availability: 0.20
+  };
+
+  const scenarios = ["worst", "middle", "best"];
+  const result = {};
+
+  for (const scenario of scenarios) {
+    result[scenario] = {};
+
+    for (let year = 0; year < 5; year++) {
+      let compositeScore = 0;
+      let validMetrics = true;
+
+      for (const [metricName, weight] of Object.entries(metricWeights)) {
+        const metricScore = getHistoryRelativeMetricScore(
+          targetForecast,
+          comparisonForecasts,
+          scenario,
+          year,
+          metricName
+        );
+
+        if (!Number.isFinite(metricScore)) {
+          validMetrics = false;
+          break;
+        }
+
+        compositeScore += metricScore * weight;
+      }
+
+      result[scenario][year] = validMetrics
+        ? Math.round(compositeScore * 10) / 10
+        : null;
+    }
+  }
+
+  return result;
+}
+
 function buildHistoryForecastsForAppPlayers() {
   const forecasts = {};
 
