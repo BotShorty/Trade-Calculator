@@ -4711,6 +4711,7 @@ function getHistoryForecastSummaries(forecastSamples) {
 }
 
     let historyForecastsByBsId = {};
+    let historyAgeEvaluationCache = {};
 
   function getHistoryRelativeComparisonForecasts(targetPlayer, targetBsId) {
   const relativePlayers = getHistoryRelativeComparisonPlayers(
