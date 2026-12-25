@@ -4874,6 +4874,106 @@ function getHistoryRelativeCompositeForecast(
   return result;
 }
 
+    function getHistoryStrategyWeightedForecast(
+  compositeForecast,
+  strategyKey
+) {
+  if (!compositeForecast) return null;
+
+  const horizon = STRATEGY_HORIZONS[strategyKey] ||
+    STRATEGY_HORIZONS.balanced;
+
+  const weights = horizon.slice(0, 5);
+  const weightSum = weights.reduce((sum, weight) => sum + weight, 0);
+
+  if (weightSum <= 0) return null;
+
+  const normalizedWeights = weights.map(weight => weight / weightSum);
+  const scenarios = ["worst", "middle", "best"];
+  const result = {};
+
+  for (const scenario of scenarios) {
+    const targetValues = [];
+    let targetValid = true;
+
+    const comparisonIds = new Set();
+
+    for (let year = 0; year < 5; year++) {
+      if (normalizedWeights[year] <= 0) continue;
+
+      const yearData = compositeForecast[scenario]?.[year];
+
+      if (!yearData) {
+        targetValid = false;
+        continue;
+      }
+
+      for (const comparison of yearData.comparisons || []) {
+        comparisonIds.add(comparison.bs_id);
+      }
+
+      if (!Number.isFinite(yearData.target)) {
+        targetValid = false;
+      } else {
+        targetValues.push({
+          year,
+          value: yearData.target
+        });
+      }
+    }
+
+    let targetScore = null;
+
+    if (targetValid && targetValues.length === 5 ||
+        targetValid && normalizedWeights.filter(w => w > 0).length === targetValues.length) {
+      targetScore = targetValues.reduce(
+        (sum, item) =>
+          sum + item.value * normalizedWeights[item.year],
+        0
+      );
+    }
+
+    const comparisons = [];
+
+    for (const bsId of comparisonIds) {
+      let score = 0;
+      let valid = true;
+
+      for (let year = 0; year < 5; year++) {
+        const weight = normalizedWeights[year];
+
+        if (weight <= 0) continue;
+
+        const yearData = compositeForecast[scenario]?.[year];
+        const playerData = yearData?.comparisons?.find(
+          comparison => comparison.bs_id === bsId
+        );
+
+        if (!Number.isFinite(playerData?.score)) {
+          valid = false;
+          break;
+        }
+
+        score += playerData.score * weight;
+      }
+
+      comparisons.push({
+        bs_id: bsId,
+        score: valid ? Math.round(score * 10) / 10 : null
+      });
+    }
+
+    result[scenario] = {
+      target: targetScore != null
+        ? Math.round(targetScore * 10) / 10
+        : null,
+      comparisons
+    };
+  }
+
+  return result;
+}
+
 function buildHistoryForecastsForAppPlayers() {
   const forecasts = {};
 
