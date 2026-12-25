@@ -4921,6 +4921,53 @@ function getHistoryRelativeCompositeForecast(
 
   return result;
 }
+    function getHistoryAgeEvaluation(player, strategyKey) {
+  const bsId = String(
+    player?.internal_id ||
+    player?.bsId ||
+    player?.bs_id ||
+    ""
+  ).trim();
+
+  if (!/^BS_[0-9A-F]{4}$/.test(bsId)) return null;
+
+  const targetPlayer =
+    appState.playerDatabase?.players?.[bsId];
+
+  if (!targetPlayer) return null;
+
+  let targetForecast = historyForecastsByBsId[bsId];
+
+  if (!targetForecast) {
+    targetForecast = buildHistoryForecastForPlayer(bsId);
+
+    if (targetForecast) {
+      historyForecastsByBsId[bsId] = targetForecast;
+    }
+  }
+
+  if (!targetForecast) return null;
+
+  const comparisonForecasts =
+    getHistoryRelativeComparisonForecasts(
+      targetPlayer,
+      bsId
+    );
+
+  const compositeForecast =
+    getHistoryRelativeCompositeForecast(
+      targetForecast,
+      comparisonForecasts
+    );
+
+  const strategyForecast =
+    getHistoryStrategyWeightedForecast(
+      compositeForecast,
+      strategyKey
+    );
+
+  return getHistoryFinalRelativeScores(strategyForecast);
+}
 
     function getHistoryStrategyWeightedForecast(
   compositeForecast,
