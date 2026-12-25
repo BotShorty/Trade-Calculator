@@ -5418,18 +5418,16 @@ function getDraftCapitalScore(player) {
         ? (perfScore / 100) * (performanceWeight / 100) * 9999
         : null;
       
-      const horizon = STRATEGY_HORIZONS[strategyKey] || STRATEGY_HORIZONS.balanced;
-      let projectedAgePot = null;
-      if (Number.isFinite(player.age)) {
-        projectedAgePot = 0;
-        for (let yr = 0; yr < 6; yr++) {
-          const futureAge = player.age + yr;
-          const ageMult = getAgeMultiplier(posGroup, futureAge);
-          // Mangels verlässlicher individueller Rollenprognose gilt ein einheitlicher Basiswert von 0,75.
-          const roleProb = player.roleProb ?? 0.75;
-          projectedAgePot += horizon[yr] * (65 + 35 * roleProb) * ageMult;
-        }
-      }
+      const ageEvaluation = getHistoryAgeEvaluation(
+        player,
+        strategyKey
+      );
+
+      const projectedAgePot = Number.isFinite(
+        ageEvaluation?.middle?.target
+      )
+        ? ageEvaluation.middle.target
+        : null;
 
       const ageWeight = Number(appState.valuationWeights?.age ?? 30);
 
