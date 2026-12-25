@@ -4608,13 +4608,26 @@ function getHistoryForecastSummaries(forecastSamples) {
     return [];
   }
 
-  const targetBirthYear = new Date(
-    `${String(targetPlayer.birth_date).slice(0, 10)}T00:00:00Z`
-  ).getUTCFullYear();
+  const targetBirthDate = String(
+    targetPlayer.birth_date
+  ).slice(0, 10);
 
-  if (!Number.isInteger(targetBirthYear)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(targetBirthDate)) {
     return [];
   }
+
+  const targetDate = new Date(
+    `${targetBirthDate}T00:00:00Z`
+  );
+
+  if (
+    Number.isNaN(targetDate.getTime()) ||
+    targetDate.toISOString().slice(0, 10) !== targetBirthDate
+  ) {
+    return [];
+  }
+
+  const targetBirthYear = targetDate.getUTCFullYear();
 
   const excludedBsId = targetBsId || targetPlayer.bs_id;
 
