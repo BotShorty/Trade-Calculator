@@ -4931,6 +4931,18 @@ function getHistoryRelativeCompositeForecast(
   ).trim();
 
   if (!/^BS_[0-9A-F]{4}$/.test(bsId)) return null;
+        
+    const normalizedStrategyKey =
+    STRATEGY_HORIZONS[strategyKey] ? strategyKey : "balanced";
+
+  const cacheKey = `${bsId}|${normalizedStrategyKey}`;
+
+  if (Object.prototype.hasOwnProperty.call(
+    historyAgeEvaluationCache,
+    cacheKey
+  )) {
+    return historyAgeEvaluationCache[cacheKey];
+  }
 
   const targetPlayer =
     appState.playerDatabase?.players?.[bsId];
@@ -4964,10 +4976,14 @@ function getHistoryRelativeCompositeForecast(
   const strategyForecast =
     getHistoryStrategyWeightedForecast(
       compositeForecast,
-      strategyKey
+      normalizedStrategyKey
     );
 
-  return getHistoryFinalRelativeScores(strategyForecast);
+  const result = getHistoryFinalRelativeScores(strategyForecast);
+
+  historyAgeEvaluationCache[cacheKey] = result;
+
+  return result;
 }
 
     function getHistoryStrategyWeightedForecast(
