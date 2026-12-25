@@ -4979,7 +4979,15 @@ function getHistoryRelativeCompositeForecast(
       normalizedStrategyKey
     );
 
-  const result = getHistoryFinalRelativeScores(strategyForecast);
+  const finalScores = getHistoryFinalRelativeScores(strategyForecast);
+
+  const result = {
+    ...finalScores,
+    forecastYears: targetForecast.years,
+    yearlyCompositeForecast: compositeForecast,
+    comparisonPlayerCount: comparisonForecasts.length,
+    strategyKey: normalizedStrategyKey
+  };
 
   historyAgeEvaluationCache[cacheKey] = result;
 
