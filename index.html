@@ -5100,6 +5100,7 @@ function buildHistoryForecastsForAppPlayers() {
   }
 
   historyForecastsByBsId = forecasts;
+  historyAgeEvaluationCache = {};
 
     const databasePlayers = Object.values(
     appState.playerDatabase?.players || {}
