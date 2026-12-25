@@ -4781,7 +4781,7 @@ function getHistoryForecastSummaries(forecastSamples) {
     : null;
 }
 
-  function getHistoryRelativeCompositeForecast(
+function getHistoryRelativeCompositeForecast(
   targetForecast,
   comparisonForecasts
 ) {
@@ -4795,35 +4795,79 @@ function getHistoryForecastSummaries(forecastSamples) {
   };
 
   const scenarios = ["worst", "middle", "best"];
+  const scenarioKeys = {
+    worst: "worstCase",
+    middle: "middleCase",
+    best: "bestCase"
+  };
+
   const result = {};
 
   for (const scenario of scenarios) {
     result[scenario] = {};
 
     for (let year = 0; year < 5; year++) {
-      let compositeScore = 0;
-      let validMetrics = true;
+      const candidates = [
+        ...((comparisonForecasts || []).filter(Boolean)),
+        targetForecast
+      ];
 
-      for (const [metricName, weight] of Object.entries(metricWeights)) {
-        const metricScore = getHistoryRelativeMetricScore(
-          targetForecast,
-          comparisonForecasts,
-          scenario,
-          year,
-          metricName
-        );
+      const compositeScores = new Map();
 
-        if (!Number.isFinite(metricScore)) {
-          validMetrics = false;
-          break;
-        }
-
-        compositeScore += metricScore * weight;
+      for (const candidate of candidates) {
+        compositeScores.set(candidate.bs_id, {
+          score: 0,
+          valid: true
+        });
       }
 
-      result[scenario][year] = validMetrics
-        ? Math.round(compositeScore * 10) / 10
-        : null;
+      for (const [metricName, weight] of Object.entries(metricWeights)) {
+        const items = candidates
+          .map(forecast => ({
+            id: forecast.bs_id,
+            value: forecast.years?.[year]?.[metricName]?.[
+              scenarioKeys[scenario]
+            ]
+          }))
+          .filter(item =>
+            item.id &&
+            Number.isFinite(item.value)
+          );
+
+        const metricScores = calculateRankScores(items, true);
+
+        for (const candidate of candidates) {
+          const entry = compositeScores.get(candidate.bs_id);
+
+          if (!metricScores.has(candidate.bs_id)) {
+            entry.valid = false;
+            continue;
+          }
+
+          entry.score += metricScores.get(candidate.bs_id) * weight;
+        }
+      }
+
+      result[scenario][year] = {
+        target: compositeScores.get(targetForecast.bs_id)?.valid
+          ? Math.round(
+              compositeScores.get(targetForecast.bs_id).score * 10
+            ) / 10
+          : null,
+
+        comparisons: candidates
+          .filter(candidate => candidate.bs_id !== targetForecast.bs_id)
+          .map(candidate => {
+            const entry = compositeScores.get(candidate.bs_id);
+
+            return {
+              bs_id: candidate.bs_id,
+              score: entry?.valid
+                ? Math.round(entry.score * 10) / 10
+                : null
+            };
+          })
+      };
     }
   }
 
