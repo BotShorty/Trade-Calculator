@@ -4874,6 +4874,54 @@ function getHistoryRelativeCompositeForecast(
   return result;
 }
 
+    function getHistoryFinalRelativeScores(strategyForecast) {
+  if (!strategyForecast) return null;
+
+  const scenarios = ["worst", "middle", "best"];
+  const result = {};
+
+  for (const scenario of scenarios) {
+    const scenarioData = strategyForecast[scenario];
+
+    if (!scenarioData) {
+      result[scenario] = {
+        target: null,
+        comparisonCount: 0
+      };
+      continue;
+    }
+
+    const items = [];
+
+    if (Number.isFinite(scenarioData.target)) {
+      items.push({
+        id: "__target__",
+        value: scenarioData.target
+      });
+    }
+
+    for (const comparison of scenarioData.comparisons || []) {
+      if (!Number.isFinite(comparison.score)) continue;
+
+      items.push({
+        id: comparison.bs_id,
+        value: comparison.score
+      });
+    }
+
+    const scores = calculateRankScores(items, true);
+
+    result[scenario] = {
+      target: scores.get("__target__") ?? null,
+      comparisonCount: items.filter(
+        item => item.id !== "__target__"
+      ).length
+    };
+  }
+
+  return result;
+}
+
     function getHistoryStrategyWeightedForecast(
   compositeForecast,
   strategyKey
