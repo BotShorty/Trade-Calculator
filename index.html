@@ -4712,6 +4712,29 @@ function getHistoryForecastSummaries(forecastSamples) {
 
     let historyForecastsByBsId = {};
 
+  function getHistoryRelativeComparisonForecasts(targetPlayer, targetBsId) {
+  const relativePlayers = getHistoryRelativeComparisonPlayers(
+    targetPlayer,
+    targetBsId
+  );
+
+  return relativePlayers
+    .map(player => {
+      let forecast = historyForecastsByBsId[player.bs_id];
+
+      if (!forecast) {
+        forecast = buildHistoryForecastForPlayer(player.bs_id);
+
+        if (forecast) {
+          historyForecastsByBsId[player.bs_id] = forecast;
+        }
+      }
+
+      return forecast;
+    })
+    .filter(Boolean);
+}
+
 function buildHistoryForecastsForAppPlayers() {
   const forecasts = {};
 
