@@ -4735,6 +4735,52 @@ function getHistoryForecastSummaries(forecastSamples) {
     .filter(Boolean);
 }
 
+    function getHistoryRelativeMetricScore(
+  targetForecast,
+  comparisonForecasts,
+  scenario,
+  year,
+  metricName
+) {
+  const scenarioKey = {
+    worst: "worstCase",
+    middle: "middleCase",
+    best: "bestCase"
+  }[scenario];
+
+  if (!scenarioKey || !targetForecast) {
+    return null;
+  }
+
+  const targetValue =
+    targetForecast.years?.[year]?.[metricName]?.[scenarioKey];
+
+  if (!Number.isFinite(targetValue)) {
+    return null;
+  }
+
+  const items = (comparisonForecasts || [])
+    .map(forecast => ({
+      id: forecast.bs_id,
+      value: forecast.years?.[year]?.[metricName]?.[scenarioKey]
+    }))
+    .filter(item =>
+      item.id &&
+      Number.isFinite(item.value)
+    );
+
+  items.push({
+    id: "__TARGET_PLAYER__",
+    value: targetValue
+  });
+
+  const scores = calculateRankScores(items, true);
+
+  return scores.has("__TARGET_PLAYER__")
+    ? scores.get("__TARGET_PLAYER__")
+    : null;
+}
+
 function buildHistoryForecastsForAppPlayers() {
   const forecasts = {};
 
