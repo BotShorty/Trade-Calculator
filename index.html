@@ -6296,8 +6296,8 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       ? Math.round(value).toLocaleString("de-DE")
       : "–";
 
-  
-  const scoreBar = (score, label, points = null, weight = null) => {
+  const scoreBar = (score, label, points = null, weight = null, barColor = null) => {
+
     const details = `
       <div class="muted" style="font-size:11px;display:flex;justify-content:space-between;gap:8px;">
         ${Number.isFinite(weight) ? `<span>Gewichtung: ${format(weight)} %</span>` : ""}
