@@ -6310,7 +6310,7 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     }
 
     const value = Math.max(0, Math.min(100, score));
-    let color = "#EF4444";
+    let color = barColor || "#EF4444";
 
     if (value >= 90) color = "#22A06B";
     else if (value >= 80) color = "#86EFAC";
