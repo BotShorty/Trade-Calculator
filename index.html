@@ -6051,6 +6051,9 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     strategyKey
   );
 
+    const selectedAgeScenario =
+    player.ageScenarioByPosition?.[group] || "middle";
+
     const ageForecastViews = [
     { key: "overall", label: "Gesamtprognose" },
     { key: "ppg", label: "PPG-Prognose", metric: "ppg" },
@@ -6242,6 +6245,35 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         <span style="color:#EF4444;">● Worst</span>
         <span style="color:#3B82F6;">● Mitte</span>
         <span style="color:#22A06B;">● Best</span>
+      </div>
+
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:16px;">
+        ${[
+          { key: "worst", label: "Worst", color: "#EF4444" },
+          { key: "middle", label: "Mitte", color: "#3B82F6" },
+          { key: "best", label: "Best", color: "#22A06B" }
+        ].map(scenario => `
+          <button
+            type="button"
+            onclick="setAgeForecastScenario(
+              '${player.internal_id || player.bs_id || player.bsId || ""}',
+              '${detailPos}',
+              '${scenario.key}',
+              '${strategyKey}',
+              this
+            )"
+            style="
+              padding:8px 18px;
+              border-radius:8px;
+              border:2px solid ${scenario.color};
+              background:${selectedAgeScenario === scenario.key ? scenario.color : "var(--card)"};
+              color:${selectedAgeScenario === scenario.key ? "#fff" : scenario.color};
+              font-weight:700;
+              cursor:pointer;
+            ">
+            ${scenario.label}
+          </button>
+        `).join("")}
       </div>
 
     </div>
