@@ -6197,6 +6197,53 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     `;
   };
 
+    const ageForecastContent = `
+    <div class="age-forecast" style="margin-top:12px;">
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+        ${ageForecastViews.map((view, index) => `
+          <button
+            type="button"
+            data-age-tab="${view.key}"
+            onclick="(function(btn) {
+              const root = btn.closest('.age-forecast');
+              root.querySelectorAll('[data-age-tab]').forEach(tab => {
+                tab.style.fontWeight = tab === btn ? '700' : '400';
+                tab.style.opacity = tab === btn ? '1' : '0.65';
+              });
+              root.querySelectorAll('[data-age-panel]').forEach(panel => {
+                panel.style.display =
+                  panel.dataset.agePanel === btn.dataset.ageTab ? 'block' : 'none';
+              });
+            })(this)"
+            style="font-size:11px;padding:6px 8px;
+              border:1px solid var(--border);border-radius:6px;
+              background:var(--card);color:var(--text);
+              font-weight:${index === 0 ? "700" : "400"};
+              opacity:${index === 0 ? "1" : "0.65"};">
+            ${view.label}
+          </button>
+        `).join("")}
+      </div>
+
+      ${ageForecastViews.map((view, index) => `
+        <div
+          data-age-panel="${view.key}"
+          style="display:${index === 0 ? "block" : "none"};">
+          ${ageForecastChart(view.key)}
+        </div>
+      `).join("")}
+
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;
+        gap:16px;margin-top:8px;font-size:12px;">
+        <span style="color:#EF4444;">● Worst</span>
+        <span style="color:#3B82F6;">● Mitte</span>
+        <span style="color:#22A06B;">● Best</span>
+      </div>
+
+    </div>
+  `;
+
     const playerBsId = String(
     player?.internal_id || player?.bs_id || player?.bsId || ""
   ).trim();
