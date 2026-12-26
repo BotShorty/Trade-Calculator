@@ -5431,10 +5431,13 @@ function getDraftCapitalScore(player) {
         strategyKey
       );
 
+      const selectedAgeScenario =
+        player.ageScenarioByPosition?.[posGroup] || "middle";
+
       const projectedAgePot = Number.isFinite(
-        ageEvaluation?.middle?.target
+        ageEvaluation?.[selectedAgeScenario]?.target
       )
-        ? ageEvaluation.middle.target
+        ? ageEvaluation[selectedAgeScenario].target
         : null;
 
       const ageWeight = Number(appState.valuationWeights?.age ?? 30);
