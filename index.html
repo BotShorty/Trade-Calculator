@@ -6048,6 +6048,14 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     strategyKey
   );
 
+    const ageForecastViews = [
+    { key: "overall", label: "Gesamtprognose" },
+    { key: "ppg", label: "PPG-Prognose", metric: "ppg" },
+    { key: "totalPoints", label: "Gesamtpunkte-Prognose", metric: "totalPoints" },
+    { key: "snapShare", label: "Snapanteil-Prognose", metric: "snapShare" },
+    { key: "availability", label: "Verfügbarkeitsprognose", metric: "availability" }
+  ];
+
     const playerBsId = String(
     player?.internal_id || player?.bs_id || player?.bsId || ""
   ).trim();
