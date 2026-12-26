@@ -6083,6 +6083,120 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     })
   );
 
+    const ageForecastChart = (viewKey = "overall") => {
+    const series = ageForecastSeries[viewKey];
+
+    if (!series) return "";
+
+    const width = 340;
+    const height = 190;
+    const left = 42;
+    const right = 326;
+    const top = 14;
+    const bottom = 148;
+
+    const allValues = ["worst", "middle", "best"]
+      .flatMap(scenario => series[scenario])
+      .map(point => point.value)
+      .filter(Number.isFinite);
+
+    if (allValues.length === 0) {
+      return `<div class="muted" style="padding:20px;text-align:center;">
+        Keine ausreichenden Prognosedaten vorhanden.
+      </div>`;
+    }
+
+    let minValue = Math.min(...allValues);
+    let maxValue = Math.max(...allValues);
+
+    if (minValue === maxValue) {
+      minValue = Math.max(0, minValue - 1);
+      maxValue += 1;
+    }
+
+    const padding = (maxValue - minValue) * 0.10;
+    minValue = Math.max(0, minValue - padding);
+    maxValue += padding;
+
+    const x = index => left + index * ((right - left) / 4);
+
+    const y = value =>
+      bottom - ((value - minValue) / (maxValue - minValue)) *
+        (bottom - top);
+
+    const scenarios = [
+      { key: "worst", color: "#EF4444" },
+      { key: "middle", color: "#3B82F6" },
+      { key: "best", color: "#22A06B" }
+    ];
+
+    const grid = [0, 0.5, 1].map(factor => {
+      const gridY = bottom - factor * (bottom - top);
+      const value = minValue + factor * (maxValue - minValue);
+
+      return `
+        <line x1="${left}" y1="${gridY}" x2="${right}" y2="${gridY}"
+          stroke="var(--border)" stroke-dasharray="3 3"/>
+        <text x="${left - 6}" y="${gridY + 4}"
+          text-anchor="end" font-size="9" fill="var(--muted)">
+          ${Number(value.toFixed(1)).toLocaleString("de-DE")}
+        </text>
+      `;
+    }).join("");
+
+    const curves = scenarios.map(scenario => {
+      const points = series[scenario.key];
+
+      let path = "";
+      let segmentOpen = false;
+
+      points.forEach((point, index) => {
+        if (!Number.isFinite(point.value)) {
+          segmentOpen = false;
+          return;
+        }
+
+        path += `${segmentOpen ? "L" : "M"} ${x(index)} ${y(point.value)} `;
+        segmentOpen = true;
+      });
+
+      const markers = points.map((point, index) =>
+        Number.isFinite(point.value)
+          ? `<circle cx="${x(index)}" cy="${y(point.value)}"
+               r="3.5" fill="${scenario.color}"/>`
+          : ""
+      ).join("");
+
+      return `
+        <path d="${path}" fill="none" stroke="${scenario.color}"
+          stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round"/>
+        ${markers}
+      `;
+    }).join("");
+
+    const years = [1, 2, 3, 4, 5].map((year, index) => `
+      <text x="${x(index)}" y="${bottom + 17}"
+        text-anchor="middle" font-size="10" fill="var(--muted)">
+        Jahr ${year}
+      </text>
+    `).join("");
+
+    return `
+      <svg viewBox="0 0 ${width} ${height}"
+        style="width:100%;height:auto;display:block;"
+        role="img" aria-label="Fünfjährige Prognose mit Worst, Mitte und Best">
+        ${grid}
+        <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"
+          stroke="var(--border)"/>
+        <line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"
+          stroke="var(--border)"/>
+        ${curves}
+        ${years}
+      </svg>
+    `;
+  };
+
     const playerBsId = String(
     player?.internal_id || player?.bs_id || player?.bsId || ""
   ).trim();
