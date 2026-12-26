@@ -6056,6 +6056,33 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
     { key: "availability", label: "Verfügbarkeitsprognose", metric: "availability" }
   ];
 
+    const ageForecastSeries = Object.fromEntries(
+    ageForecastViews.map(view => {
+      const scenarios = ["worst", "middle", "best"];
+
+      return [
+        view.key,
+        Object.fromEntries(
+          scenarios.map(scenario => [
+            scenario,
+            Array.from({ length: 5 }, (_, year) => ({
+              year: year + 1,
+              value: view.key === "overall"
+                ? ageEvaluation?.yearlyCompositeForecast?.[scenario]?.[year]?.target ?? null
+                : ageEvaluation?.forecastYears?.[String(year + 1)]?.[view.metric]?.[
+                    scenario === "worst"
+                      ? "worstCase"
+                      : scenario === "middle"
+                        ? "middleCase"
+                        : "bestCase"
+                  ] ?? null
+            }))
+          ])
+        )
+      ];
+    })
+  );
+
     const playerBsId = String(
     player?.internal_id || player?.bs_id || player?.bsId || ""
   ).trim();
