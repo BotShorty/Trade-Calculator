@@ -6513,13 +6513,18 @@ ${detailPos === "QB" && getQb1Classification(player).role === "unknown" ? `
         performanceContent
       )}
 
-      ${category(
-        "Alter / Zukunftspotenzial",
-        evaluation.ageScore,
-        Number(weights.age ?? 30),
-        player.ageContributionByPosition?.[group],
-        ageForecastContent
-      )}
+${category(
+  "Alter / Zukunftspotenzial",
+  evaluation.ageScore,
+  Number(weights.age ?? 30),
+  player.ageContributionByPosition?.[group],
+  ageForecastContent,
+  selectedAgeScenario === "best"
+    ? "#22A06B"
+    : selectedAgeScenario === "worst"
+      ? "#EF4444"
+      : "#3B82F6"
+)}
 
       ${category(
         "Einsatzzeit / Snaps",
