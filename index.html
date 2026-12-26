@@ -6365,7 +6365,7 @@ const category = (title, score, weight, points, content, barColor = null) => `
             <span>Overall: <strong>${draftPlayer?.draft_pick ?? "–"}</strong></span>
           </div>
         ` : ""}
-        ${scoreBar(score, "Bewertung", points, weight)}
+${scoreBar(score, "Bewertung", points, weight, barColor)}
         ${content || ""}
       </div>
     </details>
