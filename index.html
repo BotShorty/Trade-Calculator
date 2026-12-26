@@ -6043,6 +6043,11 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
   );
   const group = getPositionGroup(detailPos);
 
+  const ageEvaluation = getHistoryAgeEvaluation(
+    player,
+    strategyKey
+  );
+
     const playerBsId = String(
     player?.internal_id || player?.bs_id || player?.bsId || ""
   ).trim();
