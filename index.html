@@ -6566,6 +6566,30 @@ function getAppPlayerBySleeperId(sleeperId) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+    
+function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
+  const player = getAppPlayerByBsId(bsId);
+  if (!player) return;
+
+  if (!["worst", "middle", "best"].includes(scenario)) return;
+
+  const posGroup = getPositionGroup(pos);
+
+  player.ageScenarioByPosition ??= {};
+  player.ageScenarioByPosition[posGroup] = scenario;
+
+  persistLocalState();
+
+  const container = trigger.closest(".player-evaluation-details");
+
+  if (container) {
+    container.innerHTML = renderPlayerEvaluationDetails(
+      player,
+      strategyKey,
+      pos
+    );
+  }
+}
 function setQbUnknownOverride(bsId, checked, trigger) {
   const player = getAppPlayerByBsId(bsId);
   if (!player) return;
