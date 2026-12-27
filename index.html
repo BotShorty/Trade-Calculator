@@ -6619,16 +6619,6 @@ function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
   player.ageScenarioByPosition[posGroup] = scenario;
 
   persistLocalState();
-
-  const container = trigger.closest(".player-evaluation-details");
-
-  if (container) {
-    container.innerHTML = renderPlayerEvaluationDetails(
-      player,
-      strategyKey,
-      pos
-    );
-  }
 }
   
 function setQbUnknownOverride(bsId, checked, trigger) {
