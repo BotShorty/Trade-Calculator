@@ -6241,6 +6241,7 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
       `).join("")}
 
             <details style="margin-top:14px;padding:10px;border:1px dashed var(--border);border-radius:8px;">
+      <details style="margin-top:14px;padding:10px;border:1px dashed var(--border);border-radius:8px;">
         <summary style="cursor:pointer;font-weight:700;">
           Temporäre Diagnose Alter / Zukunft
         </summary>
@@ -6250,33 +6251,48 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
           <strong>${ageEvaluation?.comparisonPlayerCount ?? 0}</strong>
         </div>
 
+        ${Array.from({ length: 5 }, (_, year) => {
+          const targetYear =
+            ageEvaluation?.forecastYears?.[String(year + 1)];
+
+          const metricLabels = {
+            ppg: "PPG",
+            totalPoints: "Gesamtpunkte",
+            snapShare: "Snapanteil",
+            availability: "Verfügbarkeit"
+          };
+
+          const metricDetails = Object.entries(metricLabels)
+            .map(([key, label]) => {
+              const metric = targetYear?.[key];
+
+              return `
+                <div>
+                  ${label}: ${metric?.count ?? 0}/30 Vergleichswerte ·
+                  ${metric?.sufficient ? "OK" : "NICHT AUSREICHEND"}
+                </div>
+              `;
+            }).join("");
+
+          return `
+            <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
+              <strong>Jahr ${year + 1}</strong>
+              ${metricDetails}
+            </div>
+          `;
+        }).join("")}
+
         ${["worst", "middle", "best"].map(scenario => {
           const final = ageEvaluation?.[scenario];
-
-          const years = Array.from({ length: 5 }, (_, year) => {
-            const data =
-              ageEvaluation?.yearlyCompositeForecast?.[scenario]?.[year];
-
-            const validCount = (data?.comparisons || [])
-              .filter(item => Number.isFinite(item.score)).length;
-
-            return `
-              <div>
-                Jahr ${year + 1}:
-                Zielwert ${Number.isFinite(data?.target) ? "vorhanden" : "FEHLT"} ·
-                gültige Vergleiche ${validCount}
-              </div>
-            `;
-          }).join("");
 
           return `
             <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
               <strong>${scenario.toUpperCase()}</strong>
               <div>
-                Endbewertung: ${Number.isFinite(final?.target) ? final.target + " %" : "FEHLT"}
+                Endbewertung:
+                ${Number.isFinite(final?.target) ? final.target + " %" : "FEHLT"}
                 · Vergleiche: ${final?.comparisonCount ?? 0}
               </div>
-              ${years}
             </div>
           `;
         }).join("")}
