@@ -6240,6 +6240,48 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         </div>
       `).join("")}
 
+            <details style="margin-top:14px;padding:10px;border:1px dashed var(--border);border-radius:8px;">
+        <summary style="cursor:pointer;font-weight:700;">
+          Temporäre Diagnose Alter / Zukunft
+        </summary>
+
+        <div style="font-size:12px;margin-top:10px;">
+          Prognosen von Vergleichsspielern:
+          <strong>${ageEvaluation?.comparisonPlayerCount ?? 0}</strong>
+        </div>
+
+        ${["worst", "middle", "best"].map(scenario => {
+          const final = ageEvaluation?.[scenario];
+
+          const years = Array.from({ length: 5 }, (_, year) => {
+            const data =
+              ageEvaluation?.yearlyCompositeForecast?.[scenario]?.[year];
+
+            const validCount = (data?.comparisons || [])
+              .filter(item => Number.isFinite(item.score)).length;
+
+            return `
+              <div>
+                Jahr ${year + 1}:
+                Zielwert ${Number.isFinite(data?.target) ? "vorhanden" : "FEHLT"} ·
+                gültige Vergleiche ${validCount}
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
+              <strong>${scenario.toUpperCase()}</strong>
+              <div>
+                Endbewertung: ${Number.isFinite(final?.target) ? final.target + " %" : "FEHLT"}
+                · Vergleiche: ${final?.comparisonCount ?? 0}
+              </div>
+              ${years}
+            </div>
+          `;
+        }).join("")}
+      </details>
+
       <div style="display:flex;justify-content:center;flex-wrap:wrap;
         gap:16px;margin-top:8px;font-size:12px;">
         <span style="color:#EF4444;">● Worst</span>
