@@ -4826,7 +4826,7 @@ function getHistoryRelativeCompositeForecast(
         const items = candidates
           .map(forecast => ({
             id: forecast.bs_id,
-            value: forecast.years?.[year]?.[metricName]?.[
+            value: forecast.years?.[year + 1]?.[metricName]?.[
               scenarioKeys[scenario]
             ]
           }))
