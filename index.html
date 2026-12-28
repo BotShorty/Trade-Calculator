@@ -6240,6 +6240,7 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
         </div>
       `).join("")}
 
+```html
       <details style="margin-top:14px;padding:10px;border:1px dashed var(--border);border-radius:8px;">
         <summary style="cursor:pointer;font-weight:700;">
           Temporäre Diagnose Alter / Zukunft
@@ -6273,10 +6274,34 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
               `;
             }).join("");
 
+          const compositeDetails = ["worst", "middle", "best"]
+            .map(scenario => {
+              const composite =
+                ageEvaluation?.yearlyCompositeForecast?.[scenario]?.[year];
+
+              const validComparisons =
+                (composite?.comparisons || [])
+                  .filter(item => Number.isFinite(item.score)).length;
+
+              return `
+                <div>
+                  ${scenario.toUpperCase()}:
+                  Zielspieler: ${Number.isFinite(composite?.target)
+                    ? composite.target
+                    : "FEHLT"}
+                  · Gültige Vergleiche: ${validComparisons}
+                </div>
+              `;
+            }).join("");
+
           return `
             <div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">
               <strong>Jahr ${year + 1}</strong>
               ${metricDetails}
+              <div style="margin-top:6px;">
+                <strong>Zusammengeführte Bewertung:</strong>
+                ${compositeDetails}
+              </div>
             </div>
           `;
         }).join("")}
@@ -6296,6 +6321,7 @@ function renderPlayerEvaluationDetails(player, strategyKey, pos) {
           `;
         }).join("")}
       </details>
+```
 
       <div style="display:flex;justify-content:center;flex-wrap:wrap;
         gap:16px;margin-top:8px;font-size:12px;">
