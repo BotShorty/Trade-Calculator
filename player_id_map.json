@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-27T18:03:01.331007+00:00",
+  "generated_at": "2026-12-28T15:00:26.495498+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7627,
@@ -182294,7 +182294,7 @@
       "pfr_id": "DuprAl00",
       "name": "Bud Dupree",
       "position": "LB",
-      "team": null,
+      "team": "CIN",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0E7F",
