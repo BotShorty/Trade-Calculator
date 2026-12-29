@@ -8369,6 +8369,11 @@ ${renderPerformanceLed(p)}
         </div>
       `;
     }
+
+    function handleGlobalSearch(query) {
+    switchView("search");
+    renderSearchResults();
+    }
     
     function renderSearchResults() {
       const q = document.getElementById("global-search-input").value.trim().toLowerCase();
