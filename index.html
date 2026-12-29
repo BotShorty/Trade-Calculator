@@ -264,8 +264,13 @@
   <header>
     <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menü öffnen">&#9776;</button>
     <div class="global-search-wrap">
-      <input type="text" id="global-search-input" placeholder="Spieler suchen..." oninput="renderSearchResults()" />
-    </div>
+  <input type="text" id="global-search-input" placeholder="Spieler suchen..." oninput="renderSearchResults()" />
+</div>
+<button class="icon-btn" type="button" aria-label="Suche löschen"
+  onclick="document.getElementById('global-search-input').value=''; renderSearchResults(); document.getElementById('global-search-input').focus();">
+  ×
+</button>
+    
   </header>
 
   <main>
