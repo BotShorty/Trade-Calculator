@@ -2173,32 +2173,33 @@ def build_history_database():
     for (bs_id, season), active_games in availability_games.items():
         total_player_snaps = 0
         total_team_snaps = 0
-        complete_data = True
 
         for game_id, roster_team in active_games.items():
             player_game = player_offensive_snaps_by_game.get(
                 (bs_id, season, game_id)
             )
 
-            if (
-                player_game is None
-                or player_game["team"] != roster_team
-            ):
-                complete_data = False
-                break
+            # Fehlende Spielersnapdaten: Spiel überspringen
+            if player_game is None:
+                continue
+
+            # Abweichende Teamzuordnung: Spiel überspringen
+            if player_game["team"] != roster_team:
+                continue
 
             team_snaps = team_offensive_snaps_by_game.get(
                 (season, game_id, roster_team)
             )
 
+            # Fehlende Team-Snapdaten: Spiel überspringen
             if team_snaps is None or team_snaps <= 0:
-                complete_data = False
-                break
+                continue
 
             total_player_snaps += player_game["snaps"]
             total_team_snaps += team_snaps
 
-        if complete_data and total_team_snaps > 0:
+        # Alle eindeutig zuordenbaren Spiele verwenden
+        if total_team_snaps > 0:
             snap_share_by_season[(bs_id, season)] = (
                 total_player_snaps / total_team_snaps * 100
             )
