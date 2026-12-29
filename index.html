@@ -2167,42 +2167,40 @@ evaluation.weightedScore =
 
       const weeklyConsistencyByIdAndPosition = new Map();
 
-    # Snapanteil je Spieler und Saison berechnen
-    snap_share_by_season = {}
+      metricSeasonGroups.forEach(season => {
+        const scores = [...season.gamePoints.values()];
 
-    for (bs_id, season), active_games in availability_games.items():
-        total_player_snaps = 0
-        total_team_snaps = 0
+        if (scores.length < 2) return;
 
-        for game_id, roster_team in active_games.items():
-            player_game = player_offensive_snaps_by_game.get(
-                (bs_id, season, game_id)
-            )
+        const mean = scores.reduce(
+          (sum, value) => sum + value, 0
+        ) / scores.length;
 
-            # Fehlende Spielersnapdaten: Spiel überspringen
-            if player_game is None:
-                continue
+        // Ein Variationskoeffizient ist nur bei positivem
+        // Durchschnitt sinnvoll berechenbar.
+        if (!Number.isFinite(mean) || mean <= 0) return;
 
-            # Abweichende Teamzuordnung: Spiel überspringen
-            if player_game["team"] != roster_team:
-                continue
+        const variance = scores.reduce(
+          (sum, value) => sum + Math.pow(value - mean, 2), 0
+        ) / scores.length;
 
-            team_snaps = team_offensive_snaps_by_game.get(
-                (season, game_id, roster_team)
-            )
+        const standardDeviation = Math.sqrt(variance);
+        const coefficientOfVariation =
+          (standardDeviation / mean) * 100;
 
-            # Fehlende Team-Snapdaten: Spiel überspringen
-            if team_snaps is None or team_snaps <= 0:
-                continue
+        const key = `${season.gsisId}|${season.posGroup}`;
 
-            total_player_snaps += player_game["snaps"]
-            total_team_snaps += team_snaps
+        if (!weeklyConsistencyByIdAndPosition.has(key)) {
+          weeklyConsistencyByIdAndPosition.set(key, []);
+        }
 
-        # Alle eindeutig zuordenbaren Spiele verwenden
-        if total_team_snaps > 0:
-            snap_share_by_season[(bs_id, season)] = (
-                total_player_snaps / total_team_snaps * 100
-            )
+        weeklyConsistencyByIdAndPosition.get(key).push({
+          season: season.year,
+          coefficientOfVariation,
+          games: scores.length,
+          weight: getSeasonWeight(season.year, currentSeason)
+        });
+      });
 
       const consistencyByPosition = new Map();
 
