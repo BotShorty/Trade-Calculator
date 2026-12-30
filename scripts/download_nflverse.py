@@ -37,6 +37,28 @@ CURRENT_SEASON = (
 )
 LAST_COMPLETED_SEASON = CURRENT_SEASON - 1
 
+# Dauerhaftes Saisonarchiv
+ARCHIVE_PATH = ROOT / "data" / "history_archive.json"
+
+if not ARCHIVE_PATH.exists():
+    raise RuntimeError("HistoryDB: Archivdatei fehlt.")
+
+ARCHIVE_DATA = json.loads(
+    ARCHIVE_PATH.read_text(encoding="utf-8")
+)
+
+ARCHIVED_SEASONS = {
+    int(season)
+    for season in ARCHIVE_DATA["meta"]["archived_seasons"]
+}
+
+# Nur noch nicht archivierte Saisons verarbeiten.
+SEASONS_TO_PROCESS = [
+    season
+    for season in range(2012, CURRENT_SEASON + 1)
+    if season not in ARCHIVED_SEASONS
+]
+
 
 def load_sleeper_players():
     today = datetime.now(LOCAL_TIMEZONE).date().isoformat()
