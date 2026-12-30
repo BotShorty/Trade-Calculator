@@ -1871,7 +1871,7 @@ def build_history_database():
             "HistoryDB: Ungültige Datenstruktur in players."
         )
 
-        # Alte Draftfelder aus allen vorhandenen HistoryDB-Einträgen entfernen.
+    # Alte Draftfelder aus allen vorhandenen HistoryDB-Einträgen entfernen.
     for existing_bs_id, existing_player in existing_history_players.items():
         if not isinstance(existing_player, dict):
             raise RuntimeError(
