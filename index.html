@@ -3432,7 +3432,11 @@ if (code) {
     
 async function loadContractDataFromDatabase(database) {
   const errors = [];
-  const currentYear = new Date().getFullYear();
+  const currentSeason =
+  Number(appState.settings.currentSeason) ||
+  (new Date().getMonth() >= 2
+    ? new Date().getFullYear()
+    : new Date().getFullYear() - 1);
   let matched = 0;
 
   Object.values(appState.players || {}).forEach(player => {
@@ -3445,9 +3449,9 @@ async function loadContractDataFromDatabase(database) {
 
     player.contractStatus = "active";
     player.contractYearsRemaining = Math.max(
-      0,
-      contract.contract_end - currentYear
-    );
+    0,
+    contract.contract_end - currentSeason + 1
+);
     player.contractUpdatedAt = Date.now();
 
     matched++;
