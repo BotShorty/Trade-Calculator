@@ -4223,7 +4223,7 @@ function getHistoryOverallSimilarity(similarities) {
   );
 }
 
-function getHistoryEligibleComparisonPlayers(
+    function getHistoryEligibleComparisonPlayers(
   targetPlayer,
   targetBsId = null
 ) {
@@ -4239,7 +4239,14 @@ function getHistoryEligibleComparisonPlayers(
     appState.settings?.currentSeason ?? 2026
   );
 
-  if (!Number.isFinite(currentSeason)) {
+  const targetBirthYear = Number(
+    String(targetPlayer.birth_date || "").slice(0, 4)
+  );
+
+  if (
+    !Number.isFinite(currentSeason) ||
+    !Number.isInteger(targetBirthYear)
+  ) {
     return [];
   }
 
@@ -4273,17 +4280,20 @@ function getHistoryEligibleComparisonPlayers(
     }
 
     const draftYear = Number(candidate.draft_year);
+    const candidateBirthYear = Number(
+      String(candidate.birth_date || "").slice(0, 4)
+    );
 
     if (
       !Number.isInteger(draftYear) ||
       draftYear < firstEligibleDraftYear ||
-      draftYear > lastEligibleDraftYear
+      draftYear > lastEligibleDraftYear ||
+      !Number.isInteger(candidateBirthYear)
     ) {
       continue;
     }
 
-    const requiredSeasons = [];
-
+    // Mindestens fünf vorhandene NFL-Saisons voraussetzen.
     let hasAllFiveSeasons = true;
 
     for (let offset = 1; offset <= 5; offset++) {
@@ -4297,12 +4307,38 @@ function getHistoryEligibleComparisonPlayers(
         hasAllFiveSeasons = false;
         break;
       }
-
-      requiredSeasons.push(seasonRecord);
     }
 
     if (!hasAllFiveSeasons) {
       continue;
+    }
+
+    // Für jedes Prognosejahr die Saison im gleichen Alter suchen.
+    const ageMatchedSeasons = [];
+
+    for (let yearIndex = 0; yearIndex < 5; yearIndex++) {
+      const projectionSeason = currentSeason + yearIndex + 1;
+      const targetAge = projectionSeason - targetBirthYear;
+
+      let matchingSeasonRecord = null;
+
+      for (const [seasonKey, seasonRecord] of Object.entries(
+        candidate.seasons || {}
+      )) {
+        const historicalSeason = Number(seasonKey);
+        const candidateAge = historicalSeason - candidateBirthYear;
+
+        if (
+          candidateAge === targetAge &&
+          seasonRecord &&
+          typeof seasonRecord === "object"
+        ) {
+          matchingSeasonRecord = seasonRecord;
+          break;
+        }
+      }
+
+      ageMatchedSeasons.push(matchingSeasonRecord);
     }
 
     const similarities = getHistoryPlayerSimilarities(
@@ -4318,23 +4354,26 @@ function getHistoryEligibleComparisonPlayers(
       continue;
     }
 
-eligiblePlayers.push({
-  bsId,
-  player: candidate,
-  similarity,
-  expansionStages: Object.fromEntries(
-    Object.entries(similarities.factors).map(([key, value]) => [
-      key,
-      value === null ? null : Math.round((1 - value) / 0.03)
-    ])
-  ),
-  seasons: requiredSeasons
-});
+    eligiblePlayers.push({
+      bsId,
+      player: candidate,
+      similarity,
+      expansionStages: Object.fromEntries(
+        Object.entries(similarities.factors).map(([key, value]) => [
+          key,
+          value === null ? null : Math.round((1 - value) / 0.03)
+        ])
+      ),
+      seasons: ageMatchedSeasons
+    });
   }
 
-    eligiblePlayers.sort(
+  eligiblePlayers.sort(
     (a, b) => b.similarity - a.similarity
   );
+
+  return eligiblePlayers;
+}
 
   return eligiblePlayers;
 }
