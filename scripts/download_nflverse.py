@@ -2414,7 +2414,7 @@ def build_history_database():
         history_player["position"] = player_info.get("position")
         history_player["seasons"][str(season)] = history_record
 
-     # App-Ausgabe aus dem bestehenden Archiv aufbauen.
+    # App-Ausgabe aus dem bestehenden Archiv aufbauen.
     app_history_db = json.loads(
         json.dumps(existing_history_db)
     )
