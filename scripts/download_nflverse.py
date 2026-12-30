@@ -1840,13 +1840,27 @@ def build_history_database():
     player_db_path = ROOT / "_site" / "player_database.json"
     performance_path = ROOT / "_site" / "performance_database.json"
     output_path = ROOT / "_site" / "history_database.json"
+    archive_path = ROOT / "data" / "history_archive.json"
 
-    # Vorhandene HistoryDB laden oder leere Datenbank vorbereiten
-    if output_path.exists():
-        existing_history_db = json.loads(
-            output_path.read_text(encoding="utf-8")
-        )
-    else:
+# Dauerhaftes historisches Archiv laden
+if not archive_path.exists():
+    raise RuntimeError(
+        "HistoryDB: Das dauerhafte Archiv wurde nicht gefunden."
+    )
+
+existing_history_db = json.loads(
+    archive_path.read_text(encoding="utf-8")
+)
+
+if not isinstance(existing_history_db, dict):
+    raise RuntimeError(
+        "HistoryDB: Ungültige Archivstruktur."
+    )
+
+if not isinstance(existing_history_db.get("meta"), dict):
+    raise RuntimeError(
+        "HistoryDB: Archiv-Metadaten fehlen."
+    )
         existing_history_db = {"players": {}}
 
     existing_history_players = existing_history_db.get(
