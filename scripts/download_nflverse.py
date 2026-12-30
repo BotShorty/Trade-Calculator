@@ -3031,7 +3031,7 @@ def build_performance_database():
     
     team_weekly_rows = []
 
-for year in SEASONS_TO_PROCESS:
+    for year in SEASONS_TO_PROCESS:
         source_counts["regular_season"] += add_rows(
             DATA / f"stats_player_reg_{year}.csv",
             "regular_season",
