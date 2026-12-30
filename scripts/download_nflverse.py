@@ -3157,7 +3157,7 @@ download(
 for year in range(2025, CURRENT_YEAR + 1):
     download_depth_chart(year)
 
-for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
+for year in SEASONS_TO_PROCESS:
     download(
         f"{BASE}/stats_player/stats_player_reg_{year}.csv",
         DATA / f"stats_player_reg_{year}.csv",
