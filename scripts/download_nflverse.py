@@ -30,6 +30,12 @@ SLEEPER_CACHE_FILE = SLEEPER_CACHE_DIR / "sleeper_players.json"
 SLEEPER_UPDATE_FILE = SLEEPER_CACHE_DIR / "sleeper_last_update.json"
 
 LOCAL_TIMEZONE = ZoneInfo("Europe/Berlin")
+# Fantasy-Saison beginnt im März.
+TODAY = datetime.now(LOCAL_TIMEZONE).date()
+CURRENT_SEASON = (
+    TODAY.year if TODAY.month >= 3 else TODAY.year - 1
+)
+LAST_COMPLETED_SEASON = CURRENT_SEASON - 1
 
 
 def load_sleeper_players():
