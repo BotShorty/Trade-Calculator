@@ -6713,6 +6713,24 @@ function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
   player.ageScenarioByPosition ??= {};
   player.ageScenarioByPosition[posGroup] = scenario;
 
+  // Auswahl dauerhaft speichern
+  persistLocalState();
+
+  // Bewertungsdetails sofort neu berechnen und anzeigen
+  const container = trigger.closest(".player-evaluation-details");
+
+  if (container) {
+    container.innerHTML = renderPlayerEvaluationDetails(
+      player,
+      strategyKey,
+      pos
+    );
+  }
+}
+
+  player.ageScenarioByPosition ??= {};
+  player.ageScenarioByPosition[posGroup] = scenario;
+
   persistLocalState();
 }
   
