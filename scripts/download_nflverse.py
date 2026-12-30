@@ -3031,7 +3031,7 @@ def build_performance_database():
     
     team_weekly_rows = []
 
-    for year in range(CURRENT_YEAR, CURRENT_YEAR - YEARS_BACK - 1, -1):
+for year in SEASONS_TO_PROCESS:
         source_counts["regular_season"] += add_rows(
             DATA / f"stats_player_reg_{year}.csv",
             "regular_season",
@@ -3138,7 +3138,10 @@ download(
     DATA / "games.csv"
 )
 
-for year in range(CURRENT_YEAR - ROSTER_YEARS_BACK, CURRENT_YEAR + 1):
+for year in SEASONS_TO_PROCESS:
+    if year < 2019:
+        continue
+
     download(
         f"{BASE}/weekly_rosters/roster_weekly_{year}.csv",
         DATA / f"roster_weekly_{year}.csv",
