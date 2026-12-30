@@ -2002,9 +2002,10 @@ def build_history_database():
     # Historische Verfügbarkeit anhand der Roster-Daten erfassen
     availability_games = defaultdict(dict)
 
-for season in SEASONS_TO_PROCESS:
-    if season < 2019:
-        continue
+    for season in SEASONS_TO_PROCESS:
+        if season < 2019:
+            continue
+
         roster_path = DATA / f"roster_weekly_{season}.csv"
 
         if not roster_path.exists():
