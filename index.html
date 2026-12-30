@@ -6763,12 +6763,6 @@ function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
     );
   }
 }
-
-  player.ageScenarioByPosition ??= {};
-  player.ageScenarioByPosition[posGroup] = scenario;
-
-  persistLocalState();
-}
   
 function setQbUnknownOverride(bsId, checked, trigger) {
   const player = getAppPlayerByBsId(bsId);
