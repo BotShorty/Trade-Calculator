@@ -2414,48 +2414,85 @@ def build_history_database():
         history_player["position"] = player_info.get("position")
         history_player["seasons"][str(season)] = history_record
 
-    # Neue Spielerdaten mit der vorhandenen HistoryDB zusammenführen
+     # App-Ausgabe aus dem bestehenden Archiv aufbauen.
+    app_history_db = json.loads(
+        json.dumps(existing_history_db)
+    )
+    app_history_players = app_history_db["players"]
+
+    # Neue Spielerdaten auf Archiv und App-Ausgabe verteilen.
     for bs_id, player_data in history_players.items():
-        existing_player = existing_history_players.setdefault(
+
+        archive_player = existing_history_players.setdefault(
             bs_id, {"seasons": {}}
         )
 
-        if not isinstance(existing_player, dict):
-            raise RuntimeError(
-                f"HistoryDB: Ungültiger Spielerdatensatz für {bs_id}."
-            )
+        app_player = app_history_players.setdefault(
+            bs_id, {"seasons": {}}
+        )
 
-        existing_seasons = existing_player.setdefault(
+        for target_player in (archive_player, app_player):
+            for field in (
+                "position",
+                "birth_date",
+                "height_inches",
+                "weight_lbs",
+                "draft_year",
+                "draft_pick"
+            ):
+                if field in player_data:
+                    target_player[field] = player_data[field]
+
+        archive_seasons = archive_player.setdefault(
+            "seasons", {}
+        )
+        app_seasons = app_player.setdefault(
             "seasons", {}
         )
 
-        if not isinstance(existing_seasons, dict):
-            raise RuntimeError(
-                f"HistoryDB: Ungültige Saisondaten für {bs_id}."
-            )
-
-        # Stammdaten aus der SpielerDB übernehmen
-        for field in (
-            "position",
-            "birth_date",
-            "height_inches",
-            "weight_lbs",
-            "draft_year",
-            "draft_pick"
-        ):
-            if field in player_data:
-                existing_player[field] = player_data[field]
-
-        # Historische Saisondaten übernehmen
         for season, record in player_data["seasons"].items():
-            existing_seasons[season] = record
+            app_seasons[season] = record
 
-    # HistoryDB dauerhaft speichern
+            if int(season) <= LAST_COMPLETED_SEASON:
+                archive_seasons[season] = record
+
+    # Erfolgreich verarbeitete abgeschlossene Saisons markieren.
+    archived_seasons = set(
+        int(season)
+        for season in existing_history_db["meta"].get(
+            "archived_seasons", []
+        )
+    )
+
+    archived_seasons.update(
+        season
+        for season in SEASONS_TO_PROCESS
+        if season <= LAST_COMPLETED_SEASON
+    )
+
+    existing_history_db["meta"]["archived_seasons"] = sorted(
+        archived_seasons
+    )
     existing_history_db["players"] = existing_history_players
+
+    # Dauerhaftes Archiv atomar speichern.
+    archive_temp_path = archive_path.with_suffix(".tmp")
+    archive_temp_path.write_text(
+        json.dumps(
+            existing_history_db,
+            ensure_ascii=False,
+            indent=2
+        ) + "\n",
+        encoding="utf-8"
+    )
+    archive_temp_path.replace(archive_path)
+
+    # Vollständige HistoryDB für die App speichern.
+    app_history_db["players"] = app_history_players
 
     output_path.write_text(
         json.dumps(
-            existing_history_db,
+            app_history_db,
             ensure_ascii=False,
             indent=2
         ) + "\n",
@@ -2464,7 +2501,11 @@ def build_history_database():
 
     print(
         f"HistoryDB gespeichert: "
-        f"{len(existing_history_players)} Spieler"
+        f"{len(app_history_players)} Spieler"
+    )
+    print(
+        f"Archivierte Saisons: "
+        f"{sorted(archived_seasons)}"
     )
 
 def build_qb_availability_database():
