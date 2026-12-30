@@ -6737,7 +6737,6 @@ function getAppPlayerBySleeperId(sleeperId) {
   return matches.length === 1 ? matches[0] : null;
 }
 
-    
 function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
   const player = getAppPlayerByBsId(bsId);
   if (!player) return;
@@ -6749,20 +6748,30 @@ function setAgeForecastScenario(bsId, pos, scenario, strategyKey, trigger) {
   player.ageScenarioByPosition ??= {};
   player.ageScenarioByPosition[posGroup] = scenario;
 
-  // Auswahl dauerhaft speichern
   persistLocalState();
 
-  // Bewertungsdetails sofort neu berechnen und anzeigen
   const container = trigger.closest(".player-evaluation-details");
 
   if (container) {
+    // Merken, welche Detailbereiche geöffnet sind
+    const openDetails = Array.from(
+      container.querySelectorAll("details")
+    ).map(details => details.open);
+
+    // Inhalt neu aufbauen
     container.innerHTML = renderPlayerEvaluationDetails(
       player,
       strategyKey,
       pos
     );
+
+    // Vorherige Öffnungszustände wiederherstellen
+    container.querySelectorAll("details").forEach((details, index) => {
+      details.open = openDetails[index] ?? false;
+    });
   }
 }
+
   
 function setQbUnknownOverride(bsId, checked, trigger) {
   const player = getAppPlayerByBsId(bsId);
