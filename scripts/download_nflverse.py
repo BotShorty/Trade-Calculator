@@ -281,7 +281,64 @@ def download_contracts():
 
                 if 1900 <= year_signed <= 2200 and years > 0:
                     contract_start = year_signed
-                    contract_end = year_signed + years
+                    contract_end = year_signed + years - 1
+
+                    history_by_key = {}
+
+                    for item in source_row.get("contract_history") or []:
+                        if not isinstance(item, dict):
+                            continue
+
+                        try:
+                            history_year = int(float(item.get("year_signed")))
+                            history_years = int(float(item.get("yrs")))
+                        except (TypeError, ValueError):
+                            continue
+
+                        history_type = str(
+                            item.get("contract_type") or ""
+                        ).strip().lower()
+
+                        key = (
+                            history_year,
+                            history_type,
+                            history_years
+                        )
+
+                        history_by_key[key] = {
+                            "year": history_year,
+                            "years": history_years,
+                            "type": history_type
+                        }
+
+                    history = sorted(
+                        history_by_key.values(),
+                        key=lambda item: item["year"]
+                    )
+
+                    running_end = None
+
+                    for item in history:
+                        if item["years"] <= 0:
+                            continue
+
+                        if "extension" in item["type"]:
+                            if running_end is not None:
+                                running_end += item["years"]
+                            else:
+                                running_end = (
+                                    item["year"] + item["years"] - 1
+                                )
+                        else:
+                            running_end = (
+                                item["year"] + item["years"] - 1
+                            )
+
+                        if (
+                            item["year"] == year_signed
+                            and item["years"] == years
+                        ):
+                            contract_end = running_end
 
             except (TypeError, ValueError):
                 pass
