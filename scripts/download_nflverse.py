@@ -1869,6 +1869,40 @@ def build_history_database():
     performance_path = ROOT / "_site" / "performance_database.json"
     output_path = ROOT / "_site" / "history_database.json"
     archive_path = ROOT / "data" / "history_archive.json"
+    # Vor der Archivierung alle Pflichtdaten abgeschlossener
+    # Saisons prüfen.
+    seasons_to_archive = [
+        season
+        for season in SEASONS_TO_PROCESS
+        if season <= LAST_COMPLETED_SEASON
+    ]
+
+    required_sources = (
+        ("Regular-Season-Statistiken", "stats_player_reg_{}.csv"),
+        ("Weekly-Statistiken", "stats_player_week_{}.csv.gz"),
+        ("Snap Counts", "snap_counts_{}.csv")
+    )
+
+    missing_sources = []
+
+    for season in seasons_to_archive:
+        for source_name, filename in required_sources:
+            source_path = DATA / filename.format(season)
+
+            if (
+                not source_path.exists()
+                or source_path.stat().st_size == 0
+            ):
+                missing_sources.append(
+                    f"{season}: {source_name}"
+                )
+
+    if missing_sources:
+        raise RuntimeError(
+            "HistoryDB: Archivierung abgebrochen. "
+            "Pflichtdaten fehlen oder sind leer: "
+            + ", ".join(missing_sources)
+        )
 
     # Dauerhaftes historisches Archiv laden
     if not archive_path.exists():
