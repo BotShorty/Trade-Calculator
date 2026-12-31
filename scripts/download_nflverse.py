@@ -2412,6 +2412,22 @@ def build_history_database():
         | set(weekly_stats_by_season)
     )
 
+    # Sicherheitsprüfung: Nur gültige BS_IDs aus der SpielerDB
+    # dürfen in die historische Datenbank gelangen.
+    for bs_id, season in sorted(all_player_seasons):
+        if (
+            not isinstance(bs_id, str)
+            or len(bs_id) != 7
+            or not bs_id.startswith("BS_")
+            or any(char not in "0123456789ABCDEF" for char in bs_id[3:])
+            or bs_id not in players
+        ):
+            raise RuntimeError(
+                f"HistoryDB: Ungültige oder unbekannte BS_ID "
+                f"{bs_id!r} in Saison {season}. "
+                "Archivierung abgebrochen."
+            )
+
     for bs_id, season in sorted(all_player_seasons):
         player_info = player_info_by_bs_id.get(bs_id, {})
 
