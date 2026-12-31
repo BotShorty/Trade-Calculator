@@ -2508,7 +2508,7 @@ def build_history_database():
         archived_seasons
     )
 
-        app_history_db["meta"]["archived_seasons"] = sorted(
+    app_history_db["meta"]["archived_seasons"] = sorted(
         archived_seasons
     )
     existing_history_db["players"] = existing_history_players
@@ -2537,7 +2537,7 @@ def build_history_database():
         encoding="utf-8"
     )
 
-        for season in seasons_to_archive:
+    for season in seasons_to_archive:
         print(
             f"HistoryDB: Saison {season} erfolgreich archiviert."
         )
