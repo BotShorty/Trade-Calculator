@@ -2507,6 +2507,10 @@ def build_history_database():
     existing_history_db["meta"]["archived_seasons"] = sorted(
         archived_seasons
     )
+
+        app_history_db["meta"]["archived_seasons"] = sorted(
+        archived_seasons
+    )
     existing_history_db["players"] = existing_history_players
 
     # Dauerhaftes Archiv atomar speichern.
@@ -2532,6 +2536,11 @@ def build_history_database():
         ) + "\n",
         encoding="utf-8"
     )
+
+        for season in seasons_to_archive:
+        print(
+            f"HistoryDB: Saison {season} erfolgreich archiviert."
+        )
 
     print(
         f"HistoryDB gespeichert: "
