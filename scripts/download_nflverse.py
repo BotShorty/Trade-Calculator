@@ -3192,16 +3192,23 @@ def build_performance_database():
         )
 
     unmatched_summary = defaultdict(int)
+    unmatched_by_season = defaultdict(int)
 
     for record in unmatched_records:
         key = f"{record['source']}:{record['reason']}"
         unmatched_summary[key] += 1
+
+        season_key = (
+            f"{record['season']}:{record['source']}"
+        )
+        unmatched_by_season[season_key] += 1
 
     unmatched_result = {
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "record_count": len(unmatched_records),
         "summary": dict(unmatched_summary),
+        "summary_by_season": dict(unmatched_by_season),
         "records": unmatched_records
     }
 
@@ -3216,13 +3223,14 @@ def build_performance_database():
     )
 
     print(
-        f"Unmatched performance records: "
+        f"Nicht zugeordnete Performance-Datensätze: "
         f"{len(unmatched_records)}"
     )
-    print(f"Unmatched summary: {dict(unmatched_summary)}")
 
-
-    
+    for key, count in sorted(unmatched_by_season.items()):
+        print(
+            f"Nicht zugeordnet – {key}: {count}"
+        )
 
     result = {
         "version": 1,
