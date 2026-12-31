@@ -1869,8 +1869,9 @@ def build_history_database():
     performance_path = ROOT / "_site" / "performance_database.json"
     output_path = ROOT / "_site" / "history_database.json"
     archive_path = ROOT / "data" / "history_archive.json"
+
     # Vor der Archivierung alle Pflichtdaten abgeschlossener
-    # Saisons prüfen.
+    # Saisons auf Vollständigkeit und Lesbarkeit prüfen.
     seasons_to_archive = [
         season
         for season in SEASONS_TO_PROCESS
@@ -1878,29 +1879,70 @@ def build_history_database():
     ]
 
     required_sources = (
-        ("Regular-Season-Statistiken", "stats_player_reg_{}.csv"),
-        ("Weekly-Statistiken", "stats_player_week_{}.csv.gz"),
-        ("Snap Counts", "snap_counts_{}.csv")
+        (
+            "Regular-Season-Statistiken",
+            "stats_player_reg_{}.csv",
+            "player_id"
+        ),
+        (
+            "Weekly-Statistiken",
+            "stats_player_week_{}.csv.gz",
+            "player_id"
+        ),
+        (
+            "Snap Counts",
+            "snap_counts_{}.csv",
+            "pfr_player_id"
+        )
     )
 
     missing_sources = []
 
     for season in seasons_to_archive:
-        for source_name, filename in required_sources:
+        for source_name, filename, id_column in required_sources:
             source_path = DATA / filename.format(season)
 
-            if (
-                not source_path.exists()
-                or source_path.stat().st_size == 0
-            ):
+            try:
+                if not source_path.exists() or source_path.stat().st_size == 0:
+                    raise RuntimeError("Datei fehlt oder ist leer")
+
+                if source_path.suffix == ".gz":
+                    source_file = gzip.open(
+                        source_path,
+                        "rt",
+                        encoding="utf-8-sig",
+                        newline=""
+                    )
+                else:
+                    source_file = source_path.open(
+                        "r",
+                        encoding="utf-8-sig",
+                        newline=""
+                    )
+
+                with source_file as file:
+                    reader = csv.DictReader(file)
+
+                    if not reader.fieldnames or id_column not in reader.fieldnames:
+                        raise RuntimeError("Erwartete Spalte fehlt")
+
+                    has_player_data = any(
+                        clean(row.get(id_column))
+                        for row in reader
+                    )
+
+                    if not has_player_data:
+                        raise RuntimeError("Keine Spieler-Datensätze vorhanden")
+
+            except Exception as exc:
                 missing_sources.append(
-                    f"{season}: {source_name}"
+                    f"{season}: {source_name} ({exc})"
                 )
 
     if missing_sources:
         raise RuntimeError(
             "HistoryDB: Archivierung abgebrochen. "
-            "Pflichtdaten fehlen oder sind leer: "
+            "Pflichtdaten sind unvollständig: "
             + ", ".join(missing_sources)
         )
 
