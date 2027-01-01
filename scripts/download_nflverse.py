@@ -61,7 +61,7 @@ ARCHIVED_SEASONS = {
 # Nur noch nicht archivierte Saisons verarbeiten.
 SEASONS_TO_PROCESS = [
     season
-    for season in range(2012, CURRENT_SEASON + 1)
+    for season in range(2013, CURRENT_SEASON + 1)
     if season not in ARCHIVED_SEASONS
 ]
 
