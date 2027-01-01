@@ -116,12 +116,32 @@ def load_sleeper_players():
     print(f"Sleeper-Daten erfolgreich gespeichert: {len(fresh_players)} Spieler.")
 
     return fresh_players
-SUPPORTED_POSITIONS = {
-    "QB", "RB", "WR", "TE", "K",
-    "DL", "EDGE", "DT", "NT", "DE",
-    "LB", "ILB", "OLB", "MLB",
-    "DB", "S", "FS", "SS", "Safety", "CB", "Cornerback"
-     }
+# Einheitliche Fantasy-Positionsgruppen
+POSITION_GROUPS = {
+    "QB": {"QB"},
+    "RB": {"RB"},
+    "WR": {"WR"},
+    "TE": {"TE"},
+    "K": {"K", "PK"},
+    "DL": {"DL", "DE", "DT", "NT", "EDGE"},
+    "LB": {"LB", "ILB", "OLB", "MLB"},
+    "DB": {
+        "DB", "CB", "S", "FS", "SS",
+        "SAF", "SAFETY", "CORNERBACK"
+    }
+}
+
+POSITION_NORMALIZATION = {
+    position: group
+    for group, positions in POSITION_GROUPS.items()
+    for position in positions
+}
+
+
+def normalize_fantasy_position(value):
+    position = (clean(value) or "").strip().upper()
+    return POSITION_NORMALIZATION.get(position)
+
 
 def has_supported_sleeper_position(player):
     fantasy_positions = player.get("fantasy_positions")
@@ -129,21 +149,15 @@ def has_supported_sleeper_position(player):
     if not isinstance(fantasy_positions, list):
         fantasy_positions = []
 
-    sleeper_positions = {
-        str(pos).strip().upper()
-        for pos in [player.get("position"), *fantasy_positions]
-        if pos
-    }
+    positions = [
+        player.get("position"),
+        *fantasy_positions
+    ]
 
-    supported_positions = {
-        str(pos).strip().upper()
-        for pos in SUPPORTED_POSITIONS
-    }
-
-    return bool(sleeper_positions.intersection(supported_positions))
-
-def is_eligible_sleeper_player(sleeper_id, player):
-    sleeper_id = str(sleeper_id)
+    return any(
+        normalize_fantasy_position(position)
+        for position in positions
+    )
 
     # Explizit ausgeschlossene Spieler ignorieren.
     if sleeper_id in {"2110", "6618"}:
