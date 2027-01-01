@@ -158,6 +158,7 @@ def has_supported_sleeper_position(player):
         normalize_fantasy_position(position)
         for position in positions
     )
+    def is_eligible_sleeper_player(sleeper_id, player):
 
     # Explizit ausgeschlossene Spieler ignorieren.
     if sleeper_id in {"2110", "6618"}:
