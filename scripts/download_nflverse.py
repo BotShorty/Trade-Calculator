@@ -55,6 +55,15 @@ INITIALIZE_HISTORICAL_PLAYER_DB = (
     "--initialize-historical-player-db" in sys.argv
 )
 
+if (
+    INITIALIZE_HISTORICAL_PLAYER_DB
+    and HISTORICAL_PLAYER_DB_PATH.exists()
+):
+    raise RuntimeError(
+        "Historische Spielerdatenbank existiert bereits. "
+        "Eine erneute Initialisierung ist nicht erlaubt."
+    )
+
 if not ARCHIVE_PATH.exists():
     raise RuntimeError("HistoryDB: Archivdatei fehlt.")
 
