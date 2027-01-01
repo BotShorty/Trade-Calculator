@@ -1000,27 +1000,6 @@ def build_player_id_map():
                 if value:
                     crosswalk_candidates[sleeper_id][field].add(value)
 
-        # CSV-Datensätze ohne Sleeper-ID sicher über Name und Position zuordnen.
-    def normalize_player_position(value):
-        position = (clean(value) or "").upper()
-
-        position_groups = {
-            "S": "DB",
-            "FS": "DB",
-            "SS": "DB",
-            "CB": "DB",
-            "DE": "DL",
-            "DT": "DL",
-            "NT": "DL",
-            "EDGE": "DL",
-            "OLB": "LB",
-            "ILB": "LB",
-            "MLB": "LB",
-            "PK": "K"
-        }
-
-        return position_groups.get(position, position)
-
     players_by_name = defaultdict(list)
 
     for bs_id, record in players.items():
