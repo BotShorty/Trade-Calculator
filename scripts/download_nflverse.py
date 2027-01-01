@@ -1319,6 +1319,24 @@ def build_player_id_map():
         output, encoding="utf-8"
     )
 
+    # Separate Datenbank für historische Vergleichsspieler.
+    historical_player_database = {
+        "version": 1,
+        "generated_at": result["generated_at"],
+        "source": "NFLverse historical player registry",
+        "id_format": "BS_0001-BS_FFFF",
+        "player_count": len(historical_players),
+        "players": historical_players
+    }
+
+    historical_player_database_output = json.dumps(
+        historical_player_database, indent=2, ensure_ascii=False
+    ) + "\n"
+
+    (ROOT / "_site" / "historical_player_database.json").write_text(
+        historical_player_database_output, encoding="utf-8"
+    )
+
     # Eigenständige Spielerdatenbank ohne ID-Reservierungsverwaltung.
     player_database = {
         "version": 1,
