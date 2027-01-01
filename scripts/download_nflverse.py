@@ -513,6 +513,52 @@ def load_nflverse_players():
     with path.open("r", encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
 
+def check_historical_player_selection(players):
+    total = len(players)
+
+    checks = {
+        "GSIS_ID": lambda p: bool(clean(p.get("gsis_id"))),
+        "Name": lambda p: bool(clean(p.get("display_name"))),
+        "Position": lambda p: bool(clean(p.get("position"))),
+        "Geburtsdatum": lambda p: bool(
+            validate_profile_value("birth_date", p.get("birth_date"))
+        ),
+        "Größe": lambda p: bool(
+            validate_profile_value("height", p.get("height"))
+        ),
+        "Gewicht": lambda p: bool(
+            validate_profile_value("weight", p.get("weight"))
+        ),
+        "Draftinformationen": lambda p: (
+            bool(clean(p.get("draft_pick")))
+            or (
+                not clean(p.get("draft_year"))
+                and bool(clean(p.get("rookie_season")))
+            )
+        )
+    }
+
+    print("\n" + "=" * 45)
+    print("HISTORISCHE SPIELERDB – AUSWAHLPRÜFUNG")
+    print("=" * 45)
+
+    for name, check in checks.items():
+        count = sum(1 for player in players if check(player))
+        print(f"{name}: {count} / {total}")
+
+    selected = [
+        player
+        for player in players
+        if all(check(player) for check in checks.values())
+    ]
+
+    print("-" * 45)
+    print(f"Alle Kriterien erfüllt: {len(selected)} / {total}")
+    print(f"Ausgeschlossen: {total - len(selected)}")
+    print("=" * 45 + "\n")
+
+    return selected
+
 def load_nflverse_draft_picks():
     path = DATA / "draft_picks.csv"
 
