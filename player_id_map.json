@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2026-12-30T23:47:59.198804+00:00",
+  "generated_at": "2027-01-01T16:54:22.018367+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7627,
@@ -24468,7 +24468,7 @@
     "BS_2FC4",
     "BS_2FC5"
   ],
-  "unresolved_count": 2643,
+  "unresolved_count": 2649,
   "players": {
     "BS_1A99": {
       "internal_id": "BS_1A99",
@@ -27059,7 +27059,7 @@
       "internal_id": "BS_1B12",
       "sleeper_id": "6639",
       "gsis_id": "00-0035137",
-      "otc_id": null,
+      "otc_id": "8492",
       "pfr_id": "BondTe00",
       "name": "Terrell Bonds",
       "position": "CB",
@@ -27081,7 +27081,8 @@
         "stats_id": "32381",
         "fantasy_data_id": "21517",
         "swish_id": "842372",
-        "sleeper_id": "6639"
+        "sleeper_id": "6639",
+        "otc_id": "8492"
       },
       "birth_date": "1996-07-22",
       "height_inches": 68,
@@ -29070,7 +29071,7 @@
       "internal_id": "BS_09DA",
       "sleeper_id": "13567",
       "gsis_id": "00-0041120",
-      "otc_id": null,
+      "otc_id": "13372",
       "pfr_id": "PaynVJ00",
       "name": "VJ Payne",
       "position": "DB",
@@ -29088,7 +29089,8 @@
         "cfbref_id": "vj-payne-1",
         "rotowire_id": "19586",
         "stats_id": "42850",
-        "sleeper_id": "13567"
+        "sleeper_id": "13567",
+        "otc_id": "13372"
       },
       "birth_date": "2004-03-17",
       "height_inches": 75,
@@ -29291,7 +29293,7 @@
       "internal_id": "BS_1B06",
       "sleeper_id": "6624",
       "gsis_id": "00-0035056",
-      "otc_id": null,
+      "otc_id": "8129",
       "pfr_id": null,
       "name": "Joshua Simmons",
       "position": "CB",
@@ -29301,6 +29303,7 @@
       "bs_id": "BS_1B06",
       "external_ids": {
         "gsis_id": "00-0035056",
+        "otc_id": "8129",
         "sleeper_id": "6624"
       },
       "birth_date": "1996-07-01",
@@ -30221,7 +30224,7 @@
       "internal_id": "BS_09CC",
       "sleeper_id": "13552",
       "gsis_id": "00-0041484",
-      "otc_id": null,
+      "otc_id": "13352",
       "pfr_id": "ThomAn03",
       "name": "Anterio Thompson",
       "position": "DT",
@@ -30240,7 +30243,8 @@
         "rotowire_id": "19744",
         "stats_id": "42830",
         "fantasy_data_id": "28198",
-        "sleeper_id": "13552"
+        "sleeper_id": "13552",
+        "otc_id": "13352"
       },
       "birth_date": "2002-10-29",
       "height_inches": 76,
@@ -30425,7 +30429,7 @@
       "internal_id": "BS_1F29",
       "sleeper_id": "7862",
       "gsis_id": "00-0036776",
-      "otc_id": null,
+      "otc_id": "9850",
       "pfr_id": "VashTJ00",
       "name": "T.J. Vasher",
       "position": "WR",
@@ -30447,7 +30451,8 @@
         "rotowire_id": "15244",
         "stats_id": "33709",
         "swish_id": "924956",
-        "sleeper_id": "7862"
+        "sleeper_id": "7862",
+        "otc_id": "9850"
       },
       "birth_date": "1998-08-29",
       "height_inches": 77,
@@ -33085,7 +33090,7 @@
       "internal_id": "BS_23E5",
       "sleeper_id": "6206",
       "gsis_id": "00-0034919",
-      "otc_id": null,
+      "otc_id": "7786",
       "pfr_id": null,
       "name": "Cody Brown",
       "position": "SS",
@@ -33095,6 +33100,7 @@
       "bs_id": "BS_23E5",
       "external_ids": {
         "gsis_id": "00-0034919",
+        "otc_id": "7786",
         "sleeper_id": "6206"
       },
       "birth_date": "1994-03-04",
@@ -34107,7 +34113,7 @@
       "internal_id": "BS_0072",
       "sleeper_id": "10861",
       "gsis_id": "00-0038727",
-      "otc_id": null,
+      "otc_id": "11353",
       "pfr_id": "VallXa00",
       "name": "Xazavian Valladay",
       "position": "RB",
@@ -34129,7 +34135,8 @@
         "rotowire_id": "16789",
         "stats_id": "40721",
         "swish_id": "1062845",
-        "sleeper_id": "10861"
+        "sleeper_id": "10861",
+        "otc_id": "11353"
       },
       "birth_date": "1998-07-03",
       "height_inches": 72,
@@ -34605,7 +34612,7 @@
       "pfr_id": null,
       "name": "Corey Rucker",
       "position": "WR",
-      "team": null,
+      "team": "PHI",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0AFF",
@@ -35133,7 +35140,7 @@
       "internal_id": "BS_116F",
       "sleeper_id": "3318",
       "gsis_id": "00-0032784",
-      "otc_id": null,
+      "otc_id": "4875",
       "pfr_id": "HogaKe00",
       "name": "Kevin Hogan",
       "position": "QB",
@@ -35159,6 +35166,7 @@
         "stats_global_id": "598962",
         "fantasy_data_id": "18079",
         "swish_id": "598962",
+        "otc_id": "4875",
         "sleeper_id": "3318"
       },
       "birth_date": "1992-10-20",
@@ -35806,7 +35814,7 @@
       "internal_id": "BS_0948",
       "sleeper_id": "13385",
       "gsis_id": "00-0041543",
-      "otc_id": null,
+      "otc_id": "13150",
       "pfr_id": "DelaMa00",
       "name": "Mansoor Delane",
       "position": "DB",
@@ -35824,7 +35832,8 @@
         "cfbref_id": "mansoor-delane-1",
         "rotowire_id": "19398",
         "stats_id": "42628",
-        "sleeper_id": "13385"
+        "sleeper_id": "13385",
+        "otc_id": "13150"
       },
       "birth_date": "2003-12-15",
       "height_inches": 72,
@@ -37201,7 +37210,7 @@
       "internal_id": "BS_17D9",
       "sleeper_id": "5550",
       "gsis_id": "00-0034294",
-      "otc_id": null,
+      "otc_id": "7310",
       "pfr_id": "MoorJ.00",
       "name": "John David Moore",
       "position": "RB",
@@ -37212,6 +37221,7 @@
       "external_ids": {
         "gsis_id": "00-0034294",
         "pfr_id": "MoorJ.00",
+        "otc_id": "7310",
         "sleeper_id": "5550"
       },
       "birth_date": "1995-05-30",
@@ -37664,7 +37674,7 @@
       "internal_id": "BS_1307",
       "sleeper_id": "3886",
       "gsis_id": "00-0033070",
-      "otc_id": null,
+      "otc_id": "5443",
       "pfr_id": "ElliJa01",
       "name": "Javien Elliott",
       "position": "CB",
@@ -37688,6 +37698,7 @@
         "stats_id": "30014",
         "stats_global_id": "824084",
         "fantasy_data_id": "18708",
+        "otc_id": "5443",
         "sleeper_id": "3886"
       },
       "birth_date": "1993-07-18",
@@ -38586,7 +38597,7 @@
       "internal_id": "BS_188A",
       "sleeper_id": "5809",
       "gsis_id": "00-0034900",
-      "otc_id": null,
+      "otc_id": "7722",
       "pfr_id": null,
       "name": "Ja'Quan Gardner",
       "position": "RB",
@@ -38596,6 +38607,7 @@
       "bs_id": "BS_188A",
       "external_ids": {
         "gsis_id": "00-0034900",
+        "otc_id": "7722",
         "sleeper_id": "5809"
       },
       "height_inches": 67,
@@ -40193,7 +40205,7 @@
       "internal_id": "BS_094B",
       "sleeper_id": "13388",
       "gsis_id": "00-0041039",
-      "otc_id": null,
+      "otc_id": "13197",
       "pfr_id": "AlleCJ00",
       "name": "CJ Allen",
       "position": "LB",
@@ -40213,7 +40225,8 @@
         "rotowire_id": "19265",
         "stats_id": "42675",
         "fantasy_data_id": "26820",
-        "sleeper_id": "13388"
+        "sleeper_id": "13388",
+        "otc_id": "13197"
       },
       "birth_date": "2005-03-01",
       "height_inches": 72,
@@ -43256,7 +43269,7 @@
       "internal_id": "BS_1DE9",
       "sleeper_id": "7499",
       "gsis_id": "00-0036453",
-      "otc_id": null,
+      "otc_id": "9435",
       "pfr_id": "QuesPa00",
       "name": "Paul Quessenberry",
       "position": "TE",
@@ -43279,7 +43292,8 @@
         "stats_id": "33364",
         "fantasy_data_id": "22475",
         "swish_id": "605171",
-        "sleeper_id": "7499"
+        "sleeper_id": "7499",
+        "otc_id": "9435"
       },
       "birth_date": "1992-01-08",
       "height_inches": 74,
@@ -43781,7 +43795,7 @@
       "internal_id": "BS_2000",
       "sleeper_id": "8115",
       "gsis_id": "00-0037436",
-      "otc_id": null,
+      "otc_id": "10619",
       "pfr_id": "WydeJa00",
       "name": "Jalen Wydermyer",
       "position": "TE",
@@ -43803,7 +43817,8 @@
         "rotowire_id": "15925",
         "stats_id": "34623",
         "swish_id": "1180333",
-        "sleeper_id": "8115"
+        "sleeper_id": "8115",
+        "otc_id": "10619"
       },
       "birth_date": "2000-12-20",
       "height_inches": 77,
@@ -44135,7 +44150,7 @@
       "internal_id": "BS_02A2",
       "sleeper_id": "11505",
       "gsis_id": "00-0038734",
-      "otc_id": null,
+      "otc_id": "11458",
       "pfr_id": "DurdDa00",
       "name": "David Durden",
       "position": "WR",
@@ -44155,7 +44170,8 @@
         "rotowire_id": "17219",
         "stats_id": "40773",
         "swish_id": "1118734",
-        "sleeper_id": "11505"
+        "sleeper_id": "11505",
+        "otc_id": "11458"
       },
       "birth_date": "1998-12-26",
       "height_inches": 73,
@@ -44826,7 +44842,7 @@
       "internal_id": "BS_19DE",
       "sleeper_id": "6226",
       "gsis_id": "00-0035197",
-      "otc_id": null,
+      "otc_id": "8382",
       "pfr_id": "CausRa00",
       "name": "Rashard Causey",
       "position": "CB",
@@ -44837,6 +44853,7 @@
       "external_ids": {
         "gsis_id": "00-0035197",
         "pfr_id": "CausRa00",
+        "otc_id": "8382",
         "sleeper_id": "6226"
       },
       "birth_date": "1996-09-20",
@@ -45485,7 +45502,7 @@
       "internal_id": "BS_0919",
       "sleeper_id": "13340",
       "gsis_id": "00-0041031",
-      "otc_id": null,
+      "otc_id": "13159",
       "pfr_id": "BainRu00",
       "name": "Rueben Bain Jr.",
       "position": "DL",
@@ -45503,7 +45520,8 @@
         "cfbref_id": "rueben-bain-jr-1",
         "rotowire_id": "19395",
         "stats_id": "42637",
-        "sleeper_id": "13340"
+        "sleeper_id": "13340",
+        "otc_id": "13159"
       },
       "birth_date": "2004-09-08",
       "height_inches": 75,
@@ -45871,7 +45889,7 @@
       "internal_id": "BS_09BC",
       "sleeper_id": "13524",
       "gsis_id": "00-0041075",
-      "otc_id": null,
+      "otc_id": "13293",
       "pfr_id": "JeffJu01",
       "name": "Justin Jefferson",
       "position": "LB",
@@ -45892,7 +45910,8 @@
         "rotowire_id": "19547",
         "stats_id": "42774",
         "fantasy_data_id": "28099",
-        "sleeper_id": "13524"
+        "sleeper_id": "13524",
+        "otc_id": "13293"
       },
       "birth_date": "2003-03-20",
       "height_inches": 72,
@@ -46162,7 +46181,7 @@
         "otc_id": "5017",
         "sleeper_id": "3568"
       },
-      "birth_date": "1993-04-06",
+      "birth_date": "1993-07-06",
       "height_inches": 71,
       "weight_lbs": 191
     },
@@ -46482,7 +46501,7 @@
       "internal_id": "BS_1AFE",
       "sleeper_id": "6616",
       "gsis_id": "00-0035027",
-      "otc_id": null,
+      "otc_id": "8182",
       "pfr_id": "JegeIs00",
       "name": "Iseoluwapo Jegede",
       "position": "NT",
@@ -46493,6 +46512,7 @@
       "external_ids": {
         "gsis_id": "00-0035027",
         "pfr_id": "JegeIs00",
+        "otc_id": "8182",
         "sleeper_id": "6616"
       },
       "birth_date": "1994-05-24",
@@ -54566,7 +54586,7 @@
       "pfr_id": "KuntZa00",
       "name": "Zack Kuntz",
       "position": "TE",
-      "team": null,
+      "team": "DAL",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_2319",
@@ -54590,14 +54610,14 @@
         "sleeper_id": "9483"
       },
       "birth_date": "1999-06-09",
-      "height_inches": 80,
+      "height_inches": 79,
       "weight_lbs": 251
     },
     "BS_091B": {
       "internal_id": "BS_091B",
       "sleeper_id": "13342",
       "gsis_id": "00-0040955",
-      "otc_id": null,
+      "otc_id": "13577",
       "pfr_id": "MichJo03",
       "name": "John Michael Gyllenborg",
       "position": "TE",
@@ -54617,7 +54637,8 @@
         "rotowire_id": "19351",
         "stats_id": "43116",
         "fantasy_data_id": "26940",
-        "sleeper_id": "13342"
+        "sleeper_id": "13342",
+        "otc_id": "13577"
       },
       "birth_date": "2002-08-07",
       "height_inches": 77,
@@ -55530,7 +55551,7 @@
       "internal_id": "BS_0AC4",
       "sleeper_id": "13833",
       "gsis_id": "00-0041145",
-      "otc_id": null,
+      "otc_id": "13638",
       "pfr_id": "ZvadDo00",
       "name": "Dominic Zvada",
       "position": "K",
@@ -55547,7 +55568,8 @@
         "pfr_id": "ZvadDo00",
         "rotowire_id": "18509",
         "stats_id": "43171",
-        "sleeper_id": "13833"
+        "sleeper_id": "13833",
+        "otc_id": "13638"
       },
       "birth_date": "2003-10-25",
       "height_inches": 75,
@@ -57601,7 +57623,7 @@
       "internal_id": "BS_1A04",
       "sleeper_id": "6266",
       "gsis_id": "00-0035188",
-      "otc_id": null,
+      "otc_id": "8462",
       "pfr_id": "MyreAl00",
       "name": "Alexander Myres",
       "position": "CB",
@@ -57624,7 +57646,8 @@
         "stats_id": "32171",
         "fantasy_data_id": "21201",
         "swish_id": "914367",
-        "sleeper_id": "6266"
+        "sleeper_id": "6266",
+        "otc_id": "8462"
       },
       "birth_date": "1996-04-20",
       "height_inches": 71,
@@ -58217,7 +58240,7 @@
       "internal_id": "BS_13BD",
       "sleeper_id": "4157",
       "gsis_id": "00-0033556",
-      "otc_id": null,
+      "otc_id": "5705",
       "pfr_id": "CoheTa00",
       "name": "Tarik Cohen",
       "position": "RB",
@@ -58242,6 +58265,7 @@
         "stats_global_id": "756928",
         "fantasy_data_id": "19003",
         "swish_id": "756928",
+        "otc_id": "5705",
         "sleeper_id": "4157"
       },
       "birth_date": "1995-07-26",
@@ -60016,7 +60040,7 @@
       "internal_id": "BS_1B5F",
       "sleeper_id": "6737",
       "gsis_id": "00-0035740",
-      "otc_id": null,
+      "otc_id": "8628",
       "pfr_id": null,
       "name": "Micky Crum",
       "position": "TE",
@@ -60026,6 +60050,7 @@
       "bs_id": "BS_1B5F",
       "external_ids": {
         "gsis_id": "00-0035740",
+        "otc_id": "8628",
         "sleeper_id": "6737"
       },
       "height_inches": 76,
@@ -60128,7 +60153,7 @@
       "internal_id": "BS_01B5",
       "sleeper_id": "11232",
       "gsis_id": "00-0038883",
-      "otc_id": null,
+      "otc_id": "11524",
       "pfr_id": "WinsIs00",
       "name": "Isaiah Winstead",
       "position": "WR",
@@ -60151,7 +60176,8 @@
         "stats_id": "40466",
         "fantasy_data_id": "24823",
         "swish_id": "1054872",
-        "sleeper_id": "11232"
+        "sleeper_id": "11232",
+        "otc_id": "11524"
       },
       "birth_date": "1999-08-09",
       "height_inches": 76,
@@ -60360,7 +60386,7 @@
       "internal_id": "BS_1A10",
       "sleeper_id": "6288",
       "gsis_id": "00-0035296",
-      "otc_id": null,
+      "otc_id": "7994",
       "pfr_id": "GreeMa02",
       "name": "Marcus Green",
       "position": "WR",
@@ -60384,6 +60410,7 @@
         "stats_id": "32035",
         "stats_global_id": "821868",
         "fantasy_data_id": "21139",
+        "otc_id": "7994",
         "sleeper_id": "6288"
       },
       "birth_date": "1996-08-13",
@@ -61000,7 +61027,7 @@
       "internal_id": "BS_183A",
       "sleeper_id": "5703",
       "gsis_id": "00-0034715",
-      "otc_id": null,
+      "otc_id": "7615",
       "pfr_id": "AlexDe01",
       "name": "Deontez Alexander",
       "position": "WR",
@@ -61025,6 +61052,7 @@
         "stats_global_id": "952047",
         "fantasy_data_id": "20626",
         "swish_id": "952047",
+        "otc_id": "7615",
         "sleeper_id": "5703"
       },
       "birth_date": "1996-07-25",
@@ -61126,7 +61154,7 @@
       "internal_id": "BS_2599",
       "sleeper_id": "4736",
       "gsis_id": "00-0034008",
-      "otc_id": null,
+      "otc_id": "6367",
       "pfr_id": "NzeoEr00",
       "name": "Eric Nzeocha",
       "position": "OLB",
@@ -61137,6 +61165,7 @@
       "external_ids": {
         "gsis_id": "00-0034008",
         "pfr_id": "NzeoEr00",
+        "otc_id": "6367",
         "sleeper_id": "4736"
       },
       "birth_date": "1993-04-01",
@@ -64283,7 +64312,7 @@
       "internal_id": "BS_05DA",
       "sleeper_id": "12438",
       "gsis_id": "00-0039945",
-      "otc_id": null,
+      "otc_id": "12333",
       "pfr_id": "HaleAl00",
       "name": "Alex Hale",
       "position": "K",
@@ -64303,7 +64332,8 @@
         "rotowire_id": "18429",
         "stats_id": "41741",
         "swish_id": "1125643",
-        "sleeper_id": "12438"
+        "sleeper_id": "12438",
+        "otc_id": "12333"
       },
       "birth_date": "1998-03-07",
       "height_inches": 72,
@@ -64902,7 +64932,7 @@
       "internal_id": "BS_09A4",
       "sleeper_id": "13492",
       "gsis_id": "00-0040877",
-      "otc_id": null,
+      "otc_id": "13264",
       "pfr_id": "DennDa01",
       "name": "Dani Dennis-Sutton",
       "position": "DE",
@@ -64922,7 +64952,8 @@
         "rotowire_id": "19253",
         "stats_id": "42742",
         "fantasy_data_id": "28065",
-        "sleeper_id": "13492"
+        "sleeper_id": "13492",
+        "otc_id": "13264"
       },
       "birth_date": "2003-12-23",
       "height_inches": 78,
@@ -65402,7 +65433,7 @@
       "internal_id": "BS_17FB",
       "sleeper_id": "5609",
       "gsis_id": "00-0034494",
-      "otc_id": null,
+      "otc_id": "7358",
       "pfr_id": null,
       "name": "Stephen Baggett",
       "position": "TE",
@@ -65412,6 +65443,7 @@
       "bs_id": "BS_17FB",
       "external_ids": {
         "gsis_id": "00-0034494",
+        "otc_id": "7358",
         "sleeper_id": "5609"
       },
       "height_inches": 77,
@@ -65711,7 +65743,7 @@
       "internal_id": "BS_0B2D",
       "sleeper_id": "13964",
       "gsis_id": "00-0041323",
-      "otc_id": null,
+      "otc_id": "13419",
       "pfr_id": "MontMy00",
       "name": "Myles Montgomery",
       "position": "RB",
@@ -65730,7 +65762,8 @@
         "rotowire_id": "20074",
         "stats_id": "43367",
         "fantasy_data_id": "28463",
-        "sleeper_id": "13964"
+        "sleeper_id": "13964",
+        "otc_id": "13419"
       },
       "birth_date": "2003-04-04",
       "height_inches": 70,
@@ -65761,7 +65794,7 @@
         "otc_id": "11933",
         "sleeper_id": "12282"
       },
-      "birth_date": "2000-05-07",
+      "birth_date": "2000-07-07",
       "height_inches": 77,
       "weight_lbs": 300
     },
@@ -68794,7 +68827,7 @@
       "internal_id": "BS_0299",
       "sleeper_id": "11495",
       "gsis_id": "00-0038680",
-      "otc_id": null,
+      "otc_id": "11470",
       "pfr_id": "ThomBr05",
       "name": "Bryan Thompson",
       "position": "WR",
@@ -68816,7 +68849,8 @@
         "rotowire_id": "17559",
         "stats_id": "40762",
         "swish_id": "1052316",
-        "sleeper_id": "11495"
+        "sleeper_id": "11495",
+        "otc_id": "11470"
       },
       "birth_date": "1999-04-07",
       "height_inches": 73,
@@ -70046,7 +70080,7 @@
       "internal_id": "BS_1DBD",
       "sleeper_id": "7446",
       "gsis_id": "00-0036177",
-      "otc_id": null,
+      "otc_id": "9299",
       "pfr_id": "McCaTu00",
       "name": "Tucker McCann",
       "position": "K",
@@ -70069,7 +70103,8 @@
         "stats_id": "33343",
         "fantasy_data_id": "22425",
         "swish_id": "910405",
-        "sleeper_id": "7446"
+        "sleeper_id": "7446",
+        "otc_id": "9299"
       },
       "birth_date": "1997-11-10",
       "height_inches": 72,
@@ -71936,7 +71971,7 @@
       "internal_id": "BS_1953",
       "sleeper_id": "6051",
       "gsis_id": "00-0035306",
-      "otc_id": null,
+      "otc_id": "8016",
       "pfr_id": "JohnDa10",
       "name": "Darryl Johnson",
       "position": "DE",
@@ -71961,6 +71996,7 @@
         "stats_global_id": "890731",
         "fantasy_data_id": "20839",
         "swish_id": "890731",
+        "otc_id": "8016",
         "sleeper_id": "6051"
       },
       "birth_date": "1997-04-04",
@@ -72151,7 +72187,7 @@
       "internal_id": "BS_097A",
       "sleeper_id": "13432",
       "gsis_id": "00-0041357",
-      "otc_id": null,
+      "otc_id": "13810",
       "pfr_id": "DinkKh00",
       "name": "Khalil Dinkins",
       "position": "TE",
@@ -72171,7 +72207,8 @@
         "rotowire_id": "19449",
         "stats_id": "42972",
         "fantasy_data_id": "28059",
-        "sleeper_id": "13432"
+        "sleeper_id": "13432",
+        "otc_id": "13810"
       },
       "birth_date": "2002-05-29",
       "height_inches": 76,
@@ -72538,7 +72575,7 @@
       "internal_id": "BS_1BEF",
       "sleeper_id": "6911",
       "gsis_id": "00-0036221",
-      "otc_id": null,
+      "otc_id": "8810",
       "pfr_id": "JoneBr06",
       "name": "Brandon Jones",
       "position": "DB",
@@ -72562,7 +72599,8 @@
         "stats_id": "32740",
         "fantasy_data_id": "21927",
         "swish_id": "920652",
-        "sleeper_id": "6911"
+        "sleeper_id": "6911",
+        "otc_id": "8810"
       },
       "birth_date": "1998-04-02",
       "height_inches": 73,
@@ -72643,7 +72681,7 @@
       "internal_id": "BS_0AB5",
       "sleeper_id": "13816",
       "gsis_id": "00-0041156",
-      "otc_id": null,
+      "otc_id": "13436",
       "pfr_id": "GronMa00",
       "name": "Mark Gronowski",
       "position": "QB",
@@ -72662,7 +72700,8 @@
         "rotowire_id": "19369",
         "stats_id": "43146",
         "fantasy_data_id": "28143",
-        "sleeper_id": "13816"
+        "sleeper_id": "13816",
+        "otc_id": "13436"
       },
       "birth_date": "2001-10-05",
       "height_inches": 74,
@@ -73115,7 +73154,7 @@
       "internal_id": "BS_11B0",
       "sleeper_id": "3406",
       "gsis_id": "00-0032809",
-      "otc_id": null,
+      "otc_id": "4964",
       "pfr_id": "WalkJo01",
       "name": "Joe Walker",
       "position": "LB",
@@ -73141,6 +73180,7 @@
         "stats_global_id": "727847",
         "fantasy_data_id": "18167",
         "swish_id": "727847",
+        "otc_id": "4964",
         "sleeper_id": "3406"
       },
       "birth_date": "1992-12-11",
@@ -73599,7 +73639,7 @@
       "internal_id": "BS_090E",
       "sleeper_id": "13330",
       "gsis_id": "00-0041032",
-      "otc_id": null,
+      "otc_id": "13160",
       "pfr_id": "SadiKe00",
       "name": "Kenyon Sadiq",
       "position": "TE",
@@ -73621,7 +73661,8 @@
         "ktc_id": "2005",
         "stats_id": "42638",
         "fantasy_data_id": "26755",
-        "sleeper_id": "13330"
+        "sleeper_id": "13330",
+        "otc_id": "13160"
       },
       "birth_date": "2005-03-04",
       "height_inches": 75,
@@ -74094,7 +74135,7 @@
       "internal_id": "BS_1881",
       "sleeper_id": "5798",
       "gsis_id": "00-0034888",
-      "otc_id": null,
+      "otc_id": "7709",
       "pfr_id": "CarrDa01",
       "name": "Darren Carrington",
       "position": "WR",
@@ -74114,6 +74155,7 @@
         "stats_global_id": "740706",
         "fantasy_data_id": "20695",
         "pfr_id": "CarrDa01",
+        "otc_id": "7709",
         "sleeper_id": "5798"
       },
       "height_inches": 75,
@@ -75667,7 +75709,7 @@
       "internal_id": "BS_202E",
       "sleeper_id": "8158",
       "gsis_id": "00-0037139",
-      "otc_id": null,
+      "otc_id": "10701",
       "pfr_id": "StroCa00",
       "name": "Carson Strong",
       "position": "QB",
@@ -75689,7 +75731,8 @@
         "rotowire_id": "15851",
         "stats_id": "34385",
         "swish_id": "1112575",
-        "sleeper_id": "8158"
+        "sleeper_id": "8158",
+        "otc_id": "10701"
       },
       "birth_date": "1999-09-14",
       "height_inches": 76,
@@ -76295,7 +76338,7 @@
       "internal_id": "BS_18BF",
       "sleeper_id": "5871",
       "gsis_id": "00-0035248",
-      "otc_id": null,
+      "otc_id": "7856",
       "pfr_id": "AlleZa01",
       "name": "Zach Allen",
       "position": "DE",
@@ -76321,6 +76364,7 @@
         "stats_global_id": "883401",
         "fantasy_data_id": "20738",
         "swish_id": "883401",
+        "otc_id": "7856",
         "sleeper_id": "5871"
       },
       "birth_date": "1997-08-20",
@@ -76548,7 +76592,7 @@
       "internal_id": "BS_08CD",
       "sleeper_id": "13272",
       "gsis_id": "00-0041561",
-      "otc_id": null,
+      "otc_id": "13209",
       "pfr_id": "BeckCa01",
       "name": "Carson Beck",
       "position": "QB",
@@ -76570,7 +76614,8 @@
         "ktc_id": "1928",
         "stats_id": "42687",
         "fantasy_data_id": "24994",
-        "sleeper_id": "13272"
+        "sleeper_id": "13272",
+        "otc_id": "13209"
       },
       "birth_date": "2001-11-19",
       "height_inches": 76,
@@ -76819,7 +76864,7 @@
       "internal_id": "BS_1A54",
       "sleeper_id": "6369",
       "gsis_id": "00-0035362",
-      "otc_id": null,
+      "otc_id": "8261",
       "pfr_id": null,
       "name": "Khairi Clark",
       "position": "DL",
@@ -76829,6 +76874,7 @@
       "bs_id": "BS_1A54",
       "external_ids": {
         "gsis_id": "00-0035362",
+        "otc_id": "8261",
         "sleeper_id": "6369"
       },
       "height_inches": 73,
@@ -78282,7 +78328,7 @@
       },
       "birth_date": "2002-09-04",
       "height_inches": 76,
-      "weight_lbs": 250
+      "weight_lbs": 243
     },
     "BS_071E": {
       "internal_id": "BS_071E",
@@ -78492,7 +78538,7 @@
       "internal_id": "BS_187E",
       "sleeper_id": "5794",
       "gsis_id": "00-0034886",
-      "otc_id": null,
+      "otc_id": "7707",
       "pfr_id": null,
       "name": "Simeyon Robinson",
       "position": "DE",
@@ -78502,6 +78548,7 @@
       "bs_id": "BS_187E",
       "external_ids": {
         "gsis_id": "00-0034886",
+        "otc_id": "7707",
         "sleeper_id": "5794"
       },
       "height_inches": 74,
@@ -78533,7 +78580,7 @@
       "internal_id": "BS_1C3E",
       "sleeper_id": "6995",
       "gsis_id": "00-0036352",
-      "otc_id": null,
+      "otc_id": "8972",
       "pfr_id": "DaviCa03",
       "name": "Carlos Davis",
       "position": "DT",
@@ -78556,7 +78603,8 @@
         "stats_id": "32902",
         "fantasy_data_id": "22067",
         "swish_id": "866100",
-        "sleeper_id": "6995"
+        "sleeper_id": "6995",
+        "otc_id": "8972"
       },
       "birth_date": "1996-08-22",
       "height_inches": 74,
@@ -79465,7 +79513,7 @@
         "otc_id": "11331",
         "sleeper_id": "11441"
       },
-      "birth_date": "1999-02-01",
+      "birth_date": "1999-02-19",
       "height_inches": 74,
       "weight_lbs": 265
     },
@@ -81126,7 +81174,7 @@
       "internal_id": "BS_06EE",
       "sleeper_id": "12735",
       "gsis_id": "00-0040240",
-      "otc_id": null,
+      "otc_id": "12601",
       "pfr_id": "LohnCa00",
       "name": "Caleb Lohner",
       "position": "TE",
@@ -81148,7 +81196,8 @@
         "rotowire_id": "18822",
         "stats_id": "42027",
         "fantasy_data_id": "26333",
-        "sleeper_id": "12735"
+        "sleeper_id": "12735",
+        "otc_id": "12601"
       },
       "birth_date": "2001-10-01",
       "height_inches": 79,
@@ -81385,7 +81434,7 @@
       "internal_id": "BS_1A6E",
       "sleeper_id": "6396",
       "gsis_id": "00-0034932",
-      "otc_id": null,
+      "otc_id": "8055",
       "pfr_id": "FortAu00",
       "name": "Austin Fort",
       "position": "TE",
@@ -81409,6 +81458,7 @@
         "stats_global_id": "823871",
         "fantasy_data_id": "21369",
         "swish_id": "823871",
+        "otc_id": "8055",
         "sleeper_id": "6396"
       },
       "birth_date": "1995-05-14",
@@ -82276,7 +82326,7 @@
       "internal_id": "BS_01D6",
       "sleeper_id": "11270",
       "gsis_id": "00-0038714",
-      "otc_id": null,
+      "otc_id": "11460",
       "pfr_id": "HallHa00",
       "name": "Hassan Hall",
       "position": "RB",
@@ -82298,7 +82348,8 @@
         "rotowire_id": "17244",
         "stats_id": "40507",
         "swish_id": "1121069",
-        "sleeper_id": "11270"
+        "sleeper_id": "11270",
+        "otc_id": "11460"
       },
       "birth_date": "2000-08-28",
       "height_inches": 70,
@@ -82442,7 +82493,7 @@
         "otc_id": "12478",
         "sleeper_id": "12647"
       },
-      "birth_date": "2003-01-13",
+      "birth_date": "2003-01-29",
       "height_inches": 70,
       "weight_lbs": 194
     },
@@ -83331,7 +83382,7 @@
       "internal_id": "BS_08F9",
       "sleeper_id": "13311",
       "gsis_id": "00-0041525",
-      "otc_id": null,
+      "otc_id": "13238",
       "pfr_id": "BellCh00",
       "name": "Chris Bell",
       "position": "WR",
@@ -83353,7 +83404,8 @@
         "ktc_id": "1968",
         "stats_id": "42716",
         "fantasy_data_id": "26745",
-        "sleeper_id": "13311"
+        "sleeper_id": "13311",
+        "otc_id": "13238"
       },
       "birth_date": "2004-06-07",
       "height_inches": 74,
@@ -84496,7 +84548,7 @@
       "internal_id": "BS_0949",
       "sleeper_id": "13386",
       "gsis_id": "00-0041038",
-      "otc_id": null,
+      "otc_id": "13194",
       "pfr_id": "PondDA00",
       "name": "D'Angelo Ponds",
       "position": "DB",
@@ -84514,7 +84566,8 @@
         "cfbref_id": "dangelo-ponds-1",
         "rotowire_id": "19397",
         "stats_id": "42672",
-        "sleeper_id": "13386"
+        "sleeper_id": "13386",
+        "otc_id": "13194"
       },
       "birth_date": "2005-01-13",
       "height_inches": 68,
@@ -85495,7 +85548,7 @@
       "internal_id": "BS_1C7C",
       "sleeper_id": "7065",
       "gsis_id": "00-0036129",
-      "otc_id": null,
+      "otc_id": "9329",
       "pfr_id": "WolfEl00",
       "name": "Eli Wolf",
       "position": "TE",
@@ -85518,7 +85571,8 @@
         "stats_id": "33007",
         "fantasy_data_id": "22113",
         "swish_id": "877246",
-        "sleeper_id": "7065"
+        "sleeper_id": "7065",
+        "otc_id": "9329"
       },
       "birth_date": "1997-03-11",
       "height_inches": 76,
@@ -87042,7 +87096,7 @@
       "internal_id": "BS_0967",
       "sleeper_id": "13415",
       "gsis_id": "00-0041149",
-      "otc_id": null,
+      "otc_id": "13741",
       "pfr_id": "KingHa00",
       "name": "Haynes King",
       "position": "QB",
@@ -87062,7 +87116,8 @@
         "rotowire_id": "19429",
         "stats_id": "42904",
         "fantasy_data_id": "28047",
-        "sleeper_id": "13415"
+        "sleeper_id": "13415",
+        "otc_id": "13741"
       },
       "birth_date": "2001-01-09",
       "height_inches": 74,
@@ -89373,7 +89428,7 @@
       "internal_id": "BS_09A7",
       "sleeper_id": "13496",
       "gsis_id": "00-0040875",
-      "otc_id": null,
+      "otc_id": "13258",
       "pfr_id": "MoorDe04",
       "name": "Devin Moore",
       "position": "CB",
@@ -89393,7 +89448,8 @@
         "rotowire_id": "19580",
         "stats_id": "42736",
         "fantasy_data_id": "26975",
-        "sleeper_id": "13496"
+        "sleeper_id": "13496",
+        "otc_id": "13258"
       },
       "birth_date": "2003-10-09",
       "height_inches": 75,
@@ -89922,7 +89978,7 @@
       "internal_id": "BS_09EB",
       "sleeper_id": "13587",
       "gsis_id": "00-0041127",
-      "otc_id": null,
+      "otc_id": "13384",
       "pfr_id": "HughPa00",
       "name": "Parker Hughes",
       "position": "LB",
@@ -89940,7 +89996,8 @@
         "pfr_id": "HughPa00",
         "rotowire_id": "19803",
         "stats_id": "42862",
-        "sleeper_id": "13587"
+        "sleeper_id": "13587",
+        "otc_id": "13384"
       },
       "birth_date": "2003-01-02",
       "height_inches": 73,
@@ -90308,7 +90365,7 @@
       "internal_id": "BS_21F5",
       "sleeper_id": "8663",
       "gsis_id": "00-0037580",
-      "otc_id": null,
+      "otc_id": "10733",
       "pfr_id": "BernJa00",
       "name": "Jared Bernhardt",
       "position": "WR",
@@ -90330,7 +90387,8 @@
         "rotowire_id": "16489",
         "stats_id": "34284",
         "swish_id": "1384962",
-        "sleeper_id": "8663"
+        "sleeper_id": "8663",
+        "otc_id": "10733"
       },
       "birth_date": "1997-09-12",
       "height_inches": 73,
@@ -91092,7 +91150,7 @@
       "internal_id": "BS_02A7",
       "sleeper_id": "11511",
       "gsis_id": "00-0038741",
-      "otc_id": null,
+      "otc_id": "11478",
       "pfr_id": "StepJo02",
       "name": "John Stephens",
       "position": "TE",
@@ -91113,7 +91171,8 @@
         "stats_id": "40782",
         "fantasy_data_id": "24776",
         "swish_id": "1113487",
-        "sleeper_id": "11511"
+        "sleeper_id": "11511",
+        "otc_id": "11478"
       },
       "birth_date": "1999-09-23",
       "height_inches": 78,
@@ -93097,7 +93156,7 @@
       "internal_id": "BS_094C",
       "sleeper_id": "13389",
       "gsis_id": "00-0041469",
-      "otc_id": null,
+      "otc_id": "13192",
       "pfr_id": "TerrAv00",
       "name": "Avieon Terrell",
       "position": "DB",
@@ -93115,7 +93174,8 @@
         "cfbref_id": "avieon-terrell-1",
         "rotowire_id": "19413",
         "stats_id": "42670",
-        "sleeper_id": "13389"
+        "sleeper_id": "13389",
+        "otc_id": "13192"
       },
       "birth_date": "2005-01-11",
       "height_inches": 71,
@@ -93523,7 +93583,7 @@
       "pfr_id": "PancEl00",
       "name": "Eli Pancol",
       "position": "WR",
-      "team": null,
+      "team": "DAL",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0786",
@@ -93876,7 +93936,7 @@
         "otc_id": "10192",
         "sleeper_id": "8262"
       },
-      "birth_date": "1999-09-19",
+      "birth_date": "1997-09-19",
       "height_inches": 77,
       "weight_lbs": 320
     },
@@ -94227,7 +94287,7 @@
       "internal_id": "BS_1595",
       "sleeper_id": "4829",
       "gsis_id": "00-0034035",
-      "otc_id": null,
+      "otc_id": "6416",
       "pfr_id": null,
       "name": "Daniel Williams",
       "position": "WR",
@@ -94246,6 +94306,7 @@
         "rotowire_id": "12374",
         "stats_global_id": "753865",
         "fantasy_data_id": "19733",
+        "otc_id": "6416",
         "sleeper_id": "4829"
       },
       "birth_date": "1995-08-06",
@@ -94665,7 +94726,7 @@
       "internal_id": "BS_1554",
       "sleeper_id": "4735",
       "gsis_id": "00-0034009",
-      "otc_id": null,
+      "otc_id": "6343",
       "pfr_id": "JenkAl01",
       "name": "Alex Jenkins",
       "position": "DE",
@@ -94676,6 +94737,7 @@
       "external_ids": {
         "gsis_id": "00-0034009",
         "pfr_id": "JenkAl01",
+        "otc_id": "6343",
         "sleeper_id": "4735"
       },
       "birth_date": "1993-01-15",
@@ -95250,7 +95312,7 @@
       "internal_id": "BS_09C6",
       "sleeper_id": "13544",
       "gsis_id": "00-0040896",
-      "otc_id": null,
+      "otc_id": "13345",
       "pfr_id": "JackDo04",
       "name": "Domani Jackson",
       "position": "CB",
@@ -95270,7 +95332,8 @@
         "rotowire_id": "19574",
         "stats_id": "42823",
         "fantasy_data_id": "28123",
-        "sleeper_id": "13544"
+        "sleeper_id": "13544",
+        "otc_id": "13345"
       },
       "birth_date": "2002-11-27",
       "height_inches": 73,
@@ -95317,7 +95380,7 @@
       "internal_id": "BS_0339",
       "sleeper_id": "11652",
       "gsis_id": "00-0039228",
-      "otc_id": null,
+      "otc_id": "11606",
       "pfr_id": "ReesLo00",
       "name": "Louis Rees-Zammit",
       "position": "RB",
@@ -95339,7 +95402,8 @@
         "rotowire_id": "18033",
         "stats_id": "40872",
         "swish_id": "1506510",
-        "sleeper_id": "11652"
+        "sleeper_id": "11652",
+        "otc_id": "11606"
       },
       "birth_date": "2001-02-02",
       "height_inches": 75,
@@ -96098,7 +96162,7 @@
       "internal_id": "BS_1724",
       "sleeper_id": "5307",
       "gsis_id": "00-0034813",
-      "otc_id": null,
+      "otc_id": "7129",
       "pfr_id": "LawlJu00",
       "name": "Justin Lawler",
       "position": "LB",
@@ -96124,6 +96188,7 @@
         "stats_global_id": "741797",
         "fantasy_data_id": "20068",
         "swish_id": "741797",
+        "otc_id": "7129",
         "sleeper_id": "5307"
       },
       "birth_date": "1994-12-23",
@@ -96153,7 +96218,7 @@
       "internal_id": "BS_0B30",
       "sleeper_id": "13968",
       "gsis_id": "00-0041182",
-      "otc_id": null,
+      "otc_id": "13669",
       "pfr_id": "StevDr00",
       "name": "Drew Stevens",
       "position": "K",
@@ -96170,7 +96235,8 @@
         "pfr_id": "StevDr00",
         "rotowire_id": "18511",
         "stats_id": "43370",
-        "sleeper_id": "13968"
+        "sleeper_id": "13968",
+        "otc_id": "13669"
       },
       "birth_date": "2003-12-09",
       "height_inches": 73,
@@ -97037,7 +97103,7 @@
       "internal_id": "BS_0AE0",
       "sleeper_id": "13860",
       "gsis_id": "00-0041305",
-      "otc_id": null,
+      "otc_id": "13511",
       "pfr_id": "HarsSa00",
       "name": "Sabastian Harsh",
       "position": "DE",
@@ -97056,7 +97122,8 @@
         "rotowire_id": "19731",
         "stats_id": "43194",
         "fantasy_data_id": "28388",
-        "sleeper_id": "13860"
+        "sleeper_id": "13860",
+        "otc_id": "13511"
       },
       "birth_date": "2001-11-28",
       "height_inches": 74,
@@ -101102,7 +101169,7 @@
       "internal_id": "BS_1906",
       "sleeper_id": "5959",
       "gsis_id": "00-0035681",
-      "otc_id": null,
+      "otc_id": "7890",
       "pfr_id": "EdwaMi01",
       "name": "Mike Edwards",
       "position": "DB",
@@ -101128,6 +101195,7 @@
         "stats_global_id": "867995",
         "fantasy_data_id": "20748",
         "swish_id": "867995",
+        "otc_id": "7890",
         "sleeper_id": "5959"
       },
       "birth_date": "1996-05-18",
@@ -102477,7 +102545,7 @@
       "internal_id": "BS_059F",
       "sleeper_id": "12370",
       "gsis_id": "00-0039914",
-      "otc_id": null,
+      "otc_id": "12308",
       "pfr_id": "OlatPr00",
       "name": "Praise Olatoke",
       "position": "WR",
@@ -102497,7 +102565,8 @@
         "rotowire_id": "18414",
         "stats_id": "41672",
         "swish_id": "1515174",
-        "sleeper_id": "12370"
+        "sleeper_id": "12370",
+        "otc_id": "12308"
       },
       "birth_date": "2000-06-23",
       "height_inches": 74,
@@ -102653,7 +102722,7 @@
       "internal_id": "BS_1B2F",
       "sleeper_id": "6679",
       "gsis_id": "00-0035579",
-      "otc_id": null,
+      "otc_id": "8532",
       "pfr_id": "SkipTu00",
       "name": "Tuzar Skipper",
       "position": "LB",
@@ -102674,6 +102743,7 @@
         "stats_id": "32582",
         "fantasy_data_id": "21578",
         "swish_id": "912671",
+        "otc_id": "8532",
         "sleeper_id": "6679"
       },
       "birth_date": "1995-06-05",
@@ -103277,7 +103347,7 @@
       "internal_id": "BS_168A",
       "sleeper_id": "5140",
       "gsis_id": "00-0034180",
-      "otc_id": null,
+      "otc_id": "7249",
       "pfr_id": null,
       "name": "Jaelon Acklin",
       "position": "WR",
@@ -103287,6 +103357,7 @@
       "bs_id": "BS_168A",
       "external_ids": {
         "gsis_id": "00-0034180",
+        "otc_id": "7249",
         "sleeper_id": "5140"
       },
       "height_inches": 73,
@@ -104526,7 +104597,7 @@
       "internal_id": "BS_0926",
       "sleeper_id": "13353",
       "gsis_id": "00-0041047",
-      "otc_id": null,
+      "otc_id": "13227",
       "pfr_id": "BrazCh01",
       "name": "Chris Brazzell II",
       "position": "WR",
@@ -104547,7 +104618,8 @@
         "ktc_id": "1971",
         "stats_id": "42705",
         "fantasy_data_id": "26731",
-        "sleeper_id": "13353"
+        "sleeper_id": "13353",
+        "otc_id": "13227"
       },
       "birth_date": "2003-10-23",
       "height_inches": 76,
@@ -105305,7 +105377,7 @@
       "internal_id": "BS_08DC",
       "sleeper_id": "13286",
       "gsis_id": "00-0041512",
-      "otc_id": null,
+      "otc_id": "13176",
       "pfr_id": "PricJa02",
       "name": "Jadarian Price",
       "position": "RB",
@@ -105327,7 +105399,8 @@
         "ktc_id": "1935",
         "stats_id": "42654",
         "fantasy_data_id": "26765",
-        "sleeper_id": "13286"
+        "sleeper_id": "13286",
+        "otc_id": "13176"
       },
       "birth_date": "2003-10-09",
       "height_inches": 71,
@@ -105539,7 +105612,7 @@
       "internal_id": "BS_1AA9",
       "sleeper_id": "6491",
       "gsis_id": "00-0035086",
-      "otc_id": null,
+      "otc_id": "8132",
       "pfr_id": "ChoiAd00",
       "name": "Adam Choice",
       "position": "RB",
@@ -105550,6 +105623,7 @@
       "external_ids": {
         "gsis_id": "00-0035086",
         "pfr_id": "ChoiAd00",
+        "otc_id": "8132",
         "sleeper_id": "6491"
       },
       "birth_date": "1995-11-30",
@@ -105701,7 +105775,7 @@
       "internal_id": "BS_0954",
       "sleeper_id": "13396",
       "gsis_id": "00-0040873",
-      "otc_id": null,
+      "otc_id": "13243",
       "pfr_id": "NealJu00",
       "name": "Julian Neal",
       "position": "DB",
@@ -105719,7 +105793,8 @@
         "cfbref_id": "julian-neal-1",
         "rotowire_id": "19584",
         "stats_id": "42721",
-        "sleeper_id": "13396"
+        "sleeper_id": "13396",
+        "otc_id": "13243"
       },
       "birth_date": "2003-02-12",
       "height_inches": 74,
@@ -105729,7 +105804,7 @@
       "internal_id": "BS_17B3",
       "sleeper_id": "5491",
       "gsis_id": "00-0034564",
-      "otc_id": null,
+      "otc_id": "7350",
       "pfr_id": "OsboDe00",
       "name": "DeQuinton Osborne",
       "position": "DT",
@@ -105740,6 +105815,7 @@
       "external_ids": {
         "gsis_id": "00-0034564",
         "pfr_id": "OsboDe00",
+        "otc_id": "7350",
         "sleeper_id": "5491"
       },
       "height_inches": 72,
@@ -106354,7 +106430,7 @@
       "internal_id": "BS_098C",
       "sleeper_id": "13462",
       "gsis_id": "00-0041054",
-      "otc_id": null,
+      "otc_id": "13242",
       "pfr_id": "ThomJa07",
       "name": "Jakobe Thomas",
       "position": "DB",
@@ -106371,7 +106447,8 @@
         "pfr_id": "ThomJa07",
         "rotowire_id": "19599",
         "stats_id": "42720",
-        "sleeper_id": "13462"
+        "sleeper_id": "13462",
+        "otc_id": "13242"
       },
       "birth_date": "2003-06-30",
       "height_inches": 73,
@@ -107316,7 +107393,7 @@
       "pfr_id": "PenaTr00",
       "name": "Trebor Peña",
       "position": "WR",
-      "team": "JAX",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0929",
@@ -108899,7 +108976,7 @@
       "internal_id": "BS_09D4",
       "sleeper_id": "13561",
       "gsis_id": "00-0040905",
-      "otc_id": null,
+      "otc_id": "13388",
       "pfr_id": "WisnCo00",
       "name": "Cole Wisniewski",
       "position": "DB",
@@ -108917,7 +108994,8 @@
         "cfbref_id": "cole-wisniewski-1",
         "rotowire_id": "19641",
         "stats_id": "42866",
-        "sleeper_id": "13561"
+        "sleeper_id": "13561",
+        "otc_id": "13388"
       },
       "birth_date": "2002-03-09",
       "height_inches": 75,
@@ -115278,7 +115356,7 @@
       "internal_id": "BS_1882",
       "sleeper_id": "5799",
       "gsis_id": "00-0034892",
-      "otc_id": null,
+      "otc_id": "7712",
       "pfr_id": null,
       "name": "Darius Prince",
       "position": "WR",
@@ -115288,6 +115366,7 @@
       "bs_id": "BS_1882",
       "external_ids": {
         "gsis_id": "00-0034892",
+        "otc_id": "7712",
         "sleeper_id": "5799"
       },
       "height_inches": 73,
@@ -115352,7 +115431,7 @@
       "internal_id": "BS_1EBD",
       "sleeper_id": "7732",
       "gsis_id": "00-0036673",
-      "otc_id": null,
+      "otc_id": "9964",
       "pfr_id": "HillJu01",
       "name": "Justin Hilliard",
       "position": "LB",
@@ -115372,7 +115451,8 @@
         "rotowire_id": "15493",
         "stats_id": "33827",
         "swish_id": "878775",
-        "sleeper_id": "7732"
+        "sleeper_id": "7732",
+        "otc_id": "9964"
       },
       "birth_date": "1997-03-25",
       "height_inches": 73,
@@ -115400,7 +115480,7 @@
       "internal_id": "BS_0966",
       "sleeper_id": "13414",
       "gsis_id": "00-0041052",
-      "otc_id": null,
+      "otc_id": "13234",
       "pfr_id": "BlacKa00",
       "name": "Kaelon Black",
       "position": "RB",
@@ -115422,7 +115502,8 @@
         "ktc_id": "1947",
         "stats_id": "42712",
         "fantasy_data_id": "26981",
-        "sleeper_id": "13414"
+        "sleeper_id": "13414",
+        "otc_id": "13234"
       },
       "birth_date": "2001-10-17",
       "height_inches": 69,
@@ -116358,7 +116439,7 @@
       "internal_id": "BS_1645",
       "sleeper_id": "5068",
       "gsis_id": "00-0034349",
-      "otc_id": null,
+      "otc_id": "6928",
       "pfr_id": "JohnKe06",
       "name": "Kerryon Johnson",
       "position": "RB",
@@ -116384,6 +116465,7 @@
         "stats_global_id": "880548",
         "fantasy_data_id": "19822",
         "swish_id": "880548",
+        "otc_id": "6928",
         "sleeper_id": "5068"
       },
       "birth_date": "1997-06-30",
@@ -116625,7 +116707,7 @@
       "internal_id": "BS_1AE1",
       "sleeper_id": "6582",
       "gsis_id": "00-0035554",
-      "otc_id": null,
+      "otc_id": "8538",
       "pfr_id": null,
       "name": "Jocquez Kalili",
       "position": "DB",
@@ -116635,6 +116717,7 @@
       "bs_id": "BS_1AE1",
       "external_ids": {
         "gsis_id": "00-0035554",
+        "otc_id": "8538",
         "sleeper_id": "6582"
       },
       "height_inches": 71,
@@ -117577,7 +117660,7 @@
       "internal_id": "BS_09D5",
       "sleeper_id": "13562",
       "gsis_id": "00-0040908",
-      "otc_id": null,
+      "otc_id": "13396",
       "pfr_id": "JameKe01",
       "name": "Keyshawn James-Newby",
       "position": "DE",
@@ -117597,7 +117680,8 @@
         "rotowire_id": "19632",
         "stats_id": "42874",
         "fantasy_data_id": "28186",
-        "sleeper_id": "13562"
+        "sleeper_id": "13562",
+        "otc_id": "13396"
       },
       "birth_date": "2002-08-08",
       "height_inches": 73,
@@ -119394,7 +119478,7 @@
       "internal_id": "BS_0B83",
       "sleeper_id": "14059",
       "gsis_id": "00-0040679",
-      "otc_id": null,
+      "otc_id": "13849",
       "pfr_id": "FresSe00",
       "name": "Sean Fresch Jr.",
       "position": "CB",
@@ -119413,7 +119497,8 @@
         "rotowire_id": "20123",
         "stats_id": "43461",
         "fantasy_data_id": "28606",
-        "sleeper_id": "14059"
+        "sleeper_id": "14059",
+        "otc_id": "13849"
       },
       "birth_date": "2001-11-10",
       "height_inches": 69,
@@ -119720,7 +119805,7 @@
       "internal_id": "BS_1DD1",
       "sleeper_id": "7466",
       "gsis_id": "00-0035835",
-      "otc_id": null,
+      "otc_id": "9043",
       "pfr_id": "CottNa00",
       "name": "Nathan Cottrell",
       "position": "RB",
@@ -119743,7 +119828,8 @@
         "stats_id": "33123",
         "fantasy_data_id": "22441",
         "swish_id": "877704",
-        "sleeper_id": "7466"
+        "sleeper_id": "7466",
+        "otc_id": "9043"
       },
       "birth_date": "1996-08-02",
       "height_inches": 71,
@@ -120967,7 +121053,7 @@
       "internal_id": "BS_204B",
       "sleeper_id": "8184",
       "gsis_id": "00-0037400",
-      "otc_id": null,
+      "otc_id": "10400",
       "pfr_id": "PricDV00",
       "name": "D'Vonte Price",
       "position": "RB",
@@ -120989,7 +121075,8 @@
         "rotowire_id": "15981",
         "stats_id": "34521",
         "swish_id": "1065845",
-        "sleeper_id": "8184"
+        "sleeper_id": "8184",
+        "otc_id": "10400"
       },
       "birth_date": "1999-06-02",
       "height_inches": 73,
@@ -123102,7 +123189,7 @@
       "internal_id": "BS_1AAB",
       "sleeper_id": "6493",
       "gsis_id": "00-0035092",
-      "otc_id": null,
+      "otc_id": "8138",
       "pfr_id": "JohnJu00",
       "name": "Justin Johnson",
       "position": "TE",
@@ -123113,6 +123200,7 @@
       "external_ids": {
         "gsis_id": "00-0035092",
         "pfr_id": "JohnJu00",
+        "otc_id": "8138",
         "sleeper_id": "6493"
       },
       "birth_date": "1996-11-08",
@@ -123861,7 +123949,7 @@
       "internal_id": "BS_13CE",
       "sleeper_id": "4175",
       "gsis_id": "00-0033840",
-      "otc_id": null,
+      "otc_id": "5727",
       "pfr_id": "HansCh00",
       "name": "Chad Hansen",
       "position": "WR",
@@ -123887,6 +123975,7 @@
         "stats_global_id": "788345",
         "fantasy_data_id": "19021",
         "swish_id": "788345",
+        "otc_id": "5727",
         "sleeper_id": "4175"
       },
       "birth_date": "1995-01-18",
@@ -124041,7 +124130,7 @@
       "internal_id": "BS_0AC2",
       "sleeper_id": "13830",
       "gsis_id": "00-0041318",
-      "otc_id": null,
+      "otc_id": "13422",
       "pfr_id": "DixoKy00",
       "name": "Kyle Dixon",
       "position": "WR",
@@ -124058,7 +124147,8 @@
         "pfr_id": "DixoKy00",
         "rotowire_id": "19667",
         "stats_id": "43155",
-        "sleeper_id": "13830"
+        "sleeper_id": "13830",
+        "otc_id": "13422"
       },
       "birth_date": "2000-09-14",
       "height_inches": 74,
@@ -125329,7 +125419,7 @@
       "internal_id": "BS_187F",
       "sleeper_id": "5795",
       "gsis_id": "00-0034884",
-      "otc_id": null,
+      "otc_id": "7705",
       "pfr_id": null,
       "name": "Bryce Canady",
       "position": "CB",
@@ -125339,6 +125429,7 @@
       "bs_id": "BS_187F",
       "external_ids": {
         "gsis_id": "00-0034884",
+        "otc_id": "7705",
         "sleeper_id": "5795"
       },
       "height_inches": 72,
@@ -126085,7 +126176,7 @@
       "internal_id": "BS_064D",
       "sleeper_id": "12548",
       "gsis_id": "00-0040003",
-      "otc_id": null,
+      "otc_id": "12357",
       "pfr_id": "KrieLe00",
       "name": "Lenny Krieg",
       "position": "K",
@@ -126105,7 +126196,8 @@
         "rotowire_id": "18774",
         "stats_id": "41782",
         "fantasy_data_id": "26250",
-        "sleeper_id": "12548"
+        "sleeper_id": "12548",
+        "otc_id": "12357"
       },
       "birth_date": "2002-03-08",
       "height_inches": 74,
@@ -126620,7 +126712,7 @@
       "internal_id": "BS_09AA",
       "sleeper_id": "13503",
       "gsis_id": "00-0041555",
-      "otc_id": null,
+      "otc_id": "13248",
       "pfr_id": "ProcKa01",
       "name": "Kaleb Proctor",
       "position": "DT",
@@ -126639,7 +126731,8 @@
         "rotowire_id": "19529",
         "stats_id": "42726",
         "fantasy_data_id": "28077",
-        "sleeper_id": "13503"
+        "sleeper_id": "13503",
+        "otc_id": "13248"
       },
       "birth_date": "2004-04-26",
       "height_inches": 74,
@@ -127613,7 +127706,7 @@
       "internal_id": "BS_1B54",
       "sleeper_id": "6723",
       "gsis_id": "00-0035723",
-      "otc_id": null,
+      "otc_id": "8609",
       "pfr_id": null,
       "name": "Vincent Testaverde",
       "position": "QB",
@@ -127623,6 +127716,7 @@
       "bs_id": "BS_1B54",
       "external_ids": {
         "gsis_id": "00-0035723",
+        "otc_id": "8609",
         "sleeper_id": "6723"
       },
       "height_inches": 73,
@@ -127757,7 +127851,7 @@
       "internal_id": "BS_1F8B",
       "sleeper_id": "7987",
       "gsis_id": "00-0036730",
-      "otc_id": null,
+      "otc_id": "9763",
       "pfr_id": "HodgDa01",
       "name": "Darius Hodge",
       "position": "DE",
@@ -127779,7 +127873,8 @@
         "rotowire_id": "15761",
         "stats_id": "33846",
         "swish_id": "1129716",
-        "sleeper_id": "7987"
+        "sleeper_id": "7987",
+        "otc_id": "9763"
       },
       "birth_date": "1998-07-03",
       "height_inches": 73,
@@ -130293,7 +130388,7 @@
       "internal_id": "BS_29A1",
       "sleeper_id": "6061",
       "gsis_id": "00-0035458",
-      "otc_id": null,
+      "otc_id": "8332",
       "pfr_id": null,
       "name": "Drew Lewis",
       "position": "ILB",
@@ -130303,6 +130398,7 @@
       "bs_id": "BS_29A1",
       "external_ids": {
         "gsis_id": "00-0035458",
+        "otc_id": "8332",
         "sleeper_id": "6061"
       },
       "height_inches": 74,
@@ -130483,7 +130579,7 @@
       "internal_id": "BS_2330",
       "sleeper_id": "9503",
       "gsis_id": "00-0038843",
-      "otc_id": null,
+      "otc_id": "11357",
       "pfr_id": "CopeJa00",
       "name": "Jacob Copeland",
       "position": "WR",
@@ -130505,7 +130601,8 @@
         "rotowire_id": "16655",
         "stats_id": "40710",
         "swish_id": "1122985",
-        "sleeper_id": "9503"
+        "sleeper_id": "9503",
+        "otc_id": "11357"
       },
       "birth_date": "1999-07-20",
       "height_inches": 72,
@@ -133812,7 +133909,7 @@
       "pfr_id": "HendEm00",
       "name": "Emmanuel Henderson Jr.",
       "position": "WR",
-      "team": "SEA",
+      "team": "PHI",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_08FB",
@@ -133840,7 +133937,7 @@
       "internal_id": "BS_29D5",
       "sleeper_id": "6622",
       "gsis_id": "00-0035017",
-      "otc_id": null,
+      "otc_id": "8175",
       "pfr_id": "ThieJa00",
       "name": "Jacob Thieneman",
       "position": "SS",
@@ -133851,6 +133948,7 @@
       "external_ids": {
         "gsis_id": "00-0035017",
         "pfr_id": "ThieJa00",
+        "otc_id": "8175",
         "sleeper_id": "6622"
       },
       "birth_date": "1996-02-29",
@@ -133972,8 +134070,8 @@
         "sleeper_id": "14041"
       },
       "birth_date": "2002-01-28",
-      "height_inches": 71,
-      "weight_lbs": 221
+      "height_inches": 72,
+      "weight_lbs": 220
     },
     "BS_29D7": {
       "internal_id": "BS_29D7",
@@ -134748,7 +134846,7 @@
       "internal_id": "BS_17C7",
       "sleeper_id": "5518",
       "gsis_id": "00-0034471",
-      "otc_id": null,
+      "otc_id": "7528",
       "pfr_id": null,
       "name": "Elijah Battle",
       "position": "CB",
@@ -134758,6 +134856,7 @@
       "bs_id": "BS_17C7",
       "external_ids": {
         "gsis_id": "00-0034471",
+        "otc_id": "7528",
         "sleeper_id": "5518"
       },
       "height_inches": 72,
@@ -134993,7 +135092,7 @@
       "pfr_id": "DeJeJa00",
       "name": "Jacob De Jesus",
       "position": "WR",
-      "team": null,
+      "team": "SEA",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_0B07",
@@ -135523,7 +135622,7 @@
       "internal_id": "BS_16B5",
       "sleeper_id": "5188",
       "gsis_id": "00-0034523",
-      "otc_id": null,
+      "otc_id": "7169",
       "pfr_id": "MeekQu00",
       "name": "Quenton Meeks",
       "position": "CB",
@@ -135547,6 +135646,7 @@
         "stats_global_id": "884951",
         "fantasy_data_id": "20148",
         "swish_id": "884951",
+        "otc_id": "7169",
         "sleeper_id": "5188"
       },
       "birth_date": "1996-06-20",
@@ -136059,7 +136159,7 @@
       "internal_id": "BS_09B1",
       "sleeper_id": "13512",
       "gsis_id": "00-0041085",
-      "otc_id": null,
+      "otc_id": "13310",
       "pfr_id": "ElliKe03",
       "name": "Keyshaun Elliott",
       "position": "LB",
@@ -136080,7 +136180,8 @@
         "rotowire_id": "19558",
         "stats_id": "42792",
         "fantasy_data_id": "27020",
-        "sleeper_id": "13512"
+        "sleeper_id": "13512",
+        "otc_id": "13310"
       },
       "birth_date": "2003-12-12",
       "height_inches": 73,
@@ -137237,7 +137338,7 @@
       "internal_id": "BS_1FBC",
       "sleeper_id": "8040",
       "gsis_id": "00-0036488",
-      "otc_id": null,
+      "otc_id": "9734",
       "pfr_id": "NordQu00",
       "name": "Quinn Nordin",
       "position": "K",
@@ -137259,7 +137360,8 @@
         "rotowire_id": "15537",
         "stats_id": "33787",
         "swish_id": "945910",
-        "sleeper_id": "8040"
+        "sleeper_id": "8040",
+        "otc_id": "9734"
       },
       "birth_date": "1998-08-16",
       "height_inches": 73,
@@ -138522,7 +138624,7 @@
       "internal_id": "BS_1225",
       "sleeper_id": "3559",
       "gsis_id": "00-0032772",
-      "otc_id": null,
+      "otc_id": "4821",
       "pfr_id": "SmitRy00",
       "name": "Ryan Smith",
       "position": "CB",
@@ -138533,6 +138635,7 @@
       "external_ids": {
         "gsis_id": "00-0032772",
         "pfr_id": "SmitRy00",
+        "otc_id": "4821",
         "sleeper_id": "3559"
       },
       "birth_date": "1993-09-07",
@@ -138824,7 +138927,7 @@
       "internal_id": "BS_17D6",
       "sleeper_id": "5547",
       "gsis_id": "00-0034306",
-      "otc_id": null,
+      "otc_id": "7647",
       "pfr_id": "SmitRy00",
       "name": "Ryan Smith",
       "position": "TE",
@@ -138849,6 +138952,7 @@
         "stats_global_id": "608595",
         "fantasy_data_id": "18332",
         "swish_id": "608595",
+        "otc_id": "7647",
         "sleeper_id": "5547"
       },
       "height_inches": 76,
@@ -139753,7 +139857,7 @@
       "internal_id": "BS_1D32",
       "sleeper_id": "7283",
       "gsis_id": "00-0035857",
-      "otc_id": null,
+      "otc_id": "9180",
       "pfr_id": "WillCh08",
       "name": "Chris Williams",
       "position": "DT",
@@ -139776,7 +139880,8 @@
         "stats_id": "33220",
         "fantasy_data_id": "22279",
         "swish_id": "920018",
-        "sleeper_id": "7283"
+        "sleeper_id": "7283",
+        "otc_id": "9180"
       },
       "birth_date": "1998-06-16",
       "height_inches": 74,
@@ -140530,7 +140635,7 @@
       "internal_id": "BS_2172",
       "sleeper_id": "8490",
       "gsis_id": "00-0037309",
-      "otc_id": null,
+      "otc_id": "10261",
       "pfr_id": "BrooCu00",
       "name": "Curtis Brooks",
       "position": "DT",
@@ -140553,7 +140658,8 @@
         "rotowire_id": "16280",
         "stats_id": "34172",
         "swish_id": "911022",
-        "sleeper_id": "8490"
+        "sleeper_id": "8490",
+        "otc_id": "10261"
       },
       "birth_date": "1998-02-06",
       "height_inches": 74,
@@ -140752,7 +140858,7 @@
       "internal_id": "BS_2A2C",
       "sleeper_id": "6748",
       "gsis_id": "00-0035747",
-      "otc_id": null,
+      "otc_id": "8632",
       "pfr_id": "AlleBr03",
       "name": "Bryson Allen-Williams",
       "position": "OLB",
@@ -140763,6 +140869,7 @@
       "external_ids": {
         "gsis_id": "00-0035747",
         "pfr_id": "AlleBr03",
+        "otc_id": "8632",
         "sleeper_id": "6748"
       },
       "height_inches": 73,
@@ -141338,7 +141445,7 @@
       "internal_id": "BS_1A3C",
       "sleeper_id": "6340",
       "gsis_id": "00-0035461",
-      "otc_id": null,
+      "otc_id": "8335",
       "pfr_id": null,
       "name": "Chase Middleton",
       "position": "LB",
@@ -141348,6 +141455,7 @@
       "bs_id": "BS_1A3C",
       "external_ids": {
         "gsis_id": "00-0035461",
+        "otc_id": "8335",
         "sleeper_id": "6340"
       },
       "height_inches": 74,
@@ -141690,7 +141798,7 @@
       "internal_id": "BS_09C7",
       "sleeper_id": "13545",
       "gsis_id": "00-0040899",
-      "otc_id": null,
+      "otc_id": "13360",
       "pfr_id": "SmacTr00",
       "name": "Trey Smack",
       "position": "K",
@@ -141708,7 +141816,8 @@
         "cfbref_id": "trey-smack-1",
         "rotowire_id": "19511",
         "stats_id": "42838",
-        "sleeper_id": "13545"
+        "sleeper_id": "13545",
+        "otc_id": "13360"
       },
       "birth_date": "2003-07-12",
       "height_inches": 73,
@@ -143555,7 +143664,7 @@
       "internal_id": "BS_033A",
       "sleeper_id": "11653",
       "gsis_id": "00-0039229",
-      "otc_id": null,
+      "otc_id": "11605",
       "pfr_id": "SmytCh00",
       "name": "Charlie Smyth",
       "position": "K",
@@ -143573,7 +143682,8 @@
         "pfr_id": "SmytCh00",
         "rotowire_id": "18034",
         "stats_id": "40873",
-        "sleeper_id": "11653"
+        "sleeper_id": "11653",
+        "otc_id": "11605"
       },
       "birth_date": "2001-06-26",
       "height_inches": 76,
@@ -144785,7 +144895,7 @@
       "internal_id": "BS_096D",
       "sleeper_id": "13420",
       "gsis_id": "00-0041067",
-      "otc_id": null,
+      "otc_id": "13280",
       "pfr_id": "LancBr00",
       "name": "Bryce Lance",
       "position": "WR",
@@ -144806,7 +144916,8 @@
         "ktc_id": "1981",
         "stats_id": "42758",
         "fantasy_data_id": "26852",
-        "sleeper_id": "13420"
+        "sleeper_id": "13420",
+        "otc_id": "13280"
       },
       "birth_date": "2002-08-20",
       "height_inches": 75,
@@ -145847,7 +145958,7 @@
       "internal_id": "BS_1CC1",
       "sleeper_id": "7145",
       "gsis_id": "00-0036444",
-      "otc_id": null,
+      "otc_id": "8975",
       "pfr_id": "CornJa01",
       "name": "Jashon Cornell",
       "position": "DT",
@@ -145871,7 +145982,8 @@
         "stats_id": "32905",
         "fantasy_data_id": "22147",
         "swish_id": "866979",
-        "sleeper_id": "7145"
+        "sleeper_id": "7145",
+        "otc_id": "8975"
       },
       "birth_date": "1996-12-29",
       "height_inches": 75,
@@ -146092,8 +146204,8 @@
         "sleeper_id": "13809"
       },
       "birth_date": "2000-12-30",
-      "height_inches": 74,
-      "weight_lbs": 235
+      "height_inches": 73,
+      "weight_lbs": 223
     },
     "BS_034F": {
       "internal_id": "BS_034F",
@@ -147051,7 +147163,7 @@
       "internal_id": "BS_2A7D",
       "sleeper_id": "5650",
       "gsis_id": "00-0034467",
-      "otc_id": null,
+      "otc_id": "7389",
       "pfr_id": null,
       "name": "Dominick Sanders",
       "position": "FS",
@@ -147061,6 +147173,7 @@
       "bs_id": "BS_2A7D",
       "external_ids": {
         "gsis_id": "00-0034467",
+        "otc_id": "7389",
         "sleeper_id": "5650"
       },
       "height_inches": 72,
@@ -147444,7 +147557,7 @@
       "internal_id": "BS_1BF7",
       "sleeper_id": "6919",
       "gsis_id": "00-0036023",
-      "otc_id": null,
+      "otc_id": "9422",
       "pfr_id": "MossTh01",
       "name": "Thaddeus Moss",
       "position": "TE",
@@ -147467,7 +147580,8 @@
         "stats_id": "33208",
         "fantasy_data_id": "21955",
         "swish_id": "920813",
-        "sleeper_id": "6919"
+        "sleeper_id": "6919",
+        "otc_id": "9422"
       },
       "birth_date": "1998-05-14",
       "height_inches": 75,
@@ -147532,7 +147646,7 @@
       "internal_id": "BS_2027",
       "sleeper_id": "8151",
       "gsis_id": "00-0038134",
-      "otc_id": null,
+      "otc_id": "10086",
       "pfr_id": "WalkKe00",
       "name": "Kenneth Walker III",
       "position": "RB",
@@ -147557,7 +147671,8 @@
         "stats_id": "33996",
         "fantasy_data_id": "23214",
         "swish_id": "1164402",
-        "sleeper_id": "8151"
+        "sleeper_id": "8151",
+        "otc_id": "10086"
       },
       "birth_date": "2000-10-20",
       "height_inches": 69,
@@ -149251,7 +149366,7 @@
       "internal_id": "BS_1857",
       "sleeper_id": "5751",
       "gsis_id": "00-0034784",
-      "otc_id": null,
+      "otc_id": "7639",
       "pfr_id": "RobeAu00",
       "name": "Austin Roberts",
       "position": "TE",
@@ -149274,6 +149389,7 @@
         "stats_id": "31747",
         "stats_global_id": "840790",
         "fantasy_data_id": "20660",
+        "otc_id": "7639",
         "sleeper_id": "5751"
       },
       "birth_date": "1995-12-03",
@@ -150524,7 +150640,7 @@
       "internal_id": "BS_2ABA",
       "sleeper_id": "5585",
       "gsis_id": "00-0033774",
-      "otc_id": null,
+      "otc_id": "6250",
       "pfr_id": null,
       "name": "T.J. Mutcherson",
       "position": "SS",
@@ -150534,6 +150650,7 @@
       "bs_id": "BS_2ABA",
       "external_ids": {
         "gsis_id": "00-0033774",
+        "otc_id": "6250",
         "sleeper_id": "5585"
       },
       "birth_date": "1992-07-27",
@@ -150777,7 +150894,7 @@
       "internal_id": "BS_1680",
       "sleeper_id": "5131",
       "gsis_id": "00-0034440",
-      "otc_id": null,
+      "otc_id": "7136",
       "pfr_id": "JackJu01",
       "name": "Justin Jackson",
       "position": "RB",
@@ -150803,6 +150920,7 @@
         "stats_global_id": "830844",
         "fantasy_data_id": "20064",
         "swish_id": "830844",
+        "otc_id": "7136",
         "sleeper_id": "5131"
       },
       "birth_date": "1996-04-22",
@@ -151366,7 +151484,7 @@
       "internal_id": "BS_1851",
       "sleeper_id": "5742",
       "gsis_id": "00-0034742",
-      "otc_id": null,
+      "otc_id": "7625",
       "pfr_id": null,
       "name": "Blaine Woodson",
       "position": "DE",
@@ -151376,6 +151494,7 @@
       "bs_id": "BS_1851",
       "external_ids": {
         "gsis_id": "00-0034742",
+        "otc_id": "7625",
         "sleeper_id": "5742"
       },
       "height_inches": 74,
@@ -151524,7 +151643,7 @@
       "internal_id": "BS_1387",
       "sleeper_id": "4097",
       "gsis_id": "00-0033525",
-      "otc_id": null,
+      "otc_id": "5635",
       "pfr_id": "AndeRy00",
       "name": "Ryan Anderson",
       "position": "LB",
@@ -151550,6 +151669,7 @@
         "stats_global_id": "650901",
         "fantasy_data_id": "18943",
         "swish_id": "650901",
+        "otc_id": "5635",
         "sleeper_id": "4097"
       },
       "birth_date": "1994-08-12",
@@ -152213,7 +152333,7 @@
       "internal_id": "BS_08D7",
       "sleeper_id": "13281",
       "gsis_id": "00-0041029",
-      "otc_id": null,
+      "otc_id": "13152",
       "pfr_id": "TysoJo00",
       "name": "Jordyn Tyson",
       "position": "WR",
@@ -152235,7 +152355,8 @@
         "ktc_id": "1960",
         "stats_id": "42630",
         "fantasy_data_id": "26751",
-        "sleeper_id": "13281"
+        "sleeper_id": "13281",
+        "otc_id": "13152"
       },
       "birth_date": "2004-08-12",
       "height_inches": 74,
@@ -152579,7 +152700,7 @@
       "internal_id": "BS_17EC",
       "sleeper_id": "559",
       "gsis_id": "00-0027876",
-      "otc_id": null,
+      "otc_id": "3848",
       "pfr_id": "TeboTi00",
       "name": "Tim Tebow",
       "position": "TE",
@@ -152604,7 +152725,8 @@
         "stats_id": "24000",
         "stats_global_id": "323152",
         "fantasy_data_id": "11196",
-        "sleeper_id": "559"
+        "sleeper_id": "559",
+        "otc_id": "3848"
       },
       "birth_date": "1987-08-14",
       "height_inches": 75,
@@ -153552,7 +153674,7 @@
       "internal_id": "BS_135F",
       "sleeper_id": "4050",
       "gsis_id": "00-0033215",
-      "otc_id": null,
+      "otc_id": "5584",
       "pfr_id": "GrayCy01",
       "name": "Cyril Grayson",
       "position": "WR",
@@ -153576,6 +153698,7 @@
         "stats_id": "30111",
         "fantasy_data_id": "18896",
         "swish_id": "978117",
+        "otc_id": "5584",
         "sleeper_id": "4050"
       },
       "birth_date": "1993-12-05",
@@ -155088,7 +155211,7 @@
       "internal_id": "BS_1F0D",
       "sleeper_id": "7826",
       "gsis_id": "00-0036639",
-      "otc_id": null,
+      "otc_id": "9628",
       "pfr_id": "JohnJa15",
       "name": "Jamar Johnson",
       "position": "DB",
@@ -155111,7 +155234,8 @@
         "rotowire_id": "15382",
         "stats_id": "33552",
         "swish_id": "1126264",
-        "sleeper_id": "7826"
+        "sleeper_id": "7826",
+        "otc_id": "9628"
       },
       "birth_date": "1999-11-22",
       "height_inches": 73,
@@ -155911,7 +156035,7 @@
       "internal_id": "BS_0EBA",
       "sleeper_id": "2394",
       "gsis_id": "00-0032245",
-      "otc_id": null,
+      "otc_id": "3937",
       "pfr_id": "MannSe00",
       "name": "Sean Mannion",
       "position": "QB",
@@ -155937,6 +156061,7 @@
         "stats_global_id": "557860",
         "fantasy_data_id": "16850",
         "swish_id": "557860",
+        "otc_id": "3937",
         "sleeper_id": "2394"
       },
       "birth_date": "1992-04-25",
@@ -156285,7 +156410,7 @@
       "internal_id": "BS_1897",
       "sleeper_id": "5825",
       "gsis_id": "00-0034906",
-      "otc_id": null,
+      "otc_id": "7724",
       "pfr_id": "CottEr00",
       "name": "Eric Cotton",
       "position": "DE",
@@ -156296,6 +156421,7 @@
       "external_ids": {
         "gsis_id": "00-0034906",
         "pfr_id": "CottEr00",
+        "otc_id": "7724",
         "sleeper_id": "5825"
       },
       "birth_date": "1995-02-28",
@@ -156910,7 +157036,7 @@
       "internal_id": "BS_1FE4",
       "sleeper_id": "8089",
       "gsis_id": "00-0037015",
-      "otc_id": null,
+      "otc_id": "10015",
       "pfr_id": "CannSa00",
       "name": "Sal Cannella",
       "position": "TE",
@@ -156933,7 +157059,8 @@
         "stats_id": "33932",
         "fantasy_data_id": "23105",
         "swish_id": "976731",
-        "sleeper_id": "8089"
+        "sleeper_id": "8089",
+        "otc_id": "10015"
       },
       "birth_date": "1996-12-02",
       "height_inches": 77,
@@ -157134,7 +157261,7 @@
       "internal_id": "BS_2B16",
       "sleeper_id": "6079",
       "gsis_id": "00-0035158",
-      "otc_id": null,
+      "otc_id": "8229",
       "pfr_id": "JohnGa02",
       "name": "Gary Johnson",
       "position": "ILB",
@@ -157145,6 +157272,7 @@
       "external_ids": {
         "gsis_id": "00-0035158",
         "pfr_id": "JohnGa02",
+        "otc_id": "8229",
         "sleeper_id": "6079"
       },
       "height_inches": 72,
@@ -157472,7 +157600,7 @@
       "internal_id": "BS_0894",
       "sleeper_id": "13209",
       "gsis_id": "00-0040634",
-      "otc_id": null,
+      "otc_id": "13077",
       "pfr_id": "TurnJo00",
       "name": "Jordan Turner",
       "position": "LB",
@@ -157491,7 +157619,8 @@
         "pfr_id": "TurnJo00",
         "rotowire_id": "19139",
         "stats_id": "42528",
-        "sleeper_id": "13209"
+        "sleeper_id": "13209",
+        "otc_id": "13077"
       },
       "birth_date": "2001-12-13",
       "height_inches": 73,
@@ -158505,7 +158634,7 @@
       "internal_id": "BS_0AA8",
       "sleeper_id": "13804",
       "gsis_id": "00-0041582",
-      "otc_id": null,
+      "otc_id": "13620",
       "pfr_id": "MatsKa00",
       "name": "Kansei Matsuzawa",
       "position": "K",
@@ -158522,7 +158651,8 @@
         "pfr_id": "MatsKa00",
         "rotowire_id": "19867",
         "stats_id": "43135",
-        "sleeper_id": "13804"
+        "sleeper_id": "13804",
+        "otc_id": "13620"
       },
       "birth_date": "1999-01-08",
       "height_inches": 74,
@@ -159135,7 +159265,7 @@
       "internal_id": "BS_1885",
       "sleeper_id": "5801",
       "gsis_id": "00-0034893",
-      "otc_id": null,
+      "otc_id": "7715",
       "pfr_id": null,
       "name": "Kobe McCrary",
       "position": "RB",
@@ -159145,6 +159275,7 @@
       "bs_id": "BS_1885",
       "external_ids": {
         "gsis_id": "00-0034893",
+        "otc_id": "7715",
         "sleeper_id": "5801"
       },
       "height_inches": 73,
@@ -161630,7 +161761,7 @@
       "internal_id": "BS_0FEA",
       "sleeper_id": "2751",
       "gsis_id": "00-0032098",
-      "otc_id": null,
+      "otc_id": "4403",
       "pfr_id": "BrowDa04",
       "name": "Daniel Brown",
       "position": "TE",
@@ -161654,6 +161785,7 @@
         "stats_global_id": "561380",
         "fantasy_data_id": "17219",
         "swish_id": "561380",
+        "otc_id": "4403",
         "sleeper_id": "2751"
       },
       "birth_date": "1992-05-26",
@@ -164089,7 +164221,7 @@
       "internal_id": "BS_1439",
       "sleeper_id": "4327",
       "gsis_id": "00-0033262",
-      "otc_id": null,
+      "otc_id": "5982",
       "pfr_id": "JeteCo00",
       "name": "Colin Jeter",
       "position": "TE",
@@ -164100,6 +164232,7 @@
       "external_ids": {
         "gsis_id": "00-0033262",
         "pfr_id": "JeteCo00",
+        "otc_id": "5982",
         "sleeper_id": "4327"
       },
       "height_inches": 79,
@@ -164417,7 +164550,7 @@
       "internal_id": "BS_1C89",
       "sleeper_id": "7081",
       "gsis_id": "00-0036301",
-      "otc_id": null,
+      "otc_id": "8865",
       "pfr_id": "MorgJa00",
       "name": "James Morgan",
       "position": "QB",
@@ -164441,7 +164574,8 @@
         "stats_id": "32795",
         "fantasy_data_id": "21965",
         "swish_id": "866580",
-        "sleeper_id": "7081"
+        "sleeper_id": "7081",
+        "otc_id": "8865"
       },
       "birth_date": "1997-02-28",
       "height_inches": 76,
@@ -165810,7 +165944,7 @@
         "otc_id": "12363",
         "sleeper_id": "12574"
       },
-      "birth_date": "2004-01-02",
+      "birth_date": "2003-10-03",
       "height_inches": 75,
       "weight_lbs": 252
     },
@@ -169232,7 +169366,7 @@
       "internal_id": "BS_1B47",
       "sleeper_id": "6705",
       "gsis_id": "00-0035658",
-      "otc_id": null,
+      "otc_id": "8585",
       "pfr_id": "McGoTa00",
       "name": "Taj McGowan",
       "position": "RB",
@@ -169243,6 +169377,7 @@
       "external_ids": {
         "gsis_id": "00-0035658",
         "pfr_id": "McGoTa00",
+        "otc_id": "8585",
         "sleeper_id": "6705"
       },
       "birth_date": "1996-12-30",
@@ -169343,7 +169478,7 @@
       "internal_id": "BS_1F07",
       "sleeper_id": "7820",
       "gsis_id": "00-0036562",
-      "otc_id": null,
+      "otc_id": "9635",
       "pfr_id": "HayeDa00",
       "name": "Daelin Hayes",
       "position": "LB",
@@ -169366,7 +169501,8 @@
         "rotowire_id": "15482",
         "stats_id": "33559",
         "swish_id": "912906",
-        "sleeper_id": "7820"
+        "sleeper_id": "7820",
+        "otc_id": "9635"
       },
       "birth_date": "1998-05-16",
       "height_inches": 76,
@@ -169780,7 +169916,7 @@
       "internal_id": "BS_1802",
       "sleeper_id": "5618",
       "gsis_id": "00-0034666",
-      "otc_id": null,
+      "otc_id": "7201",
       "pfr_id": null,
       "name": "Larry Rose",
       "position": "RB",
@@ -169790,6 +169926,7 @@
       "bs_id": "BS_1802",
       "external_ids": {
         "gsis_id": "00-0034666",
+        "otc_id": "7201",
         "sleeper_id": "5618"
       },
       "height_inches": 71,
@@ -169925,7 +170062,7 @@
       "internal_id": "BS_0F63",
       "sleeper_id": "2595",
       "gsis_id": "00-0032006",
-      "otc_id": null,
+      "otc_id": "4129",
       "pfr_id": "SemiTi00",
       "name": "Tim Semisch",
       "position": "TE",
@@ -169936,6 +170073,7 @@
       "external_ids": {
         "gsis_id": "00-0032006",
         "pfr_id": "SemiTi00",
+        "otc_id": "4129",
         "sleeper_id": "2595"
       },
       "birth_date": "1991-09-18",
@@ -171543,7 +171681,7 @@
         "otc_id": "8401",
         "sleeper_id": "6154"
       },
-      "birth_date": "1995-05-29",
+      "birth_date": "1996-05-29",
       "height_inches": 75,
       "weight_lbs": 211
     },
@@ -173226,7 +173364,7 @@
       "internal_id": "BS_0963",
       "sleeper_id": "13411",
       "gsis_id": "00-0041051",
-      "otc_id": null,
+      "otc_id": "13233",
       "pfr_id": "ThomZa05",
       "name": "Zavion Thomas",
       "position": "WR",
@@ -173248,7 +173386,8 @@
         "ktc_id": "1983",
         "stats_id": "42711",
         "fantasy_data_id": "26948",
-        "sleeper_id": "13411"
+        "sleeper_id": "13411",
+        "otc_id": "13233"
       },
       "birth_date": "2004-02-14",
       "height_inches": 70,
@@ -174753,7 +174892,7 @@
       "internal_id": "BS_1705",
       "sleeper_id": "5275",
       "gsis_id": "00-0034207",
-      "otc_id": null,
+      "otc_id": "7452",
       "pfr_id": "BadeJe00",
       "name": "Jeff Badet",
       "position": "WR",
@@ -174778,6 +174917,7 @@
         "stats_global_id": "746896",
         "fantasy_data_id": "20328",
         "swish_id": "746896",
+        "otc_id": "7452",
         "sleeper_id": "5275"
       },
       "birth_date": "1994-08-02",
@@ -175052,7 +175192,7 @@
       "internal_id": "BS_0990",
       "sleeper_id": "13469",
       "gsis_id": "00-0041464",
-      "otc_id": null,
+      "otc_id": "13216",
       "pfr_id": "DaviTa01",
       "name": "Tacario Davis",
       "position": "CB",
@@ -175072,7 +175212,8 @@
         "rotowire_id": "19563",
         "stats_id": "42694",
         "fantasy_data_id": "28117",
-        "sleeper_id": "13469"
+        "sleeper_id": "13469",
+        "otc_id": "13216"
       },
       "birth_date": "2004-08-17",
       "height_inches": 76,
@@ -175191,7 +175332,7 @@
       "internal_id": "BS_182B",
       "sleeper_id": "5686",
       "gsis_id": "00-0034636",
-      "otc_id": null,
+      "otc_id": "7423",
       "pfr_id": "ColeAm00",
       "name": "Amari Coleman",
       "position": "CB",
@@ -175202,6 +175343,7 @@
       "external_ids": {
         "gsis_id": "00-0034636",
         "pfr_id": "ColeAm00",
+        "otc_id": "7423",
         "sleeper_id": "5686"
       },
       "birth_date": "1996-10-09",
@@ -175496,7 +175638,7 @@
       "internal_id": "BS_2C27",
       "sleeper_id": "5807",
       "gsis_id": "00-0034898",
-      "otc_id": null,
+      "otc_id": "7720",
       "pfr_id": null,
       "name": "Jaboree Williams",
       "position": "OLB",
@@ -175506,6 +175648,7 @@
       "bs_id": "BS_2C27",
       "external_ids": {
         "gsis_id": "00-0034898",
+        "otc_id": "7720",
         "sleeper_id": "5807"
       },
       "height_inches": 72,
@@ -175814,7 +175957,7 @@
       "internal_id": "BS_1B1E",
       "sleeper_id": "6656",
       "gsis_id": "00-0035373",
-      "otc_id": null,
+      "otc_id": "8272",
       "pfr_id": "StraCo00",
       "name": "Connor Strachan",
       "position": "LB",
@@ -175838,6 +175981,7 @@
         "stats_global_id": "836092",
         "fantasy_data_id": "20955",
         "swish_id": "836092",
+        "otc_id": "8272",
         "sleeper_id": "6656"
       },
       "birth_date": "1995-06-30",
@@ -177730,7 +177874,7 @@
       "internal_id": "BS_06C4",
       "sleeper_id": "12688",
       "gsis_id": "00-0040222",
-      "otc_id": null,
+      "otc_id": "12575",
       "pfr_id": "MillCa00",
       "name": "Cam Miller",
       "position": "QB",
@@ -177750,7 +177894,8 @@
         "rotowire_id": "18808",
         "stats_id": "41964",
         "fantasy_data_id": "26254",
-        "sleeper_id": "12688"
+        "sleeper_id": "12688",
+        "otc_id": "12575"
       },
       "birth_date": "2001-06-18",
       "height_inches": 72,
@@ -178672,7 +178817,7 @@
       "internal_id": "BS_028D",
       "sleeper_id": "11483",
       "gsis_id": "00-0038965",
-      "otc_id": null,
+      "otc_id": "11539",
       "pfr_id": "MerrEl00",
       "name": "Ellis Merriweather",
       "position": "RB",
@@ -178694,7 +178839,8 @@
         "rotowire_id": "16987",
         "stats_id": "40748",
         "swish_id": "1214921",
-        "sleeper_id": "11483"
+        "sleeper_id": "11483",
+        "otc_id": "11539"
       },
       "birth_date": "1999-04-07",
       "height_inches": 73,
@@ -180091,7 +180237,7 @@
         "otc_id": "11920",
         "sleeper_id": "11582"
       },
-      "birth_date": "2002-10-01",
+      "birth_date": "2002-10-21",
       "height_inches": 72,
       "weight_lbs": 228
     },
@@ -181083,7 +181229,7 @@
       "internal_id": "BS_09CA",
       "sleeper_id": "13549",
       "gsis_id": "00-0040892",
-      "otc_id": null,
+      "otc_id": "13328",
       "pfr_id": "MarsJa02",
       "name": "Jackie Marshall",
       "position": "DE",
@@ -181101,7 +181247,8 @@
         "cfbref_id": "jackie-marshall-1",
         "rotowire_id": "19522",
         "stats_id": "42806",
-        "sleeper_id": "13549"
+        "sleeper_id": "13549",
+        "otc_id": "13328"
       },
       "birth_date": "2003-04-26",
       "height_inches": 74,
@@ -181194,7 +181341,7 @@
         "otc_id": "10158",
         "sleeper_id": "8394"
       },
-      "birth_date": "2000-05-05",
+      "birth_date": "2000-05-29",
       "height_inches": 72,
       "weight_lbs": 191
     },
@@ -182675,7 +182822,7 @@
       "internal_id": "BS_0F61",
       "sleeper_id": "2593",
       "gsis_id": "00-0031747",
-      "otc_id": null,
+      "otc_id": "4109",
       "pfr_id": "GoodAn01",
       "name": "Antwan Goodley",
       "position": "WR",
@@ -182698,7 +182845,8 @@
         "stats_id": "29014",
         "stats_global_id": "557235",
         "fantasy_data_id": "17060",
-        "sleeper_id": "2593"
+        "sleeper_id": "2593",
+        "otc_id": "4109"
       },
       "birth_date": "1991-09-06",
       "height_inches": 70,
@@ -183027,7 +183175,7 @@
       "internal_id": "BS_17BD",
       "sleeper_id": "5501",
       "gsis_id": "00-0034228",
-      "otc_id": null,
+      "otc_id": "7698",
       "pfr_id": null,
       "name": "Lord Hyeamang",
       "position": "DT",
@@ -183037,6 +183185,7 @@
       "bs_id": "BS_17BD",
       "external_ids": {
         "gsis_id": "00-0034228",
+        "otc_id": "7698",
         "sleeper_id": "5501"
       },
       "height_inches": 76,
@@ -183686,7 +183835,7 @@
       "internal_id": "BS_021A",
       "sleeper_id": "11347",
       "gsis_id": "00-0038651",
-      "otc_id": null,
+      "otc_id": "11447",
       "pfr_id": "CotaCh00",
       "name": "Chase Cota",
       "position": "WR",
@@ -183706,7 +183855,8 @@
         "rotowire_id": "17333",
         "stats_id": "40590",
         "swish_id": "1125555",
-        "sleeper_id": "11347"
+        "sleeper_id": "11347",
+        "otc_id": "11447"
       },
       "birth_date": "1999-11-09",
       "height_inches": 76,
@@ -184639,7 +184789,7 @@
       "internal_id": "BS_2C92",
       "sleeper_id": "4496",
       "gsis_id": "00-0033486",
-      "otc_id": null,
+      "otc_id": "6117",
       "pfr_id": "SterJo00",
       "name": "Jordan Sterns",
       "position": "FS",
@@ -184650,6 +184800,7 @@
       "external_ids": {
         "gsis_id": "00-0033486",
         "pfr_id": "SterJo00",
+        "otc_id": "6117",
         "sleeper_id": "4496"
       },
       "birth_date": "1994-05-28",
@@ -185788,7 +185939,7 @@
       "internal_id": "BS_13C1",
       "sleeper_id": "4160",
       "gsis_id": "00-0033859",
-      "otc_id": null,
+      "otc_id": "5714",
       "pfr_id": "MaloJo00",
       "name": "Josh Malone",
       "position": "WR",
@@ -185814,6 +185965,7 @@
         "stats_global_id": "820522",
         "fantasy_data_id": "19006",
         "swish_id": "820522",
+        "otc_id": "5714",
         "sleeper_id": "4160"
       },
       "birth_date": "1996-03-21",
@@ -186446,7 +186598,7 @@
       "pfr_id": "SampCa00",
       "name": "Cameron Sample",
       "position": "DE",
-      "team": null,
+      "team": "LAR",
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_1EB9",
@@ -186825,7 +186977,7 @@
       "internal_id": "BS_1884",
       "sleeper_id": "5800",
       "gsis_id": "00-0034890",
-      "otc_id": null,
+      "otc_id": "7711",
       "pfr_id": null,
       "name": "Justin Stockton",
       "position": "RB",
@@ -186835,6 +186987,7 @@
       "bs_id": "BS_1884",
       "external_ids": {
         "gsis_id": "00-0034890",
+        "otc_id": "7711",
         "sleeper_id": "5800"
       },
       "birth_date": "1995-07-06",
@@ -189231,7 +189384,7 @@
       "internal_id": "BS_1F81",
       "sleeper_id": "7972",
       "gsis_id": "00-0036583",
-      "otc_id": null,
+      "otc_id": "9755",
       "pfr_id": "PoljTo00",
       "name": "Tony Poljan",
       "position": "TE",
@@ -189253,7 +189406,8 @@
         "rotowire_id": "15506",
         "stats_id": "33791",
         "swish_id": "912550",
-        "sleeper_id": "7972"
+        "sleeper_id": "7972",
+        "otc_id": "9755"
       },
       "birth_date": "1997-04-25",
       "height_inches": 79,
@@ -190006,7 +190160,7 @@
       "internal_id": "BS_1EDB",
       "sleeper_id": "7769",
       "gsis_id": "00-0036861",
-      "otc_id": null,
+      "otc_id": "9699",
       "pfr_id": "HubeWy00",
       "name": "Wyatt Hubert",
       "position": "DE",
@@ -190029,7 +190183,8 @@
         "rotowire_id": "15457",
         "stats_id": "33623",
         "swish_id": "977914",
-        "sleeper_id": "7769"
+        "sleeper_id": "7769",
+        "otc_id": "9699"
       },
       "birth_date": "1998-06-13",
       "height_inches": 75,
@@ -193448,7 +193603,7 @@
       "internal_id": "BS_1841",
       "sleeper_id": "5713",
       "gsis_id": "00-0034701",
-      "otc_id": null,
+      "otc_id": "7643",
       "pfr_id": null,
       "name": "Mike Jones",
       "position": "CB",
@@ -193458,6 +193613,7 @@
       "bs_id": "BS_1841",
       "external_ids": {
         "gsis_id": "00-0034701",
+        "otc_id": "7643",
         "sleeper_id": "5713"
       },
       "height_inches": 71,
@@ -193503,7 +193659,7 @@
       "internal_id": "BS_09A6",
       "sleeper_id": "13494",
       "gsis_id": "00-0041442",
-      "otc_id": null,
+      "otc_id": "13262",
       "pfr_id": "RoldJi00",
       "name": "Jimmy Rolder",
       "position": "LB",
@@ -193524,7 +193680,8 @@
         "rotowire_id": "19553",
         "stats_id": "42740",
         "fantasy_data_id": "26919",
-        "sleeper_id": "13494"
+        "sleeper_id": "13494",
+        "otc_id": "13262"
       },
       "birth_date": "2004-02-09",
       "height_inches": 74,
@@ -193604,7 +193761,7 @@
       "internal_id": "BS_1B48",
       "sleeper_id": "6707",
       "gsis_id": "00-0035675",
-      "otc_id": null,
+      "otc_id": "8588",
       "pfr_id": null,
       "name": "Isaiah Langley",
       "position": "DB",
@@ -193614,6 +193771,7 @@
       "bs_id": "BS_1B48",
       "external_ids": {
         "gsis_id": "00-0035675",
+        "otc_id": "8588",
         "sleeper_id": "6707"
       },
       "height_inches": 71,
@@ -193643,7 +193801,7 @@
       "internal_id": "BS_0989",
       "sleeper_id": "13458",
       "gsis_id": "00-0041441",
-      "otc_id": null,
+      "otc_id": "13188",
       "pfr_id": "MoorDe03",
       "name": "Derrick Moore",
       "position": "DE",
@@ -193663,7 +193821,8 @@
         "rotowire_id": "19524",
         "stats_id": "42666",
         "fantasy_data_id": "26908",
-        "sleeper_id": "13458"
+        "sleeper_id": "13458",
+        "otc_id": "13188"
       },
       "birth_date": "2002-12-06",
       "height_inches": 75,
@@ -194312,7 +194471,7 @@
       "internal_id": "BS_1E37",
       "sleeper_id": "7576",
       "gsis_id": "00-0036753",
-      "otc_id": null,
+      "otc_id": "9877",
       "pfr_id": "SurrSa00",
       "name": "Sage Surratt",
       "position": "TE",
@@ -194334,7 +194493,8 @@
         "rotowire_id": "15174",
         "stats_id": "33773",
         "swish_id": "977636",
-        "sleeper_id": "7576"
+        "sleeper_id": "7576",
+        "otc_id": "9877"
       },
       "birth_date": "1998-04-13",
       "height_inches": 75,
@@ -198042,7 +198202,7 @@
       "internal_id": "BS_083F",
       "sleeper_id": "13122",
       "gsis_id": "00-0040488",
-      "otc_id": null,
+      "otc_id": "13051",
       "pfr_id": "RunyCa00",
       "name": "Carter Runyon",
       "position": "TE",
@@ -198063,7 +198223,8 @@
         "rotowire_id": "18863",
         "stats_id": "42433",
         "fantasy_data_id": "26276",
-        "sleeper_id": "13122"
+        "sleeper_id": "13122",
+        "otc_id": "13051"
       },
       "birth_date": "2001-07-23",
       "height_inches": 76,
@@ -198073,7 +198234,7 @@
       "internal_id": "BS_2180",
       "sleeper_id": "8512",
       "gsis_id": "00-0037328",
-      "otc_id": null,
+      "otc_id": "10293",
       "pfr_id": "AnthAn00",
       "name": "Andre Anthony",
       "position": "DE",
@@ -198096,7 +198257,8 @@
         "rotowire_id": "16293",
         "stats_id": "34204",
         "swish_id": "910816",
-        "sleeper_id": "8512"
+        "sleeper_id": "8512",
+        "otc_id": "10293"
       },
       "birth_date": "1996-11-21",
       "height_inches": 76,
@@ -200160,7 +200322,7 @@
       "internal_id": "BS_2D60",
       "sleeper_id": "5240",
       "gsis_id": "00-0034148",
-      "otc_id": null,
+      "otc_id": "7655",
       "pfr_id": null,
       "name": "Daniel Marx",
       "position": "FB",
@@ -200170,6 +200332,7 @@
       "bs_id": "BS_2D60",
       "external_ids": {
         "gsis_id": "00-0034148",
+        "otc_id": "7655",
         "sleeper_id": "5240"
       },
       "height_inches": 74,
@@ -201238,7 +201401,7 @@
       "internal_id": "BS_095A",
       "sleeper_id": "13402",
       "gsis_id": "00-0041443",
-      "otc_id": null,
+      "otc_id": "13269",
       "pfr_id": "BellSk00",
       "name": "Skyler Bell",
       "position": "WR",
@@ -201260,7 +201423,8 @@
         "ktc_id": "1970",
         "stats_id": "42747",
         "fantasy_data_id": "26799",
-        "sleeper_id": "13402"
+        "sleeper_id": "13402",
+        "otc_id": "13269"
       },
       "birth_date": "2002-07-05",
       "height_inches": 71,
@@ -204189,7 +204353,7 @@
       "internal_id": "BS_1B56",
       "sleeper_id": "6727",
       "gsis_id": "00-0035733",
-      "otc_id": null,
+      "otc_id": "8607",
       "pfr_id": null,
       "name": "Joe Walker",
       "position": "WR",
@@ -204199,6 +204363,7 @@
       "bs_id": "BS_1B56",
       "external_ids": {
         "gsis_id": "00-0035733",
+        "otc_id": "8607",
         "sleeper_id": "6727"
       },
       "height_inches": 75,
@@ -204787,7 +204952,7 @@
       "internal_id": "BS_16A9",
       "sleeper_id": "5174",
       "gsis_id": "00-0034121",
-      "otc_id": null,
+      "otc_id": "7559",
       "pfr_id": "ScalTe00",
       "name": "Tegray Scales",
       "position": "LB",
@@ -204811,6 +204976,7 @@
         "stats_global_id": "838212",
         "fantasy_data_id": "20155",
         "swish_id": "838212",
+        "otc_id": "7559",
         "sleeper_id": "5174"
       },
       "birth_date": "1996-05-10",
@@ -206830,7 +206996,7 @@
       "internal_id": "BS_167F",
       "sleeper_id": "5130",
       "gsis_id": "00-0034686",
-      "otc_id": null,
+      "otc_id": "7138",
       "pfr_id": "TateAu00",
       "name": "Auden Tate",
       "position": "WR",
@@ -206856,6 +207022,7 @@
         "stats_global_id": "883459",
         "fantasy_data_id": "20057",
         "swish_id": "883459",
+        "otc_id": "7138",
         "sleeper_id": "5130"
       },
       "birth_date": "1997-02-03",
@@ -207959,7 +208126,7 @@
       "internal_id": "BS_1838",
       "sleeper_id": "5701",
       "gsis_id": "00-0034718",
-      "otc_id": null,
+      "otc_id": "7593",
       "pfr_id": null,
       "name": "Connor Flagel",
       "position": "DE",
@@ -207969,6 +208136,7 @@
       "bs_id": "BS_1838",
       "external_ids": {
         "gsis_id": "00-0034718",
+        "otc_id": "7593",
         "sleeper_id": "5701"
       },
       "height_inches": 77,
@@ -208137,7 +208305,7 @@
       "pfr_id": "JohnBr23",
       "name": "Brandon Johnson",
       "position": "WR",
-      "team": "PIT",
+      "team": null,
       "active": true,
       "in_sleeper": true,
       "bs_id": "BS_223F",
@@ -209577,7 +209745,7 @@
       "internal_id": "BS_1B6F",
       "sleeper_id": "6763",
       "gsis_id": "00-0035750",
-      "otc_id": null,
+      "otc_id": "8640",
       "pfr_id": "BegeRe00",
       "name": "Reggie Begelton",
       "position": "WR",
@@ -209600,7 +209768,8 @@
         "stats_id": "32664",
         "fantasy_data_id": "21708",
         "swish_id": "611495",
-        "sleeper_id": "6763"
+        "sleeper_id": "6763",
+        "otc_id": "8640"
       },
       "birth_date": "1993-08-31",
       "height_inches": 72,
@@ -210593,7 +210762,7 @@
         "otc_id": "12461",
         "sleeper_id": "12628"
       },
-      "birth_date": "2003-06-03",
+      "birth_date": "2003-07-03",
       "height_inches": 77,
       "weight_lbs": 289
     },
@@ -212556,7 +212725,7 @@
       "internal_id": "BS_122A",
       "sleeper_id": "3565",
       "gsis_id": "00-0032687",
-      "otc_id": null,
+      "otc_id": "5013",
       "pfr_id": "BaxtKe00",
       "name": "Keith Baxter",
       "position": "CB",
@@ -212567,6 +212736,7 @@
       "external_ids": {
         "gsis_id": "00-0032687",
         "pfr_id": "BaxtKe00",
+        "otc_id": "5013",
         "sleeper_id": "3565"
       },
       "birth_date": "1992-06-04",
@@ -219473,7 +219643,7 @@
       "internal_id": "BS_2E7B",
       "sleeper_id": "4096",
       "gsis_id": "00-0033898",
-      "otc_id": null,
+      "otc_id": "5636",
       "pfr_id": "EvanJu00",
       "name": "Justin Evans",
       "position": "SS",
@@ -219499,6 +219669,7 @@
         "stats_global_id": "865805",
         "fantasy_data_id": "18942",
         "swish_id": "865805",
+        "otc_id": "5636",
         "sleeper_id": "4096"
       },
       "birth_date": "1995-08-26",
@@ -219696,7 +219867,7 @@
       "internal_id": "BS_08F3",
       "sleeper_id": "13306",
       "gsis_id": "00-0041092",
-      "otc_id": null,
+      "otc_id": "13326",
       "pfr_id": "GreeTa00",
       "name": "Taylen Green",
       "position": "QB",
@@ -219718,7 +219889,8 @@
         "ktc_id": "2029",
         "stats_id": "42804",
         "fantasy_data_id": "26839",
-        "sleeper_id": "13306"
+        "sleeper_id": "13306",
+        "otc_id": "13326"
       },
       "birth_date": "2002-10-18",
       "height_inches": 78,
@@ -219747,7 +219919,7 @@
       "internal_id": "BS_1600",
       "sleeper_id": "4996",
       "gsis_id": "00-0034369",
-      "otc_id": null,
+      "otc_id": "6993",
       "pfr_id": "LaulKy00",
       "name": "Kyle Lauletta",
       "position": "QB",
@@ -219772,6 +219944,7 @@
         "stats_global_id": "751855",
         "fantasy_data_id": "19913",
         "swish_id": "751855",
+        "otc_id": "6993",
         "sleeper_id": "4996"
       },
       "birth_date": "1995-03-17",
@@ -220027,7 +220200,7 @@
       "internal_id": "BS_0A8B",
       "sleeper_id": "13770",
       "gsis_id": "00-0040948",
-      "otc_id": null,
+      "otc_id": "13697",
       "pfr_id": "MichJ00",
       "name": "J. Michael Sturdivant",
       "position": "WR",
@@ -220047,7 +220220,8 @@
         "rotowire_id": "19327",
         "stats_id": "43085",
         "fantasy_data_id": "28054",
-        "sleeper_id": "13770"
+        "sleeper_id": "13770",
+        "otc_id": "13697"
       },
       "birth_date": "2002-09-06",
       "height_inches": 75,
@@ -221472,7 +221646,7 @@
       "internal_id": "BS_097D",
       "sleeper_id": "13435",
       "gsis_id": "00-0041087",
-      "otc_id": null,
+      "otc_id": "13314",
       "pfr_id": "RoyeJo01",
       "name": "Joe Royer",
       "position": "TE",
@@ -221493,7 +221667,8 @@
         "rotowire_id": "19312",
         "stats_id": "42772",
         "fantasy_data_id": "26843",
-        "sleeper_id": "13435"
+        "sleeper_id": "13435",
+        "otc_id": "13314"
       },
       "birth_date": "2002-02-25",
       "height_inches": 77,
@@ -222005,7 +222180,7 @@
       "internal_id": "BS_2E9D",
       "sleeper_id": "5556",
       "gsis_id": "00-0034236",
-      "otc_id": null,
+      "otc_id": "7600",
       "pfr_id": null,
       "name": "Jason Hall",
       "position": "OLB",
@@ -222015,6 +222190,7 @@
       "bs_id": "BS_2E9D",
       "external_ids": {
         "gsis_id": "00-0034236",
+        "otc_id": "7600",
         "sleeper_id": "5556"
       },
       "height_inches": 75,
@@ -222638,7 +222814,7 @@
       "internal_id": "BS_1887",
       "sleeper_id": "5804",
       "gsis_id": "00-0034894",
-      "otc_id": null,
+      "otc_id": "7714",
       "pfr_id": null,
       "name": "Julian Williams",
       "position": "WR",
@@ -222648,6 +222824,7 @@
       "bs_id": "BS_1887",
       "external_ids": {
         "gsis_id": "00-0034894",
+        "otc_id": "7714",
         "sleeper_id": "5804"
       },
       "birth_date": "1996-06-09",
@@ -223534,7 +223711,7 @@
       "internal_id": "BS_2EBB",
       "sleeper_id": "5560",
       "gsis_id": "00-0034237",
-      "otc_id": null,
+      "otc_id": "7573",
       "pfr_id": "HillKh00",
       "name": "Khalid Hill",
       "position": "FB",
@@ -223545,6 +223722,7 @@
       "external_ids": {
         "gsis_id": "00-0034237",
         "pfr_id": "HillKh00",
+        "otc_id": "7573",
         "sleeper_id": "5560"
       },
       "birth_date": "1995-06-04",
@@ -223995,7 +224173,7 @@
       "internal_id": "BS_1065",
       "sleeper_id": "2892",
       "gsis_id": "00-0031900",
-      "otc_id": null,
+      "otc_id": "4506",
       "pfr_id": "SmitRo06",
       "name": "Rodney Smith",
       "position": "RB",
@@ -224019,6 +224197,7 @@
         "stats_id": "28718",
         "stats_global_id": "553688",
         "fantasy_data_id": "17360",
+        "otc_id": "4506",
         "sleeper_id": "2892"
       },
       "birth_date": "1992-01-10",
@@ -224337,7 +224516,7 @@
       "internal_id": "BS_01E5",
       "sleeper_id": "11288",
       "gsis_id": "00-0038437",
-      "otc_id": null,
+      "otc_id": "11230",
       "pfr_id": "MutiDo00",
       "name": "Donavan Mutin",
       "position": "LB",
@@ -224357,7 +224536,8 @@
         "rotowire_id": "17506",
         "stats_id": "40527",
         "swish_id": "1118575",
-        "sleeper_id": "11288"
+        "sleeper_id": "11288",
+        "otc_id": "11230"
       },
       "birth_date": "2000-09-22",
       "height_inches": 72,
@@ -224942,7 +225122,7 @@
       "internal_id": "BS_0916",
       "sleeper_id": "13338",
       "gsis_id": "00-0041529",
-      "otc_id": null,
+      "otc_id": "13321",
       "pfr_id": "ColeKe03",
       "name": "Kevin Coleman Jr.",
       "position": "WR",
@@ -224964,7 +225144,8 @@
         "ktc_id": "1990",
         "stats_id": "42768",
         "fantasy_data_id": "28051",
-        "sleeper_id": "13338"
+        "sleeper_id": "13338",
+        "otc_id": "13321"
       },
       "birth_date": "2003-09-10",
       "height_inches": 70,
@@ -225433,7 +225614,7 @@
       "internal_id": "BS_0468",
       "sleeper_id": "12015",
       "gsis_id": "00-0039498",
-      "otc_id": null,
+      "otc_id": "12253",
       "pfr_id": "MeviHa00",
       "name": "Harrison Mevis",
       "position": "K",
@@ -225454,7 +225635,8 @@
         "stats_id": "41312",
         "fantasy_data_id": "25119",
         "swish_id": "1213389",
-        "sleeper_id": "12015"
+        "sleeper_id": "12015",
+        "otc_id": "12253"
       },
       "birth_date": "2002-03-27",
       "height_inches": 72,
@@ -225953,7 +226135,7 @@
       "internal_id": "BS_17A7",
       "sleeper_id": "5468",
       "gsis_id": "00-0034340",
-      "otc_id": null,
+      "otc_id": "7642",
       "pfr_id": "ScotCh01",
       "name": "Christian Scotland-Williamson",
       "position": "TE",
@@ -225964,6 +226146,7 @@
       "external_ids": {
         "gsis_id": "00-0034340",
         "pfr_id": "ScotCh01",
+        "otc_id": "7642",
         "sleeper_id": "5468"
       },
       "birth_date": "1993-07-05",
@@ -226503,7 +226686,7 @@
       "internal_id": "BS_14B7",
       "sleeper_id": "4520",
       "gsis_id": "00-0033517",
-      "otc_id": null,
+      "otc_id": "5882",
       "pfr_id": "DuraTr00",
       "name": "Travin Dural",
       "position": "WR",
@@ -226526,6 +226709,7 @@
         "stats_id": "30410",
         "stats_global_id": "651007",
         "fantasy_data_id": "19393",
+        "otc_id": "5882",
         "sleeper_id": "4520"
       },
       "birth_date": "1993-11-19",
@@ -227399,7 +227583,7 @@
       "internal_id": "BS_1CB8",
       "sleeper_id": "7131",
       "gsis_id": "00-0036250",
-      "otc_id": null,
+      "otc_id": "8946",
       "pfr_id": "DaviTy02",
       "name": "Tyler Davis",
       "position": "TE",
@@ -227423,7 +227607,8 @@
         "stats_id": "32876",
         "fantasy_data_id": "22138",
         "swish_id": "866174",
-        "sleeper_id": "7131"
+        "sleeper_id": "7131",
+        "otc_id": "8946"
       },
       "birth_date": "1997-04-02",
       "height_inches": 76,
@@ -232451,7 +232636,7 @@
       "internal_id": "BS_0944",
       "sleeper_id": "13381",
       "gsis_id": "00-0040872",
-      "otc_id": null,
+      "otc_id": "13236",
       "pfr_id": "BarhJa01",
       "name": "Jaishawn Barham",
       "position": "LB",
@@ -232472,7 +232657,8 @@
         "rotowire_id": "19492",
         "stats_id": "42714",
         "fantasy_data_id": "28060",
-        "sleeper_id": "13381"
+        "sleeper_id": "13381",
+        "otc_id": "13236"
       },
       "birth_date": "2004-02-02",
       "height_inches": 74,
@@ -232777,7 +232963,7 @@
       "internal_id": "BS_0123",
       "sleeper_id": "11070",
       "gsis_id": "00-0038830",
-      "otc_id": null,
+      "otc_id": "11515",
       "pfr_id": "AlleKa00",
       "name": "Kazmeir Allen",
       "position": "WR",
@@ -232799,7 +232985,8 @@
         "rotowire_id": "16775",
         "stats_id": "40311",
         "swish_id": "1128075",
-        "sleeper_id": "11070"
+        "sleeper_id": "11070",
+        "otc_id": "11515"
       },
       "birth_date": "2000-02-29",
       "height_inches": 68,
@@ -235722,7 +235909,7 @@
       "internal_id": "BS_1AC2",
       "sleeper_id": "6530",
       "gsis_id": "00-0035014",
-      "otc_id": null,
+      "otc_id": "8172",
       "pfr_id": "McLaMa01",
       "name": "Mark McLaurin",
       "position": "LB",
@@ -235733,6 +235920,7 @@
       "external_ids": {
         "gsis_id": "00-0035014",
         "pfr_id": "McLaMa01",
+        "otc_id": "8172",
         "sleeper_id": "6530"
       },
       "birth_date": "1997-04-11",
@@ -236055,7 +236243,7 @@
       "internal_id": "BS_1E27",
       "sleeper_id": "7560",
       "gsis_id": "00-0036734",
-      "otc_id": null,
+      "otc_id": "9768",
       "pfr_id": "WillPo01",
       "name": "Pooka Williams",
       "position": "RB",
@@ -236074,7 +236262,8 @@
         "rotowire_id": "15223",
         "stats_id": "33850",
         "swish_id": "1124459",
-        "sleeper_id": "7560"
+        "sleeper_id": "7560",
+        "otc_id": "9768"
       },
       "birth_date": "1999-06-19",
       "height_inches": 70,
@@ -237867,7 +238056,7 @@
       "internal_id": "BS_1602",
       "sleeper_id": "4998",
       "gsis_id": "00-0034370",
-      "otc_id": null,
+      "otc_id": "6998",
       "pfr_id": "HamiDa01",
       "name": "DaeSean Hamilton",
       "position": "WR",
@@ -237893,6 +238082,7 @@
         "stats_global_id": "748755",
         "fantasy_data_id": "19916",
         "swish_id": "748755",
+        "otc_id": "6998",
         "sleeper_id": "4998"
       },
       "birth_date": "1995-03-10",
@@ -239192,7 +239382,7 @@
       "internal_id": "BS_08E5",
       "sleeper_id": "13294",
       "gsis_id": "00-0040867",
-      "otc_id": null,
+      "otc_id": "13164",
       "pfr_id": "LemoMa00",
       "name": "Makai Lemon",
       "position": "WR",
@@ -239214,7 +239404,8 @@
         "ktc_id": "1961",
         "stats_id": "42642",
         "fantasy_data_id": "26748",
-        "sleeper_id": "13294"
+        "sleeper_id": "13294",
+        "otc_id": "13164"
       },
       "birth_date": "2004-06-02",
       "height_inches": 71,
@@ -240403,7 +240594,7 @@
       "internal_id": "BS_0964",
       "sleeper_id": "13412",
       "gsis_id": "00-0041446",
-      "otc_id": null,
+      "otc_id": "13312",
       "pfr_id": "LawxKe00",
       "name": "Kendrick Law",
       "position": "WR",
@@ -240423,7 +240614,8 @@
         "rotowire_id": "19443",
         "stats_id": "42798",
         "fantasy_data_id": "26969",
-        "sleeper_id": "13412"
+        "sleeper_id": "13412",
+        "otc_id": "13312"
       },
       "birth_date": "2004-06-13",
       "height_inches": 71,
@@ -240620,7 +240812,7 @@
       "internal_id": "BS_1BA7",
       "sleeper_id": "6832",
       "gsis_id": "00-0035887",
-      "otc_id": null,
+      "otc_id": "9067",
       "pfr_id": "LipsKa01",
       "name": "Kalija Lipscomb",
       "position": "WR",
@@ -240642,7 +240834,8 @@
         "rotowire_id": "14640",
         "stats_id": "32946",
         "fantasy_data_id": "21716",
-        "sleeper_id": "6832"
+        "sleeper_id": "6832",
+        "otc_id": "9067"
       },
       "birth_date": "1997-10-06",
       "height_inches": 72,
@@ -240652,7 +240845,7 @@
       "internal_id": "BS_1C66",
       "sleeper_id": "7038",
       "gsis_id": "00-0036027",
-      "otc_id": null,
+      "otc_id": "9336",
       "pfr_id": "AndeDa03",
       "name": "Darius Anderson",
       "position": "RB",
@@ -240676,7 +240869,8 @@
         "stats_id": "33098",
         "fantasy_data_id": "21792",
         "swish_id": "913387",
-        "sleeper_id": "7038"
+        "sleeper_id": "7038",
+        "otc_id": "9336"
       },
       "birth_date": "1997-09-10",
       "height_inches": 71,
@@ -240815,7 +241009,7 @@
       "internal_id": "BS_1F6C",
       "sleeper_id": "7945",
       "gsis_id": "00-0036863",
-      "otc_id": null,
+      "otc_id": "9716",
       "pfr_id": "GarrCh00",
       "name": "Chris Garrett",
       "position": "LB",
@@ -240837,7 +241031,8 @@
         "rotowire_id": "15628",
         "stats_id": "33640",
         "swish_id": "1283820",
-        "sleeper_id": "7945"
+        "sleeper_id": "7945",
+        "otc_id": "9716"
       },
       "birth_date": "1998-06-12",
       "height_inches": 76,
@@ -241567,6 +241762,7 @@
       "weight_lbs": 190
     }
   },
+  "historical_players": {},
   "unresolved": [
     {
       "internal_id": "BS_2286",
@@ -254679,6 +254875,36 @@
       ]
     },
     {
+      "internal_id": "BS_0E8C",
+      "sleeper_id": "2342",
+      "id_type": "otc_id",
+      "reason": "Conflicting values for external ID",
+      "values": [
+        "2779",
+        "3885"
+      ]
+    },
+    {
+      "internal_id": "BS_1067",
+      "sleeper_id": "2894",
+      "id_type": "otc_id",
+      "reason": "Conflicting values for external ID",
+      "values": [
+        "4228",
+        "8066"
+      ]
+    },
+    {
+      "internal_id": "BS_0F8F",
+      "sleeper_id": "2645",
+      "id_type": "otc_id",
+      "reason": "Conflicting values for external ID",
+      "values": [
+        "4416",
+        "4418"
+      ]
+    },
+    {
       "internal_id": "BS_1682",
       "sleeper_id": "5133",
       "id_type": "gsis_id",
@@ -254787,6 +255013,27 @@
         "ConkTy00",
         "IzzoRy00"
       ]
+    },
+    {
+      "internal_id": "BS_0E8C",
+      "id_type": "otc_id",
+      "reason": "PFR mapping conflicts with existing OTC ID",
+      "existing_value": "2779",
+      "mapped_value": "3885"
+    },
+    {
+      "internal_id": "BS_1067",
+      "id_type": "otc_id",
+      "reason": "PFR mapping conflicts with existing OTC ID",
+      "existing_value": "4228",
+      "mapped_value": "8066"
+    },
+    {
+      "internal_id": "BS_0F8F",
+      "id_type": "otc_id",
+      "reason": "PFR mapping conflicts with existing OTC ID",
+      "existing_value": "4418",
+      "mapped_value": "4416"
     },
     {
       "internal_id": "BS_16B3",
