@@ -659,6 +659,7 @@ def build_player_id_map():
     public_sleeper_file = DATA / "sleeper_players.json"
     public_sleeper_file.write_bytes(SLEEPER_CACHE_FILE.read_bytes())
     nflverse_rows = load_nflverse_players()
+    check_historical_player_selection(nflverse_rows)
 
     # Bisherige Datenbank laden.
     map_path = ROOT / "player_id_map.json"
