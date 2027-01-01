@@ -2659,6 +2659,7 @@ def build_history_database():
             "archived_seasons", []
         )
     )
+    archived_seasons.discard(2012)
 
     archived_seasons.update(
         season
