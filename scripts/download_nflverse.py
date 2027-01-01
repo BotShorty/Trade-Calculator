@@ -2104,6 +2104,10 @@ def build_history_database():
             ):
                 existing_record.pop(field, None)
 
+    # Saison 2012 vollständig aus dem historischen Archiv entfernen.
+    for existing_player in existing_history_players.values():
+        existing_player.get("seasons", {}).pop("2012", None)
+
     player_db = json.loads(
         player_db_path.read_text(encoding="utf-8")
     )
