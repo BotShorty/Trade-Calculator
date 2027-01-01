@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 import gzip
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "_site" / "data"
@@ -48,6 +49,11 @@ ARCHIVE_PATH = ROOT / "data" / "history_archive.json"
 # Dauerhafte, unveränderliche Datenbank historischer Spieler
 HISTORICAL_PLAYER_DB_PATH = (
     ROOT / "data" / "historical_player_database.json")
+
+# Historische Spielerdatenbank nur auf ausdrückliche Anforderung initialisieren.
+INITIALIZE_HISTORICAL_PLAYER_DB = (
+    "--initialize-historical-player-db" in sys.argv
+)
 
 if not ARCHIVE_PATH.exists():
     raise RuntimeError("HistoryDB: Archivdatei fehlt.")
