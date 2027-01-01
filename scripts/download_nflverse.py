@@ -709,6 +709,33 @@ def build_player_id_map():
             f"Unbekanntes BS-ID-Format in Registry: {old_id_format}"
         )
 
+        # Historische Spieler separat und dauerhaft verwalten.
+    historical_players = previous.get("historical_players", {})
+
+    if not isinstance(historical_players, dict):
+        raise RuntimeError(
+            "Ungültiges historisches Spielerregister."
+        )
+
+    # Historische BS_IDs prüfen und dauerhaft reservieren.
+    for historical_bs_id, historical_player in historical_players.items():
+        historical_bs_id = convert_bs_id(historical_bs_id)
+
+        if not isinstance(historical_player, dict):
+            raise RuntimeError(
+                f"Ungültiger historischer Spielerdatensatz: "
+                f"{historical_bs_id}"
+            )
+
+        if historical_bs_id in {
+            record.get("internal_id") for record in old_records
+        }:
+            raise RuntimeError(
+                f"BS_ID doppelt vergeben: {historical_bs_id}"
+            )
+
+        reserved_internal_ids.add(historical_bs_id)
+
     # Alle jemals vergebenen BS-IDs dauerhaft reservieren.
     for record in old_records:
         sleeper_id = clean(record.get("sleeper_id"))
