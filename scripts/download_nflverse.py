@@ -1029,10 +1029,10 @@ def build_player_id_map():
 
         bs_id, player_record = db_matches[0]
 
-        csv_position = normalize_player_position(
+        csv_position = normalize_fantasy_position(
             csv_row.get("position")
         )
-        player_position = normalize_player_position(
+        player_position = normalize_fantasy_position(
             player_record.get("position")
         )
 
