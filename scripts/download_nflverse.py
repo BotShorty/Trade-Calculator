@@ -45,6 +45,9 @@ LAST_COMPLETED_SEASON = CURRENT_YEAR - 1
 
 # Dauerhaftes Saisonarchiv
 ARCHIVE_PATH = ROOT / "data" / "history_archive.json"
+# Dauerhafte, unveränderliche Datenbank historischer Spieler
+HISTORICAL_PLAYER_DB_PATH = (
+    ROOT / "data" / "historical_player_database.json")
 
 if not ARCHIVE_PATH.exists():
     raise RuntimeError("HistoryDB: Archivdatei fehlt.")
