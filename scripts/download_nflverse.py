@@ -788,15 +788,34 @@ def build_player_id_map():
             f"Unbekanntes BS-ID-Format in Registry: {old_id_format}"
         )
 
-        # Historische Spieler separat und dauerhaft verwalten.
-    historical_players = previous.get("historical_players", {})
+    # Separate historische Spielerdatenbank laden.
+    if HISTORICAL_PLAYER_DB_PATH.exists():
+        try:
+            historical_database = json.loads(
+                HISTORICAL_PLAYER_DB_PATH.read_text(encoding="utf-8")
+            )
+        except (json.JSONDecodeError, OSError) as exc:
+            raise RuntimeError(
+                "Historische Spielerdatenbank kann nicht gelesen werden."
+            ) from exc
 
-    if not isinstance(historical_players, dict):
+        historical_players = historical_database.get("players")
+
+        if not isinstance(historical_players, dict):
+            raise RuntimeError(
+                "Ungültige historische Spielerdatenbank."
+            )
+
+    elif INITIALIZE_HISTORICAL_PLAYER_DB:
+        historical_players = {}
+
+    else:
         raise RuntimeError(
-            "Ungültiges historisches Spielerregister."
+            "Historische Spielerdatenbank fehlt. "
+            "Eine automatische Neuerstellung ist nicht erlaubt."
         )
 
-    # Historische BS_IDs prüfen und dauerhaft reservieren.
+    # Historische BS-IDs prüfen und dauerhaft reservieren.
     for historical_bs_id, historical_player in historical_players.items():
         historical_bs_id = convert_bs_id(historical_bs_id)
 
