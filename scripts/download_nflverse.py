@@ -1337,7 +1337,7 @@ def build_player_id_map():
             if value is not None:
                 record[target_field] = value
 
-        # Spieler aus der aktuellen SpielerDB aus der historischen
+    # Spieler aus der aktuellen SpielerDB aus der historischen
     # Spielerauswahl ausschließen.
     current_gsis_ids = set()
 
