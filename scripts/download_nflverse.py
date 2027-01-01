@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "_site" / "data"
 DATA.mkdir(parents=True, exist_ok=True)
 
-CURRENT_YEAR = datetime.now().year
 YEARS_BACK = 7
 ROSTER_YEARS_BACK = 7
 
@@ -30,12 +29,19 @@ SLEEPER_CACHE_FILE = SLEEPER_CACHE_DIR / "sleeper_players.json"
 SLEEPER_UPDATE_FILE = SLEEPER_CACHE_DIR / "sleeper_last_update.json"
 
 LOCAL_TIMEZONE = ZoneInfo("Europe/Berlin")
-# Fantasy-Saison beginnt im März.
+
+# Zentrale Zeit- und Saisonsteuerung.
 TODAY = datetime.now(LOCAL_TIMEZONE).date()
-CURRENT_SEASON = (
+
+# Das aktive Saisonjahr wechselt jedes Jahr am 01.03.
+CURRENT_YEAR = (
     TODAY.year if TODAY.month >= 3 else TODAY.year - 1
 )
-LAST_COMPLETED_SEASON = CURRENT_SEASON - 1
+
+# Kompatibler Verweis für bestehende Saisonlogik.
+CURRENT_SEASON = CURRENT_YEAR
+
+LAST_COMPLETED_SEASON = CURRENT_YEAR - 1
 
 # Dauerhaftes Saisonarchiv
 ARCHIVE_PATH = ROOT / "data" / "history_archive.json"
