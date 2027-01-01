@@ -1,7 +1,7 @@
 {
   "legacy_player_cleanup_version": 1,
   "version": 2,
-  "generated_at": "2027-01-01T16:54:22.018367+00:00",
+  "generated_at": "2027-01-01T19:58:01.096974+00:00",
   "source": "Sleeper NFL player database",
   "id_format": "BS_0001-BS_FFFF",
   "player_count": 7627,
@@ -27081,8 +27081,8 @@
         "stats_id": "32381",
         "fantasy_data_id": "21517",
         "swish_id": "842372",
-        "sleeper_id": "6639",
-        "otc_id": "8492"
+        "otc_id": "8492",
+        "sleeper_id": "6639"
       },
       "birth_date": "1996-07-22",
       "height_inches": 68,
@@ -29089,8 +29089,8 @@
         "cfbref_id": "vj-payne-1",
         "rotowire_id": "19586",
         "stats_id": "42850",
-        "sleeper_id": "13567",
-        "otc_id": "13372"
+        "otc_id": "13372",
+        "sleeper_id": "13567"
       },
       "birth_date": "2004-03-17",
       "height_inches": 75,
@@ -30243,8 +30243,8 @@
         "rotowire_id": "19744",
         "stats_id": "42830",
         "fantasy_data_id": "28198",
-        "sleeper_id": "13552",
-        "otc_id": "13352"
+        "otc_id": "13352",
+        "sleeper_id": "13552"
       },
       "birth_date": "2002-10-29",
       "height_inches": 76,
@@ -30451,8 +30451,8 @@
         "rotowire_id": "15244",
         "stats_id": "33709",
         "swish_id": "924956",
-        "sleeper_id": "7862",
-        "otc_id": "9850"
+        "otc_id": "9850",
+        "sleeper_id": "7862"
       },
       "birth_date": "1998-08-29",
       "height_inches": 77,
@@ -34135,8 +34135,8 @@
         "rotowire_id": "16789",
         "stats_id": "40721",
         "swish_id": "1062845",
-        "sleeper_id": "10861",
-        "otc_id": "11353"
+        "otc_id": "11353",
+        "sleeper_id": "10861"
       },
       "birth_date": "1998-07-03",
       "height_inches": 72,
@@ -35832,8 +35832,8 @@
         "cfbref_id": "mansoor-delane-1",
         "rotowire_id": "19398",
         "stats_id": "42628",
-        "sleeper_id": "13385",
-        "otc_id": "13150"
+        "otc_id": "13150",
+        "sleeper_id": "13385"
       },
       "birth_date": "2003-12-15",
       "height_inches": 72,
@@ -40225,8 +40225,8 @@
         "rotowire_id": "19265",
         "stats_id": "42675",
         "fantasy_data_id": "26820",
-        "sleeper_id": "13388",
-        "otc_id": "13197"
+        "otc_id": "13197",
+        "sleeper_id": "13388"
       },
       "birth_date": "2005-03-01",
       "height_inches": 72,
@@ -43292,8 +43292,8 @@
         "stats_id": "33364",
         "fantasy_data_id": "22475",
         "swish_id": "605171",
-        "sleeper_id": "7499",
-        "otc_id": "9435"
+        "otc_id": "9435",
+        "sleeper_id": "7499"
       },
       "birth_date": "1992-01-08",
       "height_inches": 74,
@@ -43817,8 +43817,8 @@
         "rotowire_id": "15925",
         "stats_id": "34623",
         "swish_id": "1180333",
-        "sleeper_id": "8115",
-        "otc_id": "10619"
+        "otc_id": "10619",
+        "sleeper_id": "8115"
       },
       "birth_date": "2000-12-20",
       "height_inches": 77,
@@ -44170,8 +44170,8 @@
         "rotowire_id": "17219",
         "stats_id": "40773",
         "swish_id": "1118734",
-        "sleeper_id": "11505",
-        "otc_id": "11458"
+        "otc_id": "11458",
+        "sleeper_id": "11505"
       },
       "birth_date": "1998-12-26",
       "height_inches": 73,
@@ -45520,8 +45520,8 @@
         "cfbref_id": "rueben-bain-jr-1",
         "rotowire_id": "19395",
         "stats_id": "42637",
-        "sleeper_id": "13340",
-        "otc_id": "13159"
+        "otc_id": "13159",
+        "sleeper_id": "13340"
       },
       "birth_date": "2004-09-08",
       "height_inches": 75,
@@ -45910,8 +45910,8 @@
         "rotowire_id": "19547",
         "stats_id": "42774",
         "fantasy_data_id": "28099",
-        "sleeper_id": "13524",
-        "otc_id": "13293"
+        "otc_id": "13293",
+        "sleeper_id": "13524"
       },
       "birth_date": "2003-03-20",
       "height_inches": 72,
@@ -54637,8 +54637,8 @@
         "rotowire_id": "19351",
         "stats_id": "43116",
         "fantasy_data_id": "26940",
-        "sleeper_id": "13342",
-        "otc_id": "13577"
+        "otc_id": "13577",
+        "sleeper_id": "13342"
       },
       "birth_date": "2002-08-07",
       "height_inches": 77,
@@ -55568,8 +55568,8 @@
         "pfr_id": "ZvadDo00",
         "rotowire_id": "18509",
         "stats_id": "43171",
-        "sleeper_id": "13833",
-        "otc_id": "13638"
+        "otc_id": "13638",
+        "sleeper_id": "13833"
       },
       "birth_date": "2003-10-25",
       "height_inches": 75,
@@ -57646,8 +57646,8 @@
         "stats_id": "32171",
         "fantasy_data_id": "21201",
         "swish_id": "914367",
-        "sleeper_id": "6266",
-        "otc_id": "8462"
+        "otc_id": "8462",
+        "sleeper_id": "6266"
       },
       "birth_date": "1996-04-20",
       "height_inches": 71,
@@ -60176,8 +60176,8 @@
         "stats_id": "40466",
         "fantasy_data_id": "24823",
         "swish_id": "1054872",
-        "sleeper_id": "11232",
-        "otc_id": "11524"
+        "otc_id": "11524",
+        "sleeper_id": "11232"
       },
       "birth_date": "1999-08-09",
       "height_inches": 76,
@@ -64332,8 +64332,8 @@
         "rotowire_id": "18429",
         "stats_id": "41741",
         "swish_id": "1125643",
-        "sleeper_id": "12438",
-        "otc_id": "12333"
+        "otc_id": "12333",
+        "sleeper_id": "12438"
       },
       "birth_date": "1998-03-07",
       "height_inches": 72,
@@ -64952,8 +64952,8 @@
         "rotowire_id": "19253",
         "stats_id": "42742",
         "fantasy_data_id": "28065",
-        "sleeper_id": "13492",
-        "otc_id": "13264"
+        "otc_id": "13264",
+        "sleeper_id": "13492"
       },
       "birth_date": "2003-12-23",
       "height_inches": 78,
@@ -65762,8 +65762,8 @@
         "rotowire_id": "20074",
         "stats_id": "43367",
         "fantasy_data_id": "28463",
-        "sleeper_id": "13964",
-        "otc_id": "13419"
+        "otc_id": "13419",
+        "sleeper_id": "13964"
       },
       "birth_date": "2003-04-04",
       "height_inches": 70,
@@ -68849,8 +68849,8 @@
         "rotowire_id": "17559",
         "stats_id": "40762",
         "swish_id": "1052316",
-        "sleeper_id": "11495",
-        "otc_id": "11470"
+        "otc_id": "11470",
+        "sleeper_id": "11495"
       },
       "birth_date": "1999-04-07",
       "height_inches": 73,
@@ -70103,8 +70103,8 @@
         "stats_id": "33343",
         "fantasy_data_id": "22425",
         "swish_id": "910405",
-        "sleeper_id": "7446",
-        "otc_id": "9299"
+        "otc_id": "9299",
+        "sleeper_id": "7446"
       },
       "birth_date": "1997-11-10",
       "height_inches": 72,
@@ -72207,8 +72207,8 @@
         "rotowire_id": "19449",
         "stats_id": "42972",
         "fantasy_data_id": "28059",
-        "sleeper_id": "13432",
-        "otc_id": "13810"
+        "otc_id": "13810",
+        "sleeper_id": "13432"
       },
       "birth_date": "2002-05-29",
       "height_inches": 76,
@@ -72599,8 +72599,8 @@
         "stats_id": "32740",
         "fantasy_data_id": "21927",
         "swish_id": "920652",
-        "sleeper_id": "6911",
-        "otc_id": "8810"
+        "otc_id": "8810",
+        "sleeper_id": "6911"
       },
       "birth_date": "1998-04-02",
       "height_inches": 73,
@@ -72700,8 +72700,8 @@
         "rotowire_id": "19369",
         "stats_id": "43146",
         "fantasy_data_id": "28143",
-        "sleeper_id": "13816",
-        "otc_id": "13436"
+        "otc_id": "13436",
+        "sleeper_id": "13816"
       },
       "birth_date": "2001-10-05",
       "height_inches": 74,
@@ -73661,8 +73661,8 @@
         "ktc_id": "2005",
         "stats_id": "42638",
         "fantasy_data_id": "26755",
-        "sleeper_id": "13330",
-        "otc_id": "13160"
+        "otc_id": "13160",
+        "sleeper_id": "13330"
       },
       "birth_date": "2005-03-04",
       "height_inches": 75,
@@ -75731,8 +75731,8 @@
         "rotowire_id": "15851",
         "stats_id": "34385",
         "swish_id": "1112575",
-        "sleeper_id": "8158",
-        "otc_id": "10701"
+        "otc_id": "10701",
+        "sleeper_id": "8158"
       },
       "birth_date": "1999-09-14",
       "height_inches": 76,
@@ -76614,8 +76614,8 @@
         "ktc_id": "1928",
         "stats_id": "42687",
         "fantasy_data_id": "24994",
-        "sleeper_id": "13272",
-        "otc_id": "13209"
+        "otc_id": "13209",
+        "sleeper_id": "13272"
       },
       "birth_date": "2001-11-19",
       "height_inches": 76,
@@ -78603,8 +78603,8 @@
         "stats_id": "32902",
         "fantasy_data_id": "22067",
         "swish_id": "866100",
-        "sleeper_id": "6995",
-        "otc_id": "8972"
+        "otc_id": "8972",
+        "sleeper_id": "6995"
       },
       "birth_date": "1996-08-22",
       "height_inches": 74,
@@ -81196,8 +81196,8 @@
         "rotowire_id": "18822",
         "stats_id": "42027",
         "fantasy_data_id": "26333",
-        "sleeper_id": "12735",
-        "otc_id": "12601"
+        "otc_id": "12601",
+        "sleeper_id": "12735"
       },
       "birth_date": "2001-10-01",
       "height_inches": 79,
@@ -82348,8 +82348,8 @@
         "rotowire_id": "17244",
         "stats_id": "40507",
         "swish_id": "1121069",
-        "sleeper_id": "11270",
-        "otc_id": "11460"
+        "otc_id": "11460",
+        "sleeper_id": "11270"
       },
       "birth_date": "2000-08-28",
       "height_inches": 70,
@@ -83404,8 +83404,8 @@
         "ktc_id": "1968",
         "stats_id": "42716",
         "fantasy_data_id": "26745",
-        "sleeper_id": "13311",
-        "otc_id": "13238"
+        "otc_id": "13238",
+        "sleeper_id": "13311"
       },
       "birth_date": "2004-06-07",
       "height_inches": 74,
@@ -84566,8 +84566,8 @@
         "cfbref_id": "dangelo-ponds-1",
         "rotowire_id": "19397",
         "stats_id": "42672",
-        "sleeper_id": "13386",
-        "otc_id": "13194"
+        "otc_id": "13194",
+        "sleeper_id": "13386"
       },
       "birth_date": "2005-01-13",
       "height_inches": 68,
@@ -85571,8 +85571,8 @@
         "stats_id": "33007",
         "fantasy_data_id": "22113",
         "swish_id": "877246",
-        "sleeper_id": "7065",
-        "otc_id": "9329"
+        "otc_id": "9329",
+        "sleeper_id": "7065"
       },
       "birth_date": "1997-03-11",
       "height_inches": 76,
@@ -87116,8 +87116,8 @@
         "rotowire_id": "19429",
         "stats_id": "42904",
         "fantasy_data_id": "28047",
-        "sleeper_id": "13415",
-        "otc_id": "13741"
+        "otc_id": "13741",
+        "sleeper_id": "13415"
       },
       "birth_date": "2001-01-09",
       "height_inches": 74,
@@ -89448,8 +89448,8 @@
         "rotowire_id": "19580",
         "stats_id": "42736",
         "fantasy_data_id": "26975",
-        "sleeper_id": "13496",
-        "otc_id": "13258"
+        "otc_id": "13258",
+        "sleeper_id": "13496"
       },
       "birth_date": "2003-10-09",
       "height_inches": 75,
@@ -89996,8 +89996,8 @@
         "pfr_id": "HughPa00",
         "rotowire_id": "19803",
         "stats_id": "42862",
-        "sleeper_id": "13587",
-        "otc_id": "13384"
+        "otc_id": "13384",
+        "sleeper_id": "13587"
       },
       "birth_date": "2003-01-02",
       "height_inches": 73,
@@ -90387,8 +90387,8 @@
         "rotowire_id": "16489",
         "stats_id": "34284",
         "swish_id": "1384962",
-        "sleeper_id": "8663",
-        "otc_id": "10733"
+        "otc_id": "10733",
+        "sleeper_id": "8663"
       },
       "birth_date": "1997-09-12",
       "height_inches": 73,
@@ -91171,8 +91171,8 @@
         "stats_id": "40782",
         "fantasy_data_id": "24776",
         "swish_id": "1113487",
-        "sleeper_id": "11511",
-        "otc_id": "11478"
+        "otc_id": "11478",
+        "sleeper_id": "11511"
       },
       "birth_date": "1999-09-23",
       "height_inches": 78,
@@ -93174,8 +93174,8 @@
         "cfbref_id": "avieon-terrell-1",
         "rotowire_id": "19413",
         "stats_id": "42670",
-        "sleeper_id": "13389",
-        "otc_id": "13192"
+        "otc_id": "13192",
+        "sleeper_id": "13389"
       },
       "birth_date": "2005-01-11",
       "height_inches": 71,
@@ -95332,8 +95332,8 @@
         "rotowire_id": "19574",
         "stats_id": "42823",
         "fantasy_data_id": "28123",
-        "sleeper_id": "13544",
-        "otc_id": "13345"
+        "otc_id": "13345",
+        "sleeper_id": "13544"
       },
       "birth_date": "2002-11-27",
       "height_inches": 73,
@@ -95402,8 +95402,8 @@
         "rotowire_id": "18033",
         "stats_id": "40872",
         "swish_id": "1506510",
-        "sleeper_id": "11652",
-        "otc_id": "11606"
+        "otc_id": "11606",
+        "sleeper_id": "11652"
       },
       "birth_date": "2001-02-02",
       "height_inches": 75,
@@ -96235,8 +96235,8 @@
         "pfr_id": "StevDr00",
         "rotowire_id": "18511",
         "stats_id": "43370",
-        "sleeper_id": "13968",
-        "otc_id": "13669"
+        "otc_id": "13669",
+        "sleeper_id": "13968"
       },
       "birth_date": "2003-12-09",
       "height_inches": 73,
@@ -97122,8 +97122,8 @@
         "rotowire_id": "19731",
         "stats_id": "43194",
         "fantasy_data_id": "28388",
-        "sleeper_id": "13860",
-        "otc_id": "13511"
+        "otc_id": "13511",
+        "sleeper_id": "13860"
       },
       "birth_date": "2001-11-28",
       "height_inches": 74,
@@ -102565,8 +102565,8 @@
         "rotowire_id": "18414",
         "stats_id": "41672",
         "swish_id": "1515174",
-        "sleeper_id": "12370",
-        "otc_id": "12308"
+        "otc_id": "12308",
+        "sleeper_id": "12370"
       },
       "birth_date": "2000-06-23",
       "height_inches": 74,
@@ -104618,8 +104618,8 @@
         "ktc_id": "1971",
         "stats_id": "42705",
         "fantasy_data_id": "26731",
-        "sleeper_id": "13353",
-        "otc_id": "13227"
+        "otc_id": "13227",
+        "sleeper_id": "13353"
       },
       "birth_date": "2003-10-23",
       "height_inches": 76,
@@ -105399,8 +105399,8 @@
         "ktc_id": "1935",
         "stats_id": "42654",
         "fantasy_data_id": "26765",
-        "sleeper_id": "13286",
-        "otc_id": "13176"
+        "otc_id": "13176",
+        "sleeper_id": "13286"
       },
       "birth_date": "2003-10-09",
       "height_inches": 71,
@@ -105793,8 +105793,8 @@
         "cfbref_id": "julian-neal-1",
         "rotowire_id": "19584",
         "stats_id": "42721",
-        "sleeper_id": "13396",
-        "otc_id": "13243"
+        "otc_id": "13243",
+        "sleeper_id": "13396"
       },
       "birth_date": "2003-02-12",
       "height_inches": 74,
@@ -106447,8 +106447,8 @@
         "pfr_id": "ThomJa07",
         "rotowire_id": "19599",
         "stats_id": "42720",
-        "sleeper_id": "13462",
-        "otc_id": "13242"
+        "otc_id": "13242",
+        "sleeper_id": "13462"
       },
       "birth_date": "2003-06-30",
       "height_inches": 73,
@@ -108994,8 +108994,8 @@
         "cfbref_id": "cole-wisniewski-1",
         "rotowire_id": "19641",
         "stats_id": "42866",
-        "sleeper_id": "13561",
-        "otc_id": "13388"
+        "otc_id": "13388",
+        "sleeper_id": "13561"
       },
       "birth_date": "2002-03-09",
       "height_inches": 75,
@@ -115451,8 +115451,8 @@
         "rotowire_id": "15493",
         "stats_id": "33827",
         "swish_id": "878775",
-        "sleeper_id": "7732",
-        "otc_id": "9964"
+        "otc_id": "9964",
+        "sleeper_id": "7732"
       },
       "birth_date": "1997-03-25",
       "height_inches": 73,
@@ -115502,8 +115502,8 @@
         "ktc_id": "1947",
         "stats_id": "42712",
         "fantasy_data_id": "26981",
-        "sleeper_id": "13414",
-        "otc_id": "13234"
+        "otc_id": "13234",
+        "sleeper_id": "13414"
       },
       "birth_date": "2001-10-17",
       "height_inches": 69,
@@ -117680,8 +117680,8 @@
         "rotowire_id": "19632",
         "stats_id": "42874",
         "fantasy_data_id": "28186",
-        "sleeper_id": "13562",
-        "otc_id": "13396"
+        "otc_id": "13396",
+        "sleeper_id": "13562"
       },
       "birth_date": "2002-08-08",
       "height_inches": 73,
@@ -119497,8 +119497,8 @@
         "rotowire_id": "20123",
         "stats_id": "43461",
         "fantasy_data_id": "28606",
-        "sleeper_id": "14059",
-        "otc_id": "13849"
+        "otc_id": "13849",
+        "sleeper_id": "14059"
       },
       "birth_date": "2001-11-10",
       "height_inches": 69,
@@ -119828,8 +119828,8 @@
         "stats_id": "33123",
         "fantasy_data_id": "22441",
         "swish_id": "877704",
-        "sleeper_id": "7466",
-        "otc_id": "9043"
+        "otc_id": "9043",
+        "sleeper_id": "7466"
       },
       "birth_date": "1996-08-02",
       "height_inches": 71,
@@ -121075,8 +121075,8 @@
         "rotowire_id": "15981",
         "stats_id": "34521",
         "swish_id": "1065845",
-        "sleeper_id": "8184",
-        "otc_id": "10400"
+        "otc_id": "10400",
+        "sleeper_id": "8184"
       },
       "birth_date": "1999-06-02",
       "height_inches": 73,
@@ -124147,8 +124147,8 @@
         "pfr_id": "DixoKy00",
         "rotowire_id": "19667",
         "stats_id": "43155",
-        "sleeper_id": "13830",
-        "otc_id": "13422"
+        "otc_id": "13422",
+        "sleeper_id": "13830"
       },
       "birth_date": "2000-09-14",
       "height_inches": 74,
@@ -126196,8 +126196,8 @@
         "rotowire_id": "18774",
         "stats_id": "41782",
         "fantasy_data_id": "26250",
-        "sleeper_id": "12548",
-        "otc_id": "12357"
+        "otc_id": "12357",
+        "sleeper_id": "12548"
       },
       "birth_date": "2002-03-08",
       "height_inches": 74,
@@ -126731,8 +126731,8 @@
         "rotowire_id": "19529",
         "stats_id": "42726",
         "fantasy_data_id": "28077",
-        "sleeper_id": "13503",
-        "otc_id": "13248"
+        "otc_id": "13248",
+        "sleeper_id": "13503"
       },
       "birth_date": "2004-04-26",
       "height_inches": 74,
@@ -127873,8 +127873,8 @@
         "rotowire_id": "15761",
         "stats_id": "33846",
         "swish_id": "1129716",
-        "sleeper_id": "7987",
-        "otc_id": "9763"
+        "otc_id": "9763",
+        "sleeper_id": "7987"
       },
       "birth_date": "1998-07-03",
       "height_inches": 73,
@@ -130601,8 +130601,8 @@
         "rotowire_id": "16655",
         "stats_id": "40710",
         "swish_id": "1122985",
-        "sleeper_id": "9503",
-        "otc_id": "11357"
+        "otc_id": "11357",
+        "sleeper_id": "9503"
       },
       "birth_date": "1999-07-20",
       "height_inches": 72,
@@ -136180,8 +136180,8 @@
         "rotowire_id": "19558",
         "stats_id": "42792",
         "fantasy_data_id": "27020",
-        "sleeper_id": "13512",
-        "otc_id": "13310"
+        "otc_id": "13310",
+        "sleeper_id": "13512"
       },
       "birth_date": "2003-12-12",
       "height_inches": 73,
@@ -137360,8 +137360,8 @@
         "rotowire_id": "15537",
         "stats_id": "33787",
         "swish_id": "945910",
-        "sleeper_id": "8040",
-        "otc_id": "9734"
+        "otc_id": "9734",
+        "sleeper_id": "8040"
       },
       "birth_date": "1998-08-16",
       "height_inches": 73,
@@ -139880,8 +139880,8 @@
         "stats_id": "33220",
         "fantasy_data_id": "22279",
         "swish_id": "920018",
-        "sleeper_id": "7283",
-        "otc_id": "9180"
+        "otc_id": "9180",
+        "sleeper_id": "7283"
       },
       "birth_date": "1998-06-16",
       "height_inches": 74,
@@ -140658,8 +140658,8 @@
         "rotowire_id": "16280",
         "stats_id": "34172",
         "swish_id": "911022",
-        "sleeper_id": "8490",
-        "otc_id": "10261"
+        "otc_id": "10261",
+        "sleeper_id": "8490"
       },
       "birth_date": "1998-02-06",
       "height_inches": 74,
@@ -141816,8 +141816,8 @@
         "cfbref_id": "trey-smack-1",
         "rotowire_id": "19511",
         "stats_id": "42838",
-        "sleeper_id": "13545",
-        "otc_id": "13360"
+        "otc_id": "13360",
+        "sleeper_id": "13545"
       },
       "birth_date": "2003-07-12",
       "height_inches": 73,
@@ -143682,8 +143682,8 @@
         "pfr_id": "SmytCh00",
         "rotowire_id": "18034",
         "stats_id": "40873",
-        "sleeper_id": "11653",
-        "otc_id": "11605"
+        "otc_id": "11605",
+        "sleeper_id": "11653"
       },
       "birth_date": "2001-06-26",
       "height_inches": 76,
@@ -144916,8 +144916,8 @@
         "ktc_id": "1981",
         "stats_id": "42758",
         "fantasy_data_id": "26852",
-        "sleeper_id": "13420",
-        "otc_id": "13280"
+        "otc_id": "13280",
+        "sleeper_id": "13420"
       },
       "birth_date": "2002-08-20",
       "height_inches": 75,
@@ -145982,8 +145982,8 @@
         "stats_id": "32905",
         "fantasy_data_id": "22147",
         "swish_id": "866979",
-        "sleeper_id": "7145",
-        "otc_id": "8975"
+        "otc_id": "8975",
+        "sleeper_id": "7145"
       },
       "birth_date": "1996-12-29",
       "height_inches": 75,
@@ -147580,8 +147580,8 @@
         "stats_id": "33208",
         "fantasy_data_id": "21955",
         "swish_id": "920813",
-        "sleeper_id": "6919",
-        "otc_id": "9422"
+        "otc_id": "9422",
+        "sleeper_id": "6919"
       },
       "birth_date": "1998-05-14",
       "height_inches": 75,
@@ -147671,8 +147671,8 @@
         "stats_id": "33996",
         "fantasy_data_id": "23214",
         "swish_id": "1164402",
-        "sleeper_id": "8151",
-        "otc_id": "10086"
+        "otc_id": "10086",
+        "sleeper_id": "8151"
       },
       "birth_date": "2000-10-20",
       "height_inches": 69,
@@ -152355,8 +152355,8 @@
         "ktc_id": "1960",
         "stats_id": "42630",
         "fantasy_data_id": "26751",
-        "sleeper_id": "13281",
-        "otc_id": "13152"
+        "otc_id": "13152",
+        "sleeper_id": "13281"
       },
       "birth_date": "2004-08-12",
       "height_inches": 74,
@@ -152725,8 +152725,8 @@
         "stats_id": "24000",
         "stats_global_id": "323152",
         "fantasy_data_id": "11196",
-        "sleeper_id": "559",
-        "otc_id": "3848"
+        "otc_id": "3848",
+        "sleeper_id": "559"
       },
       "birth_date": "1987-08-14",
       "height_inches": 75,
@@ -155234,8 +155234,8 @@
         "rotowire_id": "15382",
         "stats_id": "33552",
         "swish_id": "1126264",
-        "sleeper_id": "7826",
-        "otc_id": "9628"
+        "otc_id": "9628",
+        "sleeper_id": "7826"
       },
       "birth_date": "1999-11-22",
       "height_inches": 73,
@@ -157059,8 +157059,8 @@
         "stats_id": "33932",
         "fantasy_data_id": "23105",
         "swish_id": "976731",
-        "sleeper_id": "8089",
-        "otc_id": "10015"
+        "otc_id": "10015",
+        "sleeper_id": "8089"
       },
       "birth_date": "1996-12-02",
       "height_inches": 77,
@@ -157619,8 +157619,8 @@
         "pfr_id": "TurnJo00",
         "rotowire_id": "19139",
         "stats_id": "42528",
-        "sleeper_id": "13209",
-        "otc_id": "13077"
+        "otc_id": "13077",
+        "sleeper_id": "13209"
       },
       "birth_date": "2001-12-13",
       "height_inches": 73,
@@ -158651,8 +158651,8 @@
         "pfr_id": "MatsKa00",
         "rotowire_id": "19867",
         "stats_id": "43135",
-        "sleeper_id": "13804",
-        "otc_id": "13620"
+        "otc_id": "13620",
+        "sleeper_id": "13804"
       },
       "birth_date": "1999-01-08",
       "height_inches": 74,
@@ -164574,8 +164574,8 @@
         "stats_id": "32795",
         "fantasy_data_id": "21965",
         "swish_id": "866580",
-        "sleeper_id": "7081",
-        "otc_id": "8865"
+        "otc_id": "8865",
+        "sleeper_id": "7081"
       },
       "birth_date": "1997-02-28",
       "height_inches": 76,
@@ -169501,8 +169501,8 @@
         "rotowire_id": "15482",
         "stats_id": "33559",
         "swish_id": "912906",
-        "sleeper_id": "7820",
-        "otc_id": "9635"
+        "otc_id": "9635",
+        "sleeper_id": "7820"
       },
       "birth_date": "1998-05-16",
       "height_inches": 76,
@@ -173386,8 +173386,8 @@
         "ktc_id": "1983",
         "stats_id": "42711",
         "fantasy_data_id": "26948",
-        "sleeper_id": "13411",
-        "otc_id": "13233"
+        "otc_id": "13233",
+        "sleeper_id": "13411"
       },
       "birth_date": "2004-02-14",
       "height_inches": 70,
@@ -175212,8 +175212,8 @@
         "rotowire_id": "19563",
         "stats_id": "42694",
         "fantasy_data_id": "28117",
-        "sleeper_id": "13469",
-        "otc_id": "13216"
+        "otc_id": "13216",
+        "sleeper_id": "13469"
       },
       "birth_date": "2004-08-17",
       "height_inches": 76,
@@ -177894,8 +177894,8 @@
         "rotowire_id": "18808",
         "stats_id": "41964",
         "fantasy_data_id": "26254",
-        "sleeper_id": "12688",
-        "otc_id": "12575"
+        "otc_id": "12575",
+        "sleeper_id": "12688"
       },
       "birth_date": "2001-06-18",
       "height_inches": 72,
@@ -178839,8 +178839,8 @@
         "rotowire_id": "16987",
         "stats_id": "40748",
         "swish_id": "1214921",
-        "sleeper_id": "11483",
-        "otc_id": "11539"
+        "otc_id": "11539",
+        "sleeper_id": "11483"
       },
       "birth_date": "1999-04-07",
       "height_inches": 73,
@@ -181247,8 +181247,8 @@
         "cfbref_id": "jackie-marshall-1",
         "rotowire_id": "19522",
         "stats_id": "42806",
-        "sleeper_id": "13549",
-        "otc_id": "13328"
+        "otc_id": "13328",
+        "sleeper_id": "13549"
       },
       "birth_date": "2003-04-26",
       "height_inches": 74,
@@ -182845,8 +182845,8 @@
         "stats_id": "29014",
         "stats_global_id": "557235",
         "fantasy_data_id": "17060",
-        "sleeper_id": "2593",
-        "otc_id": "4109"
+        "otc_id": "4109",
+        "sleeper_id": "2593"
       },
       "birth_date": "1991-09-06",
       "height_inches": 70,
@@ -183855,8 +183855,8 @@
         "rotowire_id": "17333",
         "stats_id": "40590",
         "swish_id": "1125555",
-        "sleeper_id": "11347",
-        "otc_id": "11447"
+        "otc_id": "11447",
+        "sleeper_id": "11347"
       },
       "birth_date": "1999-11-09",
       "height_inches": 76,
@@ -189406,8 +189406,8 @@
         "rotowire_id": "15506",
         "stats_id": "33791",
         "swish_id": "912550",
-        "sleeper_id": "7972",
-        "otc_id": "9755"
+        "otc_id": "9755",
+        "sleeper_id": "7972"
       },
       "birth_date": "1997-04-25",
       "height_inches": 79,
@@ -190183,8 +190183,8 @@
         "rotowire_id": "15457",
         "stats_id": "33623",
         "swish_id": "977914",
-        "sleeper_id": "7769",
-        "otc_id": "9699"
+        "otc_id": "9699",
+        "sleeper_id": "7769"
       },
       "birth_date": "1998-06-13",
       "height_inches": 75,
@@ -193680,8 +193680,8 @@
         "rotowire_id": "19553",
         "stats_id": "42740",
         "fantasy_data_id": "26919",
-        "sleeper_id": "13494",
-        "otc_id": "13262"
+        "otc_id": "13262",
+        "sleeper_id": "13494"
       },
       "birth_date": "2004-02-09",
       "height_inches": 74,
@@ -193821,8 +193821,8 @@
         "rotowire_id": "19524",
         "stats_id": "42666",
         "fantasy_data_id": "26908",
-        "sleeper_id": "13458",
-        "otc_id": "13188"
+        "otc_id": "13188",
+        "sleeper_id": "13458"
       },
       "birth_date": "2002-12-06",
       "height_inches": 75,
@@ -194493,8 +194493,8 @@
         "rotowire_id": "15174",
         "stats_id": "33773",
         "swish_id": "977636",
-        "sleeper_id": "7576",
-        "otc_id": "9877"
+        "otc_id": "9877",
+        "sleeper_id": "7576"
       },
       "birth_date": "1998-04-13",
       "height_inches": 75,
@@ -198223,8 +198223,8 @@
         "rotowire_id": "18863",
         "stats_id": "42433",
         "fantasy_data_id": "26276",
-        "sleeper_id": "13122",
-        "otc_id": "13051"
+        "otc_id": "13051",
+        "sleeper_id": "13122"
       },
       "birth_date": "2001-07-23",
       "height_inches": 76,
@@ -198257,8 +198257,8 @@
         "rotowire_id": "16293",
         "stats_id": "34204",
         "swish_id": "910816",
-        "sleeper_id": "8512",
-        "otc_id": "10293"
+        "otc_id": "10293",
+        "sleeper_id": "8512"
       },
       "birth_date": "1996-11-21",
       "height_inches": 76,
@@ -201423,8 +201423,8 @@
         "ktc_id": "1970",
         "stats_id": "42747",
         "fantasy_data_id": "26799",
-        "sleeper_id": "13402",
-        "otc_id": "13269"
+        "otc_id": "13269",
+        "sleeper_id": "13402"
       },
       "birth_date": "2002-07-05",
       "height_inches": 71,
@@ -209768,8 +209768,8 @@
         "stats_id": "32664",
         "fantasy_data_id": "21708",
         "swish_id": "611495",
-        "sleeper_id": "6763",
-        "otc_id": "8640"
+        "otc_id": "8640",
+        "sleeper_id": "6763"
       },
       "birth_date": "1993-08-31",
       "height_inches": 72,
@@ -219889,8 +219889,8 @@
         "ktc_id": "2029",
         "stats_id": "42804",
         "fantasy_data_id": "26839",
-        "sleeper_id": "13306",
-        "otc_id": "13326"
+        "otc_id": "13326",
+        "sleeper_id": "13306"
       },
       "birth_date": "2002-10-18",
       "height_inches": 78,
@@ -220220,8 +220220,8 @@
         "rotowire_id": "19327",
         "stats_id": "43085",
         "fantasy_data_id": "28054",
-        "sleeper_id": "13770",
-        "otc_id": "13697"
+        "otc_id": "13697",
+        "sleeper_id": "13770"
       },
       "birth_date": "2002-09-06",
       "height_inches": 75,
@@ -221667,8 +221667,8 @@
         "rotowire_id": "19312",
         "stats_id": "42772",
         "fantasy_data_id": "26843",
-        "sleeper_id": "13435",
-        "otc_id": "13314"
+        "otc_id": "13314",
+        "sleeper_id": "13435"
       },
       "birth_date": "2002-02-25",
       "height_inches": 77,
@@ -224536,8 +224536,8 @@
         "rotowire_id": "17506",
         "stats_id": "40527",
         "swish_id": "1118575",
-        "sleeper_id": "11288",
-        "otc_id": "11230"
+        "otc_id": "11230",
+        "sleeper_id": "11288"
       },
       "birth_date": "2000-09-22",
       "height_inches": 72,
@@ -225144,8 +225144,8 @@
         "ktc_id": "1990",
         "stats_id": "42768",
         "fantasy_data_id": "28051",
-        "sleeper_id": "13338",
-        "otc_id": "13321"
+        "otc_id": "13321",
+        "sleeper_id": "13338"
       },
       "birth_date": "2003-09-10",
       "height_inches": 70,
@@ -225635,8 +225635,8 @@
         "stats_id": "41312",
         "fantasy_data_id": "25119",
         "swish_id": "1213389",
-        "sleeper_id": "12015",
-        "otc_id": "12253"
+        "otc_id": "12253",
+        "sleeper_id": "12015"
       },
       "birth_date": "2002-03-27",
       "height_inches": 72,
@@ -227607,8 +227607,8 @@
         "stats_id": "32876",
         "fantasy_data_id": "22138",
         "swish_id": "866174",
-        "sleeper_id": "7131",
-        "otc_id": "8946"
+        "otc_id": "8946",
+        "sleeper_id": "7131"
       },
       "birth_date": "1997-04-02",
       "height_inches": 76,
@@ -232657,8 +232657,8 @@
         "rotowire_id": "19492",
         "stats_id": "42714",
         "fantasy_data_id": "28060",
-        "sleeper_id": "13381",
-        "otc_id": "13236"
+        "otc_id": "13236",
+        "sleeper_id": "13381"
       },
       "birth_date": "2004-02-02",
       "height_inches": 74,
@@ -232985,8 +232985,8 @@
         "rotowire_id": "16775",
         "stats_id": "40311",
         "swish_id": "1128075",
-        "sleeper_id": "11070",
-        "otc_id": "11515"
+        "otc_id": "11515",
+        "sleeper_id": "11070"
       },
       "birth_date": "2000-02-29",
       "height_inches": 68,
@@ -236262,8 +236262,8 @@
         "rotowire_id": "15223",
         "stats_id": "33850",
         "swish_id": "1124459",
-        "sleeper_id": "7560",
-        "otc_id": "9768"
+        "otc_id": "9768",
+        "sleeper_id": "7560"
       },
       "birth_date": "1999-06-19",
       "height_inches": 70,
@@ -239404,8 +239404,8 @@
         "ktc_id": "1961",
         "stats_id": "42642",
         "fantasy_data_id": "26748",
-        "sleeper_id": "13294",
-        "otc_id": "13164"
+        "otc_id": "13164",
+        "sleeper_id": "13294"
       },
       "birth_date": "2004-06-02",
       "height_inches": 71,
@@ -240614,8 +240614,8 @@
         "rotowire_id": "19443",
         "stats_id": "42798",
         "fantasy_data_id": "26969",
-        "sleeper_id": "13412",
-        "otc_id": "13312"
+        "otc_id": "13312",
+        "sleeper_id": "13412"
       },
       "birth_date": "2004-06-13",
       "height_inches": 71,
@@ -240834,8 +240834,8 @@
         "rotowire_id": "14640",
         "stats_id": "32946",
         "fantasy_data_id": "21716",
-        "sleeper_id": "6832",
-        "otc_id": "9067"
+        "otc_id": "9067",
+        "sleeper_id": "6832"
       },
       "birth_date": "1997-10-06",
       "height_inches": 72,
@@ -240869,8 +240869,8 @@
         "stats_id": "33098",
         "fantasy_data_id": "21792",
         "swish_id": "913387",
-        "sleeper_id": "7038",
-        "otc_id": "9336"
+        "otc_id": "9336",
+        "sleeper_id": "7038"
       },
       "birth_date": "1997-09-10",
       "height_inches": 71,
@@ -241031,8 +241031,8 @@
         "rotowire_id": "15628",
         "stats_id": "33640",
         "swish_id": "1283820",
-        "sleeper_id": "7945",
-        "otc_id": "9716"
+        "otc_id": "9716",
+        "sleeper_id": "7945"
       },
       "birth_date": "1998-06-12",
       "height_inches": 76,
