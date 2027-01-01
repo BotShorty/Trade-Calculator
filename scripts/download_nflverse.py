@@ -1502,7 +1502,6 @@ def build_player_id_map():
         "reserved_internal_ids": sorted(reserved_internal_ids),
         "unresolved_count": len(unresolved),
         "players": players,
-        "historical_players": historical_players,
         "unresolved": unresolved
     }
 
