@@ -1337,6 +1337,45 @@ def build_player_id_map():
             if value is not None:
                 record[target_field] = value
 
+        # Spieler aus der aktuellen SpielerDB aus der historischen
+    # Spielerauswahl ausschließen.
+    current_gsis_ids = set()
+
+    for current_player in players.values():
+        gsis_id = clean(current_player.get("gsis_id"))
+
+        if gsis_id:
+            current_gsis_ids.add(gsis_id)
+
+        external_ids = current_player.get("external_ids")
+
+        if isinstance(external_ids, dict):
+            gsis_id = clean(external_ids.get("gsis_id"))
+
+            if gsis_id:
+                current_gsis_ids.add(gsis_id)
+
+    historical_before_exclusion = len(selected_historical_players)
+
+    selected_historical_players = [
+        player
+        for player in selected_historical_players
+        if clean(player.get("gsis_id")) not in current_gsis_ids
+    ]
+
+    excluded_current_players = (
+        historical_before_exclusion - len(selected_historical_players)
+    )
+
+    print(
+        "Historische Spieler bereits in SpielerDB: "
+        f"{excluded_current_players} ausgeschlossen."
+    )
+    print(
+        "Verbleibende historische Spieler: "
+        f"{len(selected_historical_players)}"
+    )
+
     # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
     # nicht länger als ungelöst führen.
     unresolved = [
