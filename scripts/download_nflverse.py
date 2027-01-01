@@ -1413,6 +1413,65 @@ def build_player_id_map():
         f"{len(selected_historical_players)}"
     )
 
+    # Historische Spielerdatenbank genau einmal initialisieren.
+    if INITIALIZE_HISTORICAL_PLAYER_DB:
+        historical_gsis_ids = set()
+
+        for player in selected_historical_players:
+            gsis_id = clean(player.get("gsis_id"))
+
+            if not gsis_id:
+                raise RuntimeError(
+                    "Historischer Spieler ohne GSIS-ID erkannt."
+                )
+
+            if gsis_id in historical_gsis_ids:
+                raise RuntimeError(
+                    f"Doppelte GSIS-ID in historischer Auswahl: {gsis_id}"
+                )
+
+            historical_gsis_ids.add(gsis_id)
+
+        for player in selected_historical_players:
+            internal_id = new_internal_id()
+
+            historical_players[internal_id] = {
+                "gsis_id": clean(player.get("gsis_id")),
+                "name": clean(player.get("display_name")),
+                "position": clean(player.get("position")),
+                "team": clean(player.get("team")),
+                "birth_date": clean(player.get("birth_date")),
+                "height": clean(player.get("height")),
+                "weight": clean(player.get("weight")),
+                "draft_year": clean(player.get("draft_year")),
+                "draft_round": clean(player.get("draft_round")),
+                "draft_pick": clean(player.get("draft_pick")),
+                "rookie_season": clean(player.get("rookie_season"))
+            }
+
+        historical_database = {
+            "version": 1,
+            "initialized_at": datetime.now(timezone.utc).isoformat(),
+            "source": "NFLverse historical player registry",
+            "id_format": "BS_0001-BS_FFFF",
+            "player_count": len(historical_players),
+            "players": historical_players
+        }
+
+        HISTORICAL_PLAYER_DB_PATH.write_text(
+            json.dumps(
+                historical_database,
+                indent=2,
+                ensure_ascii=False
+            ) + "\n",
+            encoding="utf-8"
+        )
+
+        print(
+            "Historische Spielerdatenbank initialisiert: "
+            f"{len(historical_players)} Spieler"
+        )
+    
     # Spieler, deren GSIS-ID nun über den Crosswalk gefunden wurde,
     # nicht länger als ungelöst führen.
     unresolved = [
