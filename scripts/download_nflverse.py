@@ -211,7 +211,13 @@ def download_depth_chart(year):
     target = DATA / f"depth_charts_{year}.parquet"
     temp_target = target.with_suffix(".parquet.tmp")
 
-    data = request_bytes(url)
+    try:
+        data = request_bytes(url)
+    except HTTPError as exc:
+        if exc.code in (404, 410):
+            print(f"Optional file not available: {target.name}")
+            return
+        raise
 
     if not data:
         raise RuntimeError(f"Depth Chart Download leer: {target.name}")
@@ -220,6 +226,7 @@ def download_depth_chart(year):
     temp_target.replace(target)
 
     print(f"OK: {target.name}")
+
 def download_contracts():
     url = f"{BASE}/contracts/historical_contracts.parquet"
     parquet_file = DATA / "historical_contracts.parquet"
