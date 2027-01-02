@@ -753,6 +753,46 @@ def normalize_external_id(value):
         return None
 
     return value
+
+def load_current_gsis_ids_for_review():
+    map_path = ROOT / "player_id_map.json"
+
+    if not map_path.exists():
+        raise RuntimeError(
+            "SpielerDB fehlt. Prüfliste kann nicht sicher erstellt werden."
+        )
+
+    try:
+        data = json.loads(map_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise RuntimeError(
+            "SpielerDB kann für die Prüfliste nicht gelesen werden."
+        ) from exc
+
+    players = data.get("players")
+
+    if not isinstance(players, dict):
+        raise RuntimeError(
+            "SpielerDB enthält keine gültige Spielerliste."
+        )
+
+    current_gsis_ids = set()
+
+    for player in players.values():
+        gsis_id = clean(player.get("gsis_id"))
+
+        if gsis_id:
+            current_gsis_ids.add(gsis_id)
+
+        external_ids = player.get("external_ids")
+
+        if isinstance(external_ids, dict):
+            gsis_id = clean(external_ids.get("gsis_id"))
+
+            if gsis_id:
+                current_gsis_ids.add(gsis_id)
+
+    return current_gsis_ids
     
 def build_external_id_resolver(players):
     indexes = defaultdict(set)
