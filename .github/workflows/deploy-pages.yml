@@ -56,7 +56,9 @@ jobs:
 
       - name: Download NFLverse datasets
         run: |
-          python scripts/download_nflverse.py ${{ inputs.initialize_historical_player_db && '--initialize-historical-player-db' || '' }}
+              python scripts/download_nflverse.py \
+              ${{ inputs.initialize_historical_player_db && '--initialize-historical-player-db' || '' }} \
+              ${{ inputs.review_historical_player_db && '--review-historical-player-db' || '' }}
       - name: Include contract audit
         run: cp _site/data/contract_active_audit.csv _site/contract_active_audit.csv
       - name: Include player ID crosswalk
