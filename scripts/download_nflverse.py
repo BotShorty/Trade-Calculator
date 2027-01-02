@@ -621,6 +621,128 @@ def load_nflverse_draft_picks():
         )
 
     return rows
+
+def create_historical_player_review(
+    players,
+    draft_picks,
+    current_gsis_ids
+):
+    draft_by_gsis = {}
+
+    for pick in draft_picks:
+        gsis_id = clean(pick.get("gsis_id"))
+
+        if gsis_id:
+            draft_by_gsis.setdefault(gsis_id, []).append(pick)
+
+    review_entries = []
+    missing_gsis_count = 0
+    excluded_current_count = 0
+    seen_gsis_ids = set()
+
+    for player in players:
+        gsis_id = clean(player.get("gsis_id"))
+
+        if not gsis_id:
+            missing_gsis_count += 1
+            continue
+
+        if gsis_id in current_gsis_ids:
+            excluded_current_count += 1
+            continue
+
+        if gsis_id in seen_gsis_ids:
+            raise RuntimeError(
+                f"Doppelte GSIS-ID in NFLverse-Spielerliste: {gsis_id}"
+            )
+
+        seen_gsis_ids.add(gsis_id)
+
+        missing = []
+
+        first_name = clean(player.get("first_name"))
+        last_name = clean(player.get("last_name"))
+
+        if not first_name or not last_name:
+            display_name = clean(player.get("display_name")) or ""
+            name_parts = display_name.split()
+
+            if not first_name and len(name_parts) >= 2:
+                first_name = " ".join(name_parts[:-1])
+
+            if not last_name and name_parts:
+                last_name = name_parts[-1]
+
+        if not first_name:
+            missing.append("Vorname")
+
+        if not last_name:
+            missing.append("Nachname")
+
+        position = clean(player.get("position"))
+
+        if not normalize_fantasy_position(position):
+            missing.append("Position")
+
+        for field, label in (
+            ("birth_date", "Geburtsdatum"),
+            ("height", "Größe"),
+            ("weight", "Gewicht")
+        ):
+            if not validate_profile_value(field, player.get(field)):
+                missing.append(label)
+
+        player_draft = draft_by_gsis.get(gsis_id, [])
+
+        if not player_draft and not clean(player.get("draft_pick")):
+            missing.append(
+                "Draftposition – möglicherweise Undrafted"
+            )
+
+        if missing:
+            review_entries.append({
+                "gsis_id": gsis_id,
+                "line": (
+                    f"{last_name or 'FEHLT'}, "
+                    f"{first_name or 'FEHLT'}, "
+                    f"{position or 'FEHLT'}, "
+                    f"{'; '.join(missing)}"
+                )
+            })
+
+    review_entries.sort(
+        key=lambda item: item["line"].casefold()
+    )
+
+    output_lines = [
+        "HISTORISCHE SPIELER – MANUELLE PRÜFLISTE",
+        "",
+        "Bitte fehlende Angaben ergänzen.",
+        "Die GSIS-ID-Zeilen unbedingt unverändert lassen.",
+        ""
+    ]
+
+    for entry in review_entries:
+        output_lines.append(entry["line"])
+        output_lines.append(f"# GSIS-ID: {entry['gsis_id']}")
+        output_lines.append("")
+
+    output_path = ROOT / "historical_player_review.txt"
+
+    output_path.write_text(
+        "\n".join(output_lines),
+        encoding="utf-8"
+    )
+
+    print("")
+    print("=" * 50)
+    print("HISTORISCHE SPIELER – MANUELLE PRÜFLISTE")
+    print("=" * 50)
+    print(f"Spieler mit fehlenden Angaben: {len(review_entries)}")
+    print(f"Bereits in SpielerDB ausgeschlossen: {excluded_current_count}")
+    print(f"Ohne GSIS-ID nicht zuordenbar: {missing_gsis_count}")
+    print(f"Prüfliste erstellt: {output_path.name}")
+    print("=" * 50)
                     
 
 
