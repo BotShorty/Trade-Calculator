@@ -9,6 +9,12 @@ on:
         required: false
         type: boolean
         default: false
+        
+      review_historical_player_db:
+        description: 'Prüfliste historischer Spieler erstellen'
+        required: false
+        type: boolean
+        default: false
   push:
     branches:
       - main
