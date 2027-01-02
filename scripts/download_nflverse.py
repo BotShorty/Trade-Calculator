@@ -3692,6 +3692,19 @@ for year in SEASONS_TO_PROCESS:
         DATA / f"stats_team_week_{year}.csv",
         optional=True
     )
+
+# Separate Prüfliste erstellen und danach ohne weitere
+# Datenbankverarbeitung beenden.
+if REVIEW_HISTORICAL_PLAYER_DB:
+    current_gsis_ids = load_current_gsis_ids_for_review()
+
+    create_historical_player_review(
+        load_nflverse_players(),
+        load_nflverse_draft_picks(),
+        current_gsis_ids
+    )
+
+    sys.exit(0)
     
 # Build the central player database after players.csv is available.
 build_player_id_map()
