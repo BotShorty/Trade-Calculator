@@ -59,7 +59,7 @@ jobs:
               python scripts/download_nflverse.py \
               ${{ inputs.initialize_historical_player_db && '--initialize-historical-player-db' || '' }} \
               ${{ inputs.review_historical_player_db && '--review-historical-player-db' || '' }}
-                    - name: Upload historical player review
+      - name: Upload historical player review
         if: ${{ inputs.review_historical_player_db }}
         uses: actions/upload-artifact@v4
         with:
