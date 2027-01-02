@@ -73,9 +73,6 @@ jobs:
       - name: Include player ID crosswalk
         if: ${{ inputs.review_historical_player_db != true }}
         run: cp data/db_playerids.csv _site/data/db_playerids.csv
-      - name: Include player ID crosswalk
-        run: cp data/db_playerids.csv _site/data/db_playerids.csv
-
       - name: Save updated player ID map
         run: |
           git config user.name "github-actions[bot]"
