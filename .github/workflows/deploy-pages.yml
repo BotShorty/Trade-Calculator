@@ -2,7 +2,7 @@
 name: Update NFL data and deploy calculator
 
 on:
-    workflow_dispatch:
+  workflow_dispatch:
     inputs:
       initialize_historical_player_db:
         description: 'Historische Spielerdatenbank einmalig initialisieren'
